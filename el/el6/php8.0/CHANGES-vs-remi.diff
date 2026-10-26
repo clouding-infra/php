@@ -1,0 +1,420 @@
+--- remi/php.spec	2026-10-21 00:00:00.000000000 +0000
++++ cldn/php.spec	2026-10-25 13:29:56.000000000 +0000
+@@ -40,10 +40,10 @@
+ %global _httpd_confdir     %{_root_sysconfdir}/httpd/conf.d
+ %global _httpd_moddir      %{_libdir}/httpd/modules
+ %global _root_httpd_moddir %{_root_libdir}/httpd/modules
+-# httpd 2.4 values
+-%global _httpd_apxs        %{_root_bindir}/apxs
+-%global _httpd_modconfdir  %{_root_sysconfdir}/httpd/conf.modules.d
+-%global _httpd_contentdir  /usr/share/httpd
++# httpd 2.2 values (EL6, as in the PHP 7.3 spec)
++%global _httpd_apxs        %{_root_sbindir}/apxs
++%global _httpd_modconfdir  %{_root_sysconfdir}/httpd/conf.d
++%global _httpd_contentdir  /var/www
+ 
+ %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_root_sysconfdir}/rpm; echo $d)
+ 
+@@ -125,7 +125,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name:    %{?scl_prefix}php
+ Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
+-Release: 21%{?dist}
++Release: 21.1%{?dist}.cldn1
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -153,6 +153,7 @@
+ Source8: php-fpm.sysconfig
+ Source9: php.modconf
+ Source10: php.conf2
++Source11: php-fpm.init
+ Source12: php-fpm.wants
+ # Configuration files for some extensions
+ Source50: 10-opcache.ini
+@@ -258,19 +259,20 @@
+ 
+ # WIP
+ 
++BuildRequires: %{?scl_prefix}cldn-libs-devel
+ BuildRequires: gnupg2
+ BuildRequires: bzip2-devel
+ BuildRequires: pkgconfig(libcurl)  >= 7.29.0
+-BuildRequires: libdb-devel
++BuildRequires: db4-devel
+ BuildRequires: httpd-devel >= 2.0.46-1
+ BuildRequires: pam-devel
+ %if %{with_httpd2410}
+ # to ensure we are using httpd with filesystem feature (see #1081453)
+-BuildRequires: httpd-filesystem
++BuildRequires: httpd
+ %endif
+ BuildRequires: %{?dtsprefix}libstdc++-devel
+ # no pkgconfig to avoid compat-openssl10
+-BuildRequires: openssl-devel >= 1.0.1
++BuildRequires: openssl-devel
+ BuildRequires: pkgconfig(sqlite3) >= 3.7.4
+ BuildRequires: pkgconfig(zlib) >= 1.2.0.4
+ BuildRequires: smtpdaemon
+@@ -310,22 +312,15 @@
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+ # To ensure correct /var/lib/php/session ownership:
+ %if %{with_httpd2410}
+-Requires(pre): httpd-filesystem
++Requires(pre): httpd
+ %else
+ Requires(pre): httpd
+ %endif
+ 
+ %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
+ # For backwards-compatibility, pull the "php" command
+-Recommends: %{?scl_prefix}php-cli%{?_isa}      = %{version}-%{release}
+ # httpd have threaded MPM by default
+-Recommends: %{?scl_prefix}php-fpm%{?_isa}      = %{version}-%{release}
+ # as "php" is now mostly a meta-package, commonly used extensions
+-Recommends: %{?scl_prefix}php-mbstring%{?_isa} = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-opcache%{?_isa}  = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-pdo%{?_isa}      = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-sodium%{?_isa}   = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-xml%{?_isa}      = %{version}-%{release}
+ %else
+ # For backwards-compatibility, require php-cli for the time being:
+ Requires:   %{?scl_prefix}php-cli%{?_isa}      = %{version}-%{release}
+@@ -337,6 +332,7 @@
+ # Don't provides extensions, or shared libraries (embedded)
+ %{?filter_from_requires: %filter_from_requires /libphp.*so/d}
+ %{?filter_provides_in: %filter_provides_in %{_libdir}/.*\.so$}
++%filter_from_requires /^lib\(xml2\|xslt\|exslt\|curl\|pq\)\.so\./d
+ %{?filter_setup}
+ 
+ 
+@@ -377,19 +373,16 @@
+ %package fpm
+ Summary: PHP FastCGI Process Manager
+ BuildRequires: libacl-devel
+-BuildRequires: pkgconfig(libsystemd) >= 209
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+-%{?systemd_requires}
+-# This is actually needed for the %%triggerun script but Requires(triggerun)
+-# is not valid.  We can use %%post because this particular %%triggerun script
+-# should fire just after this package is installed.
+-Requires(post): systemd-sysv
++# This is for /sbin/service
++Requires(preun): initscripts
++Requires(postun): initscripts
+ %if %{with_httpd2410}
+ # To ensure correct /var/lib/php/session ownership:
+-Requires(pre): httpd-filesystem
++Requires(pre): httpd
+ # For php.conf in /etc/httpd/conf.d
+ # and version 2.4.10 for proxy support in SetHandler
+-Requires: httpd-filesystem >= 2.4.10
++Requires: httpd
+ %else
+ Requires(pre): %{_root_sbindir}/useradd
+ %endif
+@@ -423,6 +416,7 @@
+ 
+ 
+ %package common
++Requires: %{?scl_prefix}cldn-libs%{?_isa}
+ Summary: Common files for PHP
+ # All files licensed under PHP version 3.01, except
+ # fileinfo is licensed under PHP version 3.0
+@@ -495,7 +489,6 @@
+ %endif
+ Requires: zlib-devel%{?_isa}
+ %if 0%{?fedora} || 0%{?rhel} >= 8
+-Recommends: php-nikic-php-parser4 >= 4.13.0
+ %endif
+ 
+ %description devel
+@@ -525,9 +518,9 @@
+ # All files licensed under PHP version 3.01
+ License: PHP
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+-BuildRequires: pkgconfig(krb5)
+-BuildRequires: pkgconfig(krb5-gssapi)
+-BuildRequires: openssl-devel >= 1.0.1
++BuildRequires: krb5-devel
++BuildRequires: krb5-devel
++BuildRequires: openssl-devel
+ BuildRequires: libc-client-devel
+ 
+ %description imap
+@@ -541,9 +534,9 @@
+ # All files licensed under PHP version 3.01
+ License: PHP
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+-BuildRequires: pkgconfig(libsasl2)
++BuildRequires: cyrus-sasl-devel
+ BuildRequires: openldap-devel
+-BuildRequires: openssl-devel >= 1.0.1
++BuildRequires: openssl-devel
+ 
+ %description ldap
+ The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
+@@ -597,7 +590,7 @@
+ Provides: %{?scl_prefix}php_database
+ Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
+ BuildRequires: krb5-devel
+-BuildRequires: openssl-devel >= 1.0.1
++BuildRequires: openssl-devel
+ BuildRequires: postgresql-devel
+ 
+ %description pgsql
+@@ -774,7 +767,7 @@
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+ %if %{with libgd}
+ %if 0%{?rhel}
+-BuildRequires: gd3php-devel >= 2.3.3
++BuildRequires: gd-last-devel >= 2.3.3
+ %else
+ BuildRequires: pkgconfig(gdlib) >= 2.3.3
+ %endif
+@@ -820,7 +813,7 @@
+ Summary: A database abstraction layer module for PHP applications
+ # All files licensed under PHP version 3.01
+ License: PHP
+-BuildRequires: libdb-devel
++BuildRequires: db4-devel
+ BuildRequires: tokyocabinet-devel
+ BuildRequires: lmdb-devel
+ %if %{with qdbm}
+@@ -876,9 +869,9 @@
+ # All files licensed under PHP version 3.01
+ License: PHP
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+-BuildRequires: pkgconfig(icu-i18n) >= 74
+-BuildRequires: pkgconfig(icu-io)   >= 74
+-BuildRequires: pkgconfig(icu-uc)   >= 74
++BuildRequires: pkgconfig(icu-i18n) >= 69
++BuildRequires: pkgconfig(icu-io)   >= 69
++BuildRequires: pkgconfig(icu-uc)   >= 69
+ 
+ %description intl
+ The %{?scl_prefix}php-intl package contains a dynamic shared object that will add
+@@ -1098,38 +1091,38 @@
+ 
+ # ----- Manage known as failed test -------
+ # affected by systzdata patch
+-rm ext/date/tests/timezone_location_get.phpt
++rm -f ext/date/tests/timezone_location_get.phpt
+ # too fast builder
+-rm ext/date/tests/bug73837.phpt
++rm -f ext/date/tests/bug73837.phpt
+ # fails sometime
+-rm ext/sockets/tests/mcast_ipv?_recv.phpt
++rm -f ext/sockets/tests/mcast_ipv?_recv.phpt
+ # Should be skipped but fails sometime
+-rm ext/standard/tests/file/file_get_contents_error001.phpt
++rm -f ext/standard/tests/file/file_get_contents_error001.phpt
+ # cause stack exhausion
+ rm Zend/tests/bug54268.phpt
+ rm Zend/tests/bug68412.phpt
+ # slow and erratic result
+ rm sapi/cli/tests/upload_2G.phpt
+ # tar issue
+-rm ext/zlib/tests/004-mb.phpt
++rm -f ext/zlib/tests/004-mb.phpt
+ # failed when systemd is enabled
+ rm sapi/fpm/tests/gh8885-stderr-fd-reload-usr1.phpt
+ rm sapi/fpm/tests/gh8885-stderr-fd-reload-usr2.phpt
+ # Known to fail
+ %if 0%{?rhel} == 8
+-rm ext/openssl/tests/openssl_error_string_basic.phpt
+-rm ext/openssl/tests/openssl_open_basic.phpt
++rm -f ext/openssl/tests/openssl_error_string_basic.phpt
++rm -f ext/openssl/tests/openssl_open_basic.phpt
+ %else
+-rm ext/openssl/tests/openssl_error_string_basic_openssl3.phpt
++rm -f ext/openssl/tests/openssl_error_string_basic_openssl3.phpt
+ %endif
+-rm ext/openssl/tests/openssl_private_decrypt_basic.phpt
+-rm ext/openssl/tests/openssl_x509_parse_basic.phpt
+-rm ext/openssl/tests/sni_server.phpt
+-rm ext/openssl/tests/sni_server_key_cert.phpt
+-rm ext/openssl/tests/bug74341.phpt
+-rm ext/pcre/tests/pcre_extra.phpt
+-rm ext/pcre/tests/split.phpt
+-rm ext/pcre/tests/grep2.phpt
++rm -f ext/openssl/tests/openssl_private_decrypt_basic.phpt
++rm -f ext/openssl/tests/openssl_x509_parse_basic.phpt
++rm -f ext/openssl/tests/sni_server.phpt
++rm -f ext/openssl/tests/sni_server_key_cert.phpt
++rm -f ext/openssl/tests/bug74341.phpt
++rm -f ext/pcre/tests/pcre_extra.phpt
++rm -f ext/pcre/tests/split.phpt
++rm -f ext/pcre/tests/grep2.phpt
+ 
+ # Safety check for API version change.
+ pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
+@@ -1336,7 +1329,7 @@
+       --with-xpm \
+       --with-freetype \
+ %endif
+-      --with-gmp=shared \
++      --with-gmp=shared,/opt/remi/php80/root/usr/gmp-static \
+       --enable-calendar=shared \
+       --enable-bcmath=shared \
+       --with-bz2=shared \
+@@ -1376,7 +1369,7 @@
+       --enable-pdo=shared \
+       --with-pdo-odbc=shared,unixODBC,%{_root_prefix} \
+       --with-pdo-mysql=shared,mysqlnd \
+-      --with-pdo-pgsql=shared,%{_root_prefix} \
++      --with-pdo-pgsql=shared \
+       --with-pdo-sqlite=shared \
+ %if %{with sqlite3}
+       --with-sqlite3=shared \
+@@ -1439,7 +1432,6 @@
+ # Build php-fpm
+ pushd build-fpm
+ build --enable-fpm \
+-      --with-fpm-systemd \
+       --with-fpm-acl \
+       --libdir=%{_libdir}/php \
+       --without-mysqli \
+@@ -1523,12 +1515,9 @@
+ cp %{SOURCE9} modconf
+ %endif
+ 
+-# Dual config file with httpd >= 2.4 (RHEL >= 7)
+-install -D -m 644 modconf    $RPM_BUILD_ROOT%{_httpd_modconfdir}/20-%{name}.conf
+-install -D -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
+-%if %{with_httpd2410}
+-cat %{SOURCE10} >>$RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
+-%endif
++# Single config file with httpd < 2.4 (RHEL <= 6), as in the PHP 7.3 spec
++install -D -m 644 modconf $RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
++cat %{SOURCE1} >>$RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
+ 
+ sed -e 's:/var/lib:%{_localstatedir}/lib:' \
+     -i $RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
+@@ -1568,20 +1557,17 @@
+ # tmpfiles.d
+ # install -m 755 -d $RPM_BUILD_ROOT%{_prefix}/lib/tmpfiles.d
+ # install -m 644 php-fpm.tmpfiles $RPM_BUILD_ROOT%{_prefix}/lib/tmpfiles.d/php-fpm.conf
+-# install systemd unit files and scripts for handling server startup
+-install -Dm 644 %{SOURCE6}  $RPM_BUILD_ROOT%{_unitdir}/%{?scl_prefix}php-fpm.service
+-%if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
+-install -Dm 644 %{SOURCE12} $RPM_BUILD_ROOT%{_root_sysconfdir}/systemd/system/httpd.service.d/%{?scl_prefix}php-fpm.conf
+-install -Dm 644 %{SOURCE12} $RPM_BUILD_ROOT%{_root_sysconfdir}/systemd/system/nginx.service.d/%{?scl_prefix}php-fpm.conf
+-sed -e 's/php-fpm/%{?scl_prefix}php-fpm/' -i $RPM_BUILD_ROOT%{_root_sysconfdir}/systemd/system/*.service.d/%{?scl_prefix}php-fpm.conf
+-%endif
+-sed -e 's:/run:%{_localstatedir}/run:' \
+-    -e 's:/etc/sysconfig:%{_sysconfdir}/sysconfig:' \
+-    -e 's:php-fpm.service:%{?scl_prefix}php-fpm.service:' \
++# install SysV init script for handling server startup (EL6, as in the PHP 7.3 spec)
++# Service
++install -m 755 -d $RPM_BUILD_ROOT%{_root_initddir}
++install -m 755 %{SOURCE11} $RPM_BUILD_ROOT%{_root_initddir}/%{?scl_prefix}php-fpm
++# Needed relocation for SCL
++sed -e '/php-fpm.pid/s:/var:%{_localstatedir}:' \
++    -e '/subsys/s/php-fpm/%{?scl_prefix}php-fpm/' \
++    -e 's:/etc/sysconfig/php-fpm:%{_sysconfdir}/sysconfig/php-fpm:' \
++    -e 's:/etc/php-fpm.conf:%{_sysconfdir}/php-fpm.conf:' \
+     -e 's:/usr/sbin:%{_sbindir}:' \
+-    -i $RPM_BUILD_ROOT%{_unitdir}/%{?scl_prefix}php-fpm.service
+-# this folder requires systemd >= 204
+-install -m 755 -d $RPM_BUILD_ROOT%{_root_sysconfdir}/systemd/system/%{?scl_prefix}php-fpm.service.d
++    -i $RPM_BUILD_ROOT%{_root_initddir}/%{?scl_prefix}php-fpm
+ 
+ %if %{with_httpd2410}
+ # Switch to UDS
+@@ -1631,6 +1617,7 @@
+ done
+ 
+ TESTCMD="$TESTCMD --define extension_dir=$RPM_BUILD_ROOT%{_libdir}/php/modules"
++for cldnm in $RPM_BUILD_ROOT%{_libdir}/php/modules/*.so; do $TESTCMD --define extension=$(basename $cldnm) -m 2>&1 | grep -iE "warning|error|undefined" | sed "s|^|  cldn module check $(basename $cldnm): |" || :; done
+ 
+ # Generate files lists and stub .ini files for each subpackage
+ for mod in pgsql odbc ldap snmp \
+@@ -1766,14 +1753,23 @@
+ %endif
+ 
+ %post fpm
+-%systemd_post %{?scl:%{scl}-}php-fpm.service
++if [ $1 = 1 ]; then
++    # Initial installation
++    /sbin/chkconfig --add %{?scl_prefix}php-fpm
++fi
+ 
+ %preun fpm
+-%systemd_preun %{?scl:%{scl}-}php-fpm.service
++if [ $1 = 0 ]; then
++    # Package removal, not upgrade
++    /sbin/service %{?scl_prefix}php-fpm stop >/dev/null 2>&1
++    /sbin/chkconfig --del %{?scl_prefix}php-fpm
++fi
+ 
+ %if 0%{?fedora} < 27 && 0%{?rhel} < 8
+ %postun fpm
+-%systemd_postun_with_restart %{?scl:%{scl}-}php-fpm.service
++if [ $1 -ge 1 ]; then
++    /sbin/service %{?scl_prefix}php-fpm condrestart >/dev/null 2>&1 || :
++fi
+ %endif
+ 
+ %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
+@@ -1782,20 +1778,6 @@
+ systemctl try-restart %{?scl:%{scl}-}php-fpm.service >/dev/null 2>&1 || :
+ %endif
+ 
+-# Handle upgrading from SysV initscript to native systemd unit.
+-# We can tell if a SysV version of php-fpm was previously installed by
+-# checking to see if the initscript is present.
+-%triggerun fpm -- %{?scl_prefix}php-fpm
+-if [ -f /etc/rc.d/init.d/%{?scl_prefix}php-fpm ]; then
+-    # Save the current service runlevel info
+-    # User must manually run systemd-sysv-convert --apply php-fpm
+-    # to migrate them to systemd targets
+-    /usr/bin/systemd-sysv-convert --save %{?scl_prefix}php-fpm >/dev/null 2>&1 || :
+-
+-    # Run these because the SysV package being removed won't do them
+-    /sbin/chkconfig --del %{?scl_prefix}php-fpm >/dev/null 2>&1 || :
+-    /bin/systemctl try-restart %{?scl_prefix}php-fpm.service >/dev/null 2>&1 || :
+-fi
+ 
+ 
+ %if 0%{?fedora} < 28 && 0%{?rhel} < 8
+@@ -1830,7 +1812,6 @@
+ %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/wsdlcache
+ %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/opcache
+ %config(noreplace) %{_httpd_confdir}/%{name}.conf
+-%config(noreplace) %{_httpd_modconfdir}/20-%{name}.conf
+ 
+ %files common -f files.common
+ %doc EXTENSIONS NEWS UPGRADING* README.REDIST.BINS *md docs
+@@ -1893,11 +1874,8 @@
+ %config(noreplace) %{_sysconfdir}/sysconfig/php-fpm
+ %endif
+ # {_prefix}/lib/tmpfiles.d/php-fpm.conf
+-%{_unitdir}/%{?scl_prefix}php-fpm.service
+-%dir %{_root_sysconfdir}/systemd/system/%{?scl_prefix}php-fpm.service.d
++%{_root_initddir}/%{?scl_prefix}php-fpm
+ %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
+-%config(noreplace) %{_root_sysconfdir}/systemd/system/httpd.service.d/%{?scl_prefix}php-fpm.conf
+-%config(noreplace) %{_root_sysconfdir}/systemd/system/nginx.service.d/%{?scl_prefix}php-fpm.conf
+ %endif
+ %{_sbindir}/php-fpm
+ %dir %{_sysconfdir}/php-fpm.d
+@@ -1974,6 +1952,18 @@
+ 
+ 
+ %changelog
++* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
++- rebuild for this release (php-repos.clouding.io)
++- EL6 build-env: devtoolset-9 GCC; Remi icu69, gd-last, oniguruma5php, libsodium-last and EPEL7 argon2 rebuilt for EL6
++- EL6 build-env: Berkeley DB from db4-devel (EL6 package name)
++- EL6 build-env: no enchant extension (PHP >= 8.0 needs Enchant 2, EL6 has 1.5)
++- EL6 build-env: ext/sodium built against a private static libsodium 1.0.18 (EPEL 8 libsodium-1.0.18-9.el8; PHP 8.0 needs >= 1.0.15, EL6 has 1.0.14)
++- EL6 build-env: ext/gmp built against a private static GMP 6.1.2 (AlmaLinux 8 gmp-6.1.2-11.el8; EL6 has 4.3.1)
++- EL6 build-env: libgd 2.3.3 from our EL6 rebuild of Remi's gd-last (gd3php elsewhere); krb5.pc, krb5-gssapi.pc and libsasl2.pc generated for EL6's krb5 1.10 / cyrus-sasl 2.1.23 (they ship none)
++- EL6 build-env: Apache httpd 2.2 layout as in Remi's PHP 7.3 package (apxs in /usr/sbin, module and PHP settings in one conf.d file; httpd 2.2 has no conf.modules.d)
++- EL6 build-env: php-fpm as a SysV service (no systemd on EL6): php-fpm.init and chkconfig/service scriptlets from Remi's PHP 7.3 package, without --with-fpm-systemd
++- EL6 build-env: private OpenSSL 1.1.1k, libxml2 2.9.7, libxslt 1.1.32, libcurl 7.61.1, libpq 13.23 and static zlib 1.2.11 / SQLite 3.26.0 (php80-cldn-libs, AlmaLinux 8 sources), bundled PCRE2, internal crypt, no qdbm, no pdo_firebird, httpd instead of httpd-filesystem
++
+ * Wed Oct 21 2026 Remi Collet <remi@remirepo.net> - 8.0.30-21
+ - Mitigation fix Avoid state corruption via bailout
+   CVE-2026-109618, CVE-2026-109619

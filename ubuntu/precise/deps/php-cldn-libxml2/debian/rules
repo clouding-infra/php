@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+# Private libxml2 under $(P) (php-repos.clouding.io): Ubuntu focal's patched libxml2 2.9.10, no python bindings.
+P = /usr/lib/php-cldn/libxml2
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@ --with autoreconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --mandir=$(P)/share/man \
+		--without-python --with-zlib --with-lzma --without-icu --with-history --disable-static
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/cmake debian/tmp$(P)/lib/xml2Conf.sh debian/tmp$(P)/bin/xmllint debian/tmp$(P)/bin/xmlcatalog
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
+
+override_dh_gencontrol:
+	/work/wheezy/precise-substvars
+	dh_gencontrol

@@ -1,0 +1,62 @@
+Format: 3.0 (quilt)
+Source: php7.2
+Binary: libapache2-mod-php7.2, libphp7.2-embed, php7.2, php7.2-bcmath, php7.2-bz2, php7.2-cgi, php7.2-cli, php7.2-common, php7.2-curl, php7.2-dba, php7.2-dev, php7.2-enchant, php7.2-fpm, php7.2-gd, php7.2-gmp, php7.2-imap, php7.2-interbase, php7.2-intl, php7.2-json, php7.2-ldap, php7.2-litespeed, php7.2-mbstring, php7.2-mysql, php7.2-odbc, php7.2-opcache, php7.2-pgsql, php7.2-phpdbg, php7.2-pspell, php7.2-readline, php7.2-recode, php7.2-snmp, php7.2-soap, php7.2-sqlite3, php7.2-sybase, php7.2-tidy, php7.2-xml, php7.2-xmlrpc, php7.2-xsl, php7.2-zip
+Architecture: any all
+Version: 7.2.34-66+ubuntu14.04.1+cldn2
+Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
+Uploaders: Ondřej Surý <ondrej@debian.org>, Lior Kaplan <kaplan@debian.org>
+Homepage: http://www.php.net/
+Standards-Version: 4.5.0.0
+Vcs-Browser: https://salsa.debian.org/php-team/php/-/tree/debian/main/7.2
+Vcs-Git: https://salsa.debian.org/php-team/php.git -b debian/main/7.2
+Build-Depends: debhelper (>= 9), dh-apache2, dpkg-dev (>= 1.16.1~), apache2-bin (>= 2.4), apache2-dev (>= 2.4), autoconf (>= 2.63), automake, bison, chrpath, default-libmysqlclient-dev | libmysqlclient-dev, firebird-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.5-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.1-dev [!hurd-any !m68k !hppa !ppc64], flex, freetds-dev, libacl1-dev, libapparmor-dev [linux-any], libapr1-dev (>= 1.2.7-8), libargon2-dev | libargon2-0-dev, libbz2-dev, libc-client-dev, libcurl4-openssl-dev | libcurl-dev, libdb-dev, libedit-dev (>= 2.11-20080614-4), libenchant-2-dev | libenchant-dev, libevent-dev (>= 1.4.11), libexpat1-dev (>= 1.95.2-2.1), libfreetype6-dev, libgcrypt20-dev (>> 1.6.3) | libgcrypt11-dev (<< 1.5.4), libgd-dev (>= 2.1.0) | libgd2-dev, libglib2.0-dev, libgmp3-dev, libicu-dev, libjpeg-dev | libjpeg62-dev, libkrb5-dev, libldap2-dev, liblmdb-dev, libmagic-dev, libmhash-dev (>= 0.8.8), libnss-myhostname [linux-any], libonig-dev, libpam0g-dev, libpcre3-dev (>= 2:8.35), libpng-dev, libpq-dev, libpspell-dev, libqdbm-dev, librecode-dev, libsasl2-dev, libsnmp-dev, libsodium-dev, libsqlite3-dev, libssl-dev, libtidy-dev (>= 1:5.2.0), libtool (>= 2.2), libwebp-dev, libwrap0-dev, libxml2-dev, libxmlrpc-epi-dev, libxslt1-dev (>= 1.0.18), libzip-dev (>= 1.0.0), locales-all | language-pack-de, netbase, netcat-openbsd, php-common, re2c, systemtap-sdt-dev, tzdata, unixodbc-dev, zlib1g-dev
+Build-Conflicts: bind-dev, libxmlrpc-core-c3-dev
+Package-List: 
+ libapache2-mod-php7.2 deb httpd optional
+ libphp7.2-embed deb php optional
+ php7.2 deb php optional
+ php7.2-bcmath deb php optional
+ php7.2-bz2 deb php optional
+ php7.2-cgi deb php optional
+ php7.2-cli deb php optional
+ php7.2-common deb php optional
+ php7.2-curl deb php optional
+ php7.2-dba deb php optional
+ php7.2-dev deb php optional
+ php7.2-enchant deb php optional
+ php7.2-fpm deb php optional
+ php7.2-gd deb php optional
+ php7.2-gmp deb php optional
+ php7.2-imap deb php optional
+ php7.2-interbase deb php optional
+ php7.2-intl deb php optional
+ php7.2-json deb php optional
+ php7.2-ldap deb php optional
+ php7.2-litespeed deb php optional
+ php7.2-mbstring deb php optional
+ php7.2-mysql deb php optional
+ php7.2-odbc deb php optional
+ php7.2-opcache deb php optional
+ php7.2-pgsql deb php optional
+ php7.2-phpdbg deb php optional
+ php7.2-pspell deb php optional
+ php7.2-readline deb php optional
+ php7.2-recode deb php optional
+ php7.2-snmp deb php optional
+ php7.2-soap deb php optional
+ php7.2-sqlite3 deb php optional
+ php7.2-sybase deb php optional
+ php7.2-tidy deb php optional
+ php7.2-xml deb php optional
+ php7.2-xmlrpc deb php optional
+ php7.2-xsl deb php optional
+ php7.2-zip deb php optional
+Checksums-Sha1: 
+ 3dfe7bbed49e53f6ff76ca0b8c9162f78b1cc679 12309432 php7.2_7.2.34.orig.tar.xz
+ e2d390830f5d4c997c000c1c772de1d7c25a769d 209159 php7.2_7.2.34-66+ubuntu14.04.1+cldn2.debian.tar.gz
+Checksums-Sha256: 
+ 409e11bc6a2c18707dfc44bc61c820ddfd81e17481470f3405ee7822d8379903 12309432 php7.2_7.2.34.orig.tar.xz
+ 60136be09035de138d248e0d6b8b90a4a70a77579854a25c5c9d8fe3b7b6b445 209159 php7.2_7.2.34-66+ubuntu14.04.1+cldn2.debian.tar.gz
+Files: 
+ adb64072b9b7e4634844a72512239a34 12309432 php7.2_7.2.34.orig.tar.xz
+ d013d7ed0ba65fd43ad457013a4927e5 209159 php7.2_7.2.34-66+ubuntu14.04.1+cldn2.debian.tar.gz

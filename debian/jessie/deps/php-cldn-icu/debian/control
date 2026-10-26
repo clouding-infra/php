@@ -1,0 +1,23 @@
+Source: php-cldn-icu
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-icu
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private ICU 66 for the php-repos.clouding.io PHP >= 8.5 packages (Ubuntu 14.04)
+ Ubuntu 20.04's ICU 66.1 (all Ubuntu security patches) installed only under
+ /usr/lib/php-cldn/icu for the PHP 8.5 packages of php-repos.clouding.io, which
+ find it through their RPATH. It is not registered with the dynamic linker and
+ does not replace the system libicu52.
+
+Package: php-cldn-icu-dev
+Architecture: amd64
+Depends: php-cldn-icu (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private ICU of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP against php-cldn-icu (used only to
+ build those packages).

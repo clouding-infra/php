@@ -1,0 +1,15 @@
+#!/bin/sh
+# wheezy build container only (php-repos.clouding.io): the wheezy-built packages are also published for Ubuntu 12.04
+# precise. dpkg-shlibdeps takes the minimum library versions from wheezy's symbols/shlibs files, a few of which are
+# higher than precise's packages although the symbols used exist there (verified: every binary and module loads on
+# precise without missing libraries or symbol versions, and the full module test passes under CLI/CGI/FPM).
+# Lower exactly those minimums to the precise versions.
+set -e
+for f in debian/*.substvars; do
+  [ -f "$f" ] || continue
+  sed -i -e 's/libxml2 (>= 2\.8\.0)/libxml2 (>= 2.7.8)/g' \
+         -e 's/libedit2 (>= 2\.11-20080614-4)/libedit2 (>= 2.11-20080614-3)/g' \
+         -e 's/libacl1 (>= 2\.2\.51-8)/libacl1 (>= 2.2.51-5)/g' \
+         -e 's/liblzma5 (>= 5\.1\.1alpha+20120614)/liblzma5 (>= 5.1.1alpha+20110809)/g' "$f"
+done
+grep -h 'libxml2\|libedit2\|libacl1' debian/*.substvars 2>/dev/null | sort -u | head -5 || true

@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+# Private libcurl under $(P) (php-repos.clouding.io): Ubuntu focal's patched curl 7.68.0, OpenSSL flavour only.
+P = /usr/lib/php-cldn/curl
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@ --with autoreconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --mandir=$(P)/share/man \
+		--disable-static --enable-symbol-hiding --enable-versioned-symbols --with-ssl \
+		--with-ca-path=/etc/ssl/certs --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt --with-gssapi=/usr \
+		--without-libidn2 --without-librtmp --without-libssh2 --without-libssh --without-nghttp2 --without-brotli \
+		--without-libpsl --disable-ldap --disable-ldaps --disable-manual
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/bin debian/tmp$(P)/lib/*.la
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n

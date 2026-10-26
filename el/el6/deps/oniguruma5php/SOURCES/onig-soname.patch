@@ -1,0 +1,12 @@
+diff -up ./configure.bump ./configure
+--- ./configure.bump	2020-11-05 10:04:52.680279189 +0100
++++ ./configure	2020-11-05 10:05:58.099066485 +0100
+@@ -12239,7 +12239,7 @@ CC=$lt_save_CC
+ # Only expand once:
+ 
+ 
+-LTVERSION="8:0:3"
++LTVERSION="108:0:3"
+ 
+ 
+ 

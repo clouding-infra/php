@@ -1,0 +1,16 @@
+Description: build with GCC 4.8 (Ubuntu 14.04): no target("sha") attribute before GCC 4.9
+ ext/hash selects the SHA-NI SHA-256 code whenever the compiler supports __attribute__((target)), but GCC 4.8 does
+ not know the "sha" target. On GCC < 4.9 the SHA-NI path is not built; SHA-256 uses PHP's SSE2/portable code (same
+ results). php-repos.clouding.io build-env change.
+Author: clouding.io <soporte@clouding.io>
+--- a/ext/hash/php_hash_sha.h
++++ b/ext/hash/php_hash_sha.h
+@@ -58,7 +58,7 @@
+ #if ((defined(__i386__) || defined(__x86_64__)) && defined(HAVE_IMMINTRIN_H)) || defined(_M_X64) || defined(_M_IX86)
+ # if defined(__SSSE3__) && defined(__SHA__)
+ #  define PHP_HASH_INTRIN_SHA_NATIVE 1
+-# elif defined(HAVE_FUNC_ATTRIBUTE_TARGET) || defined(_M_X64) || defined(_M_IX86)
++# elif (defined(HAVE_FUNC_ATTRIBUTE_TARGET) && !(defined(__GNUC__) && !defined(__clang__) && (__GNUC__ < 4 || (__GNUC__ == 4 && __GNUC_MINOR__ < 9)))) || defined(_M_X64) || defined(_M_IX86)
+ #  define PHP_HASH_INTRIN_SHA_RESOLVER 1
+ # endif
+ #endif

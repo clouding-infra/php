@@ -1,0 +1,6 @@
+libicudata 66 php-cldn-icu (>= 66.1-2ubuntu2.1+ubuntu14.04.1+cldn1)
+libicui18n 66 php-cldn-icu (>= 66.1-2ubuntu2.1+ubuntu14.04.1+cldn1)
+libicuio 66 php-cldn-icu (>= 66.1-2ubuntu2.1+ubuntu14.04.1+cldn1)
+libicutest 66 php-cldn-icu (>= 66.1-2ubuntu2.1+ubuntu14.04.1+cldn1)
+libicutu 66 php-cldn-icu (>= 66.1-2ubuntu2.1+ubuntu14.04.1+cldn1)
+libicuuc 66 php-cldn-icu (>= 66.1-2ubuntu2.1+ubuntu14.04.1+cldn1)

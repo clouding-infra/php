@@ -1,0 +1,25 @@
+# Compatibility patch for PHP 4.4.9 OpenSSL 1.0.1f on Ubuntu Trusty.
+# OpenSSL 1.0.1f no longer exposes the untyped LHASH typedef used by PHP 4.
+# Use the typed CONF_VALUE hash type required by the current headers.
+--- a/ext/openssl/openssl.c
++++ b/ext/openssl/openssl.c
+@@ -179,8 +179,8 @@
+ static char default_ssl_conf_filename[MAXPATHLEN];
+ 
+ struct php_x509_request {
+-	LHASH * global_config;	/* Global SSL config */
+-	LHASH * req_config;		/* SSL config for this request */
++	LHASH_OF(CONF_VALUE) * global_config;	/* Global SSL config */
++	LHASH_OF(CONF_VALUE) * req_config;		/* SSL config for this request */
+ 	const EVP_MD * md_alg;
+ 	const EVP_MD * digest;
+ 	char	* section_name,
+@@ -340,7 +340,7 @@
+ 		const char * section_label,
+ 		const char * config_filename,
+ 		const char * section,
+-		LHASH * config TSRMLS_DC)
++		LHASH_OF(CONF_VALUE) * config TSRMLS_DC)
+ {
+ 	X509V3_CTX ctx;
+ 	

@@ -1,0 +1,24 @@
+Source: php-cldn-libpq
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, bison, flex, perl, libssl-dev (>= 1.1), libkrb5-dev
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-libpq
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private libpq 12 for the php-repos.clouding.io PHP >= 8.4 packages (Ubuntu 14.04)
+ Ubuntu 20.04's PostgreSQL 12.22 client library libpq (all Ubuntu security
+ patches), built against OpenSSL 1.1 and installed only under
+ /usr/lib/php-cldn/libpq for the PHP 8.4/8.5 packages of php-repos.clouding.io,
+ which find it through their RPATH. It is not registered with the dynamic linker
+ and does not replace the system libpq5.
+
+Package: php-cldn-libpq-dev
+Architecture: amd64
+Depends: php-cldn-libpq (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private libpq of the php-repos.clouding.io PHP packages
+ Headers and pkg-config file for building PHP against php-cldn-libpq (used only
+ to build those packages).

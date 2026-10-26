@@ -1,0 +1,5 @@
+usr/lib/php-cldn/libxslt/include
+usr/lib/php-cldn/libxslt/lib/libxslt.so
+usr/lib/php-cldn/libxslt/lib/libexslt.so
+usr/lib/php-cldn/libxslt/lib/pkgconfig
+usr/lib/php-cldn/libxslt/bin/xslt-config

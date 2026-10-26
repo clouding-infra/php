@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: curl
+Comment: see the upstream tarball for copyright and license (libxml2: MIT; curl: curl license, MIT-like). Packaging by clouding.io.
+
+Files: *
+Copyright: see upstream
+License: curl

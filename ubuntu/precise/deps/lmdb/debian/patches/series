@@ -1,0 +1,3 @@
+0001-Debian-quirks-to-make-shared-library-versioned.patch
+0002-Make-the-build-reproducible-by-turning-off-HTML_TIME.patch
+0003-Use-MDB_USE_POSIX_SEM-on-kFreeBSD.patch

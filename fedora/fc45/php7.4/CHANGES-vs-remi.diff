@@ -1,0 +1,68 @@
+--- remi/php.spec	2026-10-21 00:00:00.000000000 +0000
++++ cldn/php.spec	2026-10-25 00:00:00.000000000 +0000
+@@ -67,7 +67,7 @@
+ 
+ # Optional components; pass "--with mssql" etc to rpmbuild.
+ %global with_oci8      %{?_with_oci8:1}%{!?_with_oci8:0}
+-%global with_imap      1
++%global with_imap 0
+ %global with_freetds   1
+ %global with_tidy      1
+ %global with_sqlite3   1
+@@ -118,7 +118,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name:    %{?scl_prefix}php
+ Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
+-Release: 31%{?dist}
++Release: 31.1%{?dist}.cldn1
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -262,7 +262,7 @@
+ %endif
+ BuildRequires: %{?dtsprefix}libstdc++-devel
+ # no pkgconfig to avoid compat-openssl10
+-BuildRequires: openssl-devel >= 1.0.1
++BuildRequires: openssl3-devel
+ BuildRequires: pkgconfig(sqlite3) >= 3.7.4
+ BuildRequires: pkgconfig(zlib) >= 1.2.0.4
+ BuildRequires: smtpdaemon
+@@ -524,7 +524,7 @@
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+ BuildRequires: pkgconfig(krb5)
+ BuildRequires: pkgconfig(krb5-gssapi)
+-BuildRequires: openssl-devel >= 1.0.1
++BuildRequires: openssl3-devel
+ BuildRequires: libc-client-devel
+ 
+ %description imap
+@@ -541,7 +541,7 @@
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+ BuildRequires: pkgconfig(libsasl2)
+ BuildRequires: openldap-devel
+-BuildRequires: openssl-devel >= 1.0.1
++BuildRequires: openssl3-devel
+ 
+ %description ldap
+ The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
+@@ -598,7 +598,7 @@
+ Provides: %{?scl_prefix}php_database
+ Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
+ BuildRequires: krb5-devel
+-BuildRequires: openssl-devel >= 1.0.1
++BuildRequires: openssl3-devel
+ BuildRequires: postgresql-devel
+ 
+ %description pgsql
+@@ -1975,6 +1975,11 @@
+ 
+ 
+ %changelog
++* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
++- rebuild for this release (php-repos.clouding.io)
++- Fedora 45 build-env: no imap extension (Fedora no longer ships the c-client library)
++- Fedora 45 build-env: built against Fedora's OpenSSL 3 compatibility package (openssl3-devel; Fedora ships OpenSSL 4)
++
+ * Wed Oct 21 2026 Remi Collet <remi@remirepo.net> - 7.4.33-31
+ - Mitigation fix Avoid state corruption via bailout
+   CVE-2026-109618, CVE-2026-109619

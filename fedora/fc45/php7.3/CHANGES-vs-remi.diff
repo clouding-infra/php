@@ -1,0 +1,103 @@
+--- remi/php.spec	2026-08-07 00:00:00.000000000 +0000
++++ cldn/php.spec	2026-10-25 00:00:00.000000000 +0000
+@@ -73,7 +73,7 @@
+ 
+ # Optional components; pass "--with mssql" etc to rpmbuild.
+ %global with_oci8      %{?_with_oci8:1}%{!?_with_oci8:0}
+-%global with_imap      1
++%global with_imap 0
+ %global with_interbase 1
+ %global with_freetds   1
+ %global with_tidy      1
+@@ -128,7 +128,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name:    %{?scl_prefix}php
+ Version: %{upver}%{?rcver:~%{rcver}}
+-Release: 22%{?dist}
++Release: 22.1%{?dist}.cldn1
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -240,9 +240,14 @@
+ # Fixes for tests (300+)
+ # Factory is droped from system tzdata
+ Patch300: php-7.0.10-datetests.patch
++# clouding.io: Sury backport, php2shell CVE-2026-109618/109619 (Avoid state corruption via bailout)
++Patch301: php-cldn-php2shell-bailout.patch
++# clouding.io: OpenSSL 3.0 support, Ondrej Sury 0059-Add-minimal-OpenSSL-3.0-patch.patch (noble build)
++Patch302: php-cldn-openssl3.patch
+ 
+ # WIP
+ 
++BuildRequires: %{?scl_prefix}cldn-libs-devel
+ BuildRequires: gnupg2
+ BuildRequires: bzip2-devel, curl-devel >= 7.9, %{db_devel}
+ BuildRequires: httpd-devel >= 2.0.46-1, pam-devel
+@@ -309,6 +314,7 @@
+ # Don't provides extensions, or shared libraries (embedded)
+ %{?filter_from_requires: %filter_from_requires /libphp7.*so/d}
+ %{?filter_provides_in: %filter_provides_in %{_libdir}/.*\.so$}
++%{?filter_from_requires: %filter_from_requires /^lib\(xml2\|xslt\|exslt\)\.so\./d}
+ %{?filter_setup}
+ 
+ 
+@@ -406,6 +412,7 @@
+ 
+ 
+ %package common
++Requires: %{?scl_prefix}cldn-libs%{?_isa}
+ Group: Development/Languages
+ Summary: Common files for PHP
+ # All files licensed under PHP version 3.01, except
+@@ -1045,6 +1052,8 @@
+ 
+ # Fixes for tests
+ %patch -P300 -p1 -b .datetests
++%patch -P301 -p1 -b .cldnbailout
++%patch -P302 -p1 -b .cldnossl3
+ 
+ # WIP patch
+ 
+@@ -1217,7 +1226,7 @@
+ touch configure.ac
+ ./buildconf --force
+ 
+-CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing -Wno-pointer-sign"
++CFLAGS="$RPM_OPT_FLAGS -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-function-declaration -Wno-error=implicit-int -std=gnu17 -fno-strict-aliasing -Wno-pointer-sign"
+ export CFLAGS
+ 
+ # Install extension modules in %{_libdir}/php/modules.
+@@ -1267,7 +1276,7 @@
+     --with-zlib \
+     --with-layout=GNU \
+     --with-kerberos \
+-    --with-libxml-dir=%{_root_prefix} \
++    --with-libxml-dir=/opt/remi/php73/root/usr \
+ %if 0%{?fedora} >= 28 || 0%{?rhel} >= 6
+     --with-system-tzdata \
+ %endif
+@@ -1345,7 +1354,7 @@
+       --enable-wddx=shared \
+       --with-snmp=shared,%{_root_prefix} \
+       --enable-soap=shared \
+-      --with-xsl=shared,%{_root_prefix} \
++      --with-xsl=shared,/opt/remi/php73/root/usr \
+       --enable-xmlreader=shared --enable-xmlwriter=shared \
+       --with-curl=shared,%{_root_prefix} \
+       --enable-pdo=shared \
+@@ -2001,6 +2010,15 @@
+ 
+ 
+ %changelog
++* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
++- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
++  (backport from Ondrej Sury, php-repos.clouding.io)
++- build with OpenSSL 3.0: minimal OpenSSL 3.0 patch (backport from Ondrej Sury)
++- Fedora 45 build-env: GCC 14+ errors for incompatible pointer types, int-conversion and implicit declarations kept as warnings (C code built as GNU C17)
++- Fedora 45 build-env: private libxml2 2.9.7 / libxslt 1.1.32 (php73-cldn-libs, AlmaLinux 8 sources; Fedora's libxml2 2.15 is not supported by PHP < 7.4)
++- Fedora 45 build-env: no imap extension (Fedora no longer ships the c-client library)
++- Fedora 45 build-env: built against Fedora's OpenSSL 3 compatibility package (openssl3-devel; Fedora ships OpenSSL 4)
++
+ * Fri Aug  7 2026 Remi Collet <remi@remirepo.net> - 7.3.33-22
+ - Fixed SQL injection via E'...' backslash breakout
+   CVE-2026-17543

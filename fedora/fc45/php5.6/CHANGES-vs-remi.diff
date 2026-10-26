@@ -1,0 +1,103 @@
+--- remi/php.spec	2026-07-02 00:00:00.000000000 +0000
++++ cldn/php.spec	2026-10-25 00:00:00.000000000 +0000
+@@ -88,7 +88,7 @@
+ # Optional components; pass "--with mssql" etc to rpmbuild.
+ %global with_oci8     %{?_with_oci8:1}%{!?_with_oci8:0}
+ 
+-%global with_imap      1
++%global with_imap 0
+ %global with_interbase 1
+ %global with_mcrypt    1
+ %global with_freetds   1
+@@ -141,7 +141,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name: %{?scl_prefix}php
+ Version: 5.6.40
+-Release: 47%{?dist}
++Release: 47.1%{?dist}.cldn1
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -286,9 +286,14 @@
+ Patch301: php-5.6.0-oldpcre.patch
+ # Renew openssl certs
+ Patch302: php-openssl-cert.patch
++# clouding.io: Sury backport, php2shell CVE-2026-109618/109619 (Avoid state corruption via bailout)
++Patch303: php-cldn-php2shell-bailout.patch
++# clouding.io: OpenSSL 3.0 support, Ondrej Sury 0193-Add-minimal-OpenSSL-3.0-patch.patch (noble build)
++Patch304: php-cldn-openssl3.patch
+ 
+ # WIP
+ 
++BuildRequires: %{?scl_prefix}cldn-libs-devel
+ BuildRequires: bzip2-devel, curl-devel >= 7.9, %{db_devel}
+ BuildRequires: httpd-devel >= 2.0.46-1, pam-devel
+ %if %{with_httpd2410}
+@@ -339,6 +344,7 @@
+ # Don't provides extensions, or shared libraries (embedded)
+ %{?filter_from_requires: %filter_from_requires /libphp5.*so/d}
+ %{?filter_provides_in: %filter_provides_in %{_libdir}/.*\.so$}
++%{?filter_from_requires: %filter_from_requires /^lib\(xml2\|xslt\|exslt\)\.so\./d}
+ %{?filter_setup}
+ 
+ 
+@@ -441,6 +447,7 @@
+ 
+ 
+ %package common
++Requires: %{?scl_prefix}cldn-libs%{?_isa}
+ Group: Development/Languages
+ Summary: Common files for PHP
+ # All files licensed under PHP version 3.01, except
+@@ -1099,6 +1106,8 @@
+ %endif
+ # New openssl certs
+ %patch -P302 -p1 -b .renewcert
++%patch -P303 -p1 -b .cldnbailout
++%patch -P304 -p1 -b .cldnossl3
+ rm ext/openssl/tests/bug65538_003.phpt
+ 
+ # WIP patch
+@@ -1248,7 +1257,7 @@
+ touch configure.in
+ ./buildconf --force
+ 
+-CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing -Wno-pointer-sign"
++CFLAGS="$RPM_OPT_FLAGS -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-function-declaration -Wno-error=implicit-int -std=gnu17 -fno-strict-aliasing -Wno-pointer-sign"
+ export CFLAGS
+ 
+ # Install extension modules in %{_libdir}/php/modules.
+@@ -1302,7 +1311,7 @@
+     --with-zlib \
+     --with-layout=GNU \
+     --with-kerberos \
+-    --with-libxml-dir=%{_root_prefix} \
++    --with-libxml-dir=/opt/remi/php56/root/usr \
+ %if 0%{?fedora} >= 28 || 0%{?rhel} >= 6
+     --with-system-tzdata \
+ %endif
+@@ -1374,7 +1383,7 @@
+       --enable-wddx=shared \
+       --with-snmp=shared,%{_root_prefix} \
+       --enable-soap=shared \
+-      --with-xsl=shared,%{_root_prefix} \
++      --with-xsl=shared,/opt/remi/php56/root/usr \
+       --enable-xmlreader=shared --enable-xmlwriter=shared \
+       --with-curl=shared,%{_root_prefix} \
+       --enable-pdo=shared \
+@@ -2038,6 +2047,16 @@
+ 
+ 
+ %changelog
++* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
++- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
++  (backport from Ondrej Sury, php-repos.clouding.io)
++- build with OpenSSL 3.0: minimal OpenSSL 3.0 patch (backport from Ondrej Sury)
++- Fedora 45 build-env: GCC 14+ errors for incompatible pointer types, int-conversion and implicit declarations kept as warnings (C code built as GNU C17)
++- Fedora 45 build-env: private libxml2 2.9.7 / libxslt 1.1.32 (php56-cldn-libs, AlmaLinux 8 sources; Fedora's libxml2 2.15 is not supported by PHP < 7.4)
++- Fedora 45 build-env: no imap extension (Fedora no longer ships the c-client library)
++- Fedora 45 build-env: built against Fedora's OpenSSL 3 compatibility package (openssl3-devel; Fedora ships OpenSSL 4)
++- Fedora 45 build-env: built with Autoconf 2.71 (AlmaLinux 10 package, build container only; PHP 5.6 configure breaks with 2.72)
++
+ * Thu Jul  2 2026 Remi Collet <remi@remirepo.net> - 5.6.40-47
+ - Fix Memory corruption in openssl_encrypt with AES-WRAP-PAD

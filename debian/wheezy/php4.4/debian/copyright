@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: PHP
+Source: https://museum.php.net/php4/php-4.4.9.tar.bz2
+
+Files: *
+Copyright: 1997-2008 The PHP Group; Zend Engine 1998-2004 Zend Technologies Ltd.
+License: PHP-3.01 and Zend-2.00
+ See LICENSE and Zend/LICENSE in the upstream tarball.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: PHP-3.01

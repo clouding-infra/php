@@ -1,0 +1,4 @@
+usr/lib/php-cldn/libxml2/include
+usr/lib/php-cldn/libxml2/lib/libxml2.so
+usr/lib/php-cldn/libxml2/lib/pkgconfig
+usr/lib/php-cldn/libxml2/bin/xml2-config

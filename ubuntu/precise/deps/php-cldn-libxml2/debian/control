@@ -1,0 +1,23 @@
+Source: php-cldn-libxml2
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), dh-autoreconf, pkg-config, zlib1g-dev, liblzma-dev
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-libxml2
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private libxml2 2.9.10 for the php-repos.clouding.io PHP >= 8.4 packages (Ubuntu 14.04)
+ Ubuntu 20.04's libxml2 2.9.10 (all Ubuntu security patches) installed only under
+ /usr/lib/php-cldn/libxml2 for the PHP 8.4/8.5 packages of php-repos.clouding.io,
+ which find it through their RPATH. It is not registered with the dynamic linker
+ and does not replace the system libxml2.
+
+Package: php-cldn-libxml2-dev
+Architecture: amd64
+Depends: php-cldn-libxml2 (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private libxml2 of the php-repos.clouding.io PHP packages
+ Headers, pkg-config file and xml2-config for building PHP against
+ php-cldn-libxml2 (used only to build those packages).

@@ -1,0 +1,233 @@
+diff -ruN -x changelog sury/debian/compat cldn/debian/compat
+--- sury/debian/compat	2026-10-21 06:47:05.000000000 +0200
++++ cldn/debian/compat	2026-10-26 09:58:50.000000000 +0100
+@@ -1 +1 @@
+-10
++9
+diff -ruN -x changelog sury/debian/control cldn/debian/control
+--- sury/debian/control	2026-10-21 06:47:05.000000000 +0200
++++ cldn/debian/control	2026-10-26 09:58:57.000000000 +0100
+@@ -4,7 +4,7 @@
+ Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
+ Uploaders: Ondřej Surý <ondrej@debian.org>,
+            Lior Kaplan <kaplan@debian.org>
+-Build-Depends: debhelper (>= 9.20160709~),
++Build-Depends: debhelper (>= 9),
+                dh-apache2,
+                dpkg-dev (>= 1.16.1~),
+                apache2-bin (>= 2.4),
+@@ -14,7 +14,6 @@
+                bison,
+                chrpath,
+                default-libmysqlclient-dev | libmysqlclient-dev,
+-               firebird-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.5-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.1-dev [!hurd-any !m68k !hppa !ppc64],
+                flex,
+                freetds-dev,
+                libacl1-dev,
+@@ -22,7 +21,7 @@
+                libapr1-dev (>= 1.2.7-8),
+                libargon2-dev | libargon2-0-dev,
+                libbz2-dev,
+-               libcurl4-openssl-dev | libcurl-dev,
++               php-cldn-curl-dev,
+                libdb-dev,
+                libedit-dev (>= 2.11-20080614-4),
+                libenchant-2-dev | libenchant-dev,
+@@ -34,7 +33,7 @@
+                libgd-dev (>= 2.1.0) | libgd2-dev,
+                libglib2.0-dev,
+                libgmp3-dev,
+-               libicu-dev (>= 50.1),
++               php-cldn-icu-dev,
+                libjpeg-dev | libjpeg62-dev,
+                libkrb5-dev,
+                libldap2-dev,
+@@ -46,19 +45,18 @@
+                libpam0g-dev,
+                libpcre2-dev (>= 10.30),
+                libpng-dev,
+-               libpq-dev (>= 10.0),
++               php-cldn-libpq-dev,
+                libqdbm-dev,
+                libsasl2-dev,
+                libsnmp-dev,
+                libsodium-dev,
+                libsqlite3-dev (>= 3.7.7),
+                libssl-dev (>= 1.1.1),
+-               libsystemd-dev [linux-any],
+                libtidy-dev (>= 1:5.2.0),
+                libtool (>= 2.2),
+                libwebp-dev,
+                libwrap0-dev,
+-               libxml2-dev (>= 2.9.4),
++               php-cldn-libxml2-dev,
+                libxslt1-dev (>= 1.0.18),
+                libzip-dev (>= 1.0.0),
+                locales-all | language-pack-de,
+@@ -372,7 +370,6 @@
+          php8.4-common (= ${binary:Version}),
+          php8.4-opcache,
+          procps,
+-         systemd | systemd-tmpfiles,
+          tzdata,
+          ucf,
+          ${misc:Depends},
+@@ -440,29 +437,6 @@
+  open source general-purpose scripting language that is especially suited
+  for web development and can be embedded into HTML.
+ 
+-Package: php8.4-interbase
+-Architecture: any
+-Depends: php-common (>= 2:95~),
+-         ucf,
+-         ${misc:Depends},
+-         ${php-interbase:Depends},
+-         ${php:Depends},
+-         ${shlibs:Depends}
+-Pre-Depends: ${misc:Pre-Depends},
+-             ${php-interbase:Pre-Depends}
+-Built-Using: ${php:Built-Using}
+-Replaces: ${php-interbase:Replaces}
+-Breaks: ${php-interbase:Breaks}
+-Conflicts: ${php-interbase:Conflicts}
+-Provides: ${php-interbase:Provides}
+-Recommends: ${php-interbase:Recommends}
+-Description: Interbase module for PHP
+- This package provides the Interbase module(s) for PHP.
+- .
+- PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used
+- open source general-purpose scripting language that is especially suited
+- for web development and can be embedded into HTML.
+-
+ Package: php8.4-intl
+ Architecture: any
+ Depends: php-common (>= 2:95~),
+@@ -515,7 +489,6 @@
+          php8.4-cli,
+          php8.4-common (= ${binary:Version}),
+          procps,
+-         systemd | systemd-tmpfiles,
+          tzdata,
+          ucf,
+          ${misc:Depends},
+diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
+--- sury/debian/control.in	2026-10-21 06:47:05.000000000 +0200
++++ cldn/debian/control.in	2026-10-26 09:58:52.000000000 +0100
+@@ -14,7 +14,6 @@
+                bison,
+                chrpath,
+                default-libmysqlclient-dev | libmysqlclient-dev,
+-               firebird-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.5-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.1-dev [!hurd-any !m68k !hppa !ppc64],
+                flex,
+                freetds-dev,
+                libacl1-dev,
+diff -ruN -x changelog sury/debian/patches/cldn-gcc48-max-align-t.patch cldn/debian/patches/cldn-gcc48-max-align-t.patch
+--- sury/debian/patches/cldn-gcc48-max-align-t.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/cldn-gcc48-max-align-t.patch	2026-10-26 09:58:57.000000000 +0100
+@@ -0,0 +1,19 @@
++Description: build with GCC 4.8 (Ubuntu 14.04): its libstdc++ has no std::max_align_t (GCC >= 4.9)
++ C++ sources (ext/intl) include zend_portability.h, which uses std::max_align_t in C++11 mode. GCC 4.8 only has the
++ global ::max_align_t from <stddef.h>, the same type. php-repos.clouding.io build-env change, no behaviour change.
++Author: clouding.io <soporte@clouding.io>
++--- a/Zend/zend_portability.h
+++++ b/Zend/zend_portability.h
++@@ -799,7 +799,12 @@
++ extern "C++" {
++ # include <cstddef>
++ }
+++# if defined(__GNUC__) && !defined(__clang__) && (__GNUC__ < 4 || (__GNUC__ == 4 && __GNUC_MINOR__ < 9))
+++/* GCC 4.8: libstdc++ has no std::max_align_t, only the global ::max_align_t (same type) */
+++typedef ::max_align_t zend_max_align_t;
+++# else
++ typedef std::max_align_t zend_max_align_t;
+++# endif
++ #else
++ typedef union {
++ 	char c;
+diff -ruN -x changelog sury/debian/patches/cldn-gcc48-no-sha-ni.patch cldn/debian/patches/cldn-gcc48-no-sha-ni.patch
+--- sury/debian/patches/cldn-gcc48-no-sha-ni.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/cldn-gcc48-no-sha-ni.patch	2026-10-26 09:58:57.000000000 +0100
+@@ -0,0 +1,16 @@
++Description: build with GCC 4.8 (Ubuntu 14.04): no target("sha") attribute before GCC 4.9
++ ext/hash selects the SHA-NI SHA-256 code whenever the compiler supports __attribute__((target)), but GCC 4.8 does
++ not know the "sha" target. On GCC < 4.9 the SHA-NI path is not built; SHA-256 uses PHP's SSE2/portable code (same
++ results). php-repos.clouding.io build-env change.
++Author: clouding.io <soporte@clouding.io>
++--- a/ext/hash/php_hash_sha.h
+++++ b/ext/hash/php_hash_sha.h
++@@ -58,7 +58,7 @@
++ #if ((defined(__i386__) || defined(__x86_64__)) && defined(HAVE_IMMINTRIN_H)) || defined(_M_X64) || defined(_M_IX86)
++ # if defined(__SSSE3__) && defined(__SHA__)
++ #  define PHP_HASH_INTRIN_SHA_NATIVE 1
++-# elif defined(HAVE_FUNC_ATTRIBUTE_TARGET) || defined(_M_X64) || defined(_M_IX86)
+++# elif (defined(HAVE_FUNC_ATTRIBUTE_TARGET) && !(defined(__GNUC__) && !defined(__clang__) && (__GNUC__ < 4 || (__GNUC__ == 4 && __GNUC_MINOR__ < 9)))) || defined(_M_X64) || defined(_M_IX86)
++ #  define PHP_HASH_INTRIN_SHA_RESOLVER 1
++ # endif
++ #endif
+diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
+--- sury/debian/patches/series	2026-10-21 06:47:05.000000000 +0200
++++ cldn/debian/patches/series	2026-10-26 09:58:57.000000000 +0100
+@@ -45,3 +45,5 @@
+ 0045-Add-missing-header-includes.patch
+ 0046-Add-enable-rtld-deepbind-configure-flag.patch
+ 0047-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch
++cldn-gcc48-max-align-t.patch
++cldn-gcc48-no-sha-ni.patch
+diff -ruN -x changelog sury/debian/rules cldn/debian/rules
+--- sury/debian/rules	2026-10-21 06:47:05.000000000 +0200
++++ cldn/debian/rules	2026-10-26 09:58:50.000000000 +0100
+@@ -129,7 +129,7 @@
+ endif
+ 
+ ifeq ($(DEB_HOST_ARCH_OS),linux)
+-  CONFIGURE_SYSTEMD := --with-fpm-systemd
++  CONFIGURE_SYSTEMD :=
+   CONFIGURE_APPARMOR := --with-fpm-apparmor
+ endif
+ 
+@@ -292,7 +292,7 @@
+ #$(info Enabled config $(ext_config))
+ 
+ %:
+-	dh $@ --with systemd --with apache2 --without=build-stamp --without autoreconf $(PARALLEL)
++	dh $@ --with apache2 --without=build-stamp --without autoreconf $(PARALLEL)
+ 
+ PREPARE_FILES := $(addprefix debian/,$(shell cat debian/prepare-files))
+ 
+diff -ruN -x changelog sury/debian/rules.d/ext-interbase.mk cldn/debian/rules.d/ext-interbase.mk
+--- sury/debian/rules.d/ext-interbase.mk	2026-10-21 06:47:05.000000000 +0200
++++ cldn/debian/rules.d/ext-interbase.mk	1970-01-01 01:00:00.000000000 +0100
+@@ -1,8 +0,0 @@
+-ifneq ($(DEB_HOST_ARCH),$(filter $(DEB_HOST_ARCH),hurd-i386 m68k hppa ppc64))
+-  ext_PACKAGES += interbase
+-  interbase_DESCRIPTION := Interbase
+-  interbase_EXTENSIONS  := pdo_firebird
+-  pdo_firebird_config   := --with-pdo-firebird=shared,/usr
+-  export interbase_EXTENSIONS
+-  export interbase_DESCRIPTION
+-endif
+diff -ruN -x changelog sury/debian/rules.d/ext-pgsql.mk cldn/debian/rules.d/ext-pgsql.mk
+--- sury/debian/rules.d/ext-pgsql.mk	2026-10-21 06:47:05.000000000 +0200
++++ cldn/debian/rules.d/ext-pgsql.mk	2026-10-26 09:58:57.000000000 +0100
+@@ -1,7 +1,7 @@
+ ext_PACKAGES      += pgsql
+ pgsql_DESCRIPTION := PostgreSQL
+ pgsql_EXTENSIONS  := pgsql pdo_pgsql
+-pgsql_config      := --with-pgsql=shared,/usr
+-pdo_pgsql_config   := --with-pdo-pgsql=shared,/usr
++pgsql_config      := --with-pgsql=shared,/usr/lib/php-cldn/libpq
++pdo_pgsql_config   := --with-pdo-pgsql=shared,/usr/lib/php-cldn/libpq
+ export pgsql_EXTENSIONS
+ export pgsql_DESCRIPTION
+diff -ruN -x changelog sury/debian/rules.d/opcache.mk cldn/debian/rules.d/opcache.mk
+--- sury/debian/rules.d/opcache.mk	2026-10-21 06:47:05.000000000 +0200
++++ cldn/debian/rules.d/opcache.mk	2026-10-26 09:58:57.000000000 +0100
+@@ -3,7 +3,7 @@
+ opcache_EXTENSIONS  := opcache
+ opcache_PRIORITY    := 10
+ opcache_EXTENSION   := zend_extension
+-opcache_config      := --enable-opcache --enable-opcache-file --enable-huge-code-pages
++opcache_config      := --enable-opcache --disable-opcache-jit --enable-opcache-file --enable-huge-code-pages
+ export opcache_EXTENSIONS
+ export opcache_DESCRIPTION
+ export opcache_PRIORITY

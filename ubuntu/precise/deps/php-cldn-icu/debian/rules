@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+# Private ICU under $(P) (php-repos.clouding.io): Ubuntu focal's patched ICU 66.1, libraries only.
+P = /usr/lib/php-cldn/icu
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+export DEB_CXXFLAGS_MAINT_APPEND = -std=gnu++11
+%:
+	dh $@ --sourcedirectory=source
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --sbindir=$(P)/sbin \
+		--mandir=$(P)/share/man --disable-static --disable-layoutex --disable-samples --disable-tests
+override_dh_auto_clean:
+	[ ! -f source/Makefile ] || dh_auto_clean --no-parallel
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/bin debian/tmp$(P)/sbin debian/tmp$(P)/lib/icu
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n

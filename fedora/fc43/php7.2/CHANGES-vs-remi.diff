@@ -1,0 +1,53 @@
+--- remi/php.spec	2026-08-07 00:00:00.000000000 +0000
++++ cldn/php.spec	2026-10-25 00:00:00.000000000 +0000
+@@ -128,7 +128,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name: %{?scl_prefix}php
+ Version: %{upver}%{?rcver:~%{rcver}}
+-Release: 29%{?dist}
++Release: 29.1%{?dist}.cldn1
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -242,6 +242,10 @@
+ Patch300: php-7.0.10-datetests.patch
+ # Revert changes for pcre < 8.34
+ Patch301: php-7.0.0-oldpcre.patch
++# clouding.io: Sury backport, php2shell CVE-2026-109618/109619 (Avoid state corruption via bailout)
++Patch302: php-cldn-php2shell-bailout.patch
++# clouding.io: OpenSSL 3.0 support, Ondrej Sury 0086-Add-minimal-OpenSSL-3.0-patch.patch (noble build)
++Patch303: php-cldn-openssl3.patch
+ 
+ # WIP
+ 
+@@ -1043,6 +1047,8 @@
+ %patch -P301 -p1 -b .pcre834
+ fi
+ %endif
++%patch -P302 -p1 -b .cldnbailout
++%patch -P303 -p1 -b .cldnossl3
+ 
+ # WIP patch
+ 
+@@ -1219,7 +1225,7 @@
+ touch configure.ac
+ ./buildconf --force
+ 
+-CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing -Wno-pointer-sign"
++CFLAGS="$RPM_OPT_FLAGS -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=implicit-function-declaration -Wno-error=implicit-int -std=gnu17 -fno-strict-aliasing -Wno-pointer-sign"
+ export CFLAGS
+ 
+ # Install extension modules in %{_libdir}/php/modules.
+@@ -2004,6 +2010,12 @@
+ 
+ 
+ %changelog
++* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
++- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
++  (backport from Ondrej Sury, php-repos.clouding.io)
++- build with OpenSSL 3.0: minimal OpenSSL 3.0 patch (backport from Ondrej Sury)
++- Fedora 43 build-env: GCC 14+ errors for incompatible pointer types, int-conversion and implicit declarations kept as warnings (C code built as GNU C17)
++
+ * Fri Aug  7 2026 Remi Collet <remi@remirepo.net> - 7.2.34-29
+ - Fixed SQL injection via E'...' backslash breakout
+   CVE-2026-17543

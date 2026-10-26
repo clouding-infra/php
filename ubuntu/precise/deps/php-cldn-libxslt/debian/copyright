@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libxslt
+Comment: see the upstream tarball (COPYING, MIT). Packaging by clouding.io.
+
+Files: *
+Copyright: Daniel Veillard and others
+License: MIT

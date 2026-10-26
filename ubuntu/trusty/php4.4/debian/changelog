@@ -1,0 +1,13 @@
+php4-cldn (4.4.9-1+ubuntu14.04.1+cldn4) trusty; urgency=medium
+
+  * PHP 4.4.9 under /opt/php4-cldn for Ubuntu 14.04 (php-repos.clouding.io), split
+    packages: common, cli, cgi, dev, mysql, gd, curl, mcrypt, mhash and
+    libapache2-mod-php4-cldn; php4-cldn is the metapackage.
+  * 080: php2shell (CVE-2026-109618, CVE-2026-109619) mitigation backport.
+  * 081: apache2handler built against Apache 2.4; 082: OpenSSL 1.0.1 typed LHASH.
+  * rebuild of 4.4.9-1+ubuntu14.04.1+cldn3: maintainer address
+    soporte@clouding.io; the extensions for the Apache module are collected from
+    the apache2 build tree by debian/cldn/build-split.sh (scripted); Debian source
+    package for the published binaries.
+
+ -- clouding.io <soporte@clouding.io>  Sun, 25 Oct 2026 05:00:00 +0200

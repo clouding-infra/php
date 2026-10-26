@@ -1,0 +1,23 @@
+Source: php-cldn-curl
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), dh-autoreconf, pkg-config, libssl-dev (>= 1.1), zlib1g-dev, libkrb5-dev, ca-certificates
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-curl
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, ca-certificates
+Description: private libcurl 7.68 for the php-repos.clouding.io PHP >= 8.4 packages (Ubuntu 14.04)
+ Ubuntu 20.04's curl 7.68.0 (all Ubuntu security patches), OpenSSL 1.1 flavour,
+ installed only under /usr/lib/php-cldn/curl for the PHP 8.4/8.5 packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not registered
+ with the dynamic linker and does not replace the system libcurl3.
+
+Package: php-cldn-curl-dev
+Architecture: amd64
+Depends: php-cldn-curl (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private libcurl of the php-repos.clouding.io PHP packages
+ Headers and pkg-config file for building PHP against php-cldn-curl (used only
+ to build those packages).

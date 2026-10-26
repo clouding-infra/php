@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: ICU
+Comment: see the upstream tarball (LICENSE, Unicode license). Packaging by clouding.io.
+
+Files: *
+Copyright: Unicode, Inc. and others
+License: Unicode-DFS-2016

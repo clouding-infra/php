@@ -1,0 +1,85 @@
+--- remi/php.spec	2026-08-07 00:00:00.000000000 +0000
++++ cldn/php.spec	2026-10-24 16:01:20.000000000 +0000
+@@ -128,7 +128,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name:    %{?scl_prefix}php
+ Version: %{upver}%{?rcver:~%{rcver}}
+-Release: 22%{?dist}
++Release: 22.1%{?dist}.cldn1
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -240,6 +240,8 @@
+ # Fixes for tests (300+)
+ # Factory is droped from system tzdata
+ Patch300: php-7.0.10-datetests.patch
++# clouding.io: Sury backport, php2shell CVE-2026-109618/109619 (Avoid state corruption via bailout)
++Patch301: php-cldn-php2shell-bailout.patch
+ 
+ # WIP
+ 
+@@ -296,13 +298,7 @@
+ %endif
+ %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
+ # httpd have threaded MPM by default
+-Recommends: %{?scl_prefix}php-fpm%{?_isa}      = %{version}-%{release}
+ # as "php" is now mostly a meta-package, commonly used extensions
+-Recommends: %{?scl_prefix}php-json%{?_isa}     = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-mbstring%{?_isa} = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-opcache%{?_isa}  = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-pdo%{?_isa}      = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-xml%{?_isa}      = %{version}-%{release}
+ %endif
+ 
+ 
+@@ -1045,6 +1041,7 @@
+ 
+ # Fixes for tests
+ %patch -P300 -p1 -b .datetests
++%patch -P301 -p1 -b .cldnbailout
+ 
+ # WIP patch
+ 
+@@ -1072,23 +1069,23 @@
+ 
+ # ----- Manage known as failed test -------
+ # affected by systzdata patch
+-rm ext/date/tests/timezone_location_get.phpt
+-rm ext/date/tests/bug33414-1.phpt
+-rm ext/date/tests/bug33415-2.phpt
+-rm ext/date/tests/date_modify-1.phpt
++rm -f ext/date/tests/timezone_location_get.phpt
++rm -f ext/date/tests/bug33414-1.phpt
++rm -f ext/date/tests/bug33415-2.phpt
++rm -f ext/date/tests/date_modify-1.phpt
+ # too fast builder
+-rm ext/date/tests/bug73837.phpt
++rm -f ext/date/tests/bug73837.phpt
+ # fails sometime
+-rm ext/sockets/tests/mcast_ipv?_recv.phpt
++rm -f ext/sockets/tests/mcast_ipv?_recv.phpt
+ # Should be skipped but fails sometime
+-rm ext/standard/tests/file/file_get_contents_error001.phpt
++rm -f ext/standard/tests/file/file_get_contents_error001.phpt
+ # cause stack exhausion
+ rm Zend/tests/bug54268.phpt
+ rm Zend/tests/bug68412.phpt
+ # slow and erratic result
+ rm sapi/cli/tests/upload_2G.phpt
+ # tar issue
+-rm ext/zlib/tests/004-mb.phpt
++rm -f ext/zlib/tests/004-mb.phpt
+ 
+ # Safety check for API version change.
+ pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
+@@ -2001,6 +1998,10 @@
+ 
+ 
+ %changelog
++* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
++- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
++  (backport from Ondrej Sury, php-repos.clouding.io)
++
+ * Fri Aug  7 2026 Remi Collet <remi@remirepo.net> - 7.3.33-22
+ - Fixed SQL injection via E'...' backslash breakout
+   CVE-2026-17543

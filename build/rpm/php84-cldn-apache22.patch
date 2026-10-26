@@ -1,0 +1,60 @@
+Description: Apache httpd 2.2 support for the apache2handler SAPI (EL6, php-repos.clouding.io)
+ PHP 8.4 removed the conditionals for Apache 2.2; this restores the ones PHP 8.3 still had:
+ CORE_PRIVATE (ap_loaded_modules), unixd_config (renamed ap_unixd_config in 2.4), APLOG_USE_MODULE only
+ where defined (2.4), and the configure version check relaxed to 2.2. No other change.
+Author: clouding.io <soporte@clouding.io>
+---
+diff -ru a/sapi/apache2handler/config.m4 b/sapi/apache2handler/config.m4
+--- a/sapi/apache2handler/config.m4	2026-10-19 16:38:59.000000000 +0200
++++ b/sapi/apache2handler/config.m4	2026-10-25 15:59:16.632586521 +0100
+@@ -65,8 +65,8 @@
+     IFS=$ac_IFS
+     APACHE_VERSION="$4.$5.$6"
+   ])
+-  AS_VERSION_COMPARE([$APACHE_VERSION], [2.4.0],
+-    [AC_MSG_ERROR([Please note that Apache version >= 2.4 is required])])
++  AS_VERSION_COMPARE([$APACHE_VERSION], [2.2.0],
++    [AC_MSG_ERROR([Please note that Apache version >= 2.2 is required])])
+ 
+   APXS_LIBEXECDIR='$(INSTALL_ROOT)'$($APXS -q LIBEXECDIR)
+   if test -z $($APXS -q SYSCONFDIR); then
+diff -ru a/sapi/apache2handler/php_apache.h b/sapi/apache2handler/php_apache.h
+--- a/sapi/apache2handler/php_apache.h	2026-10-19 16:38:59.000000000 +0200
++++ b/sapi/apache2handler/php_apache.h	2026-10-25 15:59:16.631586505 +0100
+@@ -25,8 +25,10 @@
+ #include "php.h"
+ #include "main/php_streams.h"
+ 
+-/* Enable per-module logging. */
++/* Enable per-module logging (Apache >= 2.4). */
++#ifdef APLOG_USE_MODULE
+ APLOG_USE_MODULE(php);
++#endif
+ 
+ /* Declare this so we can get to it from outside the sapi_apache2.c file */
+ extern module AP_MODULE_DECLARE_DATA php_module;
+diff -ru a/sapi/apache2handler/php_functions.c b/sapi/apache2handler/php_functions.c
+--- a/sapi/apache2handler/php_functions.c	2026-10-19 16:38:59.000000000 +0200
++++ b/sapi/apache2handler/php_functions.c	2026-10-25 15:59:16.632586521 +0100
+@@ -16,6 +16,8 @@
+ 
+ #define ZEND_INCLUDE_FULL_WINDOWS_HEADERS
+ 
++/* Apache 2.2: ap_loaded_modules is only declared for CORE_PRIVATE (as in PHP 8.3) */
++#define CORE_PRIVATE
+ #include "php.h"
+ #ifdef strcasecmp
+ # undef strcasecmp
+@@ -359,7 +361,12 @@
+ 	char *p;
+ 	server_rec *serv = ((php_struct *) SG(server_context))->r->server;
+ #ifndef PHP_WIN32
++# if MODULE_MAGIC_NUMBER_MAJOR >= 20081201
+ 	AP_DECLARE_DATA extern unixd_config_rec ap_unixd_config;
++# else
++	AP_DECLARE_DATA extern unixd_config_rec unixd_config;
++#  define ap_unixd_config unixd_config
++# endif
+ #endif
+ 
+ 	for (n = 0; ap_loaded_modules[n]; ++n) {

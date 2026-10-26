@@ -1,0 +1,35 @@
+#!/usr/bin/python3
+# wheezy build container only (php-repos.clouding.io): install the Build-Depends of debian/control, taking for each
+# entry the first alternative that the archive has. Wheezy's apt (0.9) gives up on mk-build-deps' package when the
+# first alternative of an entry does not exist (e.g. default-libmysqlclient-dev | libmysqlclient-dev) and removes it.
+# Versions are checked afterwards by dpkg-checkbuilddeps (dpkg-buildpackage).
+import re, subprocess, sys
+c = open('debian/control').read().split('\n\n')[0]
+m = re.search(r'^Build-Depends(?:-Indep|-Arch)?:(.*?)(?=^\S|\Z)', c, re.M | re.S)
+field = ' '.join(re.findall(r'^Build-Depends(?:-Indep|-Arch)?:((?:.*\n?)(?:[ \t].*\n?)*)', c, re.M))
+pick = []
+for entry in field.replace('\n', ' ').split(','):
+    entry = entry.strip()
+    if not entry:
+        continue
+    alts = [re.sub(r'\[.*?\]|<.*?>', '', a).strip() for a in entry.split('|')]
+    chosen = None
+    for a in alts:
+        name = re.sub(r'\s*\(.*\)', '', a).strip().split(':')[0]
+        out = subprocess.check_output(['apt-cache', 'policy', name], universal_newlines=True)
+        cand = re.search(r'Candidate: (\S+)', out)
+        if cand and cand.group(1) != '(none)':
+            chosen = name
+            break
+        # virtual package (e.g. libc-client-dev): its first real provider
+        sp = subprocess.check_output(['apt-cache', 'showpkg', name], universal_newlines=True)
+        rp = sp.split('Reverse Provides:', 1)[1].split() if 'Reverse Provides:' in sp else []
+        if rp:
+            chosen = rp[0]
+            break
+    if chosen is None:
+        print('install-bdeps: no installable alternative for: ' + entry, file=sys.stderr)
+        sys.exit(1)
+    pick.append(chosen)
+print('install-bdeps: ' + ' '.join(pick))
+sys.exit(subprocess.call(['apt-get', '-y', '-q', '--no-install-recommends', '--allow-unauthenticated', 'install'] + pick))

@@ -1,0 +1,14 @@
+php4-cldn 4.4.9 for Ubuntu 14.04 (php-repos.clouding.io) - how the published binaries were built
+
+The binaries are built in a fresh ubuntu:14.04 container with the scripts in this directory (not with
+debian/rules; this source package documents the exact inputs):
+  1. build-split.sh   : applies debian/patches (080, 081, 082) to php-4.4.9 and builds three trees
+                        (cli, cgi, apache2) under /opt/php4-cldn; also collects the shared extensions
+                        built in the apache2 tree (loaded by libphp4-cldn.so)
+     docker run -v <dir with php-4.4.9.tar.bz2 + the 3 patches>:/work/src:ro -v <out>:/work/split-out \
+                -v build-split.sh:/work/build.sh:ro ubuntu:14.04 /bin/bash /work/build.sh
+  2. package-split.sh : splits the trees into the 11 binary packages (dpkg-deb), CLDN_N=4
+     docker run -e CLDN_N=4 -v <src>:/work/src:ro -v <out>:/work/split-out:ro -v <pkg>:/work/pkg3 \
+                -v package-split.sh:/work/package.sh:ro ubuntu:14.04 /bin/bash /work/package.sh
+Only changes to the upstream sources: debian/patches. PHP 4 is end of life since 2008 and has many other
+known vulnerabilities; the php2shell mitigation does not change that.

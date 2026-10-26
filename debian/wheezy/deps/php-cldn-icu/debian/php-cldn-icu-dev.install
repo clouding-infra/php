@@ -1,0 +1,3 @@
+usr/lib/php-cldn/icu/include
+usr/lib/php-cldn/icu/lib/libicu*.so
+usr/lib/php-cldn/icu/lib/pkgconfig

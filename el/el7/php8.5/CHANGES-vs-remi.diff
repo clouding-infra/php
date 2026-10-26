@@ -1,0 +1,185 @@
+--- remi/php.spec	2026-10-21 05:32:14.000000000 +0000
++++ cldn/php.spec	2026-10-25 09:11:19.000000000 +0000
+@@ -110,7 +110,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name:    %{?scl_prefix}php
+ Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
+-Release: 1%{?dist}
++Release: 1.1%{?dist}.cldn2
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -181,6 +181,7 @@
+ 
+ # WIP
+ 
++BuildRequires: %{?scl_prefix}cldn-libs-devel
+ BuildRequires: gnupg2
+ BuildRequires: bzip2-devel
+ BuildRequires: pkgconfig(libcurl)  >= 7.29.0
+@@ -188,13 +189,14 @@
+ BuildRequires: httpd-devel >= 2.0.46-1
+ BuildRequires: pam-devel
+ # to ensure we are using httpd with filesystem feature (see #1081453)
+-BuildRequires: httpd-filesystem
++BuildRequires: httpd
+ BuildRequires: %{?dtsprefix}libstdc++-devel
+ %if %{with openssl32}
+ BuildRequires: pkgconfig(openssl) >= 3.2
+ %else
+ # no pkgconfig to avoid compat-openssl10/compat-openssl11
+ BuildRequires: openssl-devel >= 1.0.2
++BuildRequires: openssl11-devel
+ %endif
+ BuildRequires: pkgconfig(sqlite3) >= 3.7.4
+ BuildRequires: pkgconfig(zlib) >= 1.2.0.4
+@@ -243,17 +245,11 @@
+ Provides: %{?scl_prefix}mod_php = %{version}-%{release}
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+ # To ensure correct /var/lib/php/session ownership:
+-Requires(pre): httpd-filesystem
++Requires(pre): httpd
+ 
+ # For backwards-compatibility, pull the "php" command
+-Recommends: %{?scl_prefix}php-cli%{?_isa}      = %{version}-%{release}
+ # httpd have threaded MPM by default
+-Recommends: %{?scl_prefix}php-fpm%{?_isa}      = %{version}-%{release}
+ # as "php" is now mostly a meta-package, commonly used extensions
+-Recommends: %{?scl_prefix}php-mbstring%{?_isa} = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-pdo%{?_isa}      = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-sodium%{?_isa}   = %{version}-%{release}
+-Recommends: %{?scl_prefix}php-xml%{?_isa}      = %{version}-%{release}
+ 
+ # Don't provides extensions, or shared libraries (embedded)
+ %{?filter_from_requires: %filter_from_requires /libphp.*so/d}
+@@ -307,10 +303,10 @@
+ # should fire just after this package is installed.
+ Requires(post): systemd-sysv
+ # To ensure correct /var/lib/php/session ownership:
+-Requires(pre): httpd-filesystem
++Requires(pre): httpd
+ # For php.conf in /etc/httpd/conf.d
+ # and version 2.4.10 for proxy support in SetHandler
+-Requires: httpd-filesystem >= 2.4.10
++Requires: httpd
+ 
+ %description fpm
+ PHP-FPM (FastCGI Process Manager) is an alternative PHP FastCGI
+@@ -341,6 +337,7 @@
+ 
+ 
+ %package common
++Requires: %{?scl_prefix}cldn-libs%{?_isa}
+ Summary: Common files for PHP
+ # All files licensed under PHP version 3.01, except
+ # fileinfo is licensed under PHP version 3.0
+@@ -422,7 +419,6 @@
+ Requires: pcre2-devel%{?_isa} >= 10.30
+ %endif
+ Requires: zlib-devel%{?_isa}
+-Recommends: php-nikic-php-parser5 >= 5.6.1
+ Conflicts:  php-nikic-php-parser5 <  5.6.1
+ 
+ %description devel
+@@ -438,6 +434,7 @@
+ BuildRequires: pkgconfig(libsasl2)
+ BuildRequires: openldap-devel
+ BuildRequires: openssl-devel >= 1.0.2
++BuildRequires: openssl11-devel
+ 
+ %description ldap
+ The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
+@@ -492,6 +489,7 @@
+ Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
+ BuildRequires: krb5-devel
+ BuildRequires: openssl-devel >= 1.0.2
++BuildRequires: openssl11-devel
+ BuildRequires: postgresql-devel
+ 
+ %description pgsql
+@@ -529,7 +527,7 @@
+ %if %{with iodbc}
+ BuildRequires: pkgconfig(libiodbc)
+ %else
+-BuildRequires: pkgconfig(odbc)
++BuildRequires: unixODBC-devel
+ %endif
+ 
+ %description odbc
+@@ -737,9 +735,9 @@
+ # All files licensed under PHP version 3.01
+ License:  PHP-3.01
+ Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
+-BuildRequires: pkgconfig(icu-i18n) >= 74
+-BuildRequires: pkgconfig(icu-io)   >= 74
+-BuildRequires: pkgconfig(icu-uc)   >= 74
++BuildRequires: pkgconfig(icu-i18n) >= 73
++BuildRequires: pkgconfig(icu-io)   >= 73
++BuildRequires: pkgconfig(icu-uc)   >= 73
+ 
+ %description intl
+ The %{?scl_prefix}php-intl package contains a dynamic shared object that will add
+@@ -904,26 +902,26 @@
+ # ----- Manage known as failed test -------
+ # affected by systzdata patch
+ %if %{with tzdata}
+-rm ext/date/tests/timezone_location_get.phpt
+-rm ext/date/tests/bug80963.phpt
++rm -f ext/date/tests/timezone_location_get.phpt
++rm -f ext/date/tests/bug80963.phpt
+ %endif
+ %if 0%{?fedora} < 36
+ # need tzdata 2022b
+-rm ext/date/tests/bug33415-2.phpt
++rm -f ext/date/tests/bug33415-2.phpt
+ %endif
+ # too fast builder
+-rm ext/date/tests/bug73837.phpt
++rm -f ext/date/tests/bug73837.phpt
+ # fails sometime
+-rm ext/sockets/tests/mcast_ipv?_recv.phpt
++rm -f ext/sockets/tests/mcast_ipv?_recv.phpt
+ # Should be skipped but fails sometime
+-rm ext/standard/tests/file/file_get_contents_error001.phpt
++rm -f ext/standard/tests/file/file_get_contents_error001.phpt
+ # slow and erratic result
+ rm sapi/cli/tests/upload_2G.phpt
+ # Both Fedora and RHEL do not support arbitrary EC parameters
+ # https://bugzilla.redhat.com/2223953
+-rm ext/openssl/tests/ecc_custom_params.phpt
++rm -f ext/openssl/tests/ecc_custom_params.phpt
+ # Failing when build with PHP installed
+-rm ext/opcache/tests/zzz_basic_logging.phpt
++rm -f ext/opcache/tests/zzz_basic_logging.phpt
+ 
+ # Safety check for API version change.
+ pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
+@@ -1045,7 +1043,7 @@
+ touch configure.ac
+ ./buildconf --force
+ 
+-CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing -Wno-pointer-sign"
++CFLAGS="$RPM_OPT_FLAGS -D__NO_STRING_INLINES -fno-strict-aliasing -Wno-pointer-sign"
+ export CFLAGS
+ 
+ # Install extension modules in %{_libdir}/php/modules.
+@@ -1180,7 +1178,7 @@
+       --with-pdo-odbc=shared,unixODBC \
+ %endif
+       --with-pdo-mysql=shared,mysqlnd \
+-      --with-pdo-pgsql=shared,%{_root_prefix} \
++      --with-pdo-pgsql=shared \
+       --with-pdo-sqlite=shared \
+ %if %{with sqlite3}
+       --with-sqlite3=shared \
+@@ -1681,6 +1679,11 @@
+ 
+ 
+ %changelog
++* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
++- rebuild for this release (php-repos.clouding.io)
++- EL7 build-env: devtoolset-11 GCC, bundled PCRE2, internal crypt, no qdbm, ICU 73, OpenSSL 1.1.1 (EPEL openssl11), httpd instead of httpd-filesystem, unixODBC-devel, private libxml2 2.9.7/libxslt 1.1.32/libcurl 7.61.1 (php-cldn-libs), static zlib 1.2.11, no pdo_firebird
++- rebuild: maintainer/changelog address soporte@clouding.io
++
+ * Thu Oct 22 2026 Remi Collet <remi@remirepo.net> - 8.5.12-1
+ - Update to 8.5.12 - http://www.php.net/releases/8_5_12.php

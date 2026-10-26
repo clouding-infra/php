@@ -1,0 +1,3 @@
+debian/patches/use_updated_install-pear-nozlib.phar.patch
+debian/patches/0068-Fix-81726-phar-wrapper-DOS-when-using-quine-gzip-fil.patch
+debian/patches/0137-Fix-GHSA-vc5h-9ppw-p5f3-phar-circular-symlink-crash.patch

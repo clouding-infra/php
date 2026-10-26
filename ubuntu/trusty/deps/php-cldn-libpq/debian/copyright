@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: PostgreSQL
+Comment: see the upstream tarball (COPYRIGHT). Packaging by clouding.io.
+
+Files: *
+Copyright: The PostgreSQL Global Development Group
+License: PostgreSQL

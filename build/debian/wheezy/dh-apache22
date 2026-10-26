@@ -1,0 +1,35 @@
+#!/bin/sh
+# Apache httpd 2.2 replacement for dh_apache2 (php-repos.clouding.io wheezy/precise builds; build-only helper).
+# usage: dh-apache22 <libapache2-mod-phpX.Y package> <X.Y>
+# Installs the "mod" files listed in debian/<package>.apache2 into /etc/apache2/mods-available (Apache 2.4
+# "Require all denied" written in 2.2 syntax) and adds the maintainer-script code of wheezy's libapache2-mod-php5:
+# a2enmod on first install, a2dismod on removal. The fpm/cgi "conf" snippets are Apache 2.4-only and not installed.
+set -e
+P=$1; V=$2; D=debian/$P/etc/apache2/mods-available
+[ -f debian/$P.apache2 ] || { echo "dh-apache22: debian/$P.apache2 missing" >&2; exit 1; }
+mkdir -p $D
+grep '^mod ' debian/$P.apache2 | while read t f; do
+  # (Apache 2.2: the MPM is a package, not a module; a2enmod would abort on "# Depends: mpm_prefork")
+  sed -e 's/^\([[:space:]]*\)Require all denied$/\1Order Deny,Allow\n\1Deny from all/' -e '/^# Depends: mpm_/d' "$f" > $D/$(basename "$f")
+  echo "dh-apache22: $f -> /etc/apache2/mods-available/$(basename "$f")"
+done
+[ -f $D/php$V.load ] && [ -f $D/php$V.conf ]
+! grep -q 'Require all' $D/php$V.conf
+cat >> debian/$P.postinst.debhelper <<EOF
+# Automatically added by dh-apache22 (php-repos.clouding.io, Apache 2.2)
+if [ "\$1" = "configure" ] && [ -z "\$2" ] && [ -x /usr/sbin/a2enmod ]; then
+	if ! ls /etc/apache2/mods-enabled/php*.load >/dev/null 2>&1; then
+		a2enmod php$V >/dev/null || true
+		if [ -x /etc/init.d/apache2 ]; then invoke-rc.d apache2 restart || true; fi
+	fi
+fi
+# End automatically added section
+EOF
+cat >> debian/$P.prerm.debhelper <<EOF
+# Automatically added by dh-apache22 (php-repos.clouding.io, Apache 2.2)
+if [ "\$1" = "remove" ] && [ -x /usr/sbin/a2dismod ] && [ -e /etc/apache2/mods-enabled/php$V.load ]; then
+	a2dismod php$V >/dev/null || true
+	if [ -x /etc/init.d/apache2 ]; then invoke-rc.d apache2 restart || true; fi
+fi
+# End automatically added section
+EOF

@@ -1,0 +1,88 @@
+--- remi/php.spec	2026-07-02 00:00:00.000000000 +0000
++++ cldn/php.spec	2026-10-24 14:49:38.000000000 +0000
+@@ -141,7 +141,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name: %{?scl_prefix}php
+ Version: 5.6.40
+-Release: 47%{?dist}
++Release: 47.1%{?dist}.cldn1
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -286,6 +286,8 @@
+ Patch301: php-5.6.0-oldpcre.patch
+ # Renew openssl certs
+ Patch302: php-openssl-cert.patch
++# clouding.io: Sury backport, php2shell CVE-2026-109618/109619 (Avoid state corruption via bailout)
++Patch303: php-cldn-php2shell-bailout.patch
+ 
+ # WIP
+ 
+@@ -332,7 +334,6 @@
+ %endif
+ %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
+ # httpd have threaded MPM by default
+-Recommends: %{?scl_prefix}php-fpm%{?_isa} = %{version}-%{release}
+ %endif
+ 
+ 
+@@ -991,7 +992,7 @@
+ %if 0%{?rhel}
+ %patch -P9 -p1 -b .curltls
+ %endif
+-%if 0%{?fedora} >= 29 || 0%{?rhel} >= 7
++%if 0%{?fedora} >= 29 || 0%{?rhel} >= 6
+ %patch -P10 -p1 -b .icu62
+ %endif
+ %patch -P11 -p1 -b .gcc10
+@@ -1099,7 +1100,8 @@
+ %endif
+ # New openssl certs
+ %patch -P302 -p1 -b .renewcert
+-rm ext/openssl/tests/bug65538_003.phpt
++%patch -P303 -p1 -b .cldnbailout
++rm -f ext/openssl/tests/bug65538_003.phpt
+ 
+ # WIP patch
+ 
+@@ -1129,19 +1131,19 @@
+ 
+ # ----- Manage known as failed test -------
+ # affected by systzdata patch
+-rm ext/date/tests/timezone_location_get.phpt
+-rm ext/date/tests/timezone_version_get.phpt
+-rm ext/date/tests/timezone_version_get_basic1.phpt
+-rm ext/date/tests/bug33414-1.phpt
+-rm ext/date/tests/bug33414-2.phpt
+-rm ext/date/tests/bug33415-2.phpt
+-rm ext/date/tests/date_modify-1.phpt
+-rm ext/date/tests/bug51819.phpt
+-rm ext/date/tests/date_sunset_variation9.phpt
++rm -f ext/date/tests/timezone_location_get.phpt
++rm -f ext/date/tests/timezone_version_get.phpt
++rm -f ext/date/tests/timezone_version_get_basic1.phpt
++rm -f ext/date/tests/bug33414-1.phpt
++rm -f ext/date/tests/bug33414-2.phpt
++rm -f ext/date/tests/bug33415-2.phpt
++rm -f ext/date/tests/date_modify-1.phpt
++rm -f ext/date/tests/bug51819.phpt
++rm -f ext/date/tests/date_sunset_variation9.phpt
+ # Should be skipped but fails sometime
+-rm ext/standard/tests/file/file_get_contents_error001.phpt
++rm -f ext/standard/tests/file/file_get_contents_error001.phpt
+ # fails sometime
+-rm ext/sockets/tests/mcast_ipv?_recv.phpt
++rm -f ext/sockets/tests/mcast_ipv?_recv.phpt
+ # cause stack exhausion
+ rm Zend/tests/bug54268.phpt
+ 
+@@ -2038,6 +2040,10 @@
+ 
+ 
+ %changelog
++* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
++- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
++  (backport from Ondrej Sury, php-repos.clouding.io)
++
+ * Thu Jul  2 2026 Remi Collet <remi@remirepo.net> - 5.6.40-47
+ - Fix Memory corruption in openssl_encrypt with AES-WRAP-PAD

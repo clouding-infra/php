@@ -1,0 +1,57 @@
+Description: Apache httpd 2.2 support for the apache2handler SAPI (EL6, php-repos.clouding.io)
+ PHP 8.4 removed the conditionals for Apache 2.2; this restores the ones PHP 8.3 still had:
+ CORE_PRIVATE (ap_loaded_modules), unixd_config (renamed ap_unixd_config in 2.4), APLOG_USE_MODULE only
+ where defined (2.4), and the configure version check relaxed to 2.2. No other change.
+Author: clouding.io <soporte@clouding.io>
+---
+--- srcdir.orig/sapi/apache2handler/config.m4
++++ srcdir/sapi/apache2handler/config.m4
+@@ -65,8 +65,8 @@
+     IFS=$ac_IFS
+     APACHE_VERSION="$4.$5.$6"
+   ])
+-  AS_VERSION_COMPARE([$APACHE_VERSION], [2.4.0],
+-    [AC_MSG_ERROR([Please note that Apache version >= 2.4 is required])])
++  AS_VERSION_COMPARE([$APACHE_VERSION], [2.2.0],
++    [AC_MSG_ERROR([Please note that Apache version >= 2.2 is required])])
+ 
+   APXS_LIBEXECDIR='$(INSTALL_ROOT)'$($APXS -q LIBEXECDIR)
+   INSTALL_IT="\$(mkinstalldirs) '$APXS_LIBEXECDIR' && \
+--- srcdir.orig/sapi/apache2handler/php_apache.h
++++ srcdir/sapi/apache2handler/php_apache.h
+@@ -25,8 +25,10 @@
+ #include "php.h"
+ #include "main/php_streams.h"
+ 
+-/* Enable per-module logging. */
++/* Enable per-module logging (Apache >= 2.4). */
++#ifdef APLOG_USE_MODULE
+ APLOG_USE_MODULE(php);
++#endif
+ 
+ /* Declare this so we can get to it from outside the sapi_apache2.c file */
+ extern module AP_MODULE_DECLARE_DATA php_module;
+--- srcdir.orig/sapi/apache2handler/php_functions.c
++++ srcdir/sapi/apache2handler/php_functions.c
+@@ -16,6 +16,8 @@
+ 
+ #define ZEND_INCLUDE_FULL_WINDOWS_HEADERS
+ 
++/* Apache 2.2: ap_loaded_modules is only declared for CORE_PRIVATE (as in PHP 8.3) */
++#define CORE_PRIVATE
+ #include "php.h"
+ #ifdef strcasecmp
+ # undef strcasecmp
+@@ -353,7 +355,12 @@
+ 	char *p;
+ 	server_rec *serv = ((php_struct *) SG(server_context))->r->server;
+ #ifndef PHP_WIN32
++# if MODULE_MAGIC_NUMBER_MAJOR >= 20081201
+ 	AP_DECLARE_DATA extern unixd_config_rec ap_unixd_config;
++# else
++	AP_DECLARE_DATA extern unixd_config_rec unixd_config;
++#  define ap_unixd_config unixd_config
++# endif
+ #endif
+ 
+ 	for (n = 0; ap_loaded_modules[n]; ++n) {

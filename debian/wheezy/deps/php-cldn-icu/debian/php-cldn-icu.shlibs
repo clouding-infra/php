@@ -1,0 +1,8 @@
+libicudata 57 php-cldn-icu (>= 57.1-6+deb9u5+debian7.1+cldn1)
+libicui18n 57 php-cldn-icu (>= 57.1-6+deb9u5+debian7.1+cldn1)
+libicuio 57 php-cldn-icu (>= 57.1-6+deb9u5+debian7.1+cldn1)
+libicutest 57 php-cldn-icu (>= 57.1-6+deb9u5+debian7.1+cldn1)
+libicutu 57 php-cldn-icu (>= 57.1-6+deb9u5+debian7.1+cldn1)
+libicuuc 57 php-cldn-icu (>= 57.1-6+deb9u5+debian7.1+cldn1)
+libiculx 57 php-cldn-icu (>= 57.1-6+deb9u5+debian7.1+cldn1)
+libicule 57 php-cldn-icu (>= 57.1-6+deb9u5+debian7.1+cldn1)

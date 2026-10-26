@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+# (libxml2 found through pkg-config (PKG_CONFIG_PATH below): the private xml2-config has no Debian "--dynamic" option)
+# Private libxslt under $(P) (php-repos.clouding.io): Ubuntu focal's patched libxslt 1.1.34 against the private
+# libxml2 (php-cldn-libxml2), no python bindings, no libgcrypt (EXSLT crypto functions).
+P = /usr/lib/php-cldn/libxslt
+X = /usr/lib/php-cldn/libxml2
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib -Wl,-rpath,$(X)/lib -Wl,--disable-new-dtags
+export PKG_CONFIG_PATH = $(X)/lib/pkgconfig
+%:
+	dh $@ --with autoreconf
+# wheezy build-env: the Ubuntu autotools patch uses PKG_CHECK_MODULES_STATIC (pkg.m4 of pkg-config >= 0.29;
+# wheezy has 0.26): its upstream definition is added to acinclude.m4 for autoreconf (build tree only)
+override_dh_autoreconf:
+	grep -q PKG_CHECK_MODULES_STATIC acinclude.m4 2>/dev/null || printf '%s\n' 'AC_DEFUN([PKG_CHECK_MODULES_STATIC],' '[AC_REQUIRE([PKG_PROG_PKG_CONFIG])dnl' '_save_PKG_CONFIG=$$PKG_CONFIG' 'PKG_CONFIG="$$PKG_CONFIG --static"' 'PKG_CHECK_MODULES($$@)' 'PKG_CONFIG=$$_save_PKG_CONFIG[]dnl' '])' >> acinclude.m4
+	dh_autoreconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --mandir=$(P)/share/man \
+		--without-python --without-crypto --disable-static
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/xsltConf.sh debian/tmp$(P)/lib/libxslt-plugins debian/tmp$(P)/lib/cmake debian/tmp$(P)/bin/xsltproc
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
+override_dh_gencontrol:
+	/work/wheezy/precise-substvars
+	dh_gencontrol

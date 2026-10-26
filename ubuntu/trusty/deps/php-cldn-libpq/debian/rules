@@ -1,0 +1,24 @@
+#!/usr/bin/make -f
+# Private libpq under $(P) (php-repos.clouding.io): Ubuntu focal's patched PostgreSQL 12.22, client library only.
+P = /usr/lib/php-cldn/libpq
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --mandir=$(P)/share/man \
+		--with-openssl --with-gssapi --without-readline --without-zlib --without-icu --without-ldap --without-perl --without-python --without-tcl
+override_dh_auto_build:
+	$(MAKE) -C src/backend generated-headers
+	for d in src/include src/common src/port src/interfaces/libpq; do $(MAKE) -C $$d; done
+override_dh_auto_install:
+	$(MAKE) -C src/include install DESTDIR=$(CURDIR)/debian/tmp
+	$(MAKE) -C src/interfaces/libpq install DESTDIR=$(CURDIR)/debian/tmp
+override_dh_auto_clean:
+	[ ! -f GNUmakefile ] || $(MAKE) distclean
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/lib/libpq.a
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
