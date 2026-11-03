@@ -101,10 +101,62 @@ $checks = array(
     'zip' => function () { global $tmp; $z = new ZipArchive(); if ($z->open("$tmp.zip", ZipArchive::CREATE) !== true) return 'open';
         $z->addFromString('f.txt', 'data'); $z->close(); $z->open("$tmp.zip"); $ok = $z->getFromName('f.txt') === 'data'; $z->close(); unlink("$tmp.zip"); return $ok; },
     'zlib' => function () { return gzuncompress(gzcompress('zz')) === 'zz' && gzdecode(gzencode('yy')) === 'yy'; },
+    // PECL extensions (php-*-<ext> / phpXY-php-pecl-<ext> packages): a real operation where one is possible without
+    // external servers, otherwise their core API; any other extension falls back to the "loaded" check below
+    'apcu' => function () { if (!ini_get('apc.enable_cli') && PHP_SAPI === 'cli') return fe('apcu_store', 'apcu_fetch');
+        apcu_store('modtest', 42); return apcu_fetch('modtest') === 42; },
+    'ast' => function () { $v = ast\get_supported_versions(); $a = ast\parse_code('<?php echo 1;', end($v)); return $a instanceof ast\Node; },
+    'brotli' => function () { return brotli_uncompress(brotli_compress(str_repeat('b', 500))) === str_repeat('b', 500); },
+    'decimal' => function () { // (decimal 2.x: private constructor, Decimal::valueOf())
+        $m = method_exists('Decimal\Decimal', 'valueOf') ? 'valueOf' : null;
+        $a = $m ? Decimal\Decimal::valueOf('0.1') : new Decimal\Decimal('0.1'); $b = $m ? Decimal\Decimal::valueOf('0.2') : new Decimal\Decimal('0.2');
+        return (string)$a->add($b) === '0.3'; },
+    'ds' => function () { $m = new Ds\Map(); $m->put('a', 1); $m->put('b', 2); return $m->get('b') === 2 && count($m) === 2; },
+    'geoip' => function () { return fe('geoip_country_code_by_name', 'geoip_db_avail'); },
+    'gmagick' => function () { $g = new Gmagick(); $g->newImage(10, 10, 'red'); $g->setImageFormat('png'); return $g->getImageWidth() == 10; },
+    'gnupg' => function () { return fe('gnupg_init'); },
+    'http' => function () { $u = new http\Url('https://a.example/p?q=1'); return $u->host === 'a.example' && $u->query === 'q=1'; },
+    'imagick' => function () { $i = new Imagick(); $i->newImage(10, 10, new ImagickPixel('red')); $i->setImageFormat('png');
+        $b = $i->getImageBlob(); $j = new Imagick(); $j->readImageBlob($b); return $j->getImageWidth() == 10 && substr($b, 1, 3) === 'PNG'; },
+    'lz4' => function () { return lz4_uncompress(lz4_compress(str_repeat('l', 300))) === str_repeat('l', 300); },
+    'mailparse' => function () { $m = mailparse_msg_create(); mailparse_msg_parse($m, "Subject: hi\r\n\r\nbody\r\n"); $d = mailparse_msg_get_part_data($m);
+        mailparse_msg_free($m); return $d['headers']['subject'] === 'hi'; },
+    'maxminddb' => function () { return class_exists('MaxMind\Db\Reader'); },
+    'memcache' => function () { return class_exists('Memcache'); },
+    'memcached' => function () { $m = new Memcached(); return is_array($m->getServerList()); },
+    'mongodb' => function () { if (class_exists('MongoDB\BSON\Document')) { $d = MongoDB\BSON\Document::fromPHP(array('a' => 1)); return $d->get('a') === 1; }
+        $b = MongoDB\BSON\fromPHP(array('a' => 1)); return MongoDB\BSON\toPHP($b)->a === 1; },
+    'msgpack' => function () { return msgpack_unpack(msgpack_pack(array('a' => 1))) === array('a' => 1); },
+    'oauth' => function () { return class_exists('OAuth') && strlen(oauth_urlencode('a b')) > 0; },
+    'propro' => function () { return class_exists('php\PropertyProxy'); },
+    'protobuf' => function () { return class_exists('Google\Protobuf\Internal\Message'); },
+    'raphf' => function () { return fe('raphf\stat_persistent_handles') === true || fe('raphf_stat_persistent_handles'); },
+    'rdkafka' => function () { $c = new RdKafka\Conf(); $c->set('client.id', 'modtest'); $d = $c->dump(); return $d['client.id'] === 'modtest'; },
+    'redis' => function () { return class_exists('Redis') && defined('Redis::OPT_SERIALIZER'); },
+    'snappy' => function () { return snappy_uncompress(snappy_compress(str_repeat('s', 300))) === str_repeat('s', 300); },
+    'solr' => function () { $d = new SolrInputDocument(); $d->addField('id', '1'); return $d->getField('id')->values[0] === '1'; },
+    'ssh2' => function () { return fe('ssh2_connect', 'ssh2_auth_password'); },
+    'stomp' => function () { return class_exists('Stomp'); },
+    'uploadprogress' => function () { return fe('uploadprogress_get_info'); },
+    'psr' => function () { return interface_exists('Psr\Log\LoggerInterface') && interface_exists('Psr\Http\Message\RequestInterface'); },
+    'uopz' => function () { if (!function_exists('uopz_set_return')) return fe('uopz_function', 'uopz_backup'); // (uopz 2.x, PHP 5.6)
+        if (!function_exists('cldn_uopz_probe')) { eval('function cldn_uopz_probe() { return 1; }'); }
+        uopz_set_return('cldn_uopz_probe', 2); $r = cldn_uopz_probe(); uopz_unset_return('cldn_uopz_probe'); return $r === 2 && cldn_uopz_probe() === 1; },
+    'uuid' => function () { return uuid_is_valid(uuid_create(UUID_TYPE_RANDOM)); },
+    'vips' => function () { return fe('vips_image_new_from_buffer', 'vips_version'); },
+    'xdebug' => function () { return fe('xdebug_info') === true || fe('xdebug_get_code_coverage'); },
+    'yaml' => function () { return yaml_parse(yaml_emit(array('a' => array(1, 2)))) === array('a' => array(1, 2)); },
+    'zmq' => function () { return class_exists('ZMQContext') && defined('ZMQ::SOCKET_REQ'); },
+    'zstd' => function () { return zstd_uncompress(zstd_compress(str_repeat('z', 300))) === str_repeat('z', 300); },
 );
 foreach ($exts as $e) {
     if (isset($checks[$e])) t($e, $checks[$e]);
     else t($e, function () use ($e) { return extension_loaded($e) || extension_loaded(ucfirst($e)) ? true : 'not loaded'; });
+}
+// (the SAPI tests list the modules of the extension packages they installed in /tmp/modtest-expect.txt: each must be
+// loaded in this SAPI too, e.g. not lost to a library conflict in Apache's process)
+if (is_readable('/tmp/modtest-expect.txt')) foreach (file('/tmp/modtest-expect.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $m) {
+    t("loaded $m", function () use ($m) { return extension_loaded($m) ? true : 'not loaded'; });
 }
 // engine sanity in this SAPI
 t('engine', function () { $x = array(); for ($i = 0; $i < 10000; $i++) $x[] = md5($i); return count(array_unique($x)) === 10000; });

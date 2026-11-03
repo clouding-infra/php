@@ -605,6 +605,7 @@ override_dh_gencontrol-arch:
 	else \
 	    echo "libtool:Depends=libtool" >> debian/php$(PHP_NAME_VERSION)-dev.substvars; \
 	fi
+	/work/wheezy/precise-substvars
 	dh_gencontrol -a
 
 debian/control: debian/control.in debian/rules debian/changelog debian/source.lintian-overrides debian/rules.d/* debian/php-module.control.in
@@ -625,7 +626,3 @@ debian/source.lintian-overrides: debian/source.lintian-overrides.in debian/rules
 	$(SED) -e "s/@PHP_VERSION@/$(PHP_NAME_VERSION)/g" >$@ <$<
 
 .PHONY: prepared unprepared debian/control debian/source.lintian-overrides
-
-override_dh_gencontrol:
-	/work/wheezy/precise-substvars
-	dh_gencontrol

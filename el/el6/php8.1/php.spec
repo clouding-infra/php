@@ -133,7 +133,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
-Release: 6.1%{?dist}.cldn1
+Release: 6.1%{?dist}.cldn2
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -446,6 +446,7 @@ The %{?scl_prefix}php-common package contains files used by both
 the %{?scl_prefix}php package and the %{?scl_prefix}php-cli package.
 
 %package devel
+Requires: autoconf268
 Summary: Files needed for building PHP extensions
 Requires: %{?scl_prefix}php-cli%{?_isa} = %{version}-%{release}
 # always needed to build extension
@@ -458,7 +459,7 @@ Requires: libtool
 # see "php-config --libs"
 Requires: krb5-devel%{?_isa}
 Requires: libxml2-devel%{?_isa}
-Requires: openssl-devel%{?_isa} >= 1.0.2
+Requires: %{?scl_prefix}cldn-libs-devel%{?_isa}
 %if %{with libpcre}
 Requires: pcre2-devel%{?_isa} >= 10.30
 %endif
@@ -1149,6 +1150,7 @@ exit 1
 
 
 %build
+sed -i -e 's/PHP_AUTOCONF=autoconf$/PHP_AUTOCONF=autoconf268/' -e 's/PHP_AUTOHEADER=autoheader$/PHP_AUTOHEADER=autoheader268/' scripts/phpize.in
 # This package fails to build with LTO due to undefined symbols.  LTO
 # was disabled in OpenSuSE as well, but with no real explanation why
 # beyond the undefined symbols.  It really shold be investigated further.
@@ -1757,9 +1759,9 @@ EOF
 
 %files common -f files.common
 %doc EXTENSIONS NEWS UPGRADING* README.REDIST.BINS *md docs
-%license LICENSE TSRM_LICENSE ZEND_LICENSE BOOST_LICENSE
-%license libmagic_LICENSE
-%license timelib_LICENSE
+%doc LICENSE TSRM_LICENSE ZEND_LICENSE BOOST_LICENSE
+%doc libmagic_LICENSE
+%doc timelib_LICENSE
 %doc php.ini-*
 %config(noreplace) %{_sysconfdir}/php.ini
 %dir %{_sysconfdir}/php.d
@@ -1802,7 +1804,7 @@ EOF
 
 %files fpm
 %doc php-fpm.conf.default www.conf.default
-%license fpm_LICENSE
+%doc fpm_LICENSE
 %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/session
 %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/wsdlcache
 %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/opcache
@@ -1856,11 +1858,11 @@ EOF
 %files snmp -f files.snmp
 %files xml -f files.xml
 %files mbstring -f files.mbstring
-%license libmbfl_LICENSE
+%doc libmbfl_LICENSE
 %files gd -f files.gd
 %files soap -f files.soap
 %files bcmath -f files.bcmath
-%license libbcmath_LICENSE
+%doc libbcmath_LICENSE
 %files gmp -f files.gmp
 %files dba -f files.dba
 %files pdo -f files.pdo
@@ -1894,10 +1896,11 @@ EOF
 
 
 %changelog
-* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
+* Tue Oct 27 2026 clouding.io build <soporte@clouding.io>
 - rebuild for this release (php-repos.clouding.io)
 - EL6 build-env: devtoolset-9 GCC; Remi icu69, gd-last, oniguruma5php, libsodium-last and EPEL7 argon2 rebuilt for EL6
 - EL6 build-env: Berkeley DB from db4-devel (EL6 package name)
+- EL6 build-env: the -devel package requires the private-library headers (the collection's published cldn-libs-devel package: private OpenSSL 1.1 etc.) instead of EL6's openssl-devel 1.0.1e (phpize works on EL6)
 - EL6 build-env: no enchant extension (PHP >= 8.0 needs Enchant 2, EL6 has 1.5)
 - EL6 build-env: ext/sodium built against a private static libsodium 1.0.18 (EPEL 8 libsodium-1.0.18-9.el8; PHP 8.0 needs >= 1.0.15, EL6 has 1.0.14)
 - EL6 build-env: ext/gmp built against a private static GMP 6.1.2 (AlmaLinux 8 gmp-6.1.2-11.el8; EL6 has 4.3.1)
@@ -1905,6 +1908,7 @@ EOF
 - EL6 build-env: Apache httpd 2.2 layout as in Remi's PHP 7.3 package (apxs in /usr/sbin, module and PHP settings in one conf.d file; httpd 2.2 has no conf.modules.d)
 - EL6 build-env: php-fpm as a SysV service (no systemd on EL6): php-fpm.init and chkconfig/service scriptlets from Remi's PHP 7.3 package, without --with-fpm-systemd
 - EL6 build-env: private OpenSSL 1.1.1k, libxml2 2.9.7, libxslt 1.1.32, libcurl 7.61.1, libpq 13.23 and static zlib 1.2.11 / SQLite 3.26.0 (php81-cldn-libs, AlmaLinux 8 sources), bundled PCRE2, internal crypt, no qdbm, no pdo_firebird, httpd instead of httpd-filesystem
+- EL6 build-env: phpize uses autoconf268 / autoheader268 (EPEL 6 autoconf268, required by the -devel package; EL6's Autoconf 2.63 is older than the 2.68 phpize needs)
 
 * Wed Oct 21 2026 Remi Collet <remi@remirepo.net> - 8.1.34-6
 - Mitigation fix Avoid state corruption via bailout

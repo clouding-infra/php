@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+# Private Zstandard library under $(P) (php-repos.clouding.io): Debian 12's libzstd 1.5.4 (all Debian patches), the
+# shared library only (built with its own Makefile, as upstream; no programs, no static library)
+P = /usr/lib/php-cldn/zstd
+MK = $(MAKE) -C lib PREFIX=$(P) LIBDIR=$(P)/lib INCLUDEDIR=$(P)/include PKGCONFIGDIR=$(P)/lib/pkgconfig V=1
+%:
+	dh $@
+override_dh_auto_configure:
+override_dh_auto_build:
+	# (flags in the environment, not on the make command line, so that the Makefile can still add -shared etc.)
+	CFLAGS="$(shell dpkg-buildflags --get CFLAGS)" CPPFLAGS="$(shell dpkg-buildflags --get CPPFLAGS)" LDFLAGS="$(shell dpkg-buildflags --get LDFLAGS)" $(MK) libzstd libzstd.pc
+override_dh_auto_install:
+	$(MK) DESTDIR=$(CURDIR)/debian/tmp install-shared install-includes install-pc
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_auto_clean:
+	$(MAKE) -C lib clean || true
+override_dh_install:
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n

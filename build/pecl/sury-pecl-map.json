@@ -1,0 +1,1196 @@
+{
+ "libvirt-php": {
+  "0.5.8-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-libvirt-php",
+   "php7.1-libvirt-php",
+   "php7.2-libvirt-php",
+   "php7.3-libvirt-php",
+   "php7.4-libvirt-php",
+   "php8.0-libvirt-php",
+   "php8.1-libvirt-php",
+   "php8.2-libvirt-php",
+   "php8.3-libvirt-php"
+  ],
+  "0.5.8-6+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.4-libvirt-php"
+  ]
+ },
+ "libvirt-php-5": {
+  "1:0.5.6-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-libvirt-php"
+  ]
+ },
+ "php-amqp": {
+  "2.2.0-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.4-amqp",
+   "php8.0-amqp",
+   "php8.1-amqp",
+   "php8.2-amqp",
+   "php8.3-amqp",
+   "php8.4-amqp",
+   "php8.5-amqp"
+  ]
+ },
+ "php-amqp-1": {
+  "1:1.11.0-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-amqp",
+   "php7.0-amqp",
+   "php7.1-amqp",
+   "php7.2-amqp",
+   "php7.3-amqp"
+  ]
+ },
+ "php-apcu": {
+  "5.1.22+4.0.11-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-apcu"
+  ],
+  "5.1.28-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-apcu",
+   "php7.1-apcu",
+   "php7.2-apcu",
+   "php7.3-apcu",
+   "php7.4-apcu",
+   "php8.0-apcu",
+   "php8.1-apcu",
+   "php8.2-apcu",
+   "php8.3-apcu",
+   "php8.4-apcu",
+   "php8.5-apcu"
+  ]
+ },
+ "php-apcu-bc": {
+  "1.0.5-24+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-apcu-bc",
+   "php7.1-apcu-bc",
+   "php7.2-apcu-bc",
+   "php7.3-apcu-bc",
+   "php7.4-apcu-bc"
+  ]
+ },
+ "php-ast": {
+  "1.1.3-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.2-ast",
+   "php7.3-ast",
+   "php7.4-ast",
+   "php8.0-ast",
+   "php8.1-ast",
+   "php8.2-ast",
+   "php8.3-ast",
+   "php8.4-ast",
+   "php8.5-ast"
+  ]
+ },
+ "php-ast-1-0": {
+  "1.0.16-5+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-ast",
+   "php7.1-ast"
+  ]
+ },
+ "php-decimal": {
+  "1.5.0-5+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-decimal",
+   "php7.1-decimal",
+   "php7.2-decimal",
+   "php7.3-decimal"
+  ],
+  "1.5.3-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.4-decimal",
+   "php8.0-decimal",
+   "php8.1-decimal",
+   "php8.2-decimal",
+   "php8.3-decimal",
+   "php8.4-decimal",
+   "php8.5-decimal"
+  ]
+ },
+ "php-dio": {
+  "0.3.0-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-dio",
+   "php8.1-dio",
+   "php8.2-dio",
+   "php8.3-dio",
+   "php8.4-dio",
+   "php8.5-dio"
+  ]
+ },
+ "php-dio-2": {
+  "0.2.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-dio",
+   "php7.0-dio",
+   "php7.1-dio",
+   "php7.2-dio",
+   "php7.3-dio",
+   "php7.4-dio"
+  ]
+ },
+ "php-ds": {
+  "1.6.0-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.4-ds",
+   "php8.0-ds",
+   "php8.1-ds",
+   "php8.2-ds",
+   "php8.3-ds",
+   "php8.4-ds",
+   "php8.5-ds"
+  ]
+ },
+ "php-ds-1": {
+  "1:1.3.0-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-ds",
+   "php7.1-ds",
+   "php7.2-ds",
+   "php7.3-ds"
+  ]
+ },
+ "php-excimer": {
+  "1.2.6-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.1-excimer",
+   "php7.2-excimer",
+   "php7.3-excimer",
+   "php7.4-excimer",
+   "php8.0-excimer",
+   "php8.1-excimer",
+   "php8.2-excimer",
+   "php8.3-excimer",
+   "php8.4-excimer",
+   "php8.5-excimer"
+  ]
+ },
+ "php-gearman": {
+  "2.1.4-4+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.1-gearman",
+   "php7.2-gearman",
+   "php7.3-gearman",
+   "php7.4-gearman",
+   "php8.0-gearman",
+   "php8.1-gearman",
+   "php8.2-gearman",
+   "php8.3-gearman",
+   "php8.4-gearman",
+   "php8.5-gearman"
+  ]
+ },
+ "php-gearman-1": {
+  "1:1.1.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-gearman"
+  ]
+ },
+ "php-gearman-2": {
+  "2.1.3-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-gearman"
+  ]
+ },
+ "php-geoip": {
+  "1.1.1+repack1-7+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-geoip",
+   "php7.0-geoip",
+   "php7.1-geoip",
+   "php7.2-geoip",
+   "php7.3-geoip",
+   "php7.4-geoip"
+  ]
+ },
+ "php-gmagick": {
+  "2.0.6~rc1++-6+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-gmagick"
+  ],
+  "2.0.6~rc1++-7+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.1-gmagick",
+   "php7.2-gmagick",
+   "php7.3-gmagick",
+   "php7.4-gmagick",
+   "php8.0-gmagick",
+   "php8.1-gmagick",
+   "php8.2-gmagick",
+   "php8.3-gmagick",
+   "php8.4-gmagick",
+   "php8.5-gmagick"
+  ]
+ },
+ "php-gmagick-1": {
+  "1:1.1.7~rc3-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-gmagick"
+  ]
+ },
+ "php-gnupg": {
+  "1.5.4-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-gnupg",
+   "php7.0-gnupg",
+   "php7.1-gnupg",
+   "php7.2-gnupg",
+   "php7.3-gnupg",
+   "php7.4-gnupg",
+   "php8.0-gnupg",
+   "php8.1-gnupg",
+   "php8.2-gnupg",
+   "php8.3-gnupg",
+   "php8.4-gnupg",
+   "php8.5-gnupg"
+  ]
+ },
+ "php-grpc": {
+  "1.83.1-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-grpc",
+   "php7.1-grpc",
+   "php7.2-grpc",
+   "php7.3-grpc",
+   "php7.4-grpc",
+   "php8.0-grpc",
+   "php8.1-grpc",
+   "php8.2-grpc",
+   "php8.3-grpc",
+   "php8.4-grpc",
+   "php8.5-grpc"
+  ]
+ },
+ "php-grpc-5": {
+  "1:1.33.1-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-grpc"
+  ]
+ },
+ "php-igbinary": {
+  "3.2.16-6+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-igbinary",
+   "php7.1-igbinary",
+   "php7.2-igbinary",
+   "php7.3-igbinary",
+   "php7.4-igbinary",
+   "php8.0-igbinary",
+   "php8.1-igbinary",
+   "php8.2-igbinary",
+   "php8.3-igbinary",
+   "php8.4-igbinary",
+   "php8.5-igbinary"
+  ]
+ },
+ "php-igbinary-2": {
+  "1:2.0.8-1+ubuntu22.04.1+deb.sury.org+2": [
+   "php5.6-igbinary"
+  ]
+ },
+ "php-imagick": {
+  "3.8.1-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-imagick",
+   "php7.0-imagick",
+   "php7.1-imagick",
+   "php7.2-imagick",
+   "php7.3-imagick",
+   "php7.4-imagick",
+   "php8.0-imagick",
+   "php8.1-imagick",
+   "php8.2-imagick",
+   "php8.3-imagick",
+   "php8.4-imagick",
+   "php8.5-imagick"
+  ]
+ },
+ "php-imap": {
+  "3:1.0.3-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.4-imap",
+   "php8.5-imap"
+  ]
+ },
+ "php-inotify": {
+  "3.0.1-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-inotify",
+   "php7.1-inotify",
+   "php7.2-inotify",
+   "php7.3-inotify",
+   "php7.4-inotify",
+   "php8.0-inotify",
+   "php8.1-inotify",
+   "php8.2-inotify",
+   "php8.3-inotify",
+   "php8.4-inotify",
+   "php8.5-inotify"
+  ]
+ },
+ "php-inotify-0": {
+  "1:0.1.6-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-inotify"
+  ]
+ },
+ "php-lua": {
+  "2.0.7++-1+ubuntu22.04.1+deb.sury.org+2": [
+   "php7.0-lua",
+   "php7.1-lua",
+   "php7.2-lua",
+   "php7.3-lua",
+   "php7.4-lua"
+  ]
+ },
+ "php-lua-1": {
+  "1:1.1.0-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-lua"
+  ]
+ },
+ "php-lz4": {
+  "0.6.0-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-lz4",
+   "php7.0-lz4",
+   "php7.1-lz4",
+   "php7.2-lz4",
+   "php7.3-lz4",
+   "php7.4-lz4",
+   "php8.0-lz4",
+   "php8.1-lz4",
+   "php8.2-lz4",
+   "php8.3-lz4",
+   "php8.4-lz4",
+   "php8.5-lz4"
+  ]
+ },
+ "php-mailparse": {
+  "3.1.9-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.3-mailparse",
+   "php7.4-mailparse",
+   "php8.0-mailparse",
+   "php8.1-mailparse",
+   "php8.2-mailparse",
+   "php8.3-mailparse",
+   "php8.4-mailparse",
+   "php8.5-mailparse"
+  ]
+ },
+ "php-mailparse-2": {
+  "1:2.1.7~dev20160128-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-mailparse"
+  ]
+ },
+ "php-mailparse-3": {
+  "1:3.1.3-1+ubuntu22.04.1+deb.sury.org+3": [
+   "php7.0-mailparse",
+   "php7.1-mailparse",
+   "php7.2-mailparse"
+  ]
+ },
+ "php-maxminddb": {
+  "1.13.1-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.2-maxminddb",
+   "php7.3-maxminddb",
+   "php7.4-maxminddb",
+   "php8.0-maxminddb",
+   "php8.1-maxminddb",
+   "php8.2-maxminddb",
+   "php8.3-maxminddb",
+   "php8.4-maxminddb",
+   "php8.5-maxminddb"
+  ]
+ },
+ "php-mcrypt": {
+  "3:1.0.9-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.2-mcrypt",
+   "php7.3-mcrypt",
+   "php7.4-mcrypt",
+   "php8.0-mcrypt",
+   "php8.1-mcrypt",
+   "php8.2-mcrypt",
+   "php8.3-mcrypt",
+   "php8.4-mcrypt",
+   "php8.5-mcrypt"
+  ]
+ },
+ "php-memcache": {
+  "8.2-7+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-memcache",
+   "php8.1-memcache",
+   "php8.2-memcache",
+   "php8.3-memcache",
+   "php8.4-memcache",
+   "php8.5-memcache"
+  ]
+ },
+ "php-memcache-3": {
+  "1:3.0.9~20170802.e702b5f9+-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-memcache"
+  ]
+ },
+ "php-memcache-4": {
+  "1:4.0.5.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-memcache",
+   "php7.1-memcache",
+   "php7.2-memcache",
+   "php7.3-memcache",
+   "php7.4-memcache"
+  ]
+ },
+ "php-memcached": {
+  "3.4.0-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-memcached",
+   "php7.1-memcached",
+   "php7.2-memcached",
+   "php7.3-memcached",
+   "php7.4-memcached",
+   "php8.0-memcached",
+   "php8.1-memcached",
+   "php8.2-memcached",
+   "php8.3-memcached",
+   "php8.4-memcached",
+   "php8.5-memcached"
+  ]
+ },
+ "php-memcached-2": {
+  "1:2.2.0-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-memcached"
+  ]
+ },
+ "php-mongo": {
+  "1.6.16+reimport-1+ubuntu22.04.1+deb.sury.org+2": [
+   "php5.6-mongo"
+  ]
+ },
+ "php-mongodb": {
+  "2.5.3-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.1-mongodb",
+   "php8.2-mongodb",
+   "php8.3-mongodb",
+   "php8.4-mongodb",
+   "php8.5-mongodb"
+  ]
+ },
+ "php-mongodb-1-11": {
+  "1:1.11.1-7+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.1-mongodb"
+  ]
+ },
+ "php-mongodb-1-16": {
+  "1.16.2-6+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.2-mongodb",
+   "php7.3-mongodb"
+  ]
+ },
+ "php-mongodb-1-20": {
+  "1.20.1-5+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.4-mongodb",
+   "php8.0-mongodb"
+  ]
+ },
+ "php-mongodb-1-7": {
+  "1:1.7.5-5+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-mongodb"
+  ]
+ },
+ "php-mongodb-1-9": {
+  "1:1.9.2-6+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-mongodb"
+  ]
+ },
+ "php-msgpack": {
+  "1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-msgpack",
+   "php7.1-msgpack",
+   "php7.2-msgpack",
+   "php7.3-msgpack",
+   "php7.4-msgpack",
+   "php8.0-msgpack",
+   "php8.1-msgpack",
+   "php8.2-msgpack",
+   "php8.3-msgpack",
+   "php8.4-msgpack",
+   "php8.5-msgpack"
+  ]
+ },
+ "php-msgpack-5": {
+  "1:0.5.7-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-msgpack"
+  ]
+ },
+ "php-mysqlnd-ms": {
+  "1.6.0+svn333622-19+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-mysqlnd-ms"
+  ]
+ },
+ "php-oauth": {
+  "2.0.10-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.1-oauth",
+   "php7.2-oauth",
+   "php7.3-oauth",
+   "php7.4-oauth",
+   "php8.0-oauth",
+   "php8.1-oauth",
+   "php8.2-oauth",
+   "php8.3-oauth",
+   "php8.4-oauth",
+   "php8.5-oauth"
+  ],
+  "2.0.9-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-oauth"
+  ]
+ },
+ "php-oauth-1": {
+  "1:1.2.3-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-oauth"
+  ]
+ },
+ "php-openswoole": {
+  "25.2.0-6+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.2-openswoole",
+   "php8.3-openswoole",
+   "php8.4-openswoole"
+  ]
+ },
+ "php-opentelemetry": {
+  "1.1.3-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-opentelemetry"
+  ],
+  "1.2.1-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.1-opentelemetry",
+   "php8.2-opentelemetry",
+   "php8.3-opentelemetry",
+   "php8.4-opentelemetry",
+   "php8.5-opentelemetry"
+  ]
+ },
+ "php-pcov": {
+  "1.0.12-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.1-pcov",
+   "php7.2-pcov",
+   "php7.3-pcov",
+   "php7.4-pcov",
+   "php8.0-pcov",
+   "php8.1-pcov",
+   "php8.2-pcov",
+   "php8.3-pcov",
+   "php8.4-pcov",
+   "php8.5-pcov"
+  ]
+ },
+ "php-pecl-http": {
+  "4.3.1-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-http",
+   "php8.1-http",
+   "php8.2-http",
+   "php8.3-http",
+   "php8.4-http",
+   "php8.5-http"
+  ]
+ },
+ "php-pecl-http-2": {
+  "1:2.6.0-1+ubuntu22.04.1+deb.sury.org+2": [
+   "php5.6-http"
+  ]
+ },
+ "php-pecl-http-3": {
+  "1:3.2.4-1+ubuntu22.04.1+deb.sury.org+2": [
+   "php7.0-http",
+   "php7.1-http",
+   "php7.2-http",
+   "php7.3-http",
+   "php7.4-http"
+  ]
+ },
+ "php-phalcon": {
+  "5.9.3-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-phalcon",
+   "php8.1-phalcon",
+   "php8.2-phalcon",
+   "php8.3-phalcon",
+   "php8.4-phalcon"
+  ]
+ },
+ "php-phalcon3": {
+  "3.4.5-8+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-phalcon3",
+   "php7.0-phalcon3",
+   "php7.1-phalcon3",
+   "php7.2-phalcon3",
+   "php7.3-phalcon3"
+  ]
+ },
+ "php-phalcon4": {
+  "4.1.3-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.2-phalcon4",
+   "php7.3-phalcon4",
+   "php7.4-phalcon4"
+  ]
+ },
+ "php-phalcon5": {
+  "5.1.2-1+ubuntu22.04.1+deb.sury.org+2": [
+   "php7.4-phalcon5"
+  ],
+  "5.20.3-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-phalcon5",
+   "php8.1-phalcon5",
+   "php8.2-phalcon5",
+   "php8.3-phalcon5"
+  ]
+ },
+ "php-pinba": {
+  "1.1.2-16+ubuntu22.04.1+deb.sury.org+2": [
+   "php8.2-pinba"
+  ],
+  "1.1.2-21~exp3+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-pinba",
+   "php7.1-pinba",
+   "php7.2-pinba",
+   "php7.3-pinba",
+   "php7.4-pinba",
+   "php8.0-pinba",
+   "php8.1-pinba",
+   "php8.3-pinba"
+  ]
+ },
+ "php-pq": {
+  "2.2.3-7+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-pq",
+   "php7.1-pq",
+   "php7.2-pq",
+   "php7.3-pq",
+   "php7.4-pq",
+   "php8.0-pq",
+   "php8.1-pq",
+   "php8.2-pq",
+   "php8.3-pq",
+   "php8.4-pq",
+   "php8.5-pq"
+  ]
+ },
+ "php-propro": {
+  "2.1.0++-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-propro",
+   "php8.1-propro",
+   "php8.2-propro"
+  ],
+  "2.1.0++-3+ubuntu22.04.1+deb.sury.org+2": [
+   "php7.0-propro",
+   "php7.1-propro",
+   "php7.2-propro",
+   "php7.3-propro",
+   "php7.4-propro"
+  ]
+ },
+ "php-propro-1": {
+  "1:1.0.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-propro"
+  ]
+ },
+ "php-protobuf": {
+  "3.23.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-protobuf",
+   "php7.1-protobuf",
+   "php7.2-protobuf",
+   "php7.3-protobuf",
+   "php7.4-protobuf"
+  ],
+  "4.33.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.1-protobuf",
+   "php8.2-protobuf",
+   "php8.3-protobuf",
+   "php8.4-protobuf",
+   "php8.5-protobuf"
+  ]
+ },
+ "php-protobuf-5": {
+  "1:3.12.4-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-protobuf"
+  ]
+ },
+ "php-protobuf-8": {
+  "1:3.25.8-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-protobuf"
+  ]
+ },
+ "php-ps": {
+  "1.4.4++-5+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-ps",
+   "php7.1-ps",
+   "php7.2-ps",
+   "php7.3-ps",
+   "php7.4-ps",
+   "php8.0-ps",
+   "php8.1-ps",
+   "php8.2-ps",
+   "php8.3-ps",
+   "php8.4-ps",
+   "php8.5-ps"
+  ]
+ },
+ "php-ps-1-3": {
+  "1:1.3.7-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-ps"
+  ]
+ },
+ "php-pspell": {
+  "3:1.0.1-4+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.4-pspell",
+   "php8.5-pspell"
+  ]
+ },
+ "php-psr": {
+  "1.2.0-10+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.3-psr",
+   "php7.4-psr",
+   "php8.0-psr",
+   "php8.1-psr",
+   "php8.2-psr",
+   "php8.3-psr",
+   "php8.4-psr",
+   "php8.5-psr"
+  ]
+ },
+ "php-radius": {
+  "1.4.0~b1-25+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-radius",
+   "php7.0-radius",
+   "php7.1-radius",
+   "php7.2-radius",
+   "php7.3-radius",
+   "php7.4-radius"
+  ]
+ },
+ "php-raphf": {
+  "2.0.2-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-raphf",
+   "php7.1-raphf",
+   "php7.2-raphf",
+   "php7.3-raphf",
+   "php7.4-raphf",
+   "php8.0-raphf",
+   "php8.1-raphf",
+   "php8.2-raphf",
+   "php8.3-raphf",
+   "php8.4-raphf",
+   "php8.5-raphf"
+  ]
+ },
+ "php-raphf-1": {
+  "1:1.1.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-raphf"
+  ]
+ },
+ "php-rdkafka": {
+  "6.0.5-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-rdkafka",
+   "php7.1-rdkafka",
+   "php7.2-rdkafka",
+   "php7.3-rdkafka",
+   "php7.4-rdkafka",
+   "php8.0-rdkafka",
+   "php8.1-rdkafka",
+   "php8.2-rdkafka",
+   "php8.3-rdkafka",
+   "php8.4-rdkafka",
+   "php8.5-rdkafka"
+  ]
+ },
+ "php-redis": {
+  "6.3.0-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.4-redis",
+   "php8.0-redis",
+   "php8.1-redis",
+   "php8.2-redis",
+   "php8.3-redis",
+   "php8.4-redis",
+   "php8.5-redis"
+  ]
+ },
+ "php-redis-4": {
+  "1:4.3.0-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-redis"
+  ]
+ },
+ "php-redis-5": {
+  "1:5.3.7-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-redis",
+   "php7.1-redis"
+  ]
+ },
+ "php-redis-6": {
+  "1:6.0.2-3+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.2-redis",
+   "php7.3-redis"
+  ]
+ },
+ "php-rrd": {
+  "2.0.4-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-rrd",
+   "php7.1-rrd",
+   "php7.2-rrd",
+   "php7.3-rrd",
+   "php7.4-rrd",
+   "php8.0-rrd",
+   "php8.1-rrd",
+   "php8.2-rrd",
+   "php8.3-rrd",
+   "php8.4-rrd",
+   "php8.5-rrd"
+  ]
+ },
+ "php-rrd-1": {
+  "1:1.1.3-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-rrd"
+  ]
+ },
+ "php-smbclient": {
+  "1.1.2-4+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-smbclient",
+   "php7.0-smbclient",
+   "php7.1-smbclient",
+   "php7.2-smbclient",
+   "php7.3-smbclient",
+   "php7.4-smbclient",
+   "php8.0-smbclient",
+   "php8.1-smbclient",
+   "php8.2-smbclient",
+   "php8.3-smbclient",
+   "php8.4-smbclient",
+   "php8.5-smbclient"
+  ]
+ },
+ "php-sodium": {
+  "2.0.23-11+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-sodium",
+   "php7.1-sodium"
+  ]
+ },
+ "php-solr": {
+  "2.6.0++-1+ubuntu22.04.1+deb.sury.org+2": [
+   "php7.0-solr",
+   "php7.1-solr",
+   "php7.2-solr",
+   "php7.3-solr"
+  ],
+  "2.9.1-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.4-solr",
+   "php8.0-solr",
+   "php8.1-solr",
+   "php8.2-solr",
+   "php8.3-solr",
+   "php8.4-solr",
+   "php8.5-solr"
+  ]
+ },
+ "php-solr-2-4": {
+  "1:2.4.0-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-solr"
+  ]
+ },
+ "php-sqlsrv": {
+  "5.12.0-3+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.1-sqlsrv",
+   "php8.2-sqlsrv",
+   "php8.3-sqlsrv",
+   "php8.4-sqlsrv",
+   "php8.5-sqlsrv"
+  ]
+ },
+ "php-ssh2": {
+  "1.4.1-5+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-ssh2",
+   "php7.1-ssh2",
+   "php7.2-ssh2",
+   "php7.3-ssh2",
+   "php7.4-ssh2",
+   "php8.0-ssh2",
+   "php8.1-ssh2",
+   "php8.2-ssh2",
+   "php8.3-ssh2",
+   "php8.4-ssh2",
+   "php8.5-ssh2"
+  ]
+ },
+ "php-ssh2-0": {
+  "1:0.13-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-ssh2"
+  ]
+ },
+ "php-stomp": {
+  "2.0.3-7+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-stomp",
+   "php7.1-stomp",
+   "php7.2-stomp",
+   "php7.3-stomp",
+   "php7.4-stomp",
+   "php8.0-stomp",
+   "php8.1-stomp",
+   "php8.2-stomp",
+   "php8.3-stomp",
+   "php8.4-stomp",
+   "php8.5-stomp"
+  ]
+ },
+ "php-stomp-5": {
+  "1:1.0.9-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-stomp"
+  ]
+ },
+ "php-swoole": {
+  "6.2.3-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.2-swoole",
+   "php8.3-swoole",
+   "php8.4-swoole",
+   "php8.5-swoole"
+  ]
+ },
+ "php-swoole-4": {
+  "4.8.13-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.2-swoole",
+   "php7.3-swoole",
+   "php7.4-swoole"
+  ]
+ },
+ "php-swoole-4-3": {
+  "4.3.6-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-swoole"
+  ]
+ },
+ "php-swoole-4-5": {
+  "4.5.11-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.1-swoole"
+  ]
+ },
+ "php-swoole-5": {
+  "1:5.1.8-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-swoole"
+  ]
+ },
+ "php-swoole-6-1": {
+  "6.1.10-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.1-swoole"
+  ]
+ },
+ "php-uopz": {
+  "7.1.1++-5+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-uopz",
+   "php8.1-uopz",
+   "php8.2-uopz",
+   "php8.3-uopz",
+   "php8.4-uopz",
+   "php8.5-uopz"
+  ]
+ },
+ "php-uopz-6": {
+  "1:6.1.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.1-uopz",
+   "php7.2-uopz",
+   "php7.3-uopz",
+   "php7.4-uopz"
+  ]
+ },
+ "php-uploadprogress": {
+  "2.0.2++-5+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.2-uploadprogress",
+   "php7.3-uploadprogress",
+   "php7.4-uploadprogress",
+   "php8.0-uploadprogress",
+   "php8.1-uploadprogress",
+   "php8.2-uploadprogress",
+   "php8.3-uploadprogress",
+   "php8.4-uploadprogress",
+   "php8.5-uploadprogress"
+  ]
+ },
+ "php-uploadprogress-1": {
+  "1:1.1.4-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-uploadprogress",
+   "php7.0-uploadprogress",
+   "php7.1-uploadprogress"
+  ]
+ },
+ "php-uuid": {
+  "1.3.0-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-uuid",
+   "php7.1-uuid",
+   "php7.2-uuid",
+   "php7.3-uuid",
+   "php7.4-uuid",
+   "php8.0-uuid",
+   "php8.1-uuid",
+   "php8.2-uuid",
+   "php8.3-uuid",
+   "php8.4-uuid",
+   "php8.5-uuid"
+  ]
+ },
+ "php-vips": {
+  "1.0.13-4+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-vips",
+   "php7.1-vips",
+   "php7.2-vips",
+   "php7.3-vips",
+   "php7.4-vips",
+   "php8.0-vips",
+   "php8.1-vips",
+   "php8.2-vips",
+   "php8.3-vips",
+   "php8.4-vips",
+   "php8.5-vips"
+  ]
+ },
+ "php-xhprof": {
+  "2.3.10-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-xhprof",
+   "php7.1-xhprof",
+   "php7.2-xhprof",
+   "php7.3-xhprof",
+   "php7.4-xhprof",
+   "php8.0-xhprof",
+   "php8.1-xhprof",
+   "php8.2-xhprof",
+   "php8.3-xhprof",
+   "php8.4-xhprof",
+   "php8.5-xhprof"
+  ]
+ },
+ "php-xhprof-0": {
+  "1:0.9.4-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-xhprof"
+  ]
+ },
+ "php-xlswriter": {
+  "1.5.8-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-xlswriter",
+   "php7.1-xlswriter",
+   "php7.2-xlswriter",
+   "php7.3-xlswriter",
+   "php7.4-xlswriter",
+   "php8.0-xlswriter",
+   "php8.1-xlswriter",
+   "php8.2-xlswriter",
+   "php8.3-xlswriter",
+   "php8.4-xlswriter",
+   "php8.5-xlswriter"
+  ]
+ },
+ "php-xmlrpc": {
+  "3:1.0.0~rc3-11+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-xmlrpc",
+   "php8.1-xmlrpc",
+   "php8.2-xmlrpc",
+   "php8.3-xmlrpc",
+   "php8.4-xmlrpc",
+   "php8.5-xmlrpc"
+  ]
+ },
+ "php-yac": {
+  "2.3.1++-5+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-yac",
+   "php7.1-yac",
+   "php7.2-yac",
+   "php7.3-yac",
+   "php7.4-yac",
+   "php8.0-yac",
+   "php8.1-yac",
+   "php8.2-yac",
+   "php8.3-yac",
+   "php8.4-yac",
+   "php8.5-yac"
+  ]
+ },
+ "php-yac-0": {
+  "1:0.9.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-yac"
+  ]
+ },
+ "php-yaml": {
+  "2.3.0-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-yaml",
+   "php8.1-yaml",
+   "php8.2-yaml",
+   "php8.3-yaml",
+   "php8.4-yaml",
+   "php8.5-yaml"
+  ]
+ },
+ "php-yaml-1": {
+  "1:1.3.2-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-yaml"
+  ]
+ },
+ "php-yaml-2-0": {
+  "1:2.0.4-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-yaml"
+  ]
+ },
+ "php-yaml-2-2": {
+  "1:2.2.3-1+ubuntu22.04.1+deb.sury.org+2": [
+   "php7.1-yaml",
+   "php7.2-yaml",
+   "php7.3-yaml",
+   "php7.4-yaml"
+  ]
+ },
+ "php-zmq": {
+  "1.1.3-32+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-zmq",
+   "php7.0-zmq",
+   "php7.1-zmq",
+   "php7.2-zmq",
+   "php7.3-zmq",
+   "php7.4-zmq",
+   "php8.0-zmq",
+   "php8.1-zmq",
+   "php8.2-zmq",
+   "php8.3-zmq",
+   "php8.4-zmq",
+   "php8.5-zmq"
+  ]
+ },
+ "php-zstd": {
+  "0.11.0-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-zstd"
+  ],
+  "0.15.2-2+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-zstd",
+   "php7.1-zstd",
+   "php7.2-zstd",
+   "php7.3-zstd",
+   "php7.4-zstd",
+   "php8.0-zstd",
+   "php8.1-zstd",
+   "php8.2-zstd",
+   "php8.3-zstd",
+   "php8.4-zstd",
+   "php8.5-zstd"
+  ]
+ },
+ "tideways": {
+  "5.0.4-16+ubuntu22.04.1+deb.sury.org+2": [
+   "php7.0-tideways",
+   "php7.1-tideways",
+   "php7.2-tideways",
+   "php7.3-tideways",
+   "php7.4-tideways",
+   "php8.0-tideways",
+   "php8.1-tideways",
+   "php8.2-tideways"
+  ]
+ },
+ "xcache": {
+  "3.2.0-11+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-xcache"
+  ]
+ },
+ "xdebug": {
+  "3.5.3-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php8.0-xdebug",
+   "php8.1-xdebug",
+   "php8.2-xdebug",
+   "php8.3-xdebug",
+   "php8.4-xdebug",
+   "php8.5-xdebug"
+  ]
+ },
+ "xdebug-2-5": {
+  "1:2.5.5-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php5.6-xdebug"
+  ]
+ },
+ "xdebug-2-8": {
+  "1:2.8.1-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.0-xdebug"
+  ]
+ },
+ "xdebug-2-9": {
+  "1:2.9.8-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.1-xdebug"
+  ]
+ },
+ "xdebug-3-1": {
+  "1:3.1.6-1+ubuntu22.04.1+deb.sury.org+1": [
+   "php7.2-xdebug",
+   "php7.3-xdebug",
+   "php7.4-xdebug"
+  ]
+ }
+}

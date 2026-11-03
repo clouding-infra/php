@@ -16,3 +16,7 @@
 | [8.3](php8.3/) | `8.3.36-1.el9.remi` | mirror (Remi) |
 | [8.4](php8.4/) | `8.4.27-1.el9.remi` | mirror (Remi) |
 | [8.5](php8.5/) | `8.5.12-1.el9.remi` | mirror (Remi) |
+
+Rebuilt dependencies: [`deps/`](deps/).
+
+PECL extensions: [`pecl/`](pecl/).

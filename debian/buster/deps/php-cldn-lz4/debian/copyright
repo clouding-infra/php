@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: LZ4
+Source: Debian 12 source package lz4 1.9.4-1
+
+Files: *
+Copyright: the LZ4 authors
+License: BSD-2-clause
+ The full copyright and license text of the Debian source package lz4 1.9.4-1 applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: BSD-2-clause

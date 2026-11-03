@@ -1,0 +1,15 @@
+From: =?utf-8?q?Ond=C5=99ej_Sur=C3=BD?= <ondrej@sury.org>
+Date: Wed, 12 Oct 2016 12:58:54 +0200
+Subject: Parse upstream version from debian changelog and not from git
+
+---
+ version.m4 | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/version.m4 b/version.m4
+index 28094e9..45ec54d 100644
+--- a/version.m4
++++ b/version.m4
+@@ -1 +1 @@
+-m4_define([VERSION_NUMBER], m4_esyscmd_s([git describe --always]))
++m4_define([VERSION_NUMBER], m4_esyscmd_s([dpkg-parsechangelog | sed -ne 's/^Version: //p' | sed -e 's/-[^-]*$//;s/^[0-9]*://']))

@@ -1,0 +1,5 @@
+usr/lib/php-cldn/glib/lib/libglib-2.0.so.*
+usr/lib/php-cldn/glib/lib/libgobject-2.0.so.*
+usr/lib/php-cldn/glib/lib/libgmodule-2.0.so.*
+usr/lib/php-cldn/glib/lib/libgio-2.0.so.*
+usr/lib/php-cldn/glib/lib/libgthread-2.0.so.*

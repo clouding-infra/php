@@ -1,0 +1,115 @@
+
+# HG changeset patch
+# User Bob Friesenhahn <bfriesen@GraphicsMagick.org>
+# Date 1681598921 18000
+# Node ID 3ce01217413bb5b476460bbc8ab11020205eeda0
+# Parent  8bec800dbaef2d72da0e7e997ad45bece0e95893
+SetImageAttribute(): Eliminate memory leak when handling attribute with key "EXIF:Orientation"
+
+diff -r 8bec800dbaef -r 3ce01217413b ChangeLog
+--- a/ChangeLog	Sat Apr 08 18:31:31 2023 -0500
++++ b/ChangeLog	Sat Apr 15 17:48:41 2023 -0500
+@@ -1,3 +1,9 @@
++2023-04-15  Bob Friesenhahn  <bfriesen@simple.dallas.tx.us>
++
++	* magick/attribute.c (SetImageAttribute): Eliminate memory leak
++	when handling attribute with key "EXIF:Orientation".  (SourceForge
++	issue #707 "memory leaks in gm").
++
+ 2023-04-08  Bob Friesenhahn  <bfriesen@simple.dallas.tx.us>
+ 
+ 	* coders/mpc.c (ReadMPCImage): If an attribute appears multiple
+diff -r 8bec800dbaef -r 3ce01217413b coders/miff.c
+--- a/coders/miff.c	Sat Apr 08 18:31:31 2023 -0500
++++ b/coders/miff.c	Sat Apr 15 17:48:41 2023 -0500
+@@ -761,6 +761,8 @@ SetNewImageAttribute(Image *image,const
+   MagickPassFail
+     status;
+ 
++  status = SetImageAttribute(image,key,value);
++
+   if (GetImageAttribute(image,key) == (const ImageAttribute *) NULL)
+     status = SetImageAttribute(image,key,value);
+   else
+diff -r 8bec800dbaef -r 3ce01217413b magick/attribute.c
+--- a/magick/attribute.c	Sat Apr 08 18:31:31 2023 -0500
++++ b/magick/attribute.c	Sat Apr 15 17:48:41 2023 -0500
+@@ -3178,9 +3178,6 @@
+   register ImageAttribute
+     *p;
+ 
+-  int
+-    orientation;
+-
+   /*
+     Initialize new attribute.
+   */
+@@ -3271,6 +3268,9 @@
+ 
+           if (LocaleCompare(attribute->key,"EXIF:Orientation") == 0)
+             {
++              int
++                orientation = 0;
++
+               /*
+                 Special handling for EXIF orientation tag.
+                 If new value differs from existing value,
+@@ -3278,17 +3278,19 @@
+                 is valid. Don't append new value to existing value,
+                 replace it instead.
+               */
+-              orientation = MagickAtoI(value);
+-              if (orientation > 0 || orientation <= (int)LeftBottomOrientation)
+-                SetEXIFOrientation(image, orientation);
+-
+-              /* Replace current attribute with new one */
+-              attribute->next = p->next;
+-              if (p->previous == (ImageAttribute *) NULL)
+-                image->attributes=attribute;
+-              else
+-                p->previous->next = attribute;
+-              DestroyImageAttribute(p);
++              if ((MagickAtoIChk(value, &orientation) == MagickPass) &&
++                  (orientation > 0 || orientation <= (int)LeftBottomOrientation))
++                {
++                  SetEXIFOrientation(image, orientation);
++                }
++              /* Assign changed value to attribute in list */
++              if (LocaleCompare(p->value, attribute->value) != 0)
++                {
++                  MagickFreeMemory(p->value);
++                  p->value=attribute->value;
++                  attribute->value = (char *) NULL;
++                }
++              DestroyImageAttribute(attribute);
+               return(MagickPass);
+             }
+           else
+@@ -3296,6 +3298,9 @@
+               /*
+                 Extend existing text string.  This functionality is deprecated!
+               */
++              fprintf(stderr,
++                      "SetImageAttribute: Extending attribute value text is deprecated! (key=\"%s\")\n",
++                      attribute->key);
+               min_l=p->length+attribute->length+1;
+               for (realloc_l=2; realloc_l <= min_l; realloc_l *= 2)
+                     { /* nada */};
+diff -r 8bec800dbaef -r 3ce01217413b www/Changelog.html
+--- a/www/Changelog.html	Sat Apr 08 18:31:31 2023 -0500
++++ b/www/Changelog.html	Sat Apr 15 17:48:41 2023 -0500
+@@ -37,6 +37,14 @@
+ </div>
+ 
+ <div class="document">
++<p>2023-04-15  Bob Friesenhahn  &lt;<a class="reference external" href="mailto:bfriesen&#37;&#52;&#48;simple&#46;dallas&#46;tx&#46;us">bfriesen<span>&#64;</span>simple<span>&#46;</span>dallas<span>&#46;</span>tx<span>&#46;</span>us</a>&gt;</p>
++<blockquote>
++<ul class="simple">
++<li><p>magick/attribute.c (SetImageAttribute): Eliminate memory leak
++when handling attribute with key &quot;EXIF:Orientation&quot;.  (SourceForge
++issue #707 &quot;memory leaks in gm&quot;).</p></li>
++</ul>
++</blockquote>
+ <p>2023-04-08  Bob Friesenhahn  &lt;<a class="reference external" href="mailto:bfriesen&#37;&#52;&#48;simple&#46;dallas&#46;tx&#46;us">bfriesen<span>&#64;</span>simple<span>&#46;</span>dallas<span>&#46;</span>tx<span>&#46;</span>us</a>&gt;</p>
+ <blockquote>
+ <ul class="simple">

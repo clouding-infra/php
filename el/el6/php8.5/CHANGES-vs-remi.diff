@@ -1,5 +1,5 @@
 --- remi/php.spec	2026-10-21 05:32:14.000000000 +0000
-+++ cldn/php.spec	2026-10-25 15:56:15.000000000 +0000
++++ cldn/php.spec	2026-10-27 14:32:42.000000000 +0000
 @@ -38,10 +38,10 @@
  %global _httpd_confdir     %{_root_sysconfdir}/httpd/conf.d
  %global _httpd_moddir      %{_libdir}/httpd/modules
@@ -20,7 +20,7 @@
  Name:    %{?scl_prefix}php
  Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
 -Release: 1%{?dist}
-+Release: 1.1%{?dist}.cldn1
++Release: 1.1%{?dist}.cldn2
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
@@ -127,7 +127,21 @@
  Summary: Common files for PHP
  # All files licensed under PHP version 3.01, except
  # fileinfo is licensed under PHP version 3.0
-@@ -422,7 +418,6 @@
+@@ -405,6 +401,7 @@
+ the %{?scl_prefix}php package and the %{?scl_prefix}php-cli package.
+ 
+ %package devel
++Requires: autoconf268
+ Summary: Files needed for building PHP extensions
+ Requires: %{?scl_prefix}php-cli%{?_isa} = %{version}-%{release}
+ # always needed to build extension
+@@ -417,12 +414,11 @@
+ # see "php-config --libs"
+ Requires: krb5-devel%{?_isa}
+ Requires: libxml2-devel%{?_isa}
+-Requires: openssl-devel%{?_isa} >= 1.0.2
++Requires: %{?scl_prefix}cldn-libs-devel%{?_isa}
+ %if %{with libpcre}
  Requires: pcre2-devel%{?_isa} >= 10.30
  %endif
  Requires: zlib-devel%{?_isa}
@@ -135,7 +149,7 @@
  Conflicts:  php-nikic-php-parser5 <  5.6.1
  
  %description devel
-@@ -435,9 +430,9 @@
+@@ -435,9 +431,9 @@
  # All files licensed under PHP version 3.01
  License:  PHP-3.01
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
@@ -147,7 +161,7 @@
  
  %description ldap
  The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
-@@ -491,7 +486,7 @@
+@@ -491,7 +487,7 @@
  Provides: %{?scl_prefix}php_database
  Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
  BuildRequires: krb5-devel
@@ -156,7 +170,7 @@
  BuildRequires: postgresql-devel
  
  %description pgsql
-@@ -529,7 +524,7 @@
+@@ -529,7 +525,7 @@
  %if %{with iodbc}
  BuildRequires: pkgconfig(libiodbc)
  %else
@@ -165,7 +179,7 @@
  %endif
  
  %description odbc
-@@ -644,7 +639,7 @@
+@@ -644,7 +640,7 @@
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
  %if %{with libgd}
  %if 0%{?rhel}
@@ -174,7 +188,7 @@
  %else
  BuildRequires: pkgconfig(gdlib) >= 2.3.3
  %endif
-@@ -691,7 +686,7 @@
+@@ -691,7 +687,7 @@
  Summary: A database abstraction layer module for PHP applications
  # All files licensed under PHP version 3.01
  License: PHP-3.01
@@ -183,7 +197,7 @@
  BuildRequires: tokyocabinet-devel
  BuildRequires: lmdb-devel
  %if %{with qdbm}
-@@ -737,9 +732,9 @@
+@@ -737,9 +733,9 @@
  # All files licensed under PHP version 3.01
  License:  PHP-3.01
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
@@ -196,7 +210,7 @@
  
  %description intl
  The %{?scl_prefix}php-intl package contains a dynamic shared object that will add
-@@ -880,6 +875,7 @@
+@@ -880,6 +876,7 @@
  
  # Fixes for tests
  %patch -P300 -p1 -b .datetests
@@ -204,7 +218,7 @@
  
  # WIP patch
  
-@@ -904,26 +900,26 @@
+@@ -904,26 +901,26 @@
  # ----- Manage known as failed test -------
  # affected by systzdata patch
  %if %{with tzdata}
@@ -239,7 +253,15 @@
  
  # Safety check for API version change.
  pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
-@@ -1045,7 +1041,7 @@
+@@ -1014,6 +1011,7 @@
+ 
+ 
+ %build
++sed -i -e 's/PHP_AUTOCONF=autoconf$/PHP_AUTOCONF=autoconf268/' -e 's/PHP_AUTOHEADER=autoheader$/PHP_AUTOHEADER=autoheader268/' scripts/phpize.in
+ # This package fails to build with LTO due to undefined symbols.  LTO
+ # was disabled in OpenSuSE as well, but with no real explanation why
+ # beyond the undefined symbols.  It really shold be investigated further.
+@@ -1045,7 +1043,7 @@
  touch configure.ac
  ./buildconf --force
  
@@ -248,7 +270,7 @@
  export CFLAGS
  
  # Install extension modules in %{_libdir}/php/modules.
-@@ -1126,7 +1122,6 @@
+@@ -1126,7 +1124,6 @@
  pushd build-cgi
  
  build --enable-pcntl \
@@ -256,7 +278,7 @@
        --enable-phpdbg --enable-phpdbg-readline \
        --enable-mbstring=shared \
        --enable-mbregex \
-@@ -1139,7 +1134,7 @@
+@@ -1139,7 +1136,7 @@
        --with-xpm \
        --with-freetype \
  %endif
@@ -265,7 +287,7 @@
        --enable-calendar=shared \
        --enable-bcmath=shared \
        --with-bz2=shared \
-@@ -1180,7 +1175,7 @@
+@@ -1180,7 +1177,7 @@
        --with-pdo-odbc=shared,unixODBC \
  %endif
        --with-pdo-mysql=shared,mysqlnd \
@@ -274,7 +296,7 @@
        --with-pdo-sqlite=shared \
  %if %{with sqlite3}
        --with-sqlite3=shared \
-@@ -1239,7 +1234,6 @@
+@@ -1239,7 +1236,6 @@
  # Build php-fpm and embed
  pushd build-fpm
  build --enable-fpm \
@@ -282,7 +304,7 @@
        --with-fpm-selinux \
        --with-fpm-acl \
        --enable-embed \
-@@ -1313,9 +1307,9 @@
+@@ -1313,9 +1309,9 @@
  cp %{SOURCE9} modconf
  %endif
  
@@ -295,7 +317,7 @@
  
  sed -e 's:/var/lib:%{_localstatedir}/lib:' \
      -i $RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
-@@ -1353,17 +1347,17 @@
+@@ -1353,17 +1349,17 @@
  # tmpfiles.d
  # install -m 755 -d $RPM_BUILD_ROOT%{_prefix}/lib/tmpfiles.d
  # install -m 644 php-fpm.tmpfiles $RPM_BUILD_ROOT%{_prefix}/lib/tmpfiles.d/php-fpm.conf
@@ -323,7 +345,7 @@
  
  # Switch to UDS
  # FPM
-@@ -1401,6 +1395,7 @@
+@@ -1401,6 +1397,7 @@
  done
  
  TESTCMD="$TESTCMD --define extension_dir=$RPM_BUILD_ROOT%{_libdir}/php/modules"
@@ -331,7 +353,7 @@
  
  # Generate files lists and stub .ini files for each subpackage
  for mod in pgsql odbc ldap snmp \
-@@ -1516,30 +1511,22 @@
+@@ -1516,30 +1513,22 @@
  
  
  %post fpm
@@ -374,7 +396,7 @@
  
  %files
  %{_httpd_moddir}/libphp.so
-@@ -1552,14 +1539,13 @@
+@@ -1552,14 +1541,13 @@
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/wsdlcache
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/opcache
  %config(noreplace) %{_httpd_confdir}/%{name}.conf
@@ -393,7 +415,7 @@
  %doc php.ini-*
  %config(noreplace) %{_sysconfdir}/php.ini
  %config(noreplace) %{_sysconfdir}/php.d/10-opcache.ini
-@@ -1602,7 +1588,7 @@
+@@ -1602,7 +1590,7 @@
  
  %files fpm
  %doc php-fpm.conf.default www.conf.default
@@ -402,7 +424,7 @@
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/session
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/wsdlcache
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/opcache
-@@ -1611,10 +1597,7 @@
+@@ -1611,10 +1599,7 @@
  %config(noreplace) %{_sysconfdir}/php-fpm.d/www.conf
  %config(noreplace) %{_root_sysconfdir}/logrotate.d/%{?scl_prefix}php-fpm
  # {_prefix}/lib/tmpfiles.d/php-fpm.conf
@@ -414,7 +436,7 @@
  %{_sbindir}/php-fpm
  %dir %{_sysconfdir}/php-fpm.d
  # log owned by apache for log
-@@ -1649,11 +1632,11 @@
+@@ -1649,11 +1634,11 @@
  %files snmp -f files.snmp
  %files xml -f files.xml
  %files mbstring -f files.mbstring
@@ -428,14 +450,15 @@
  %files gmp -f files.gmp
  %files dba -f files.dba
  %files pdo -f files.pdo
-@@ -1681,6 +1664,20 @@
+@@ -1681,6 +1666,22 @@
  
  
  %changelog
-+* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
++* Tue Oct 27 2026 clouding.io build <soporte@clouding.io>
 +- rebuild for this release (php-repos.clouding.io)
 +- EL6 build-env: devtoolset-9 GCC; Remi icu69, gd-last, oniguruma5php, libsodium-last and EPEL7 argon2 rebuilt for EL6
 +- EL6 build-env: Berkeley DB from db4-devel (EL6 package name)
++- EL6 build-env: the -devel package requires the private-library headers (the collection's published cldn-libs-devel package: private OpenSSL 1.1 etc.) instead of EL6's openssl-devel 1.0.1e (phpize works on EL6)
 +- EL6 build-env: no enchant extension (PHP >= 8.0 needs Enchant 2, EL6 has 1.5)
 +- EL6 build-env: ext/sodium built against a private static libsodium 1.0.18 (EPEL 8 libsodium-1.0.18-9.el8; PHP 8.0 needs >= 1.0.15, EL6 has 1.0.14)
 +- EL6 build-env: ext/gmp built against a private static GMP 6.1.2 (AlmaLinux 8 gmp-6.1.2-11.el8; EL6 has 4.3.1)
@@ -445,6 +468,7 @@
 +- EL6 build-env: Apache httpd 2.2 layout as in Remi's PHP 7.3 package (apxs in /usr/sbin, module and PHP settings in one conf.d file; httpd 2.2 has no conf.modules.d)
 +- EL6 build-env: php-fpm as a SysV service (no systemd on EL6): php-fpm.init and chkconfig/service scriptlets from Remi's PHP 7.3 package, without --with-fpm-systemd
 +- EL6 build-env: private OpenSSL 1.1.1k, libxml2 2.9.7, libxslt 1.1.32, libcurl 7.61.1, libpq 13.23 and static zlib 1.2.11 / SQLite 3.26.0 (php85-cldn-libs, AlmaLinux 8 sources), bundled PCRE2, internal crypt, no qdbm, no pdo_firebird, httpd instead of httpd-filesystem
++- EL6 build-env: phpize uses autoconf268 / autoheader268 (EPEL 6 autoconf268, required by the -devel package; EL6's Autoconf 2.63 is older than the 2.68 phpize needs)
 +
  * Thu Oct 22 2026 Remi Collet <remi@remirepo.net> - 8.5.12-1
  - Update to 8.5.12 - http://www.php.net/releases/8_5_12.php

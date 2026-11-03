@@ -1,0 +1,24 @@
+Source: php-cldn-cares
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-cares
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private c-ares library for the php-repos.clouding.io PHP extensions
+ The c-ares library of the Debian source package c-ares 1.18.1-3 (Debian 12) (all its patches)
+ installed only under /usr/lib/php-cldn/cares for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the c-ares library of
+ the system.
+
+Package: php-cldn-cares-dev
+Architecture: amd64
+Depends: php-cldn-cares (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private c-ares library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-cares (used only to build those packages).

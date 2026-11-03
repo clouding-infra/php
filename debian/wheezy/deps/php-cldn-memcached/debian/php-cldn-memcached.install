@@ -1,0 +1,3 @@
+usr/lib/php-cldn/memcached/lib/libmemcached.so.*
+usr/lib/php-cldn/memcached/lib/libmemcachedutil.so.*
+usr/lib/php-cldn/memcached/lib/libhashkit.so.*

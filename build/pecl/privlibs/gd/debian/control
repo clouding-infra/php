@@ -1,0 +1,24 @@
+Source: php-cldn-gd
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, dh-autoreconf, libtool, zlib1g-dev, libjpeg-dev, libpng-dev, libfreetype6-dev, libfontconfig1-dev, libtiff-dev
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-gd
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private libgd library for the php-repos.clouding.io PHP extensions
+ The libgd library of the Debian source package libgd2 2.3.3-9+deb12u1 (Debian 12) (all its patches)
+ installed only under /usr/lib/php-cldn/gd for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the libgd library of
+ the system.
+
+Package: php-cldn-gd-dev
+Architecture: amd64
+Depends: php-cldn-gd (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private libgd library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-gd (used only to build those packages).

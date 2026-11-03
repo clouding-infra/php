@@ -1,0 +1,23 @@
+Source: php-cldn-lz4
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9)
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-lz4
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private LZ4 library for the php-repos.clouding.io PHP extensions
+ Debian 12's LZ4 library (all Debian patches) installed only under
+ /usr/lib/php-cldn/lz4 for the PHP extension packages of php-repos.clouding.io,
+ which find it through their RPATH. It is not registered with the dynamic
+ linker and does not replace the LZ4 library of the system.
+
+Package: php-cldn-lz4-dev
+Architecture: amd64
+Depends: php-cldn-lz4 (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private LZ4 library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config file for building PHP extensions against
+ php-cldn-lz4 (used only to build those packages).

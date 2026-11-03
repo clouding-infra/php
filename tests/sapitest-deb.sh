@@ -11,7 +11,10 @@ apt-get update -q >/dev/null 2>&1; apt-get -y -q install --no-install-recommends
 SUITE=$C; [ "$C" = precise ] && SUITE=precise
 case $C in wheezy|precise|trusty|jessie|xenial|stretch) S=http;; *) S=https;; esac
 if [ "$MODE" = local ]; then
-  mkdir /r2; cp /r/php$v/packages/*.deb /r/php-defaults/packages/*.deb /r2/; for f in /d/lib*.deb /r/deps/lib*.deb /p/php-cldn-*.deb; do [ -f "$f" ] || continue; case $f in *-dev_*|*-doc_*) ;; *) cp $f /r2/;; esac; done 2>/dev/null; rm -f /r2/*-dbgsym_* /r2/*-build-deps_*; (cd /r2 && dpkg-scanpackages . /dev/null > Packages 2>/dev/null)
+  mkdir /r2; cp /r/php$v/packages/*.deb /r/php-defaults/packages/*.deb /r2/; for f in /d/*.deb /r/deps/*.deb /p/php-cldn-*.deb; do [ -f "$f" ] || continue; case $f in *-dev_*|*-doc_*) ;; *) cp $f /r2/;; esac; done 2>/dev/null
+  # (/pe mounted = the release's PECL build output (pecl/out/<release>): its phpX.Y-<ext> packages and private libraries too)
+  if [ -d /pe ]; then cp /pe/*/packages/php$v-*.deb /pe/privlibs/php-cldn-*.deb /r2/ 2>/dev/null; rm -f /r2/php-cldn-*-dev_*; fi
+  rm -f /r2/*-dbgsym_* /r2/*-build-deps_*; (cd /r2 && dpkg-scanpackages . /dev/null > Packages 2>/dev/null)
   echo "deb [trusted=yes] file:/r2 ./" > /etc/apt/sources.list.d/local.list
 else
   curl -fsS $S://php-repos.clouding.io/php-repos.clouding.io.gpg -o /etc/apt/trusted.gpg.d/php-repos.clouding.io.gpg
@@ -31,6 +34,19 @@ case $C in wheezy|precise) AP="apache2-mpm-prefork";; *) AP="apache2";; esac
 FC=libfcgi-bin; apt-cache show libfcgi-bin >/dev/null 2>&1 || FC=libfcgi0ldbl
 apt-get -y -q install --no-install-recommends $PK libapache2-mod-php$v $AP $FC >/tmp/i.log 2>&1 || { tail -20 /tmp/i.log; echo SAPITEST_FAIL install; exit 1; }
 echo "installed: $(echo $PK | wc -w) packages: $PK"
+# (with /pe: also a set of PECL extensions that can be loaded together (no alternatives of each other, e.g. not gmagick
+# next to imagick, yac next to apcu, openswoole next to swoole), those built for this version, so modtest exercises them
+# under every SAPI)
+if [ -d /pe ]; then PX=""; for e in apcu igbinary msgpack redis memcached imagick mongodb yaml uuid zstd lz4 brotli snappy ds decimal ast \
+    mailparse oauth ssh2 gnupg raphf amqp rdkafka solr stomp uploadprogress geoip maxminddb protobuf zmq; do
+    # (local mode: only our build's own packages (candidate from /r2), not a distribution package of that name, e.g.
+    # Debian 9's own php-imagick providing php7.0-imagick)
+    apt-cache show php$v-$e >/dev/null 2>&1 && { [ "$MODE" != local ] || apt-cache policy php$v-$e | grep -q 'file:/r2'; } && PX="$PX php$v-$e"; done
+  apt-get -y -q install --no-install-recommends $PX >/tmp/ix.log 2>&1 || { tail -20 /tmp/ix.log; echo SAPITEST_FAIL install-pecl; exit 1; }
+  echo "installed PECL: $(echo $PX | wc -w) packages:$PX"
+  # (their modules, from the extension= lines of their ini files: modtest checks each is loaded in every SAPI)
+  for p in $PX; do for i in $(dpkg -L $p | grep '/mods-available/.*\.ini$'); do sed -n -E 's/^ *(zend_)?extension *= *"?([^" ]*)"?.*/\2/p' $i; done; done | sed 's#.*/##; s/\.so$//' | sort -u > /tmp/modtest-expect.txt
+  chmod 644 /tmp/modtest-expect.txt; echo "expected modules: $(tr '\n' ' ' < /tmp/modtest-expect.txt)"; fi
 W=/var/www/html; [ -d $W ] || W=/var/www; mkdir -p $W; cp /t/modtest.php $W/modtest.php; chmod 644 $W/modtest.php
 R=0; res() { if echo "$2" | grep -q '^MODTEST_OK'; then echo "SAPI $1: $(echo "$2" | grep '^MODTEST_OK')"; else echo "SAPI $1: FAILED"; echo "$2" | grep -E 'FAIL|rror|arning' | head -20; R=1; fi; }
 # CLI

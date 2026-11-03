@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+# Private PCRE2 library under $(P) (php-repos.clouding.io): the Debian source package pcre2 10.42-1+deb12u2 (Debian 12) (all its patches),
+# shared and static library (no programs except its build-configuration script, no documentation)
+# (static: built with --enable-static --with-pic; debian/cldn-static.sh puts the static library into lib/static/ of the -dev package,
+# for the extensions to link it statically with its symbols hidden, see ../STATIC)
+P = /usr/lib/php-cldn/pcre2
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@ --buildsystem=autoconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --exec-prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin 		--datarootdir=$(P)/share --mandir=$(P)/share/man --docdir=$(P)/share/doc --enable-static --with-pic --enable-jit --disable-pcre2grep-jit --enable-pcre2-8 --disable-pcre2-16 --disable-pcre2-32
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/lib/*.la
+	sh debian/cldn-static.sh debian/tmp$(P)
+	rm -f debian/tmp$(P)/lib/libpcre2-posix* debian/tmp$(P)/include/pcre2posix.h debian/tmp$(P)/lib/pkgconfig/libpcre2-posix.pc
+	if [ -d debian/tmp$(P)/bin ]; then find debian/tmp$(P)/bin -type f ! -name 'pcre2-config' -delete; find debian/tmp$(P)/bin -type d -empty -delete; fi
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n

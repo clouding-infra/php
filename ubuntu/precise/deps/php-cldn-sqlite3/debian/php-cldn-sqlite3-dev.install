@@ -1,0 +1,4 @@
+usr/lib/php-cldn/sqlite3/include
+usr/lib/php-cldn/sqlite3/lib/libsqlite3.so
+usr/lib/php-cldn/sqlite3/lib/pkgconfig
+usr/lib/php-cldn/sqlite3/lib/static

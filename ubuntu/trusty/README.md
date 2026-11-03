@@ -25,3 +25,5 @@
 | [8.5](php8.5/) | `8.5.12-1+ubuntu14.04.1+cldn1` | ours |
 
 Rebuilt dependencies: [`deps/`](deps/).
+
+PECL extensions: [`pecl/`](pecl/).

@@ -1,0 +1,5 @@
+usr/lib/php-cldn/assuan/include
+usr/lib/php-cldn/assuan/lib/libassuan.so
+usr/lib/php-cldn/assuan/lib/pkgconfig
+usr/lib/php-cldn/assuan/bin
+usr/lib/php-cldn/assuan/lib/static

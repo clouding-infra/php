@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: librabbitmq
+Source: Debian source package librabbitmq 0.11.0-1+deb12u3 (Debian 12)
+
+Files: *
+Copyright: the librabbitmq authors
+License: MIT
+ The full copyright and license text of the Debian source package librabbitmq 0.11.0-1+deb12u3 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: MIT

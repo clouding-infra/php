@@ -1,0 +1,3 @@
+php-cldn-libssh2: a private library of the PECL extensions chosen per PHP version (phplibs.inc), not by the
+release-wide stands-for rewrite of build-pecl.sh (where the system libcurl links the system libssh2, PHP versions on
+the system curl keep the system libssh2).

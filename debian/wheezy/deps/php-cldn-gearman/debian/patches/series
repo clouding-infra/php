@@ -1,0 +1,5 @@
+typos.patch
+0001-Always-rebuild-the-documentation.patch
+0002-Add-M-A-support-to-ax_boost_program_options.m4.patch
+0003-Parse-upstream-version-from-debian-changelog-and-not.patch
+disable_vcs.patch

@@ -1,0 +1,5 @@
+libglib-2.0 0 php-cldn-glib (>= 2.50.3-2+deb9u3+ubuntu14.04.1+cldn1)
+libgobject-2.0 0 php-cldn-glib (>= 2.50.3-2+deb9u3+ubuntu14.04.1+cldn1)
+libgmodule-2.0 0 php-cldn-glib (>= 2.50.3-2+deb9u3+ubuntu14.04.1+cldn1)
+libgio-2.0 0 php-cldn-glib (>= 2.50.3-2+deb9u3+ubuntu14.04.1+cldn1)
+libgthread-2.0 0 php-cldn-glib (>= 2.50.3-2+deb9u3+ubuntu14.04.1+cldn1)

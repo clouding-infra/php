@@ -1,6 +1,6 @@
 # php-repos.clouding.io: how every package is made
 
-[php-repos.clouding.io](https://php-repos.clouding.io) publishes PHP 4.4 and 5.6 to 8.5 for Debian, Ubuntu, RHEL/CentOS/AlmaLinux/Rocky and Fedora, with the fixes for **php2shell** (CVE-2026-109618 / CVE-2026-109619, "Avoid state corruption via bailout"). This repository holds everything about those packages:
+[php-repos.clouding.io](https://php-repos.clouding.io) publishes PHP 4.4 and 5.6 to 8.5 for Debian, Ubuntu, RHEL/CentOS/AlmaLinux/Rocky and Fedora, with the fixes for **php2shell** (CVE-2026-109618 / CVE-2026-109619, "Avoid state corruption via bailout"). It also publishes the PECL extensions (imagick, redis, memcached, mongodb, ...) for every release × PHP version it builds itself. This repository holds everything about those packages:
 - what each package is built from;
 - every change we made, and why;
 - which shared libraries each one uses;
@@ -25,7 +25,8 @@ ubuntu/<release>/            debian/<release>/            el/<el6..el10>/       
   php<X.Y>/debian/           <- our complete debian/ directory (Debian/Ubuntu)
   php<X.Y>/CHANGES-vs-sury.diff   (Debian/Ubuntu)        php<X.Y>/php.spec + SOURCES/ + CHANGES-vs-remi.diff (EL/Fedora)
   deps/<package>/            <- every non-PHP package we rebuilt for that release
-build/      the build scripts (Debian/Ubuntu, EL/Fedora, PHP 4.4) and how to use them      -> build/README.md
+  pecl/README.md             <- the PECL extensions of that release: versions, PHP versions, private libraries, our changes
+build/      the build scripts (Debian/Ubuntu, EL/Fedora, PHP 4.4, PECL) and how to use them -> build/README.md
 sources/    every source used to build: our source packages, Sury's and Remi's sources they start from, libraries -> sources/README.md
 tests/      the test scripts: modtest.php (every extension), SAPI tests, the final matrix with the website script
 tools/      the generators that wrote the per-version READMEs from the published repository
@@ -55,6 +56,10 @@ tools/      the generators that wrote the per-version READMEs from the published
 | [Fedora 45](fedora/fc45/) | 5.6 – 8.5 | ours for 5.6 – 8.1, mirror (Remi) for 8.2 – 8.5 |
 
 The built packages are attached to the [releases](https://github.com/clouding-infra/php/releases), one release per PHP version with one archive per distribution, containing that version's packages and the rebuilt or private libraries they need. The repository at php-repos.clouding.io remains the way to install and upgrade them.
+
+## PECL extensions
+
+For every release × PHP version we build ourselves (the **ours** rows above), the PECL extensions are rebuilt too: Ondřej Surý's PECL source packages on Debian/Ubuntu, Remi Collet's PECL source RPMs on EL/Fedora. Install them like any extension (`apt-get install php8.3-imagick`, `yum install php83-php-pecl-imagick`). Libraries a release lacks or has too old are private copies (`php-cldn-<lib>`), never a replacement of the release's own. An extension that cannot work on a release is left out there. Each release's `pecl/README.md` lists what is published; [`build/pecl/`](build/pecl/) is how they are built.
 
 The exact version of each package is in its README. The per-version READMEs are generated from the published repository by [`tools/`](tools/), so they always match what is served.
 

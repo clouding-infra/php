@@ -1,0 +1,3 @@
+librabbitmq-devel
+librabbitmq-last-devel
+pkgconfig(librabbitmq)

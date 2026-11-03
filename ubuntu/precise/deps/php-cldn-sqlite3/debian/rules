@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+# Private SQLite library under $(P) (php-repos.clouding.io): the Debian source package sqlite3 3.40.1-2+deb12u2 (Debian 12) (all its patches),
+# shared and static libraries (no programs, no documentation)
+# (static: built with --enable-static --with-pic; debian/cldn-static.sh puts the static library into lib/static/ of the -dev package,
+# for the extensions to link it statically with its symbols hidden, see ../STATIC)
+P = /usr/lib/php-cldn/sqlite3
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+export DEB_CFLAGS_MAINT_APPEND = -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_FTS3 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_RTREE=1 -DSQLITE_SECURE_DELETE -DSQLITE_ENABLE_UNLOCK_NOTIFY -DSQLITE_ENABLE_DBSTAT_VTAB -DSQLITE_ENABLE_JSON1 -DSQLITE_MAX_SCHEMA_RETRY=25 -DSQLITE_MAX_VARIABLE_NUMBER=250000
+%:
+	dh $@ --buildsystem=autoconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --exec-prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --sbindir=$(P)/sbin \
+		--libexecdir=$(P)/libexec --datarootdir=$(P)/share --mandir=$(P)/share/man --docdir=$(P)/share/doc --enable-static --with-pic --disable-tcl --disable-readline --enable-threadsafe --enable-load-extension
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/etc debian/tmp$(P)/sbin debian/tmp$(P)/libexec debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/cmake
+	sh debian/cldn-static.sh debian/tmp$(P)
+	if [ -d debian/tmp$(P)/bin ]; then find debian/tmp$(P)/bin -type f -delete; find debian/tmp$(P)/bin -depth -type d -empty -delete; fi
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
+
+override_dh_gencontrol:
+	/work/wheezy/precise-substvars
+	dh_gencontrol

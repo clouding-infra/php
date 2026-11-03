@@ -1,0 +1,24 @@
+Source: php-cldn-imagemagick
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), dh-autoreconf, pkg-config, libltdl-dev, zlib1g-dev, libbz2-dev, liblzma-dev, libjpeg-dev, libpng-dev, libtiff-dev, libfreetype6-dev, libfontconfig1-dev, liblcms2-dev, libxml2-dev
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-imagemagick
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private ImageMagick 6 for the php-repos.clouding.io PHP imagick packages
+ Debian 12's security-maintained ImageMagick 6.9.11.60 (all Debian patches)
+ installed only under /usr/lib/php-cldn/imagemagick for the imagick PHP
+ extension packages of php-repos.clouding.io, which find it through their
+ RPATH. It is not registered with the dynamic linker, installs no programs and
+ does not replace any ImageMagick of the system.
+
+Package: php-cldn-imagemagick-dev
+Architecture: amd64
+Depends: php-cldn-imagemagick (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private ImageMagick of the php-repos.clouding.io PHP packages
+ Headers, pkg-config files and MagickWand-config for building PHP extensions
+ against php-cldn-imagemagick (used only to build those packages).

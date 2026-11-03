@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+# Private LZ4 library under $(P) (php-repos.clouding.io): Debian 12's lz4 1.9.4 (all Debian patches, and Debian's
+# -DLZ4F_PUBLISH_STATIC_FUNCTIONS), the shared library only (built with its own Makefile; no programs, no static library)
+P = /usr/lib/php-cldn/lz4
+CF = $(shell dpkg-buildflags --get CFLAGS) $(shell dpkg-buildflags --get CPPFLAGS) -DLZ4F_PUBLISH_STATIC_FUNCTIONS
+MK = $(MAKE) -C lib PREFIX=$(P) LIBDIR=$(P)/lib INCLUDEDIR=$(P)/include PKGCONFIGDIR=$(P)/lib/pkgconfig BUILD_STATIC=no V=1
+%:
+	dh $@
+override_dh_auto_configure:
+override_dh_auto_build:
+	# (flags in the environment, not on the make command line, so that the Makefile can still add -shared etc.)
+	CFLAGS="$(CF)" LDFLAGS="$(shell dpkg-buildflags --get LDFLAGS)" $(MK) liblz4.pc lib
+override_dh_auto_install:
+	$(MK) DESTDIR=$(CURDIR)/debian/tmp install
+	rm -f debian/tmp$(P)/lib/*.a
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_auto_clean:
+	$(MAKE) -C lib clean || true
+override_dh_install:
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n

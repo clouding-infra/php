@@ -1,0 +1,23 @@
+From: Alex Mestiashvili <mailatgoogl@gmail.com>
+Date: Sat, 15 Oct 2016 18:37:34 +0200
+Subject: Disable vcs check
+
+---
+ m4/ax_vcs_checkout.m4 | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/m4/ax_vcs_checkout.m4 b/m4/ax_vcs_checkout.m4
+index 8047b65..016acff 100644
+--- a/m4/ax_vcs_checkout.m4
++++ b/m4/ax_vcs_checkout.m4
+@@ -51,10 +51,6 @@ AC_DEFUN([AX_VCS_SYSTEM],
+     [AC_PREREQ([2.63])dnl
+     AC_CACHE_CHECK([for vcs system], [ac_cv_vcs_system],
+       [ac_cv_vcs_system="none"
+-      AS_IF([test -d ".bzr"],[ac_cv_vcs_system="bazaar"])
+-      AS_IF([test -d ".svn"],[ac_cv_vcs_system="svn"])
+-      AS_IF([test -d ".hg"],[ac_cv_vcs_system="mercurial"])
+-      AS_IF([test -d ".git"],[ac_cv_vcs_system="git"])
+       ])
+     AC_DEFINE_UNQUOTED([VCS_SYSTEM],["$ac_cv_vcs_system"],[VCS system])
+     ])

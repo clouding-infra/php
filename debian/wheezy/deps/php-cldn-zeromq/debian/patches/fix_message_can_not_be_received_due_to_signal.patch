@@ -1,0 +1,65 @@
+From 04720b6b91e64a3eb79e6c8a02580b15df5ac1a0 Mon Sep 17 00:00:00 2001
+From: Ilya Kondrashkin <ikondrashkin@nfware.com>
+Date: Tue, 10 Jan 2023 10:13:20 +0000
+Subject: [PATCH] Problem: message can't be received due to signal
+
+Issue caught in Golang runtime, which widely uses signal SIGURG for
+scheduling. Sometimes messages cannot be received. Technically
+socket_base_t::process_commands() returns failure even if some commands were
+processed, but next message from mailbox could not be received during interrupt.
+
+Solution: retry receiving from mailbox with zero timeout after EINTR.
+
+Signed-off-by: Ilya Kondrashkin <ikondrashkin@nfware.com>
+---
+ RELICENSE/nfware.md | 13 +++++++++++++
+ src/socket_base.cpp | 12 +++++++-----
+ 2 files changed, 20 insertions(+), 5 deletions(-)
+ create mode 100644 RELICENSE/nfware.md
+
+diff --git a/RELICENSE/nfware.md b/RELICENSE/nfware.md
+new file mode 100644
+index 000000000..e79ddafe2
+--- /dev/null
++++ b/RELICENSE/nfware.md
+@@ -0,0 +1,13 @@
++# Permission to Relicense under MPLv2 or any other OSI approved license chosen by the current ZeroMQ BDFL
++
++This is a statement by NFWare Corp. that grants permission to relicense its copyrights in the libzmq C++
++library (ZeroMQ) under the Mozilla Public License v2 (MPLv2) or any other 
++Open Source Initiative approved license chosen by the current ZeroMQ 
++BDFL (Benevolent Dictator for Life).
++
++A portion of the commits made by the Github handle "ilkondr", with
++commit author "Ilya Kondrashkin <ikondrashkin@nfware.com>", are copyright of NFWare.
++This document hereby grants the libzmq project team to relicense libzmq, 
++including all past, present and future contributions of the author listed above.
++
++Ilya Kondrashkin 2023/01/10
+diff --git a/src/socket_base.cpp b/src/socket_base.cpp
+index 26fb277e6..4c291d9ca 100644
+--- a/src/socket_base.cpp
++++ b/src/socket_base.cpp
+@@ -1500,15 +1500,17 @@ int zmq::socket_base_t::process_commands (int timeout_, bool throttle_)
+     command_t cmd;
+     int rc = _mailbox->recv (&cmd, timeout_);
+ 
++    if (rc != 0 && errno == EINTR)
++        return -1;
++
+     //  Process all available commands.
+-    while (rc == 0) {
+-        cmd.destination->process_command (cmd);
++    while (rc == 0 || errno == EINTR) {
++        if (rc == 0) {
++            cmd.destination->process_command (cmd);
++	}
+         rc = _mailbox->recv (&cmd, 0);
+     }
+ 
+-    if (errno == EINTR)
+-        return -1;
+-
+     zmq_assert (errno == EAGAIN);
+ 
+     if (_ctx_terminated) {

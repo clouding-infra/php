@@ -1,0 +1,4 @@
+usr/lib/php-cldn/rabbitmq/include
+usr/lib/php-cldn/rabbitmq/lib/librabbitmq.so
+usr/lib/php-cldn/rabbitmq/lib/pkgconfig
+usr/lib/php-cldn/rabbitmq/lib/static

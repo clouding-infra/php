@@ -1,0 +1,5 @@
+usr/lib/php-cldn/rdkafka/include
+usr/lib/php-cldn/rdkafka/lib/librdkafka.so
+usr/lib/php-cldn/rdkafka/lib/librdkafka++.so
+usr/lib/php-cldn/rdkafka/lib/pkgconfig
+usr/lib/php-cldn/rdkafka/lib/static

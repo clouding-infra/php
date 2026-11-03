@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+# Private librabbitmq library under $(P) (php-repos.clouding.io): the Debian source package librabbitmq 0.11.0-1+deb12u3 (Debian 12) (all its patches),
+# shared and static libraries (no programs, no documentation)
+# (static: built with -DBUILD_STATIC_LIBS=ON and position-independent code; debian/cldn-static.sh puts the static
+# library into lib/static/ of the -dev package, for the extensions to link it statically with its symbols hidden, see ../STATIC)
+P = /usr/lib/php-cldn/rabbitmq
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@ --buildsystem=cmake
+override_dh_auto_configure:
+	dh_auto_configure -- -DCMAKE_INSTALL_PREFIX=$(P) -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_INCLUDEDIR=include -DCMAKE_INSTALL_BINDIR=bin \
+		-DCMAKE_INSTALL_RPATH=$(P)/lib -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_LIBS=ON -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_EXAMPLES=OFF -DBUILD_TOOLS=OFF -DBUILD_TESTS=OFF -DBUILD_TESTING=OFF -DENABLE_SSL_SUPPORT=ON
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/etc debian/tmp$(P)/sbin debian/tmp$(P)/libexec debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/cmake
+	sh debian/cldn-static.sh debian/tmp$(P)
+	if [ -d debian/tmp$(P)/bin ]; then find debian/tmp$(P)/bin -type f -delete; find debian/tmp$(P)/bin -depth -type d -empty -delete; fi
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
+
+override_dh_gencontrol:
+	/work/wheezy/precise-substvars
+	dh_gencontrol

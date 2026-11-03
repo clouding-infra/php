@@ -1,0 +1,24 @@
+Source: php-cldn-vips
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, php-cldn-glib-dev | libglib2.0-dev, libexpat1-dev, libjpeg-dev, libpng-dev, zlib1g-dev, libgif-dev, gettext
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-vips
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private libvips library for the php-repos.clouding.io PHP extensions
+ The libvips library of the Debian source package vips 8.10.5-2+deb11u1 (Debian 11, security-maintained) (all its patches)
+ installed only under /usr/lib/php-cldn/vips for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the libvips library of
+ the system.
+
+Package: php-cldn-vips-dev
+Architecture: amd64
+Depends: php-cldn-vips (= ${binary:Version}), php-cldn-glib-dev | libglib2.0-dev, libexpat1-dev, ${misc:Depends}
+Description: build files for the private libvips library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-vips (used only to build those packages).

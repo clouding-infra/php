@@ -1,0 +1,24 @@
+Source: php-cldn-gpg-error
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-gpg-error
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private libgpg-error library for the php-repos.clouding.io PHP extensions
+ The libgpg-error library of the Debian source package libgpg-error 1.46-1 (Debian 12) (all its patches)
+ installed only under /usr/lib/php-cldn/gpg-error for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the libgpg-error library of
+ the system.
+
+Package: php-cldn-gpg-error-dev
+Architecture: amd64
+Depends: php-cldn-gpg-error (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private libgpg-error library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-gpg-error (used only to build those packages).

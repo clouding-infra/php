@@ -1,12 +1,12 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
 --- sury/debian/compat	2026-10-21 06:45:39.000000000 +0200
-+++ cldn/debian/compat	2026-10-26 02:56:12.000000000 +0100
++++ cldn/debian/compat	2026-10-26 20:26:33.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
 diff -ruN -x changelog sury/debian/control cldn/debian/control
 --- sury/debian/control	2026-10-21 06:45:39.000000000 +0200
-+++ cldn/debian/control	2026-10-26 02:56:14.000000000 +0100
++++ cldn/debian/control	2026-10-26 20:26:35.000000000 +0100
 @@ -4,11 +4,9 @@
  Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
@@ -116,7 +116,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           ${misc:Depends},
 diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
 --- sury/debian/control.in	2026-10-21 06:45:39.000000000 +0200
-+++ cldn/debian/control.in	2026-10-26 02:56:14.000000000 +0100
++++ cldn/debian/control.in	2026-10-26 20:26:35.000000000 +0100
 @@ -5,10 +5,8 @@
  Uploaders: Ondřej Surý <ondrej@debian.org>,
             Lior Kaplan <kaplan@debian.org>
@@ -917,7 +917,7 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 - /* }}} */
 diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
 --- sury/debian/patches/series	2026-10-21 06:45:39.000000000 +0200
-+++ cldn/debian/patches/series	2026-10-26 02:56:10.000000000 +0100
++++ cldn/debian/patches/series	2026-10-26 20:26:30.000000000 +0100
 @@ -45,7 +45,6 @@
  0045-Update-gcc-func-attr-macro.patch
  0046-Disable-garbage-collection-routine.patch
@@ -928,7 +928,7 @@ diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
  0051-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
 --- sury/debian/rules	2026-10-21 06:45:39.000000000 +0200
-+++ cldn/debian/rules	2026-10-26 02:56:14.000000000 +0100
++++ cldn/debian/rules	2026-10-26 20:26:35.000000000 +0100
 @@ -19,7 +19,7 @@
  PARALLEL=--parallel
  
@@ -982,17 +982,17 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  
  override_dh_installdocs-indep:
  	dh_installdocs -i
-@@ -628,3 +627,7 @@
- 	$(SED) -e "s/@PHP_VERSION@/$(PHP_NAME_VERSION)/g" >$@ <$<
- 
- .PHONY: prepared unprepared debian/control debian/source.lintian-overrides
-+
-+override_dh_gencontrol:
+@@ -608,6 +607,7 @@
+ 	else \
+ 	    echo "libtool:Depends=libtool" >> debian/php$(PHP_NAME_VERSION)-dev.substvars; \
+ 	fi
 +	/work/wheezy/precise-substvars
-+	dh_gencontrol
+ 	dh_gencontrol -a
+ 
+ debian/control: debian/control.in debian/rules debian/changelog debian/source.lintian-overrides debian/rules.d/* debian/php-module.control.in
 diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.mk
 --- sury/debian/rules.d/ext-gd.mk	2026-10-21 06:45:39.000000000 +0200
-+++ cldn/debian/rules.d/ext-gd.mk	2026-10-26 02:56:14.000000000 +0100
++++ cldn/debian/rules.d/ext-gd.mk	2026-10-26 20:26:35.000000000 +0100
 @@ -2,7 +2,7 @@
  gd_DESCRIPTION := GD
  gd_EXTENSIONS  := gd

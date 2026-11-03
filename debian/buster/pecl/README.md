@@ -1,0 +1,899 @@
+# PECL extensions: Debian 10 (Buster)
+
+Same packages as Ubuntu 18.04 LTS (Bionic), except the extensions that do not work there (left out after testing on Debian 10 (Buster)).
+
+Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io suite of this release.
+
+| Source package | Version | PHP versions | Private libraries |
+|---|---|---|---|
+| php-amqp | 2.2.0-1+ubuntu18.04.1+cldn1 | 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-amqp-1 | 1.11.0-1+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3 | - |
+| php-apcu | 5.1.22+4.0.11-2+ubuntu18.04.1+cldn1<br>5.1.28-2+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-apcu-bc | 1.0.5-24+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4 | - |
+| php-ast | 1.1.3-2+ubuntu18.04.1+cldn1 | 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-ast-1-0 | 1.0.16-5+ubuntu18.04.1+cldn1 | 7.0, 7.1 | - |
+| php-decimal | 1.5.0-5+ubuntu18.04.1+cldn1<br>1.5.3-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-dio | 0.3.0-2+ubuntu18.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-dio-2 | 0.2.2-1+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4 | - |
+| php-ds | 1.6.0-2+ubuntu18.04.1+cldn1 | 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-ds-1 | 1.3.0-2+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3 | - |
+| php-excimer | 1.2.6-1+ubuntu18.04.1+cldn1 | 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-gearman | 2.1.4-4+ubuntu18.04.1+cldn1 | 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-gearman-1 | 1.1.2-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-gearman-2 | 2.1.3-2+ubuntu18.04.1+cldn1 | 7.0 | - |
+| php-geoip | 1.1.1+repack1-7+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4 | - |
+| php-gmagick | 2.0.6~rc1++-6+ubuntu18.04.1+cldn1<br>2.0.6~rc1++-7+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-gmagick-1 | 1.1.7~rc3-2+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-gnupg | 1.5.4-2+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-igbinary | 3.2.16-6+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-igbinary-2 | 2.0.8-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-imap | 1.0.3-2+ubuntu18.04.1+cldn1 | 8.4, 8.5 | - |
+| php-inotify | 3.0.1-2+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-inotify-0 | 0.1.6-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-lua | 2.0.7++-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4 | - |
+| php-lua-1 | 1.1.0-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-lz4 | 0.6.0-1+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-lz4 |
+| php-mailparse | 3.1.9-2+ubuntu18.04.1+cldn1 | 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-mailparse-2 | 2.1.7~dev20160128-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-mailparse-3 | 3.1.3-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2 | - |
+| php-maxminddb | 1.13.1-2+ubuntu18.04.1+cldn1 | 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-mcrypt | 1.0.9-2+ubuntu18.04.1+cldn1 | 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-memcache | 8.2-7+ubuntu18.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-memcache-3 | 3.0.9~20170802.e702b5f9+-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-memcache-4 | 4.0.5.2-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4 | - |
+| php-memcached | 3.4.0-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-memcached-2 | 2.2.0-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-mongo | 1.6.16+reimport-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-mongodb | 2.5.3-1+ubuntu18.04.1+cldn1 | 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-mongodb-1-11 | 1.11.1-7+ubuntu18.04.1+cldn1 | 7.1 | - |
+| php-mongodb-1-16 | 1.16.2-6+ubuntu18.04.1+cldn1 | 7.2, 7.3 | - |
+| php-mongodb-1-20 | 1.20.1-5+ubuntu18.04.1+cldn1 | 7.4, 8.0 | - |
+| php-mongodb-1-7 | 1.7.5-5+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-mongodb-1-9 | 1.9.2-6+ubuntu18.04.1+cldn1 | 7.0 | - |
+| php-msgpack | 3.0.0-2+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-msgpack-5 | 0.5.7-2+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-mysqlnd-ms | 1.6.0+svn333622-19+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-oauth | 2.0.10-2+ubuntu18.04.1+cldn1<br>2.0.9-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-oauth-1 | 1.2.3-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-openswoole | 25.2.0-6+ubuntu18.04.1+cldn1 | 8.2, 8.3, 8.4 | - |
+| php-opentelemetry | 1.1.3-1+ubuntu18.04.1+cldn1<br>1.2.1-2+ubuntu18.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-pcov | 1.0.12-2+ubuntu18.04.1+cldn1 | 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-pecl-http | 4.3.1-1+ubuntu18.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-pecl-http-2 | 2.6.0-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-pecl-http-3 | 3.2.4-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4 | - |
+| php-phalcon | 5.9.3-1+ubuntu18.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4 | - |
+| php-phalcon3 | 3.4.5-8+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3 | - |
+| php-phalcon4 | 4.1.3-2+ubuntu18.04.1+cldn1 | 7.2, 7.3, 7.4 | - |
+| php-phalcon5 | 5.1.2-1+ubuntu18.04.1+cldn1<br>5.20.3-1+ubuntu18.04.1+cldn1 | 7.4, 8.0, 8.1, 8.2, 8.3 | - |
+| php-pinba | 1.1.2-16+ubuntu18.04.1+cldn1<br>1.1.2-21~exp3+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3 | - |
+| php-pq | 2.2.3-7+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-propro | 2.1.0++-1+ubuntu18.04.1+cldn1<br>2.1.0++-3+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2 | - |
+| php-propro-1 | 1.0.2-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-protobuf | 3.23.2-1+ubuntu18.04.1+cldn1<br>4.33.2-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-protobuf-5 | 3.12.4-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-protobuf-8 | 3.25.8-1+ubuntu18.04.1+cldn1 | 8.0 | - |
+| php-ps | 1.4.4++-5+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-ps-1-3 | 1.3.7-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-pspell | 1.0.1-4+ubuntu18.04.1+cldn1 | 8.4, 8.5 | - |
+| php-psr | 1.2.0-10+ubuntu18.04.1+cldn1 | 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-radius | 1.4.0~b1-25+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4 | - |
+| php-raphf | 2.0.2-2+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-raphf-1 | 1.1.2-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-rdkafka | 6.0.5-2+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-redis | 6.3.0-2+ubuntu18.04.1+cldn1 | 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-lz4, php-cldn-zstd |
+| php-redis-4 | 4.3.0-2+ubuntu18.04.1+cldn1 | 5.6 | php-cldn-lz4, php-cldn-zstd |
+| php-redis-5 | 5.3.7-2+ubuntu18.04.1+cldn1 | 7.0, 7.1 | php-cldn-lz4, php-cldn-zstd |
+| php-redis-6 | 6.0.2-3+ubuntu18.04.1+cldn1 | 7.2, 7.3 | php-cldn-lz4, php-cldn-zstd |
+| php-rrd | 2.0.4-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-rrd-1 | 1.1.3-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-sodium | 2.0.23-11+ubuntu18.04.1+cldn1 | 7.0, 7.1 | - |
+| php-solr | 2.6.0++-1+ubuntu18.04.1+cldn1<br>2.9.1-1+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-solr-2-4 | 2.4.0-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-sqlsrv | 5.12.0-3+ubuntu18.04.1+cldn1 | 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-ssh2 | 1.4.1-5+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-ssh2-0 | 0.13-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-stomp | 2.0.3-7+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-stomp-5 | 1.0.9-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-swoole | 6.2.3-1+ubuntu18.04.1+cldn1 | 8.2, 8.3, 8.4, 8.5 | php-cldn-zstd |
+| php-swoole-4 | 4.8.13-1+ubuntu18.04.1+cldn1 | 7.2, 7.3, 7.4 | - |
+| php-swoole-4-3 | 4.3.6-1+ubuntu18.04.1+cldn1 | 7.0 | - |
+| php-swoole-4-5 | 4.5.11-1+ubuntu18.04.1+cldn1 | 7.1 | - |
+| php-swoole-5 | 5.1.8-1+ubuntu18.04.1+cldn1 | 8.0 | - |
+| php-swoole-6-1 | 6.1.10-1+ubuntu18.04.1+cldn1 | 8.1 | php-cldn-zstd |
+| php-uopz | 7.1.1++-5+ubuntu18.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-uopz-6 | 6.1.2-1+ubuntu18.04.1+cldn1 | 7.1, 7.2, 7.3, 7.4 | - |
+| php-uploadprogress | 2.0.2++-5+ubuntu18.04.1+cldn1 | 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-uploadprogress-1 | 1.1.4-2+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1 | - |
+| php-uuid | 1.3.0-2+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-vips | 1.0.13-4+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-xhprof | 2.3.10-2+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-xhprof-0 | 0.9.4-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-xlswriter | 1.5.8-2+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-xmlrpc | 1.0.0~rc3-11+ubuntu18.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-yac | 2.3.1++-5+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-yac-0 | 0.9.2-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-yaml | 2.3.0-2+ubuntu18.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-yaml-1 | 1.3.2-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| php-yaml-2-0 | 2.0.4-1+ubuntu18.04.1+cldn1 | 7.0 | - |
+| php-yaml-2-2 | 2.2.3-1+ubuntu18.04.1+cldn1 | 7.1, 7.2, 7.3, 7.4 | - |
+| php-zmq | 1.1.3-32+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-zstd | 0.11.0-2+ubuntu18.04.1+cldn1<br>0.15.2-2+ubuntu18.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-zstd |
+| tideways | 5.0.4-16+ubuntu18.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2 | - |
+| xcache | 3.2.0-11+ubuntu18.04.1+cldn1 | 5.6 | - |
+| xdebug | 3.5.3-1+ubuntu18.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| xdebug-2-5 | 2.5.5-1+ubuntu18.04.1+cldn1 | 5.6 | - |
+| xdebug-2-8 | 2.8.1-1+ubuntu18.04.1+cldn1 | 7.0 | - |
+| xdebug-2-9 | 2.9.8-1+ubuntu18.04.1+cldn1 | 7.1 | - |
+| xdebug-3-1 | 3.1.6-1+ubuntu18.04.1+cldn1 | 7.2, 7.3, 7.4 | - |
+
+## Our changes per source package
+
+### php-amqp
+
+- Rebuild of Sury 2.2.0-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-amqp-1
+
+- Rebuild of Sury 1:1.11.0-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-apcu
+
+- Rebuild of Sury 5.1.22+4.0.11-2+ubuntu22.04.1+deb.sury.org+1 for
+- Ubuntu 18.04 bionic (php-repos.clouding.io), for the PHP versions of
+- this release.
+- Rebuild of Sury 5.1.28-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-apcu-bc
+
+- Rebuild of Sury 1.0.5-24+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-ast
+
+- Rebuild of Sury 1.1.3-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-ast-1-0
+
+- Rebuild of Sury 1.0.16-5+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-decimal
+
+- Rebuild of Sury 1.5.0-5+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+- Rebuild of Sury 1.5.3-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+
+### php-dio
+
+- Rebuild of Sury 0.3.0-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-dio-2
+
+- Rebuild of Sury 0.2.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-ds
+
+- Rebuild of Sury 1.6.0-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-ds-1
+
+- Rebuild of Sury 1:1.3.0-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-excimer
+
+- Rebuild of Sury 1.2.6-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-gearman
+
+- Rebuild of Sury 2.1.4-4+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-gearman-1
+
+- Rebuild of Sury 1:1.1.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-gearman-2
+
+- Rebuild of Sury 2.1.3-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-geoip
+
+- Rebuild of Sury 1.1.1+repack1-7+ubuntu22.04.1+deb.sury.org+1 for
+- Ubuntu 18.04 bionic (php-repos.clouding.io), for the PHP versions of
+- this release.
+
+### php-gmagick
+
+- Rebuild of Sury 2.0.6~rc1++-6+ubuntu22.04.1+deb.sury.org+1 for
+- Ubuntu 18.04 bionic (php-repos.clouding.io), for the PHP versions of
+- this release.
+- Rebuild of Sury 2.0.6~rc1++-7+ubuntu22.04.1+deb.sury.org+1 for
+
+### php-gmagick-1
+
+- Rebuild of Sury 1:1.1.7~rc3-2+ubuntu22.04.1+deb.sury.org+1 for
+- Ubuntu 18.04 bionic (php-repos.clouding.io), for the PHP versions of
+- this release.
+
+### php-gnupg
+
+- Rebuild of Sury 1.5.4-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-igbinary
+
+- Rebuild of Sury 3.2.16-6+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-igbinary-2
+
+- Rebuild of Sury 1:2.0.8-1+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-imap
+
+- Rebuild of Sury 3:1.0.3-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-inotify
+
+- Rebuild of Sury 3.0.1-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-inotify-0
+
+- Rebuild of Sury 1:0.1.6-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-lua
+
+- Rebuild of Sury 2.0.7++-1+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-lua-1
+
+- Rebuild of Sury 1:1.1.0-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-lz4
+
+- Rebuild of Sury 0.6.0-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Build-env: configured with --with-lz4-
+- includedir=/usr/lib/php-cldn/lz4 (private php-cldn-lz4). Build-env:
+- built against the private php-cldn-lz4 (instead of liblz4-dev),
+- linked statically with its symbols hidden (the system library is not
+- used or replaced).
+
+### php-mailparse
+
+- Rebuild of Sury 3.1.9-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-mailparse-2
+
+- Rebuild of Sury 1:2.1.7~dev20160128-1+ubuntu22.04.1+deb.sury.org+1
+- for Ubuntu 18.04 bionic (php-repos.clouding.io), for the PHP
+- versions of this release.
+
+### php-mailparse-3
+
+- Rebuild of Sury 1:3.1.3-1+ubuntu22.04.1+deb.sury.org+3 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-maxminddb
+
+- Rebuild of Sury 1.13.1-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-mcrypt
+
+- Rebuild of Sury 3:1.0.9-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-memcache
+
+- Rebuild of Sury 8.2-7+ubuntu22.04.1+deb.sury.org+1 for Ubuntu 18.04
+- bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-memcache-3
+
+- Rebuild of Sury 1:3.0.9~20170802.e702b5f9+-
+- 1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu 18.04 bionic (php-
+- repos.clouding.io), for the PHP versions of this release.
+
+### php-memcache-4
+
+- Rebuild of Sury 1:4.0.5.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-memcached
+
+- Rebuild of Sury 3.4.0-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-memcached-2
+
+- Rebuild of Sury 1:2.2.0-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-mongo
+
+- Rebuild of Sury 1.6.16+reimport-1+ubuntu22.04.1+deb.sury.org+2 for
+- Ubuntu 18.04 bionic (php-repos.clouding.io), for the PHP versions of
+- this release.
+
+### php-mongodb
+
+- Rebuild of Sury 2.5.3-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-mongodb-1-11
+
+- Rebuild of Sury 1:1.11.1-7+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-mongodb-1-16
+
+- Rebuild of Sury 1.16.2-6+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-mongodb-1-20
+
+- Rebuild of Sury 1.20.1-5+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-mongodb-1-7
+
+- Rebuild of Sury 1:1.7.5-5+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-mongodb-1-9
+
+- Rebuild of Sury 1:1.9.2-6+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-msgpack
+
+- Rebuild of Sury 1:3.0.0-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-msgpack-5
+
+- Rebuild of Sury 1:0.5.7-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-mysqlnd-ms
+
+- Rebuild of Sury 1.6.0+svn333622-19+ubuntu22.04.1+deb.sury.org+1 for
+- Ubuntu 18.04 bionic (php-repos.clouding.io), for the PHP versions of
+- this release.
+
+### php-oauth
+
+- Rebuild of Sury 2.0.10-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+- Rebuild of Sury 2.0.9-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- release. Our patch: php_mt_rand_range() fallback for PHP 7.0
+- (provider.c; the PHP 7.0 module failed to load).
+
+### php-oauth-1
+
+- Rebuild of Sury 1:1.2.3-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-openswoole
+
+- Rebuild of Sury 25.2.0-6+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-opentelemetry
+
+- Rebuild of Sury 1.1.3-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+- Rebuild of Sury 1.2.1-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+
+### php-pcov
+
+- Rebuild of Sury 1.0.12-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-pecl-http
+
+- Rebuild of Sury 4.3.1-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-pecl-http-2
+
+- Rebuild of Sury 1:2.6.0-1+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-pecl-http-3
+
+- Rebuild of Sury 1:3.2.4-1+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-phalcon
+
+- Rebuild of Sury 5.9.3-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-phalcon3
+
+- Rebuild of Sury 3.4.5-8+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-phalcon4
+
+- Rebuild of Sury 4.1.3-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-phalcon5
+
+- Rebuild of Sury 5.1.2-1+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+- Rebuild of Sury 5.20.3-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+
+### php-pinba
+
+- Rebuild of Sury 1.1.2-16+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+- Rebuild of Sury 1.1.2-21~exp3+ubuntu22.04.1+deb.sury.org+1 for
+- Ubuntu 18.04 bionic (php-repos.clouding.io), for the PHP versions of
+- this release.
+
+### php-pq
+
+- Rebuild of Sury 2.2.3-7+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-propro
+
+- Rebuild of Sury 2.1.0++-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Our patch: PHP >= 8.1: convert_to_explicit_type_ex() as PHP
+- 8.0 had it (php_propro_api.c; the PHP 8.1/8.2 modules failed to
+- load).
+- Rebuild of Sury 2.1.0++-3+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- release.
+
+### php-propro-1
+
+- Rebuild of Sury 1:1.0.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-protobuf
+
+- Rebuild of Sury 3.23.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+- Rebuild of Sury 4.33.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+
+### php-protobuf-5
+
+- Rebuild of Sury 1:3.12.4-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-protobuf-8
+
+- Rebuild of Sury 1:3.25.8-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-ps
+
+- Rebuild of Sury 1.4.4++-5+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-ps-1-3
+
+- Rebuild of Sury 1:1.3.7-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-pspell
+
+- Rebuild of Sury 3:1.0.1-4+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-psr
+
+- Rebuild of Sury 1.2.0-10+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Also built for PHP 7.2 (Sury: 7.3 and later), for php7.2-
+- phalcon4, which needs it. Our patch: PHP < 7.3:
+- zend_register_class_alias_ex() without the persistent argument
+- (psr_private.h; built for PHP 7.2).
+
+### php-radius
+
+- Rebuild of Sury 1.4.0~b1-25+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-raphf
+
+- Rebuild of Sury 2.0.2-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-raphf-1
+
+- Rebuild of Sury 1:1.1.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-rdkafka
+
+- Rebuild of Sury 6.0.5-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-redis
+
+- Rebuild of Sury 6.3.0-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Build-env: built against the private php-cldn-lz4 (instead
+- of liblz4-dev), linked statically with its symbols hidden (the
+- system library is not used or replaced). Build-env: built against
+- the private php-cldn-zstd (instead of libzstd-dev), linked
+- statically with its symbols hidden (the system library is not used
+- or replaced).
+
+### php-redis-4
+
+- Rebuild of Sury 1:4.3.0-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Build-env: built against the private php-cldn-lz4 (instead
+- of liblz4-dev), linked statically with its symbols hidden (the
+- system library is not used or replaced). Build-env: built against
+- the private php-cldn-zstd (instead of libzstd-dev), linked
+- statically with its symbols hidden (the system library is not used
+- or replaced).
+
+### php-redis-5
+
+- Rebuild of Sury 1:5.3.7-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Build-env: built against the private php-cldn-lz4 (instead
+- of liblz4-dev), linked statically with its symbols hidden (the
+- system library is not used or replaced). Build-env: built against
+- the private php-cldn-zstd (instead of libzstd-dev), linked
+- statically with its symbols hidden (the system library is not used
+- or replaced).
+
+### php-redis-6
+
+- Rebuild of Sury 1:6.0.2-3+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Build-env: built against the private php-cldn-lz4 (instead
+- of liblz4-dev), linked statically with its symbols hidden (the
+- system library is not used or replaced). Build-env: built against
+- the private php-cldn-zstd (instead of libzstd-dev), linked
+- statically with its symbols hidden (the system library is not used
+- or replaced).
+
+### php-rrd
+
+- Rebuild of Sury 2.0.4-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-rrd-1
+
+- Rebuild of Sury 1:1.1.3-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-sodium
+
+- Rebuild of Sury 2.0.23-11+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-solr
+
+- Rebuild of Sury 2.6.0++-1+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+- Rebuild of Sury 2.9.1-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+
+### php-solr-2-4
+
+- Rebuild of Sury 1:2.4.0-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-sqlsrv
+
+- Rebuild of Sury 5.12.0-3+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-ssh2
+
+- Rebuild of Sury 1.4.1-5+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-ssh2-0
+
+- Rebuild of Sury 1:0.13-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-stomp
+
+- Rebuild of Sury 2.0.3-7+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-stomp-5
+
+- Rebuild of Sury 1:1.0.9-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-swoole
+
+- Rebuild of Sury 6.2.3-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Build-env: built against the private php-cldn-zstd (instead
+- of libzstd-dev), linked statically with its symbols hidden (the
+- system library is not used or replaced).
+
+### php-swoole-4
+
+- Rebuild of Sury 4.8.13-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-swoole-4-3
+
+- Rebuild of Sury 4.3.6-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-swoole-4-5
+
+- Rebuild of Sury 4.5.11-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-swoole-5
+
+- Rebuild of Sury 1:5.1.8-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-swoole-6-1
+
+- Rebuild of Sury 6.1.10-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Build-env: built against the private php-cldn-zstd (instead
+- of libzstd-dev), linked statically with its symbols hidden (the
+- system library is not used or replaced).
+
+### php-uopz
+
+- Rebuild of Sury 7.1.1++-5+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Our patch: PHP >= 8.5: zend_exception_get_default() is
+- zend_ce_exception (uopz.c; the PHP 8.5 module failed to load).
+
+### php-uopz-6
+
+- Rebuild of Sury 1:6.1.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-uploadprogress
+
+- Rebuild of Sury 2.0.2++-5+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-uploadprogress-1
+
+- Rebuild of Sury 1:1.1.4-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-uuid
+
+- Rebuild of Sury 1.3.0-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-vips
+
+- Rebuild of Sury 1.0.13-4+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-xhprof
+
+- Rebuild of Sury 2.3.10-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-xhprof-0
+
+- Rebuild of Sury 1:0.9.4-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-xlswriter
+
+- Rebuild of Sury 1.5.8-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-xmlrpc
+
+- Rebuild of Sury 3:1.0.0~rc3-11+ubuntu22.04.1+deb.sury.org+1 for
+- Ubuntu 18.04 bionic (php-repos.clouding.io), for the PHP versions of
+- this release.
+
+### php-yac
+
+- Rebuild of Sury 2.3.1++-5+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-yac-0
+
+- Rebuild of Sury 1:0.9.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-yaml
+
+- Rebuild of Sury 2.3.0-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-yaml-1
+
+- Rebuild of Sury 1:1.3.2-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-yaml-2-0
+
+- Rebuild of Sury 1:2.0.4-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-yaml-2-2
+
+- Rebuild of Sury 1:2.2.3-1+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-zmq
+
+- Rebuild of Sury 1.1.3-32+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### php-zstd
+
+- Rebuild of Sury 0.11.0-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release. Build-env: built against the private php-cldn-zstd (instead
+- of libzstd-dev), linked statically with its symbols hidden (the
+- system library is not used or replaced).
+- Rebuild of Sury 0.15.2-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+
+### tideways
+
+- Rebuild of Sury 5.0.4-16+ubuntu22.04.1+deb.sury.org+2 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### xcache
+
+- Rebuild of Sury 3.2.0-11+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### xdebug
+
+- Rebuild of Sury 3.5.3-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### xdebug-2-5
+
+- Rebuild of Sury 1:2.5.5-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### xdebug-2-8
+
+- Rebuild of Sury 1:2.8.1-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### xdebug-2-9
+
+- Rebuild of Sury 1:2.9.8-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+### xdebug-3-1
+
+- Rebuild of Sury 1:3.1.6-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+- 18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+- release.
+
+Tests: every package installed alone and loaded with tests/modtest.php, and all together under CLI, CGI, FastCGI, FPM and mod_php (tests/sapitest-deb.sh), in fresh containers of this release.

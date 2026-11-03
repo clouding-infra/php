@@ -1,0 +1,5 @@
+usr/lib/php-cldn/gpgme/include
+usr/lib/php-cldn/gpgme/lib/libgpgme.so
+usr/lib/php-cldn/gpgme/lib/pkgconfig
+usr/lib/php-cldn/gpgme/bin
+usr/lib/php-cldn/gpgme/lib/static

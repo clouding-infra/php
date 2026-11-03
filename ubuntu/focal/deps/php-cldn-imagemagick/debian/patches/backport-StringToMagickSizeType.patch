@@ -1,0 +1,33 @@
+From: =?utf-8?q?Bastien_Roucari=C3=A8s?= <rouca@debian.org>
+Date: Sat, 11 Jul 2026 20:27:48 +0200
+Subject: Backport StringToMagickSizeType
+
+origin: https://github.com/ImageMagick/ImageMagick6/blob/6.9.13-52/magick/string-private.h#L129C30-L139
+---
+ magick/string-private.h | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/magick/string-private.h b/magick/string-private.h
+index 2f27f00..58e9d9b 100644
+--- a/magick/string-private.h
++++ b/magick/string-private.h
+@@ -121,6 +121,19 @@ static inline size_t StringToSizeType(const char *string,const double interval)
+   return((size_t) value);
+ }
+ 
++static inline MagickSizeType StringToMagickSizeType(const char *string,
++  const double interval)
++{
++  double
++    value;
++
++  value=SiPrefixToDoubleInterval(string,interval);
++  if (value >= (double) MagickULLConstant(~0))
++    return(MagickULLConstant(~0));
++  return((MagickSizeType) value);
++}
++
++
+ static inline unsigned long StringToUnsignedLong(
+   const char *magick_restrict value)
+ {

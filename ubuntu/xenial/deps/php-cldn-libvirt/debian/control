@@ -1,0 +1,24 @@
+Source: php-cldn-libvirt
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, dh-autoreconf, libtool, autopoint, libxml2-dev, libglib2.0-dev, libgnutls28-dev | libgnutls-dev, libyajl-dev, xsltproc, libxml2-utils, python3, python3-docutils | python-docutils, libsasl2-dev, perl, libnl-3-dev, libnl-route-3-dev
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-libvirt
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private libvirt library for the php-repos.clouding.io PHP extensions
+ The libvirt library of the Debian source package libvirt 6.0.0-7 (Debian, snapshot.debian.org) (all its patches)
+ installed only under /usr/lib/php-cldn/libvirt for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the libvirt library of
+ the system.
+
+Package: php-cldn-libvirt-dev
+Architecture: amd64
+Depends: php-cldn-libvirt (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private libvirt library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-libvirt (used only to build those packages).

@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+# Private mpdecimal library under $(P) (php-repos.clouding.io): the Debian source package mpdecimal 2.5.1-1 (Debian 11) (all its patches),
+# shared and static library (no programs, no documentation)
+# (static: built with --enable-static --with-pic; debian/cldn-static.sh puts the static library into lib/static/ of the -dev package,
+# for the extensions to link it statically with its symbols hidden, see ../STATIC)
+P = /usr/lib/php-cldn/mpdecimal
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+# (mpdecimal's own configure ignores --with-pic: the static library's objects are compiled position-independent here,
+# for the compilers without PIC/PIE by default, e.g. wheezy's)
+export DEB_CFLAGS_MAINT_APPEND = -fPIC
+%:
+	dh $@ --buildsystem=autoconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --exec-prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin 		--datarootdir=$(P)/share --mandir=$(P)/share/man --docdir=$(P)/share/doc --enable-static --with-pic --disable-cxx
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/lib/*.la
+	sh debian/cldn-static.sh debian/tmp$(P)
+	if [ -d debian/tmp$(P)/bin ]; then find debian/tmp$(P)/bin -type f ! -name 'NONE' -delete; find debian/tmp$(P)/bin -type d -empty -delete; fi
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n

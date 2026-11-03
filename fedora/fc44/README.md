@@ -18,3 +18,5 @@
 | [8.5](php8.5/) | `8.5.12-1.fc44.remi` | mirror (Remi) |
 
 Rebuilt dependencies: [`deps/`](deps/).
+
+PECL extensions: [`pecl/`](pecl/).

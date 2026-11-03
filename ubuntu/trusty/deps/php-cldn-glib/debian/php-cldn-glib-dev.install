@@ -1,0 +1,11 @@
+usr/lib/php-cldn/glib/include
+usr/lib/php-cldn/glib/lib/libglib-2.0.so
+usr/lib/php-cldn/glib/lib/libgobject-2.0.so
+usr/lib/php-cldn/glib/lib/libgmodule-2.0.so
+usr/lib/php-cldn/glib/lib/libgio-2.0.so
+usr/lib/php-cldn/glib/lib/libgthread-2.0.so
+usr/lib/php-cldn/glib/lib/pkgconfig
+usr/lib/php-cldn/glib/bin
+usr/lib/php-cldn/glib/share/glib-2.0
+usr/lib/php-cldn/glib/share/aclocal
+usr/lib/php-cldn/glib/lib/glib-2.0

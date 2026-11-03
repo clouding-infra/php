@@ -125,7 +125,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
-Release: 21.1%{?dist}.cldn1
+Release: 21.1%{?dist}.cldn2
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -255,6 +255,8 @@ Patch238: php-8.0-cve-2026-109618.patch
 Patch300: php-7.4.0-datetests.patch
 Patch301: php-8.0.30-zlib-tests.patch
 Patch302: php-8.0.30-pcretests.patch
+# clouding.io: ext/xml compatibility with libxml2 >= 2.13.2 (backport of the PHP 8.2+ fix)
+Patch303: php-cldn-xml-libxml2.patch
 
 # WIP
 
@@ -1077,6 +1079,7 @@ rm ext/openssl/tests/p12_with_extra_certs.p12
 %patch -P300 -p1 -b .datetests
 %patch -P301 -p1 -b .zlibng
 %patch -P302 -p1 -b .pcretests
+%patch -P303 -p1 -b .cldnxml
 
 # WIP patch
 
@@ -1974,8 +1977,10 @@ EOF
 
 
 %changelog
-* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
+* Sat Oct 31 2026 clouding.io build <soporte@clouding.io>
 - rebuild for this release (php-repos.clouding.io)
+- ext/xml: compatibility with libxml2 >= 2.13.2, entities in attribute values no longer passed to the
+  character data handler (backport of the upstream PHP 8.2+ fix "Fix compatibility with libxml2 2.13.2")
 - Fedora 45 build-env: no imap extension (Fedora no longer ships the c-client library)
 - Fedora 45 build-env: built against Fedora's OpenSSL 3 compatibility package (openssl3-devel; Fedora ships OpenSSL 4)
 

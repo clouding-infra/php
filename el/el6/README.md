@@ -14,10 +14,12 @@
 | [7.3](php7.3/) | `7.3.33-22.1.el6.cldn1` | ours |
 | [7.4](php7.4/) | `7.4.33-31.1.el6.cldn1` | ours |
 | [8.0](php8.0/) | `8.0.30-21.1.el6.cldn1` | ours |
-| [8.1](php8.1/) | `8.1.34-6.1.el6.cldn1` | ours |
-| [8.2](php8.2/) | `8.2.35-1.1.el6.cldn1` | ours |
-| [8.3](php8.3/) | `8.3.36-1.1.el6.cldn1` | ours |
-| [8.4](php8.4/) | `8.4.27-1.1.el6.cldn1` | ours |
-| [8.5](php8.5/) | `8.5.12-1.1.el6.cldn1` | ours |
+| [8.1](php8.1/) | `8.1.34-6.1.el6.cldn2` | ours |
+| [8.2](php8.2/) | `8.2.35-1.1.el6.cldn2` | ours |
+| [8.3](php8.3/) | `8.3.36-1.1.el6.cldn2` | ours |
+| [8.4](php8.4/) | `8.4.27-1.1.el6.cldn2` | ours |
+| [8.5](php8.5/) | `8.5.12-1.1.el6.cldn2` | ours |
 
 Rebuilt dependencies: [`deps/`](deps/).
+
+PECL extensions: [`pecl/`](pecl/).

@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libmaxminddb
+Source: Debian source package libmaxminddb 1.7.1-1 (Debian 12)
+
+Files: *
+Copyright: the libmaxminddb authors
+License: Apache-2.0
+ The full copyright and license text of the Debian source package libmaxminddb 1.7.1-1 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: Apache-2.0

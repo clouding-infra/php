@@ -1,0 +1,30 @@
+#!/usr/bin/make -f
+# Private Zstandard library under $(P) (php-repos.clouding.io): Debian 12's libzstd 1.5.4 (all Debian patches), built
+# with its own Makefile, as upstream; no programs. The -dev package has the static library (position-independent code)
+# in lib/static/, the only directory the extensions link it from: they link it statically, with its symbols hidden (see ../STATIC), so that no other
+# copy of libzstd in the same process (e.g. a system libzstd loaded by Apache or another extension) can take its place
+P = /usr/lib/php-cldn/zstd
+MK = $(MAKE) -C lib PREFIX=$(P) LIBDIR=$(P)/lib INCLUDEDIR=$(P)/include PKGCONFIGDIR=$(P)/lib/pkgconfig V=1
+%:
+	dh $@
+override_dh_auto_configure:
+override_dh_auto_build:
+	# (flags in the environment, not on the make command line, so that the Makefile can still add -shared etc.)
+	CFLAGS="$(shell dpkg-buildflags --get CFLAGS) -fPIC" CPPFLAGS="$(shell dpkg-buildflags --get CPPFLAGS)" LDFLAGS="$(shell dpkg-buildflags --get LDFLAGS)" $(MK) libzstd libzstd.a libzstd.pc
+override_dh_auto_install:
+	$(MK) DESTDIR=$(CURDIR)/debian/tmp install-shared install-static install-includes install-pc
+	mkdir -p debian/tmp$(P)/lib/static; mv debian/tmp$(P)/lib/libzstd.a debian/tmp$(P)/lib/static/
+	# (static linking: the libraries libzstd itself needs, Libs.private, go into Libs)
+	sed -i -E 's/^(Libs:.*)$$/\1 -pthread/; /^Libs.private:/d' debian/tmp$(P)/lib/pkgconfig/libzstd.pc; grep -E '^Libs' debian/tmp$(P)/lib/pkgconfig/libzstd.pc
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_auto_clean:
+	$(MAKE) -C lib clean || true
+override_dh_install:
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
+
+override_dh_gencontrol:
+	/work/wheezy/precise-substvars
+	dh_gencontrol

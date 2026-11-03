@@ -1,0 +1,21 @@
+From: =?utf-8?q?Bastien_Roucari=C3=A8s?= <rouca@debian.org>
+Date: Sat, 11 Jul 2026 15:36:26 +0200
+Subject: Fix policy for bookworm
+
+forwarded: not-needed
+---
+ magick/policy.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/magick/policy.c b/magick/policy.c
+index f38b9da..a7b2051 100644
+--- a/magick/policy.c
++++ b/magick/policy.c
+@@ -45,7 +45,6 @@
+ #include "magick/exception-private.h"
+ #include "magick/hashmap-private.h"
+ #include "magick/locale_.h"
+-#include "magick/magick-private.h"
+ #include "magick/memory_.h"
+ #include "magick/memory-private.h"
+ #include "magick/monitor.h"

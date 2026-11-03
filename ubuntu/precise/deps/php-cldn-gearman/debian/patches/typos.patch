@@ -1,0 +1,46 @@
+Subject: Fix syntax error detected by lintian
+From: Alex Mestiashvili <mailatgoogl@gmail.com>
+--- gearmand.orig/docs/source/gearmand.rst
++++ gearmand/docs/source/gearmand.rst
+@@ -17,7 +17,7 @@
+ 
+ .. option:: --check-args
+ 
+-   Check command line and configuration file argments and then exit.
++   Check command line and configuration file arguments and then exit.
+ 
+ .. option:: -d [ --daemon ]
+ 
+--- gearmand.orig/docs/source/libgearman/gearman_client_job_status.rst
++++ gearmand/docs/source/libgearman/gearman_client_job_status.rst
+@@ -29,7 +29,7 @@
+ :c:type:`GEARMAN_IN_PROGRESS` if it is running. Knowing whether the job is running or not has higher precedence. :c:func:`gearman_continue` can be used for loops where you want to exit from the loop once the job has been completed. 
+ 
+ .. warning:: 
+-  For loops you should always check :c:type:`gearman_return_t` with :c:func:`gearman_continue` even if you specifiy the argument is_known or is_running. A non-blocking IO call can return something other then :c:type:`GEARMAN_SUCCESS`, in some cases you will want to treat those values not as errors.
++  For loops you should always check :c:type:`gearman_return_t` with :c:func:`gearman_continue` even if you specify the argument is_known or is_running. A non-blocking IO call can return something other then :c:type:`GEARMAN_SUCCESS`, in some cases you will want to treat those values not as errors.
+ 
+ 
+ ----
+--- gearmand.orig/docs/source/libgearman/gearman_return_t.rst
++++ gearmand/docs/source/libgearman/gearman_return_t.rst
+@@ -166,7 +166,7 @@
+ WORKER TO CLIENT
+ ****************
+ 
+-Client which have registed a custom :c:type:`gearman_actions_t` may use these
++Client which have registered a custom :c:type:`gearman_actions_t` may use these
+ value as return values to the calling client.
+ 
+ .. c:type:: GEARMAN_WORK_DATA 
+--- gearmand.orig/docs/source/libgearman/gearman_execute.rst
++++ gearmand/docs/source/libgearman/gearman_execute.rst
+@@ -29,7 +29,7 @@
+ :c:type:`gearman_argument_t` is the work that the :term:`client` will send
+ the to the server
+ 
+-If :c:func:`gearman_execute` is given a :c:type:`gearman_work_t` that has been built with a reducer, it takes the :c:type:`gearman_argument_t` and executs it against a :term:`function` as it normally would, but it tells the function to then process the results through a :term:`reducer` function that the :c:type:`gearman_work_t` was created with.
++If :c:func:`gearman_execute` is given a :c:type:`gearman_work_t` that has been built with a reducer, it takes the :c:type:`gearman_argument_t` and executes it against a :term:`function` as it normally would, but it tells the function to then process the results through a :term:`reducer` function that the :c:type:`gearman_work_t` was created with.
+ 
+ What is happening is that the function is mappping/splitting work up into units, and then sending each of them to the reducer function. Once all work is completed, the :term:`mapper` function will aggregate the work via an aggregator function, :c:type:`gearman_aggregator_fn`, and return a result.
+ 

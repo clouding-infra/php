@@ -1,0 +1,4 @@
+usr/lib/php-cldn/maxminddb/include
+usr/lib/php-cldn/maxminddb/lib/libmaxminddb.so
+usr/lib/php-cldn/maxminddb/lib/pkgconfig
+usr/lib/php-cldn/maxminddb/lib/static

@@ -1,0 +1,39 @@
+From: =?utf-8?q?Bastien_Roucari=C3=A8s?= <rouca@debian.org>
+Date: Sun, 12 Apr 2026 19:47:33 +0200
+Subject: Revert "No longer redirect the output with inkscape because this
+ causes issues on Windows."
+
+This reverts commit 08178d7e2dbdd4069b1b261c454afd09e37cdd4b.
+
+[backport]
+- this fix a regression on i386
+---
+ coders/svg.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/coders/svg.c b/coders/svg.c
+index cf85539..7d1c40f 100644
+--- a/coders/svg.c
++++ b/coders/svg.c
+@@ -315,7 +315,6 @@ static Image *RenderSVGImage(const ImageInfo *image_info,Image *image,
+     return((Image *) NULL);
+   (void) AcquireUniqueFilename(unique);
+   (void) FormatLocaleString(output_filename,MagickPathExtent,"%s.png",unique);
+-  (void) RelinquishUniqueFileResource(unique);
+   density=AcquireString("");
+   (void) FormatLocaleString(density,MagickPathExtent,"%.20g",
+     sqrt(image->x_resolution*image->y_resolution));
+@@ -329,11 +328,11 @@ static Image *RenderSVGImage(const ImageInfo *image_info,Image *image,
+     image->background_color.opacity));
+   (void) FormatLocaleString(command,MagickPathExtent,
+     GetDelegateCommands(delegate_info),input_filename,output_filename,density,
+-    background,opacity);
++    background,opacity,unique);
+   density=DestroyString(density);
+   status=ExternalDelegateCommand(MagickFalse,image_info->verbose,command,
+     (char *) NULL,exception);
+-  (void) (unique);
++  (void) RelinquishUniqueFileResource(unique);
+   if ((status == 0) && (stat(output_filename,&attributes) == 0) &&
+       (attributes.st_size > 0))
+     {

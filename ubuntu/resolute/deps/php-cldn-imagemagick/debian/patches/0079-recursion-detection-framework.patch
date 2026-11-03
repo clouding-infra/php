@@ -1,0 +1,24 @@
+From: Cristy <urban-warrior@imagemagick.org>
+Date: Mon, 6 Mar 2023 15:06:05 -0500
+Subject: recursion detection framework
+
+Avoid a memory leak in previous patches
+
+origin: https://github.com/ImageMagick/ImageMagick6/commit/060660bf45e0771cf0431e5c2749aa51fabf23f8.patch
+---
+ magick/draw.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/magick/draw.c b/magick/draw.c
+index ce22a42..051f2fe 100644
+--- a/magick/draw.c
++++ b/magick/draw.c
+@@ -1017,6 +1017,8 @@ MagickExport DrawInfo *DestroyDrawInfo(DrawInfo *draw_info)
+     draw_info->clipping_mask=DestroyImage(draw_info->clipping_mask);
+   if (draw_info->composite_mask != (Image *) NULL)
+     draw_info->composite_mask=DestroyImage(draw_info->composite_mask);
++  if (draw_info->image_info != (ImageInfo *) NULL)
++    draw_info->image_info=DestroyImageInfo(draw_info->image_info);
+   draw_info->signature=(~MagickCoreSignature);
+   draw_info=(DrawInfo *) RelinquishMagickMemory(draw_info);
+   return(draw_info);

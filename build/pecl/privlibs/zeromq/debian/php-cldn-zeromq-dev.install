@@ -1,0 +1,4 @@
+usr/lib/php-cldn/zeromq/include
+usr/lib/php-cldn/zeromq/lib/libzmq.so
+usr/lib/php-cldn/zeromq/lib/pkgconfig
+usr/lib/php-cldn/zeromq/lib/static

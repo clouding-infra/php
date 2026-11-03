@@ -1,0 +1,4 @@
+brotli-devel
+pkgconfig(libbrotlienc)
+pkgconfig(libbrotlidec)
+pkgconfig(libbrotlicommon)

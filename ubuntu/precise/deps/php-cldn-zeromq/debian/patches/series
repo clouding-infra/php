@@ -1,0 +1,6 @@
+disable-test_security_curve.patch
+tests_testutil.cpp.patch
+test_hwm_pubsub-tcp-fix.patch
+fix-maybe-uninitialized.patch
+fix_message_can_not_be_received_due_to_signal.patch
+fix-riscv64-build.patch

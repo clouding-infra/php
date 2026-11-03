@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Zstandard
+Source: Debian 12 source package libzstd 1.5.4+dfsg2-5
+
+Files: *
+Copyright: the Zstandard authors
+License: BSD-3-clause or GPL-2
+ The full copyright and license text of the Debian source package libzstd 1.5.4+dfsg2-5 applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: BSD-3-clause or GPL-2

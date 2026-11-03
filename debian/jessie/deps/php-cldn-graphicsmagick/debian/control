@@ -1,0 +1,24 @@
+Source: php-cldn-graphicsmagick
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, zlib1g-dev, libbz2-dev, liblzma-dev, libjpeg-dev, libpng-dev, libtiff-dev, libfreetype6-dev, libxml2-dev
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-graphicsmagick
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private GraphicsMagick library for the php-repos.clouding.io PHP extensions
+ The GraphicsMagick library of the Debian source package graphicsmagick 1.4+really1.3.40-4+deb12u1 (Debian 12) (all its patches)
+ installed only under /usr/lib/php-cldn/graphicsmagick for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the GraphicsMagick library of
+ the system.
+
+Package: php-cldn-graphicsmagick-dev
+Architecture: amd64
+Depends: php-cldn-graphicsmagick (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private GraphicsMagick library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-graphicsmagick (used only to build those packages).

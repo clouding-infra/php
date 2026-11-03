@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+# Private GraphicsMagick library under $(P) (php-repos.clouding.io): the Debian source package graphicsmagick 1.4+really1.3.40-4+deb12u1 (Debian 12) (all its patches),
+# shared libraries only (no programs except GraphicsMagick-config GraphicsMagickWand-config, no static libraries, no documentation)
+P = /usr/lib/php-cldn/graphicsmagick
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@ --buildsystem=autoconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --exec-prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --sbindir=$(P)/sbin \
+		--libexecdir=$(P)/libexec --datarootdir=$(P)/share --mandir=$(P)/share/man --docdir=$(P)/share/doc --disable-static --enable-shared --with-quantum-depth=16 --without-perl --without-x --without-modules --without-frozenpaths --without-gslib --without-dps --without-trio --without-jbig --without-wmf --without-jp2 --without-magick-plus-plus --disable-openmp --without-lcms2 --without-zstd $(GM_EXTRA)
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share/doc debian/tmp$(P)/share/man debian/tmp$(P)/etc debian/tmp$(P)/sbin debian/tmp$(P)/libexec debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/*.a debian/tmp$(P)/lib/cmake
+	if [ -d debian/tmp$(P)/bin ]; then find debian/tmp$(P)/bin -type f ! -name 'GraphicsMagick-config' ! -name 'GraphicsMagickWand-config' -delete; find debian/tmp$(P)/bin -depth -type d -empty -delete; fi
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
+
+override_dh_gencontrol:
+	/work/wheezy/precise-substvars
+	dh_gencontrol

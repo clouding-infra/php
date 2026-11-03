@@ -1,0 +1,6 @@
+link-demos.diff
+semaphore_O0_ppc64el.patch
+fix_bounds_issue_when_concatenating_string.patch
+eliminate_memory_leak_when_handling_EXIFOrientation.patch
+CVE-2025-27795.patch
+CVE-2025-32460.patch

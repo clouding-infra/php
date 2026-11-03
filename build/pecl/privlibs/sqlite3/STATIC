@@ -1,0 +1,4 @@
+# (marker) php-cldn-sqlite3 is linked statically into the PHP extensions, its symbols hidden (-Wl,--exclude-libs,ALL):
+# no other copy of the library in the same process (system library loaded by Apache or by another extension) can
+# take its place. User decision 2026-10-31 (option b).
+

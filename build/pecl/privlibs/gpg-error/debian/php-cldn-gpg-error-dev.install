@@ -1,0 +1,5 @@
+usr/lib/php-cldn/gpg-error/include
+usr/lib/php-cldn/gpg-error/lib/libgpg-error.so
+usr/lib/php-cldn/gpg-error/lib/pkgconfig
+usr/lib/php-cldn/gpg-error/bin
+usr/lib/php-cldn/gpg-error/lib/static

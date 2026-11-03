@@ -1,0 +1,4 @@
+usr/lib/php-cldn/gearman/include
+usr/lib/php-cldn/gearman/lib/libgearman.so
+usr/lib/php-cldn/gearman/lib/pkgconfig
+usr/lib/php-cldn/gearman/lib/static

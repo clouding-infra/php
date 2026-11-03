@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libassuan
+Source: Debian source package libassuan 2.5.5-5 (Debian 12)
+
+Files: *
+Copyright: the libassuan authors
+License: LGPL-2.1+
+ The full copyright and license text of the Debian source package libassuan 2.5.5-5 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: LGPL-2.1+

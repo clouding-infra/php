@@ -1,0 +1,5 @@
+usr/lib/php-cldn/pcre2/include
+usr/lib/php-cldn/pcre2/lib/libpcre2-8.so
+usr/lib/php-cldn/pcre2/lib/pkgconfig
+usr/lib/php-cldn/pcre2/bin
+usr/lib/php-cldn/pcre2/lib/static

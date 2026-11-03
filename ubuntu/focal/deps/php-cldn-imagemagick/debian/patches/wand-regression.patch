@@ -1,0 +1,25 @@
+From: Cristy <urban-warrior@imagemagick.org>
+Date: Fri, 12 Jun 2026 10:36:57 -0400
+Subject: 
+ https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-pvf6-h68q-qh7g
+
+(cherry picked from commit 203ca83e69a335a59ddb2d34f4119dcb03590e03)
+
+origin: https://github.com/ImageMagick/ImageMagick6/commit/203ca83e69a335a59ddb2d34f4119dcb03590e03
+---
+ magick/annotate.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/magick/annotate.c b/magick/annotate.c
+index e09672f..f50dc05 100644
+--- a/magick/annotate.c
++++ b/magick/annotate.c
+@@ -1398,7 +1398,7 @@ static MagickBooleanType RenderFreetype(Image *image,const DrawInfo *draw_info,
+     Initialize Truetype library.
+   */
+   exception=(&image->exception);
+-  if ((*draw_info->font == '@') &&
++  if ((draw_info->font != (char *) NULL) && (*draw_info->font == '@') &&
+       (IsRightsAuthorized(PathPolicyDomain,ReadPolicyRights,draw_info->font) == MagickFalse))
+     ThrowPolicyException(draw_info->font,MagickFalse);
+   ft_status=FT_Init_FreeType(&library);

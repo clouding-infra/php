@@ -1,0 +1,3 @@
+usr/lib/php-cldn/zstd/include
+usr/lib/php-cldn/zstd/lib/libzstd.so
+usr/lib/php-cldn/zstd/lib/pkgconfig

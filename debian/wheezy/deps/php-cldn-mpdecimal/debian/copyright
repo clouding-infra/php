@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: mpdecimal
+Source: Debian source package mpdecimal 2.5.1-1 (Debian 11)
+
+Files: *
+Copyright: the mpdecimal authors
+License: BSD-2-clause
+ The full copyright and license text of the Debian source package mpdecimal 2.5.1-1 (Debian 11) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: BSD-2-clause

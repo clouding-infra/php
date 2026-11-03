@@ -1,0 +1,24 @@
+Source: php-cldn-maxminddb
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, dh-autoreconf, libtool
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-maxminddb
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private libmaxminddb library for the php-repos.clouding.io PHP extensions
+ The libmaxminddb library of the Debian source package libmaxminddb 1.7.1-1 (Debian 12) (all its patches)
+ installed only under /usr/lib/php-cldn/maxminddb for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the libmaxminddb library of
+ the system.
+
+Package: php-cldn-maxminddb-dev
+Architecture: amd64
+Depends: php-cldn-maxminddb (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private libmaxminddb library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-maxminddb (used only to build those packages).

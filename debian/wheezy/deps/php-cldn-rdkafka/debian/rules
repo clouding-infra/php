@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+# Private librdkafka library under $(P) (php-repos.clouding.io): the Debian source package librdkafka 2.0.2-1 (Debian 12) (all its patches),
+# shared and static libraries (no programs, no documentation)
+# (static: librdkafka's own build makes position-independent static libraries too; debian/cldn-static.sh puts them into
+# lib/static/ of the -dev package, for the extensions to link them statically with their symbols hidden, see ../STATIC)
+P = /usr/lib/php-cldn/rdkafka
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@ --buildsystem=autoconf
+override_dh_auto_configure:
+	# (librdkafka's own mklove configure knows only these directory options)
+	./configure --prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --disable-lz4-ext --disable-zstd --disable-gssapi
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/etc debian/tmp$(P)/sbin debian/tmp$(P)/libexec debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/cmake
+	sh debian/cldn-static.sh debian/tmp$(P)
+	if [ -d debian/tmp$(P)/bin ]; then find debian/tmp$(P)/bin -type f -delete; find debian/tmp$(P)/bin -depth -type d -empty -delete; fi
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
+
+override_dh_gencontrol:
+	/work/wheezy/precise-substvars
+	dh_gencontrol

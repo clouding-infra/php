@@ -1,0 +1,6 @@
+usr/lib/php-cldn/libvirt/include
+usr/lib/php-cldn/libvirt/lib/libvirt.so
+usr/lib/php-cldn/libvirt/lib/libvirt-qemu.so
+usr/lib/php-cldn/libvirt/lib/libvirt-lxc.so
+usr/lib/php-cldn/libvirt/lib/libvirt-admin.so
+usr/lib/php-cldn/libvirt/lib/pkgconfig

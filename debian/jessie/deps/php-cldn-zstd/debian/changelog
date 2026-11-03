@@ -1,0 +1,10 @@
+php-cldn-zstd (1.5.4+dfsg2-5+ubuntu14.04.1+cldn1) trusty; urgency=medium
+
+  * Private zstd for the PHP extension packages of php-repos.clouding.io
+    on this release: the upstream source and all patches of the
+    distribution source package libzstd_1.5.4+dfsg2-5 (unchanged),
+    installed under /usr/lib/php-cldn/zstd and used only through the
+    RPATH of those packages; the system's own zstd (if any) is not
+    replaced. Own minimal packaging.
+
+ -- clouding.io <soporte@clouding.io>  Sat, 31 Oct 2026 14:32:05 +0000

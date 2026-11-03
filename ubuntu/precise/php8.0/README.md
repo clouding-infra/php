@@ -1,6 +1,6 @@
 # PHP 8.0 for Ubuntu 12.04 LTS (Precise)
 
-Published version: `1:8.0.30-25+debian7.1+cldn1`
+Published version: `1:8.0.30-25+debian7.1+cldn2`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/ubuntu precise php8.0 deps

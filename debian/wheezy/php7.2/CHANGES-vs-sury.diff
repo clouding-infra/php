@@ -1,12 +1,12 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
 --- sury/debian/compat	2026-10-21 08:02:04.000000000 +0200
-+++ cldn/debian/compat	2026-10-25 22:48:54.000000000 +0100
++++ cldn/debian/compat	2026-10-26 19:40:11.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
 diff -ruN -x changelog sury/debian/control cldn/debian/control
 --- sury/debian/control	2026-10-21 08:02:04.000000000 +0200
-+++ cldn/debian/control	2026-10-25 22:48:54.000000000 +0100
++++ cldn/debian/control	2026-10-26 19:40:11.000000000 +0100
 @@ -4,11 +4,9 @@
  Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
@@ -142,7 +142,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           php7.2-common (= ${binary:Version}),
 diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
 --- sury/debian/control.in	2026-10-21 08:02:04.000000000 +0200
-+++ cldn/debian/control.in	2026-10-25 22:48:54.000000000 +0100
++++ cldn/debian/control.in	2026-10-26 19:40:11.000000000 +0100
 @@ -5,10 +5,8 @@
  Uploaders: Ondřej Surý <ondrej@debian.org>,
             Lior Kaplan <kaplan@debian.org>
@@ -969,7 +969,7 @@ diff -ruN -x changelog sury/debian/patches/0144-Add-minimal-privacy-preserving-s
 - /* }}} */
 diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
 --- sury/debian/patches/series	2026-10-21 08:02:04.000000000 +0200
-+++ cldn/debian/patches/series	2026-10-25 22:48:50.000000000 +0100
++++ cldn/debian/patches/series	2026-10-26 19:40:07.000000000 +0100
 @@ -141,7 +141,6 @@
  0141-NEWS-for-8.1.31-backports.patch
  0142-Force-POSIX-readdir_r-semantics.patch
@@ -980,7 +980,7 @@ diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
  0147-NEWS.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
 --- sury/debian/rules	2026-10-21 08:02:04.000000000 +0200
-+++ cldn/debian/rules	2026-10-25 22:48:54.000000000 +0100
++++ cldn/debian/rules	2026-10-26 19:40:11.000000000 +0100
 @@ -122,7 +122,7 @@
  endif
  
@@ -1035,17 +1035,17 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  
  override_dh_installdocs-indep:
  	dh_installdocs -i
-@@ -631,3 +631,7 @@
- 	$(SED) -e "s/@PHP_VERSION@/$(PHP_NAME_VERSION)/g" >$@ <$<
- 
- .PHONY: prepared unprepared debian/control debian/source.lintian-overrides
-+
-+override_dh_gencontrol:
+@@ -611,6 +611,7 @@
+ 	else \
+ 	    echo "libtool:Depends=libtool" >> debian/php$(PHP_NAME_VERSION)-dev.substvars; \
+ 	fi
 +	/work/wheezy/precise-substvars
-+	dh_gencontrol
+ 	dh_gencontrol -a
+ 
+ debian/control: debian/control.in debian/rules debian/changelog debian/source.lintian-overrides debian/rules.d/* debian/php-module.control.in
 diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.mk
 --- sury/debian/rules.d/ext-gd.mk	2026-10-21 08:02:04.000000000 +0200
-+++ cldn/debian/rules.d/ext-gd.mk	2026-10-25 22:48:54.000000000 +0100
++++ cldn/debian/rules.d/ext-gd.mk	2026-10-26 19:40:11.000000000 +0100
 @@ -2,7 +2,7 @@
  gd_DESCRIPTION := GD
  gd_EXTENSIONS  := gd
@@ -1057,7 +1057,7 @@ diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.
  	--with-xpm-dir=/usr/X11R6 \
 diff -ruN -x changelog sury/debian/rules.d/ext-zip.mk cldn/debian/rules.d/ext-zip.mk
 --- sury/debian/rules.d/ext-zip.mk	2026-10-21 08:02:04.000000000 +0200
-+++ cldn/debian/rules.d/ext-zip.mk	2026-10-25 22:48:54.000000000 +0100
++++ cldn/debian/rules.d/ext-zip.mk	2026-10-26 19:40:11.000000000 +0100
 @@ -3,7 +3,6 @@
  zip_EXTENSIONS  := zip
  zip_config = \

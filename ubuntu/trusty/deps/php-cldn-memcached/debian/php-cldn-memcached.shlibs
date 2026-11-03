@@ -1,0 +1,3 @@
+libmemcached 11 php-cldn-memcached (>= 1.0.18-4.2+ubuntu14.04.1+cldn1)
+libmemcachedutil 2 php-cldn-memcached (>= 1.0.18-4.2+ubuntu14.04.1+cldn1)
+libhashkit 2 php-cldn-memcached (>= 1.0.18-4.2+ubuntu14.04.1+cldn1)

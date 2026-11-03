@@ -1,0 +1,24 @@
+#!/usr/bin/make -f
+# Private libvips library under $(P) (php-repos.clouding.io): the Debian source package vips 8.10.5-2+deb11u1 (Debian 11, security-maintained) (all its patches),
+# shared libraries only (no programs, no static libraries, no documentation)
+P = /usr/lib/php-cldn/vips
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@ --buildsystem=autoconf
+override_dh_auto_configure:
+	# (Debian's reproducible-build.patch changes only configure.ac's build-date handling: the configure / Makefile.in
+	# shipped in the tarball are used as they are, timestamps refreshed, as automake 1.16 is not available everywhere)
+	touch aclocal.m4; sleep 1; touch configure config.h.in; sleep 1; find . -name Makefile.in -exec touch {} +
+	dh_auto_configure -- --prefix=$(P) --exec-prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --sbindir=$(P)/sbin \
+		--libexecdir=$(P)/libexec --datarootdir=$(P)/share --mandir=$(P)/share/man --docdir=$(P)/share/doc --disable-static --disable-gtk-doc --disable-introspection --without-python --without-magick --without-OpenEXR --without-openslide --without-matio --without-cfitsio --without-pangoft2 --without-poppler --without-rsvg --without-orc --without-heif --without-imagequant --without-gsf --without-fftw --without-nifti --without-libjxl --without-pdfium --without-lcms --without-tiff --disable-modules
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/etc debian/tmp$(P)/sbin debian/tmp$(P)/libexec debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/*.a debian/tmp$(P)/lib/cmake
+	if [ -d debian/tmp$(P)/bin ]; then find debian/tmp$(P)/bin -type f -delete; find debian/tmp$(P)/bin -depth -type d -empty -delete; fi
+	# (Requires.private only matters for static linking, which is not shipped; older pkg-config (Ubuntu 14.04, Debian 7)
+	# resolves it for --cflags too and fails on modules without .pc files there, e.g. expat)
+	sed -i '/^Requires.private:/d' debian/tmp$(P)/lib/pkgconfig/*.pc
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n

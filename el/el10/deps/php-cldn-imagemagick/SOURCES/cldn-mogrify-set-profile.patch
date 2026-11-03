@@ -1,0 +1,18 @@
+Description: pass the image, not its address, to SetImageProfile() in MogrifyImage()
+ Debian's move-profile-property-to-cli-option.patch (backport) calls
+ SetImageProfile(image,...) where image is an Image ** in MogrifyImage(); upstream
+ 6.9.13 passes *image. Older compilers only warned (incompatible pointer type);
+ GCC 15 rejects it.
+Author: clouding.io <soporte@clouding.io>
+
+--- a/wand/mogrify.c
++++ b/wand/mogrify.c
+@@ -2851,7 +2851,7 @@
+                       profile=FileToStringInfo(image_info->filename,~0UL,exception);
+                     if (profile != (StringInfo *) NULL)
+                       {
+-                        status=SetImageProfile(image,image_info->magick,profile);
++                        status=SetImageProfile(*image,image_info->magick,profile);
+                         profile=DestroyStringInfo(profile);
+                       }
+                   }

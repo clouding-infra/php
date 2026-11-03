@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libidn2
+Source: Debian source package libidn2 2.3.3-1 (Debian 12)
+
+Files: *
+Copyright: the libidn2 authors
+License: LGPL-3+ or GPL-2+
+ The full copyright and license text of the Debian source package libidn2 2.3.3-1 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: LGPL-3+ or GPL-2+

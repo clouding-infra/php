@@ -1,0 +1,7 @@
+php-solr curl 7.56
+php-pecl-http curl 7.61.1
+php-swoole libpq 9.3
+php-swoole-5 libpq 9.3
+php-swoole-6-1 libpq 9.3
+php-openswoole libpq 9.3
+php-ssh2 libssh2 1.6

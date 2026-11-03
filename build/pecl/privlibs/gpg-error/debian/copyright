@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libgpg-error
+Source: Debian source package libgpg-error 1.46-1 (Debian 12)
+
+Files: *
+Copyright: the libgpg-error authors
+License: LGPL-2.1+
+ The full copyright and license text of the Debian source package libgpg-error 1.46-1 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: LGPL-2.1+

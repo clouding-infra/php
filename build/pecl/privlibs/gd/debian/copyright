@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libgd
+Source: Debian source package libgd2 2.3.3-9+deb12u1 (Debian 12)
+
+Files: *
+Copyright: the libgd authors
+License: GD
+ The full copyright and license text of the Debian source package libgd2 2.3.3-9+deb12u1 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: GD

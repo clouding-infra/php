@@ -7,6 +7,7 @@ Every package was tested in **fresh containers** before it was published, and th
 | `modtest.php` | Loads and exercises every available extension: one small real operation each, for example a hash, a regex, a JSON round trip, an image, a zip, a SQLite query, intl formatting, XML/XSL, or sodium. It prints `MODTEST_OK <sapi> <extensions> <count>`, or the failures. |
 | `sapitest-deb.sh <X.Y> [local\|live]` | Debian/Ubuntu. It first installs every `phpX.Y-*` binary package of the build: `local` takes them from a build directory mounted at `/r`, `live` from php-repos.clouding.io. Then it installs Apache. Then it runs `modtest.php` under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php. |
 | `sapitest-rpm.sh <XY>` | The same for an EL/Fedora software collection `phpXY`. |
+| PECL | Every PECL extension package was first tested alone (installed with the CLI and loaded: [`build/pecl/test-pecl-deb.sh`](../build/pecl/test-pecl-deb.sh), [`build/pecl/rpm/test-pecl-rpm.sh`](../build/pecl/rpm/test-pecl-rpm.sh)), then all together with PHP under every SAPI with `sapitest-deb.sh` / `sapitest-rpm.sh` (`modtest.php` exercises imagick, redis, memcached, mongodb, ... too), then again from the published repository. |
 | `final/run-final.sh [release...]` | The final matrix: every release × PHP version published on the website, `$J` containers at a time. Results go to `final/results/` and `final/summary.txt`. |
 | `final/final-deb.sh`, `final/final-rpm.sh` | One release × PHP version, in a fresh container, using the **exact upgrade script the website gives**. |
 

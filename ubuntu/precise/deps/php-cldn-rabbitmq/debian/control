@@ -1,0 +1,24 @@
+Source: php-cldn-rabbitmq
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, cmake, libssl-dev
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-rabbitmq
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private librabbitmq library for the php-repos.clouding.io PHP extensions
+ The librabbitmq library of the Debian source package librabbitmq 0.11.0-1+deb12u3 (Debian 12) (all its patches)
+ installed only under /usr/lib/php-cldn/rabbitmq for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the librabbitmq library of
+ the system.
+
+Package: php-cldn-rabbitmq-dev
+Architecture: amd64
+Depends: php-cldn-rabbitmq (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private librabbitmq library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-rabbitmq (used only to build those packages).

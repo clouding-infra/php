@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: SQLite
+Source: Debian source package sqlite3 3.40.1-2+deb12u2 (Debian 12)
+
+Files: *
+Copyright: the SQLite authors
+License: public-domain
+ The full copyright and license text of the Debian source package sqlite3 3.40.1-2+deb12u2 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: public-domain

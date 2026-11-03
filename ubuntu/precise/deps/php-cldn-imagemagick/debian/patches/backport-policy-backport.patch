@@ -1,0 +1,39 @@
+From: =?utf-8?q?Bastien_Roucari=C3=A8s?= <rouca@debian.org>
+Date: Sat, 11 Jul 2026 20:52:07 +0200
+Subject: Backport to bookworm policy
+
+---
+ magick/policy.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/magick/policy.c b/magick/policy.c
+index f38b9da..ccaf10d 100644
+--- a/magick/policy.c
++++ b/magick/policy.c
+@@ -678,7 +678,7 @@ MagickExport MagickBooleanType IsRightsAuthorizedByName(
+   /*
+     Load policies.
+   */
+-  if ((GetLogEventMask() & PolicyEvent) != 0)
++  if(IsEventLogging())
+     (void) LogMagickEvent(PolicyEvent,GetMagickModule(),
+       "Domain: %s; name: %s; rights=%s; pattern=\"%s\"; ...",
+       CommandOptionToMnemonic(MagickPolicyDomainOptions,domain),
+@@ -690,7 +690,7 @@ MagickExport MagickBooleanType IsRightsAuthorizedByName(
+   exception=DestroyExceptionInfo(exception);
+   if (status == MagickFalse)
+     {
+-      if ((GetLogEventMask() & PolicyEvent) != 0)
++      if(IsEventLogging())
+         (void) LogMagickEvent(PolicyEvent,GetMagickModule(),
+           "  authorized: true (no security policies found)");
+       return(MagickTrue);
+@@ -777,7 +777,7 @@ MagickExport MagickBooleanType IsRightsAuthorizedByName(
+           ((effective_rights & ExecutePolicyRights) == 0))
+         status=MagickFalse;
+     }
+-  if ((GetLogEventMask() & PolicyEvent) != 0)
++  if(IsEventLogging())
+     (void) LogMagickEvent(PolicyEvent,GetMagickModule(),
+       "  authorized: %s",status == MagickFalse ? "false" : "true");
+   return(status);

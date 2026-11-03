@@ -1,0 +1,33 @@
+From: =?utf-8?q?Bastien_Roucari=C3=A8s?= <rouca@debian.org>
+Date: Tue, 26 May 2026 18:01:06 +0200
+Subject: Fix backport of distribute cache
+
+forwarded: not-needed
+---
+ magick/distribute-cache.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+Index: imagemagick/magick/distribute-cache.c
+===================================================================
+--- imagemagick.orig/magick/distribute-cache.c	2026-10-25 13:03:29.017598816 +0100
++++ imagemagick/magick/distribute-cache.c	2026-10-25 13:03:29.015220161 +0100
+@@ -127,6 +127,9 @@
+ static WSADATA
+   *wsaData = (WSADATA*) NULL;
+ #endif
++
++#  define magick_fallthrough  /* nothing */
++
+ 
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+@@ -614,8 +617,7 @@
+     {
+       server_info->session_key=session_key;
+       (void) CopyMagickString(server_info->hostname,hostname,MagickPathExtent);
+-      server_info->debug=GetLogEventMask() & CacheEvent ? MagickTrue :
+-        MagickFalse;
++      server_info->debug=IsEventLogging();
+     }
+   hostname=DestroyString(hostname);
+   return(server_info);

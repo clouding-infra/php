@@ -1,0 +1,24 @@
+Source: php-cldn-glib
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, libffi-dev, zlib1g-dev, gettext, python
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-glib
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private GLib library for the php-repos.clouding.io PHP extensions
+ The GLib library of the Debian source package glib2.0 2.50.3-2+deb9u3 (Debian 9) (all its patches)
+ installed only under /usr/lib/php-cldn/glib for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the GLib library of
+ the system.
+
+Package: php-cldn-glib-dev
+Architecture: amd64
+Depends: php-cldn-glib (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private GLib library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-glib (used only to build those packages).

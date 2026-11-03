@@ -1,4 +1,4 @@
-php8.4 (8.4.27-1+debian7.1+cldn1) wheezy; urgency=low
+php8.4 (8.4.27-1+debian7.1+cldn2) wheezy; urgency=low
 
   * Rebuild of Sury 8.4.27-1+ubuntu22.04.1+deb.sury.org+1 for Debian 7
     wheezy (also used for Ubuntu 12.04 precise) (php-repos.clouding.io).
@@ -31,9 +31,12 @@ php8.4 (8.4.27-1+debian7.1+cldn1) wheezy; urgency=low
     C++11 for ICU on old GCC; -D__NO_STRING_INLINES on old glibc;
     odbc.pc for old unixODBC; private static zlib 1.2.11 when system
     zlib < 1.2.11; private static SQLite 3.31.1 when system SQLite <
-    3.13; no pdo_firebird when Firebird < 3.0.
+    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn2: phpapi
+    Provides and the phpX.Y-dev libtool dependency restored (the precise
+    minimum-version adjustment now runs inside Sury's
+    override_dh_gencontrol-arch recipe instead of replacing it).
 
- -- clouding.io build <soporte@clouding.io>  Mon, 26 Oct 2026 05:17:19 +0000
+ -- clouding.io build <soporte@clouding.io>  Mon, 26 Oct 2026 20:28:46 +0000
 
 php8.4 (8.4.27-1+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
 

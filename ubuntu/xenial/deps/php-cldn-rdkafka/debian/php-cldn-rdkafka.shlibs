@@ -1,0 +1,2 @@
+librdkafka 1 php-cldn-rdkafka (>= 2.0.2-1+ubuntu16.04.1+cldn1)
+librdkafka++ 1 php-cldn-rdkafka (>= 2.0.2-1+ubuntu16.04.1+cldn1)

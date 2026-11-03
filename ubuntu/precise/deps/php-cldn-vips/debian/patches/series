@@ -1,0 +1,5 @@
+01_fix_no_timestamp_with_strip.patch
+02_fix_ppm_io_using_pipe.patch
+reproducible-build.patch
+CVE-2025-29769/01-9ab6784f6.patch
+CVE-2025-29769/02-8effeb912.patch

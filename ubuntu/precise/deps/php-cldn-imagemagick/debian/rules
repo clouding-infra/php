@@ -1,0 +1,38 @@
+#!/usr/bin/make -f
+# Private ImageMagick 6 under $(P) (php-repos.clouding.io): Debian 12's patched ImageMagick 6.9.11.60, Q16, no HDRI
+# (the same build as Debian/Ubuntu libmagickwand-6.q16), shared libraries only, no programs, no Perl/X11/Magick++.
+# Delegate libraries: whatever image libraries the release provides (configure detects them).
+P = /usr/lib/php-cldn/imagemagick
+# (IM_WITHOUT_TIFF=1, set by prebuild.sh on Debian 7 wheezy: its libtiff 3.9 is too old for this ImageMagick)
+TIFF := $(if $(IM_WITHOUT_TIFF),--without-tiff,--with-tiff)
+# (IM_WITHOUT_JBIG=1 on wheezy: Ubuntu 12.04 precise, which uses the wheezy packages, has no libjbig0)
+JBIG := $(if $(IM_WITHOUT_JBIG),--without-jbig,)
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@ --with autoreconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --exec-prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin \
+		--sysconfdir=$(P)/etc --datarootdir=$(P)/share --mandir=$(P)/share/man --docdir=$(P)/share/doc \
+		--with-quantum-depth=16 --disable-hdri --enable-shared --disable-static --without-modules --disable-openmp \
+		--without-perl --without-x --without-magick-plus-plus --without-gslib --without-djvu --without-wmf \
+		--without-openexr --without-heic --without-raw --without-rsvg --without-pango --without-fftw --without-lqr \
+		--with-fontconfig --with-freetype --with-jpeg --with-png $(TIFF) $(JBIG) --with-lcms --with-zlib --with-bzlib --with-lzma --with-xml
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share/doc debian/tmp$(P)/share/man debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/perl5
+	find debian/tmp$(P)/bin -type f ! -name '*-config' -delete
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
+# Autoconf >= 2.72 (Ubuntu 26.04) can no longer regenerate ImageMagick 6.9.11's configure (_AC_SYS_LARGEFILE_MACRO_VALUE
+# was removed): there, the generated configure / Makefile.in shipped in the tarball and updated by Debian's patches are
+# used as they are (timestamps refreshed so make does not try to regenerate them)
+override_dh_autoreconf:
+	if dpkg --compare-versions "$$(dpkg-query -W -f='$${Version}' autoconf)" ge 2.72; then \
+		touch aclocal.m4; sleep 1; touch configure config/config.h.in; sleep 1; find . -name Makefile.in -exec touch {} +; \
+	else dh_autoreconf; fi
+
+override_dh_gencontrol:
+	/work/wheezy/precise-substvars
+	dh_gencontrol

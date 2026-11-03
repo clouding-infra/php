@@ -1,0 +1,191 @@
+From: Cristy <urban-warrior@imagemagick.org>
+Date: Wed, 18 Oct 2023 05:20:43 -0400
+Subject: SetMagickSecurityPolicy() permits user policies to comingle with
+ system policies (https://github.com/ImageMagick/ImageMagick6/issues/279)
+
+(cherry picked from commit e43e7a7bbca56a3360d8d7cd87ccdfb81256af3a)
+
+origin: https://github.com/ImageMagick/ImageMagick6/commit/e43e7a7bbca56a3360d8d7cd87ccdfb81256af3a
+---
+ magick/Makefile.am                      |  2 ++
+ magick/cache-private.h                  |  1 +
+ magick/cache.c                          |  7 +++++++
+ magick/{prepress.h => magick-private.h} | 12 ++++++------
+ magick/magick.c                         | 11 +++++++----
+ magick/stream-private.h                 |  3 +++
+ magick/stream.c                         | 24 +++++++++++++++++++++++-
+ 7 files changed, 49 insertions(+), 11 deletions(-)
+ copy magick/{prepress.h => magick-private.h} (74%)
+
+diff --git a/magick/Makefile.am b/magick/Makefile.am
+index aa55e88..eb75a77 100644
+--- a/magick/Makefile.am
++++ b/magick/Makefile.am
+@@ -222,6 +222,7 @@ MAGICK_BASE_SRCS = \
+ 	magick/policy-private.h \
+ 	magick/prepress.c \
+ 	magick/prepress.h \
++	magick/magick-private.h \
+ 	magick/property.c \
+ 	magick/property.h \
+ 	magick/profile.c \
+@@ -450,6 +451,7 @@ MAGICK_NOINST_HDRS = \
+ 	magick/option-private.h \
+ 	magick/pixel-private.h \
+ 	magick/policy-private.h \
++	magick/magick-private.h \
+ 	magick/quantum-private.h \
+ 	magick/random-private.h \
+ 	magick/resample-private.h \
+diff --git a/magick/cache-private.h b/magick/cache-private.h
+index 9352d4b..af22178 100644
+--- a/magick/cache-private.h
++++ b/magick/cache-private.h
+@@ -303,6 +303,7 @@ extern MagickExport void
+   SetPixelCacheMethods(Cache,CacheMethods *);
+ 
+ extern MagickPrivate void
++  ResetCacheAnonymousMemory(void),
+   ResetPixelCacheEpoch(void);
+ 
+ extern MagickPrivate MagickBooleanType
+diff --git a/magick/cache.c b/magick/cache.c
+index 716fc66..abcadaa 100644
+--- a/magick/cache.c
++++ b/magick/cache.c
+@@ -5004,6 +5004,13 @@ MagickPrivate void ResetPixelCacheEpoch(void)
+   cache_epoch=0;
+ }
+ 
++
++MagickPrivate void ResetCacheAnonymousMemory(void)
++
++{
++  cache_anonymous_memory=0;
++}
++
+ /*
+ %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ %                                                                             %
+diff --git a/magick/prepress.h b/magick/magick-private.h
+similarity index 74%
+copy from magick/prepress.h
+copy to magick/magick-private.h
+index 9e2b640..a3abff5 100644
+--- a/magick/prepress.h
++++ b/magick/magick-private.h
+@@ -1,5 +1,5 @@
+ /*
+-  Copyright 1999-2021 ImageMagick Studio LLC, a non-profit organization
++  Copyright @ 1999 ImageMagick Studio LLC, a non-profit organization
+   dedicated to making software imaging solutions freely available.
+   
+   You may not use this file except in compliance with the License.  You may
+@@ -13,17 +13,17 @@
+   See the License for the specific language governing permissions and
+   limitations under the License.
+ 
+-  MagickCore prepress methods.
++  MagickCore private magick methods.
+ */
+-#ifndef MAGICKCORE_PREPRESS_H
+-#define MAGICKCORE_PREPRESS_H
++#ifndef MAGICKCORE_MAGICK_PRIVATE_H
++#define MAGICKCORE_MAGICK_PRIVATE_H
+ 
+ #if defined(__cplusplus) || defined(c_plusplus)
+ extern "C" {
+ #endif
+ 
+-extern MagickExport double
+-  GetImageTotalInkDensity(Image *image);
++extern MagickPrivate void
++  ResetMagickPrecision(void);
+ 
+ #if defined(__cplusplus) || defined(c_plusplus)
+ }
+diff --git a/magick/magick.c b/magick/magick.c
+index 1bdeed7..13797c9 100644
+--- a/magick/magick.c
++++ b/magick/magick.c
+@@ -130,6 +130,13 @@ static volatile MagickBooleanType
+   magickcore_signal_in_progress = MagickFalse,
+   magick_list_initialized = MagickFalse;
+ 
++static int
++  magick_precision = 0;
++
++MagickPrivate void ResetMagickPrecision(void)
++{
++  magick_precision=0;
++}
+ /*
+   Forward declarations.
+ */
+@@ -1544,10 +1551,6 @@ MagickExport MagickInfo *SetMagickInfo(const char *name)
+ MagickExport int SetMagickPrecision(const int precision)
+ {
+ #define MagickPrecision  (4+MAGICKCORE_QUANTUM_DEPTH/8)
+-
+-  static int
+-    magick_precision = 0;
+-
+   (void) LogMagickEvent(TraceEvent,GetMagickModule(),"...");
+   if (precision > 0)
+     magick_precision=precision;
+diff --git a/magick/stream-private.h b/magick/stream-private.h
+index 8e36a61..7f740cc 100644
+--- a/magick/stream-private.h
++++ b/magick/stream-private.h
+@@ -43,6 +43,9 @@ extern MagickExport void
+   SetStreamInfoMap(StreamInfo *,const char *),
+   SetStreamInfoStorageType(StreamInfo *,const StorageType);
+ 
++extern MagickPrivate void
++  ResetStreamAnonymousMemory(void);
++
+ #if defined(__cplusplus) || defined(c_plusplus)
+ }
+ #endif
+diff --git a/magick/stream.c b/magick/stream.c
+index ea6ddd9..c443266 100644
+--- a/magick/stream.c
++++ b/magick/stream.c
+@@ -523,7 +523,7 @@ static MagickBooleanType GetOneVirtualPixelFromStream(const Image *image,
+ %
+ %  GetStreamInfoClientData() gets the stream info client data.
+ %
+-%  The format of the SetStreamInfoClientData method is:
++%  The format of the GetStreamInfoClientData method is:
+ %
+ %      const void *GetStreamInfoClientData(StreamInfo *stream_info)
+ %
+@@ -1040,6 +1040,28 @@ MagickExport Image *ReadStream(const ImageInfo *image_info,StreamHandler stream,
+ %                                                                             %
+ %                                                                             %
+ %                                                                             %
+++   R e s e t S t r e a m A n o n y m o u s M e m o r y                       %
++%                                                                             %
++%                                                                             %
++%                                                                             %
++%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
++%     
++%  ResetStreamAnonymousMemory() resets the anonymous_memory value.
++%
++%  The format of the ResetStreamAnonymousMemory method is:
++%
++%      void ResetStreamAnonymousMemory(void)
++%
++*/
++MagickPrivate void ResetStreamAnonymousMemory(void)
++{
++}
++
++/*
++%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
++%                                                                             %
++%                                                                             %
++%                                                                             %
+ +   S e t S t r e a m I n f o C l i e n t D a t a                             %
+ %                                                                             %
+ %                                                                             %

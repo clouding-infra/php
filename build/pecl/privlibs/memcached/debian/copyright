@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libmemcached
+Source: Debian source package libmemcached 1.0.18-4.2 (Debian 11)
+
+Files: *
+Copyright: the libmemcached authors
+License: BSD-3-clause
+ The full copyright and license text of the Debian source package libmemcached 1.0.18-4.2 (Debian 11) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: BSD-3-clause

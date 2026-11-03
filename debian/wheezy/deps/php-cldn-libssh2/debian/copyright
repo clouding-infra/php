@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libssh2
+Source: Debian source package libssh2 1.10.0-3 (Debian 12)
+
+Files: *
+Copyright: the libssh2 authors
+License: BSD-3-clause
+ The full copyright and license text of the Debian source package libssh2 1.10.0-3 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: BSD-3-clause

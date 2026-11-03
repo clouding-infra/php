@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: ZeroMQ
+Source: Debian source package zeromq3 4.3.4-6 (Debian 12)
+
+Files: *
+Copyright: the ZeroMQ authors
+License: MPL-2.0
+ The full copyright and license text of the Debian source package zeromq3 4.3.4-6 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: MPL-2.0

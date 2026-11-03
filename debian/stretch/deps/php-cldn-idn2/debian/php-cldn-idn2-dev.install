@@ -1,0 +1,4 @@
+usr/lib/php-cldn/idn2/include
+usr/lib/php-cldn/idn2/lib/libidn2.so
+usr/lib/php-cldn/idn2/lib/pkgconfig
+usr/lib/php-cldn/idn2/lib/static

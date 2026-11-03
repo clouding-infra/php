@@ -1,0 +1,34 @@
+Description: GetMagickUTCTime() for the coder-mat-6.9.13.59 backport
+ Debian's coder-mat-6.9.13.59.patch (security backport) calls GetMagickUTCTime(),
+ which exists only from ImageMagick 6.9.13. Debian builds coders as modules, so
+ the symbol is only missing when the MAT coder is loaded; linked into the library
+ (as here) it fails to link. Same definition as upstream 6.9.13.
+Author: clouding.io <soporte@clouding.io>
+
+--- a/coders/mat.c
++++ b/coders/mat.c
+@@ -76,6 +76,24 @@
+ #include "magick/timer-private.h"
+ #include "magick/transform.h"
+ #include "magick/utility-private.h"
++
++/* php-repos.clouding.io: GetMagickUTCTime() (ImageMagick 6.9.13, magick/timer-private.h) is used by Debian's
++   coder-mat-6.9.13.59 security backport but does not exist in 6.9.11; same definition as upstream 6.9.13 */
++static inline void GetMagickUTCTime(const time_t *timep,struct tm *result)
++{
++#if defined(MAGICKCORE_HAVE_GMTIME_R)
++  (void) gmtime_r(timep,result);
++#else
++  {
++    struct tm
++      *my_time;
++
++    my_time=gmtime(timep);
++    if (my_time != (struct tm *) NULL)
++      (void) memcpy(result,my_time,sizeof(*my_time));
++  }
++#endif
++}
+ #if defined(MAGICKCORE_ZLIB_DELEGATE)
+  #include "zlib.h"
+ #endif

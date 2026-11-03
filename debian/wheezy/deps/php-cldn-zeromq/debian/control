@@ -1,0 +1,24 @@
+Source: php-cldn-zeromq
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, dh-autoreconf, libtool
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-zeromq
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private ZeroMQ library for the php-repos.clouding.io PHP extensions
+ The ZeroMQ library of the Debian source package zeromq3 4.3.4-6 (Debian 12) (all its patches)
+ installed only under /usr/lib/php-cldn/zeromq for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the ZeroMQ library of
+ the system.
+
+Package: php-cldn-zeromq-dev
+Architecture: amd64
+Depends: php-cldn-zeromq (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private ZeroMQ library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-zeromq (used only to build those packages).

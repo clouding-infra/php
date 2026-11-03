@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: librdkafka
+Source: Debian source package librdkafka 2.0.2-1 (Debian 12)
+
+Files: *
+Copyright: the librdkafka authors
+License: BSD-2-clause
+ The full copyright and license text of the Debian source package librdkafka 2.0.2-1 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: BSD-2-clause

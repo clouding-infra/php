@@ -1,0 +1,26 @@
+Description: libjpeg-turbo 3.x: no IJG lossless-JPEG API
+ libjpeg-turbo >= 3.0 defines D_/C_LOSSLESS_SUPPORTED but, unlike IJG libjpeg 9, has no
+ jpeg_decompress_struct.process field and no jpeg_simple_lossless(): with libjpeg-turbo the
+ regular branches are used (as with libjpeg-turbo 2.x, where these macros are not defined).
+Author: clouding.io <soporte@clouding.io>
+
+--- a/coders/jpeg.c
++++ b/coders/jpeg.c
+@@ -1259,7 +1259,7 @@
+           "Scale factor: %.20g",(double) scale_factor);
+     }
+ #if (JPEG_LIB_VERSION >= 61) && defined(D_PROGRESSIVE_SUPPORTED)
+-#if defined(D_LOSSLESS_SUPPORTED)
++#if defined(D_LOSSLESS_SUPPORTED) && !defined(LIBJPEG_TURBO_VERSION_NUMBER)
+   image->interlace=jpeg_info->process == JPROC_PROGRESSIVE ?
+     JPEGInterlace : NoInterlace;
+   image->compression=jpeg_info->process == JPROC_LOSSLESS ?
+@@ -2488,7 +2488,7 @@
+     }
+   else
+     {
+-#if !defined(C_LOSSLESS_SUPPORTED)
++#if !defined(C_LOSSLESS_SUPPORTED) || defined(LIBJPEG_TURBO_VERSION_NUMBER)
+       quality=100;
+       if (image->debug != MagickFalse)
+         (void) LogMagickEvent(CoderEvent,GetMagickModule(),"Quality: 100");

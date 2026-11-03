@@ -1,0 +1,34 @@
+#!/usr/bin/make -f
+# Private GPGME library under $(P) (php-repos.clouding.io): the Debian source package gpgme1.0 1.18.0-3 (Debian 12) (all its patches),
+# shared and static libraries (no programs except gpgme-config, no documentation)
+# (static: built with --enable-static --with-pic; debian/cldn-static.sh puts the static library into lib/static/ of the -dev package,
+# for the extensions to link it statically with its symbols hidden, see ../STATIC)
+P = /usr/lib/php-cldn/gpgme
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib -Wl,-rpath,/usr/lib/php-cldn/gpg-error/lib -Wl,-rpath,/usr/lib/php-cldn/assuan/lib
+%:
+	dh $@ --buildsystem=autoconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --exec-prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --sbindir=$(P)/sbin \
+		--libexecdir=$(P)/libexec --datarootdir=$(P)/share --mandir=$(P)/share/man --docdir=$(P)/share/doc --enable-static --with-pic --with-libgpg-error-prefix=/usr/lib/php-cldn/gpg-error --with-libassuan-prefix=/usr/lib/php-cldn/assuan --enable-languages= --disable-gpgsm-test --disable-gpgconf-test --disable-g13-test --disable-gpg-test --disable-glibtest
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share debian/tmp$(P)/etc debian/tmp$(P)/sbin debian/tmp$(P)/libexec debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/cmake
+	sh debian/cldn-static.sh debian/tmp$(P)
+	# (the static libgpgme.a also gets the objects of the static libassuan and libgpg-error it is built on, as in the RPM
+	# spec: a static link needs them after -lgpgme, and the extensions' configure checks and links give only -lgpgme)
+	A=debian/tmp$(P)/lib/static/libgpgme.a; if [ -f /usr/lib/php-cldn/assuan/lib/static/libassuan.a ] && [ -f /usr/lib/php-cldn/gpg-error/lib/static/libgpg-error.a ]; then printf 'CREATE %s.all\nADDLIB %s\nADDLIB /usr/lib/php-cldn/assuan/lib/static/libassuan.a\nADDLIB /usr/lib/php-cldn/gpg-error/lib/static/libgpg-error.a\nSAVE\nEND\n' $$A $$A | ar -M && mv $$A.all $$A && ranlib $$A; ar t $$A | wc -l; fi
+	if [ -d debian/tmp$(P)/bin ]; then find debian/tmp$(P)/bin -type f ! -name 'gpgme-config' -delete; find debian/tmp$(P)/bin -depth -type d -empty -delete; fi
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n
+# (only the library directory src/ is built and installed: the manual needs a newer makeinfo than Debian 7 has, the
+# tests and language bindings are not used)
+override_dh_auto_build:
+	dh_auto_build -- SUBDIRS=src
+override_dh_auto_install:
+	dh_auto_install -- SUBDIRS=src
+
+override_dh_gencontrol:
+	/work/wheezy/precise-substvars
+	dh_gencontrol

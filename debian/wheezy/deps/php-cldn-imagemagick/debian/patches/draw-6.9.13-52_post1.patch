@@ -1,0 +1,53 @@
+From: =?utf-8?q?Bastien_Roucari=C3=A8s?= <rouca@debian.org>
+Date: Tue, 7 Jul 2026 16:26:23 +0200
+Subject: Backport fix for draw.c
+
+---
+ magick/draw.c           |  5 ++---
+ magick/thread-private.h | 10 ++++++++++
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/magick/draw.c b/magick/draw.c
+index f0faeb6..7f8c52e 100644
+--- a/magick/draw.c
++++ b/magick/draw.c
+@@ -787,7 +787,7 @@ static PolygonInfo *ConvertPathToPolygon(const PathInfo *path_info,
+   }
+   qsort(polygon_info->edges,(size_t) polygon_info->number_edges,
+     sizeof(*polygon_info->edges),DrawCompareEdges);
+-  if ((GetLogEventMask() & DrawEvent) != 0)
++  if (IsEventLogging() != MagickFalse)
+     LogPolygonInfo(polygon_info);
+   return(polygon_info);
+ }
+@@ -6063,8 +6063,7 @@ MagickExport void GetDrawInfo(const ImageInfo *image_info,DrawInfo *draw_info)
+     draw_info->server_name=AcquireString(draw_info->image_info->server_name);
+   draw_info->render=MagickTrue;
+   draw_info->clip_path=MagickFalse;
+-  draw_info->debug=(GetLogEventMask() & (DrawEvent | AnnotateEvent)) != 0 ?
+-    MagickTrue : MagickFalse;
++  draw_info->debug=IsEventLogging();
+   option=GetImageOption(draw_info->image_info,"direction");
+   if (option != (const char *) NULL)
+     draw_info->direction=(DirectionType) ParseCommandOption(
+diff --git a/magick/thread-private.h b/magick/thread-private.h
+index 41b7a9d..8050912 100644
+--- a/magick/thread-private.h
++++ b/magick/thread-private.h
+@@ -195,6 +195,16 @@ static inline void SetOpenMPMaxActiveLevels(const int magick_unused(value))
+ #endif
+ }
+ 
++static inline void SetOpenMPNested(const int value)
++{
++#if defined(MAGICKCORE_OPENMP_SUPPORT)
++  omp_set_nested(value);
++#else
++  (void) value;
++#endif
++}
++
++
+ #if defined(__cplusplus) || defined(c_plusplus)
+ }
+ #endif

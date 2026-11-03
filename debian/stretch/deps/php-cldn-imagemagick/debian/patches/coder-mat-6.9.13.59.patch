@@ -1,0 +1,273 @@
+From: =?utf-8?q?Bastien_Roucari=C3=A8s?= <rouca@debian.org>
+Date: Sun, 25 Oct 2026 00:55:59 +0200
+Subject: Port mat to 6.9.13-59
+
+origin: https://github.com/ImageMagick/ImageMagick6/blob/7d8e0eb11804a5ce5322ea317dfd3557cded4e7b/coders/mat.c
+---
+ coders/mat.c | 88 +++++++++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 51 insertions(+), 37 deletions(-)
+
+diff --git a/coders/mat.c b/coders/mat.c
+index 55481c3..b8b521e 100644
+--- a/coders/mat.c
++++ b/coders/mat.c
+@@ -207,12 +207,14 @@ static void InsertComplexDoubleRow(double *p,int y,Image *image,double MinVal,
+   {
+     if (*p > 0)
+       {
+-        f=(*p/MaxVal)*(Quantum) (QuantumRange-GetPixelRed(q));
+-        if ((f+GetPixelRed(q)) >= QuantumRange)
++        f=(*p/MaxVal)*((MagickRealType) QuantumRange-(MagickRealType)
++          GetPixelRed(q));
++        if ((f+(MagickRealType) GetPixelRed(q)) >= (MagickRealType) QuantumRange)
+           SetPixelRed(q,QuantumRange);
+         else
+-          SetPixelRed(q,GetPixelRed(q)+ClampToQuantum(f));
+-        f=GetPixelGreen(q)-f/2.0;
++          SetPixelRed(q,(MagickRealType) GetPixelRed(q)+(MagickRealType)
++            ClampToQuantum(f));
++        f=(MagickRealType) GetPixelGreen(q)-f/2.0;
+         if (f <= 0.0)
+           {
+             SetPixelGreen(q,0);
+@@ -226,12 +228,14 @@ static void InsertComplexDoubleRow(double *p,int y,Image *image,double MinVal,
+       }
+     if (*p < 0)
+       {
+-        f=(*p/MinVal)*(Quantum) (QuantumRange-GetPixelBlue(q));
+-        if ((f+GetPixelBlue(q)) >= QuantumRange)
++        f=(*p/MinVal)*((MagickRealType) QuantumRange-(MagickRealType)
++          GetPixelBlue(q));
++        if ((f+(MagickRealType) GetPixelBlue(q)) >= (MagickRealType) QuantumRange)
+           SetPixelBlue(q,QuantumRange);
+         else
+-          SetPixelBlue(q,GetPixelBlue(q)+ClampToQuantum(f));
+-        f=GetPixelGreen(q)-f/2.0;
++          SetPixelBlue(q,(MagickRealType) GetPixelBlue(q)+(MagickRealType)
++            ClampToQuantum(f));
++        f=(MagickRealType) GetPixelGreen(q)-f/2.0;
+         if (f <= 0.0)
+           {
+             SetPixelRed(q,0);
+@@ -275,13 +279,14 @@ static void InsertComplexFloatRow(float *p,int y,Image *image,double MinVal,
+   {
+     if (*p > 0)
+       {
+-        f=(*p/MaxVal)*(Quantum) (QuantumRange-GetPixelRed(q));
+-        if ((f+GetPixelRed(q)) < QuantumRange)
++        f=((MagickRealType) *p/MaxVal)*((MagickRealType) QuantumRange-
++          (MagickRealType) GetPixelRed(q));
++        if ((f+(MagickRealType) GetPixelRed(q)) < (MagickRealType) QuantumRange)
+           SetPixelRed(q,GetPixelRed(q)+ClampToQuantum(f));
+         else
+           SetPixelRed(q,QuantumRange);
+         f/=2.0;
+-        if (f < GetPixelGreen(q))
++        if (f < (MagickRealType) GetPixelGreen(q))
+           {
+             SetPixelBlue(q,GetPixelBlue(q)-ClampToQuantum(f));
+             SetPixelGreen(q,GetPixelBlue(q));
+@@ -294,13 +299,14 @@ static void InsertComplexFloatRow(float *p,int y,Image *image,double MinVal,
+       }
+     if (*p < 0)
+       {
+-        f=(*p/MaxVal)*(Quantum) (QuantumRange-GetPixelBlue(q));
+-        if ((f+GetPixelBlue(q)) < QuantumRange)
++        f=((MagickRealType) *p/MaxVal)*((MagickRealType) QuantumRange-
++          (MagickRealType) GetPixelBlue(q));
++        if ((f+(MagickRealType) GetPixelBlue(q)) < (MagickRealType) QuantumRange)
+           SetPixelBlue(q,GetPixelBlue(q)+ClampToQuantum(f));
+         else
+           SetPixelBlue(q,QuantumRange);
+         f/=2.0;
+-        if (f < GetPixelGreen(q))
++        if (f < (MagickRealType) GetPixelGreen(q))
+           {
+             SetPixelRed(q,GetPixelRed(q)-ClampToQuantum(f));
+             SetPixelGreen(q,GetPixelRed(q));
+@@ -369,10 +375,10 @@ static void ReadBlobDoublesMSB(Image * image, size_t len, double *data)
+ }
+ 
+ /* Calculate minimum and maximum from a given block of data */
+-static void CalcMinMax(Image *image, int endian_indicator, int SizeX, int SizeY, size_t CellType, unsigned ldblk, void *BImgBuff, double *Min, double *Max)
++static void CalcMinMax(Image *image, int endian_indicator, ssize_t SizeX, ssize_t SizeY, size_t CellType, unsigned ldblk, void *BImgBuff, double *Min, double *Max)
+ {
+ MagickOffsetType filepos;
+-int i, x;
++ssize_t i, x;
+ void (*ReadBlobDoublesXXX)(Image * image, size_t len, double *data);
+ void (*ReadBlobFloatsXXX)(Image * image, size_t len, float *data);
+ double *dblrow;
+@@ -419,9 +425,9 @@ float *fltrow;
+       }
+     for (x = 0; x < (ssize_t) SizeX; x++)
+       {
+-        if (*Min > *fltrow)
++        if (*Min > (MagickRealType) *fltrow)
+           *Min = *fltrow;
+-        if (*Max < *fltrow)
++        if (*Max < (MagickRealType) *fltrow)
+           *Max = *fltrow;
+         fltrow++;
+       }
+@@ -431,8 +437,11 @@ float *fltrow;
+ }
+ 
+ 
+-static void FixSignedValues(PixelPacket *q, int y)
++static void FixSignedValues(PixelPacket *q, ssize_t y)
+ {
++  if (y == 0)
++    return;
++
+   while(y-->0)
+   {
+      /* Please note that negative values will overflow
+@@ -447,12 +456,15 @@ static void FixSignedValues(PixelPacket *q, int y)
+ 
+ 
+ /** Fix whole row of logical/binary data. It means pack it. */
+-static void FixLogical(unsigned char *Buff,int ldblk)
++static void FixLogical(unsigned char *Buff,ssize_t ldblk)
+ {
+ unsigned char mask=128;
+ unsigned char *BuffL = Buff;
+ unsigned char val = 0;
+ 
++  if (ldblk == 0)
++    return;
++
+   while(ldblk-->0)
+   {
+     if(*Buff++ != 0)
+@@ -538,6 +550,7 @@ static const size_t MAX_EXPANSION_RATIO = 64; /* 64x expansion allowed */
+     return NULL;
+   }
+ 
++  (void) memset(&zip_info,0,sizeof(zip_info));
+   zip_info.zalloc=AcquireZIPMemory;
+   zip_info.zfree=RelinquishZIPMemory;
+   zip_info.opaque=(voidpf) NULL;
+@@ -607,6 +620,8 @@ DblBreak:
+ 
+   clone_info->file=mat_file;
+   if( (image2 = AcquireImage(clone_info))==NULL ) goto EraseFile;
++  image2->columns=0;
++  image2->rows=0;
+   status = OpenBlob(clone_info,image2,ReadBinaryBlobMode,exception);
+   if (status == MagickFalse)
+   {
+@@ -632,9 +647,6 @@ static Image *ReadMATImageV4(const ImageInfo *image_info,Image *image,
+     unsigned int nameLen;
+   } MAT4_HDR;
+ 
+-  long
+-    ldblk;
+-
+   EndianType
+     endian;
+ 
+@@ -653,11 +665,10 @@ static Image *ReadMATImageV4(const ImageInfo *image_info,Image *image,
+   QuantumFormatType
+     format_type;
+ 
+-  ssize_t
+-    i;
+-
+   ssize_t
+     count,
++    i,
++    ldblk,
+     y;
+ 
+   unsigned char
+@@ -841,8 +852,8 @@ static Image *ReadMATImageV4(const ImageInfo *image_info,Image *image,
+         rotated_image->colors = image->colors;
+         DestroyBlob(rotated_image);
+         rotated_image->blob=ReferenceBlob(image->blob);
+-        AppendImageToList(&image,rotated_image);
+-        DeleteImageFromList(&image);
++        ReplaceImageInList(&image,rotated_image);
++        image=rotated_image;
+       }
+     /*
+       Proceed to next image.
+@@ -869,7 +880,8 @@ skip_reading_current:
+     if (status == MagickFalse)
+       break;
+   }
+-  (void) CloseBlob(image);
++  if (CloseBlob(image) == MagickFalse)
++    status=MagickFalse;
+   if (status == MagickFalse)
+     return(DestroyImageList(image));
+   return(GetFirstImageInList(image));
+@@ -1161,7 +1173,7 @@ MATLAB_KO:
+     CellType = ReadBlobXXXLong(image2);    /* Additional object type */
+     if (logging)
+       (void) LogMagickEvent(CoderEvent,GetMagickModule(),
+-        "MATLAB_HDR.CellType: %.20g",(double) CellType);
++        "MATLAB_HDR.CellType: %.17g",(double) CellType);
+ 
+     /* data size */
+     if (ReadBlob(image2, 4, (unsigned char *) &size) != 4)
+@@ -1238,7 +1250,7 @@ RestoreMSCWarning
+     image->colors = GetQuantumRange(image->depth);
+     if (image->columns == 0 || image->rows == 0)
+       goto MATLAB_KO;
+-    if((unsigned int)ldblk*MATLAB_HDR.SizeY > MATLAB_HDR.ObjectSize)
++    if((size_t)ldblk*MATLAB_HDR.SizeY > MATLAB_HDR.ObjectSize)
+       goto MATLAB_KO;
+       /* Image is gray when no complex flag is set and 2D Matrix */
+     if ((MATLAB_HDR.DimFlag == 8) &&
+@@ -1639,7 +1651,7 @@ static MagickBooleanType WriteMATImage(const ImageInfo *image_info,Image *image)
+     scene;
+ 
+   size_t
+-    imageListLength;
++    number_scenes;
+ 
+   struct tm
+     utc_time;
+@@ -1661,7 +1673,7 @@ static MagickBooleanType WriteMATImage(const ImageInfo *image_info,Image *image)
+   image->depth=8;
+ 
+   current_time=GetMagickTime();
+-  GetMagickUTCtime(&current_time,&utc_time);
++  GetMagickUTCTime(&current_time,&utc_time);
+   (void) memset(MATLAB_HDR,' ',MagickMin(sizeof(MATLAB_HDR),124));
+   FormatLocaleString(MATLAB_HDR,sizeof(MATLAB_HDR),
+     "MATLAB 5.0 MAT-file, Platform: %s, Created on: %s %s %2d %2d:%2d:%2d %d",
+@@ -1674,7 +1686,7 @@ static MagickBooleanType WriteMATImage(const ImageInfo *image_info,Image *image)
+   MATLAB_HDR[0x7F]='M';
+   (void) WriteBlob(image,sizeof(MATLAB_HDR),(unsigned char *) MATLAB_HDR);
+   scene=0;
+-  imageListLength=GetImageListLength(image);
++  number_scenes=GetImageListLength(image);
+   do
+   {
+     char
+@@ -1695,7 +1707,8 @@ static MagickBooleanType WriteMATImage(const ImageInfo *image_info,Image *image)
+     unsigned int
+       z;
+ 
+-    (void) TransformImageColorspace(image,sRGBColorspace);
++    if (IssRGBCompatibleColorspace(image->colorspace) == MagickFalse)
++      (void) TransformImageColorspace(image,sRGBColorspace);
+     is_gray=SetImageGray(image,&image->exception);
+     z=(is_gray != MagickFalse) ? 0 : 3;
+ 
+@@ -1771,10 +1784,11 @@ static MagickBooleanType WriteMATImage(const ImageInfo *image_info,Image *image)
+     if (GetNextImageInList(image) == (Image *) NULL)
+       break;
+     image=SyncNextImageInList(image);
+-    status=SetImageProgress(image,SaveImagesTag,scene++,imageListLength);
++    status=SetImageProgress(image,SaveImagesTag,scene++,number_scenes);
+     if (status == MagickFalse)
+       break;
+   } while (image_info->adjoin != MagickFalse);
+-  (void) CloseBlob(image);
++  if (CloseBlob(image) == MagickFalse)
++    status=MagickFalse;
+   return(status);
+ }

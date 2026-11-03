@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: GLib
+Source: Debian source package glib2.0 2.50.3-2+deb9u3 (Debian 9)
+
+Files: *
+Copyright: the GLib authors
+License: LGPL-2.1+
+ The full copyright and license text of the Debian source package glib2.0 2.50.3-2+deb9u3 (Debian 9) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: LGPL-2.1+

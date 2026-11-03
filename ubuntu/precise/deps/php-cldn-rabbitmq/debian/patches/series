@@ -1,0 +1,9 @@
+0001-cmake_with_ssl.patch
+0002-use_cmake_package.patch
+0003-disable-test-basic.patch
+0004-Fix-typo-in-amqp-publish.1-manpage.patch
+CVE-2023-35789.patch
+CVE-2026-44235.patch
+CVE-2026-44236.patch
+CVE-2026-59986.patch
+CVE-2026-61547.patch

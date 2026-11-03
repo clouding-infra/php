@@ -55,7 +55,15 @@ def index(dist, comp, kind):
     try: return list(stanzas(fetch(p)))
     except Exception: return []
 
-def sh(*a): return subprocess.run(a, capture_output=True, text=True).stdout
+def php_src(dist, v):
+    """PHP's own source package in component php<v> (the component also holds the PECL extension sources)"""
+    return [s for s in index(dist, 'php' + v, 'src') if s['Package'] == 'php' + v or (v == '4.4' and s['Package'].startswith('php4'))]
+
+def pecl_names(dist):
+    """source packages of the PECL extensions published in this suite's phpX.Y components"""
+    return set(s['Package'] for v in VERS for s in index(dist, 'php' + v, 'src')) - set(s['Package'] for v in VERS for s in php_src(dist, v))
+
+def sh(*a): return subprocess.run(a, capture_output=True).stdout.decode('utf-8', 'replace')
 
 def source_dir(dist, comp, src):
     """download one published source package and unpack it without applying its patches"""
@@ -78,9 +86,10 @@ def series(debian):
     p = os.path.join(debian, 'patches/series')
     return [l.strip() for l in open(p)] if os.path.exists(p) else []
 
-def libtable(dist, comp, depnames):
+def libtable(dist, comp, depnames, srcname):
     rows = []
     for h in sorted(index(dist, comp, 'bin'), key=lambda h: h['Package']):
+        if h.get('Source', h['Package']).split()[0] != srcname: continue
         cols = ([], [], [])
         for alt in re.split(r',\s*', (h.get('Pre-Depends', '') + ', ' + h.get('Depends', '')).strip(', ')):
             names = [a.split()[0] for a in alt.split('|') if a.strip()]
@@ -107,7 +116,7 @@ def suite_line(dist, v):
     return 'deb %shttp%s://php-repos.clouding.io/%s %s php%s deps' % ('[arch=amd64] ' if dist in ('precise', 'wheezy') else '', '' if dist in HTTP_ONLY else 's', DISTS[dist][0], dist, v)
 
 def php_built(dist, v):
-    srcs = index(dist, 'php' + v, 'src')
+    srcs = php_src(dist, v)
     if not srcs: return None
     s = srcs[0]; ver = s['Version']; D = os.path.join(ddir(dist), 'php' + v)
     t, src, files = source_dir(dist, 'php' + v, s); copytree(src + '/debian', D + '/debian')
@@ -143,7 +152,7 @@ def php_built(dist, v):
           "- **from the release**: the distribution's own library packages, unchanged;",
           "- **rebuilt by us**: newer library packages from this suite's `deps` component, documented in [`../deps/`](../deps/);",
           "- **private copy**: `php-cldn-*` packages, installed under `/usr/lib/php-cldn/<library>` and found only through these packages' RPATH. They are not registered with the dynamic linker and do not replace the release's own library.", '',
-          libtable(dist, 'php' + v, depnames[dist]), '',
+          libtable(dist, 'php' + v, depnames[dist], s['Package']), '',
           "A library that appears in no column is compiled into PHP itself: PHP's bundled copies (for example PCRE, GD, zip) or a *private static* copy (zlib, SQLite), as the changelog above says for this release.", '',
           '## How to rebuild', '', 'With Docker, from the root of this repository:', '', '```sh',
           'build/debian/fetch-inputs.sh %s php%s     # prepares work/: Sury\'s source, the deps packages, private libraries, static sources' % (dist, v),
@@ -156,7 +165,7 @@ def php_built(dist, v):
     write(D + '/README.md', '\n'.join(L)); return ver
 
 def php_mirror(dist, v):
-    srcs = index(dist, 'php' + v, 'src')
+    srcs = php_src(dist, v)
     if not srcs: return None
     s = srcs[0]; D = os.path.join(ddir(dist), 'php' + v)
     write(D + '/README.md', '\n'.join(['# PHP %s for %s' % (v, DISTS[dist][1]), '', 'Published version: `%s`' % s['Version'], '', '```', suite_line(dist, v), '```', '',
@@ -166,7 +175,7 @@ def php_mirror(dist, v):
     return s['Version']
 
 def php_copy(dist, v):
-    of = DISTS[dist][3]; srcs = index(dist, 'php' + v, 'src')
+    of = DISTS[dist][3]; srcs = php_src(dist, v)
     if not srcs: return None
     D = os.path.join(ddir(dist), 'php' + v); ver = srcs[0]['Version']
     extra = {'stretch': ["", "Difference: stretch has **its own curl build** in its `deps` component (see [`../deps/curl/`](../deps/curl/)). Xenial's libcurl3 needs xenial's `libssl1.0.0` and `libpsl0`, which stretch does not have."],
@@ -177,8 +186,9 @@ def php_copy(dist, v):
     return ver
 
 def deps(dist):
-    rows = []
+    rows = []; pecl = pecl_names(dist)
     for s in sorted(index(dist, 'deps', 'src'), key=lambda s: s['Package']):
+        if s['Package'] in pecl or s['Package'].startswith(('php-', 'libvirt-php')) and not s['Package'].startswith('php-cldn-') and s['Package'] != 'php-defaults': continue
         name, ver = s['Package'], s['Version']; D = os.path.join(ddir(dist), 'deps', name)
         t, src, files = source_dir(dist, 'deps', s)
         if os.path.isdir(src + '/debian'): copytree(src + '/debian', D + '/debian')

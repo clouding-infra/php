@@ -1,0 +1,61 @@
+From: Cristy <urban-warrior@imagemagick.org>
+Date: Wed, 25 Oct 2023 19:24:51 -0400
+Subject: respect max-memory-request user policy
+
+(cherry picked from commit e34171e6898ce4b069ed28343af5c3ee023d17d0)
+origin: backport, https://github.com/ImageMagick/ImageMagick6/commit/e34171e6898ce4b069ed28343af5c3ee023d17d0
+---
+ magick/memory-private.h |  3 ++-
+ magick/memory.c         | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+
+diff --git a/magick/memory-private.h b/magick/memory-private.h
+index b3d4d6e..20b5197 100644
+--- a/magick/memory-private.h
++++ b/magick/memory-private.h
+@@ -45,7 +45,8 @@ extern "C" {
+ 
+ extern MagickPrivate void
+   ResetMaxMemoryRequest(void),
+-  ResetVirtualAnonymousMemory(void);
++  ResetVirtualAnonymousMemory(void),
++  SetMaxMemoryRequest(const MagickSizeType);
+ 
+ #if defined(__cplusplus) || defined(c_plusplus)
+ }
+diff --git a/magick/memory.c b/magick/memory.c
+index 26a6a30..17574e4 100644
+--- a/magick/memory.c
++++ b/magick/memory.c
+@@ -1555,3 +1555,31 @@ MagickExport void SetMagickMemoryMethods(
+   if (destroy_memory_handler != (DestroyMemoryHandler) NULL)
+     memory_methods.destroy_memory_handler=destroy_memory_handler;
+ }
++
++/*
++%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
++%                                                                             %
++%                                                                             %
++%                                                                             %
+++   S e t M a x M e m o r y R e q u e s t                                     %
++%                                                                             %
++%                                                                             %
++%                                                                             %
++%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
++%
++%  SetMaxMemoryRequest() sets the max_memory_request value.
++%
++%  The format of the ResetMaxMemoryRequest method is:
++%
++%      void SetMaxMemoryRequest(const MagickSizeType limit)
++%
++%  A description of each parameter follows:
++%
++%    o limit: the maximum memory request limit.
++%
++*/
++MagickPrivate void SetMaxMemoryRequest(const MagickSizeType limit)
++{
++  max_memory_request=MagickMin(limit,GetMaxMemoryRequest());
++}
++

@@ -1,0 +1,18 @@
+Description: libjpeg-turbo 3.x: no lossless-JPEG struct fields
+ libjpeg-turbo >= 3.0 defines D_LOSSLESS_SUPPORTED but, unlike IJG libjpeg 9, has no
+ jpeg_decompress_struct.process field: with libjpeg-turbo the regular branch
+ (progressive_mode) is used, as with libjpeg-turbo 2.x, where D_LOSSLESS_SUPPORTED
+ is not defined.
+Author: clouding.io <soporte@clouding.io>
+
+--- a/coders/jpeg.c
++++ b/coders/jpeg.c
+@@ -1259,7 +1259,7 @@
+           "Scale factor: %.20g",(double) scale_factor);
+     }
+ #if (JPEG_LIB_VERSION >= 61) && defined(D_PROGRESSIVE_SUPPORTED)
+-#if defined(D_LOSSLESS_SUPPORTED)
++#if defined(D_LOSSLESS_SUPPORTED) && !defined(LIBJPEG_TURBO_VERSION_NUMBER)
+   image->interlace=jpeg_info->process == JPROC_PROGRESSIVE ?
+     JPEGInterlace : NoInterlace;
+   image->compression=jpeg_info->process == JPROC_LOSSLESS ?

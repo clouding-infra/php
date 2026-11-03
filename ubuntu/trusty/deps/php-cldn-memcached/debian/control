@@ -1,0 +1,24 @@
+Source: php-cldn-memcached
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, dh-autoreconf, libtool, libsasl2-dev
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-memcached
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private libmemcached library for the php-repos.clouding.io PHP extensions
+ The libmemcached library of the Debian source package libmemcached 1.0.18-4.2 (Debian 11) (all its patches)
+ installed only under /usr/lib/php-cldn/memcached for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the libmemcached library of
+ the system.
+
+Package: php-cldn-memcached-dev
+Architecture: amd64
+Depends: php-cldn-memcached (= ${binary:Version}), libsasl2-dev, ${misc:Depends}
+Description: build files for the private libmemcached library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-memcached (used only to build those packages).

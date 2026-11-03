@@ -1,0 +1,2 @@
+This directory only holds stands-for: php-cldn-curl itself is built with the PHP packages of the release
+(its packaging is in that release's PHP build directory), and the PECL extensions reuse it.

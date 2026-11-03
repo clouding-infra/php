@@ -1,0 +1,14 @@
+10-520466-libsqlite3-depends-on-libdl.patch
+10-520478-squash-bad-deps.patch
+20-hurd-locking-style.patch
+30-cross.patch
+10-665363-disable-malloc-usable-size.patch
+31-increase_SQLITE_MAX_DEFAULT_PAGE_SIZE_to_32k.patch
+32-dynamic_link.patch
+02-use-packaged-lempar.c.patch
+40-amalgamation_configure.patch
+41-fix_a_bug_in_the_NOT_NULL-IS_NULL_optimization.patch
+42-CVE-2025-6965.patch
+0001-Fix-a-buffer-overread-in-the-sessions-extension-that.patch
+0002-Avoid-a-stack-overflow-that-could-be-caused-by-a-rec.patch
+0003-Fix-a-technically-undefined-signed-integer-overflow-.patch

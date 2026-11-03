@@ -1,0 +1,5 @@
+usr/lib/php-cldn/imagemagick/lib/libMagickCore-6.Q16.so.*
+usr/lib/php-cldn/imagemagick/lib/libMagickWand-6.Q16.so.*
+usr/lib/php-cldn/imagemagick/lib/ImageMagick-6.9.11
+usr/lib/php-cldn/imagemagick/etc
+usr/lib/php-cldn/imagemagick/share/ImageMagick-6

@@ -1,0 +1,2 @@
+pkgconfig(libutf8proc)
+utf8proc-devel

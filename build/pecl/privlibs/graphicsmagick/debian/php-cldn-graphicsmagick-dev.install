@@ -1,0 +1,5 @@
+usr/lib/php-cldn/graphicsmagick/include
+usr/lib/php-cldn/graphicsmagick/lib/libGraphicsMagick.so
+usr/lib/php-cldn/graphicsmagick/lib/libGraphicsMagickWand.so
+usr/lib/php-cldn/graphicsmagick/lib/pkgconfig
+usr/lib/php-cldn/graphicsmagick/bin

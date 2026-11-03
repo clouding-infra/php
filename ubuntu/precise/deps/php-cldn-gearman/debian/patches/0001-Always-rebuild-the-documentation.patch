@@ -1,0 +1,22 @@
+From: =?utf-8?q?Ond=C5=99ej_Sur=C3=BD?= <ondrej@sury.org>
+Date: Thu, 21 Jul 2016 14:30:07 +0200
+Subject: Always rebuild the documentation
+
+---
+ Makefile.am | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/Makefile.am b/Makefile.am
+index 56d4b51..ca93f0b 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -29,9 +29,7 @@ TESTS=
+ XFAIL_TESTS=
+ dist_man_MANS=
+ 
+-if IS_VCS_CHECKOUT
+ SUBDIRS= docs
+-endif
+ 
+ #includes additional rules from aminclude.am
+ @INC_AMINCLUDE@

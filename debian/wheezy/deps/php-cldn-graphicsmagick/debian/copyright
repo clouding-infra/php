@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: GraphicsMagick
+Source: Debian source package graphicsmagick 1.4+really1.3.40-4+deb12u1 (Debian 12)
+
+Files: *
+Copyright: the GraphicsMagick authors
+License: MIT
+ The full copyright and license text of the Debian source package graphicsmagick 1.4+really1.3.40-4+deb12u1 (Debian 12) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: MIT

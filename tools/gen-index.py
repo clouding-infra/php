@@ -73,5 +73,6 @@ for rel, (osd, title, notes) in NOTES.items():
         for v, s in rpm.get(rel, {}).items():
             k, ver = s.split(' ', 1); L.append('| [%s](php%s/) | `%s` | %s |' % (v, v, ver, 'ours' if k == 'ours' else 'mirror (Remi)'))
     if os.path.isdir(os.path.join(OUT, osd, rel, 'deps')): L += ['', 'Rebuilt dependencies: [`deps/`](deps/).']
+    if os.path.isdir(os.path.join(OUT, osd, rel, 'pecl')): L += ['', 'PECL extensions: [`pecl/`](pecl/).']
     open(os.path.join(OUT, osd, rel, 'README.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print(rel, len(L))

@@ -1,0 +1,5 @@
+pkgconfig(icu-uc)
+pkgconfig(icu-i18n)
+pkgconfig(icu-io)
+libicu-devel
+libicu72-devel

@@ -92,6 +92,10 @@ cat work/out/el9/php73/build.exit
 
 PHP 4.4.9 from Debian's php4 source package. It's built as a single tree under `/opt/php4-cldn`, split into binary packages (`php4-cldn-cli`, `-cgi`, `-common`, extensions, `libapache2-mod-php4-cldn`). Each script's header says what it does. The order is `chain.sh` (trusty) or `chain-wheezy.sh` (wheezy), which runs build, package and test.
 
+## PECL extensions (`build/pecl/`)
+
+The PECL extensions (Sury's `php-<ext>` source packages, Remi's `php-pecl-<ext>` source RPMs) and their private libraries `php-cldn-<lib>`: see [`pecl/README.md`](pecl/README.md).
+
 ## Fixing a new issue
 
 1. Get the fix as a patch against the PHP version, from the PHP project, Sury or Remi.
@@ -104,4 +108,4 @@ PHP 4.4.9 from Debian's php4 source package. It's built as a single tree under `
    - or use Remi's newer source RPM when it already contains the fix.
    - Then run the build with `-e CLDN_N=<n+1>`.
 4. Test with the scripts in [`tests/`](../tests/): every binary package and every SAPI, then the website upgrade script.
-5. Publish, sign the repository metadata, and update the per-version README with `tools/gen-apt.py` / `tools/gen-rpm.py`.
+5. Publish, sign the repository metadata, and update the per-version README with `tools/gen-apt.py` / `tools/gen-rpm.py` (PECL: `tools/gen-pecl.py`; release pages: `tools/gen-index.py`).

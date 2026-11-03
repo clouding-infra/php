@@ -1,0 +1,216 @@
+From: Cristy <urban-warrior@imagemagick.org>
+Date: Sun, 6 Nov 2022 08:20:46 -0500
+Subject: Backport hashmap private
+
+(cherry picked from commit d9616546f5acecd284074b2f70a46f4284a076f5)
+
+origin: https://github.com/ImageMagick/ImageMagick6/commit/d9616546f5acecd284074b2f70a46f4284a076f5#
+---
+ magick/Makefile.am                              |  1 +
+ magick/{monitor-private.h => hashmap-private.h} | 29 +++++---
+ magick/hashmap.c                                | 95 ++++++++++++++++++++++---
+ 3 files changed, 106 insertions(+), 19 deletions(-)
+ copy magick/{monitor-private.h => hashmap-private.h} (62%)
+
+diff --git a/magick/Makefile.am b/magick/Makefile.am
+index 3c14bfe..aa55e88 100644
+--- a/magick/Makefile.am
++++ b/magick/Makefile.am
+@@ -156,6 +156,7 @@ MAGICK_BASE_SRCS = \
+ 	magick/geometry.h \
+ 	magick/hashmap.c \
+ 	magick/hashmap.h \
++	magick/hashmap-private.h \
+ 	magick/histogram.c \
+ 	magick/histogram.h \
+ 	magick/identify.c \
+diff --git a/magick/monitor-private.h b/magick/hashmap-private.h
+similarity index 62%
+copy from magick/monitor-private.h
+copy to magick/hashmap-private.h
+index 9ab1988..31d681f 100644
+--- a/magick/monitor-private.h
++++ b/magick/hashmap-private.h
+@@ -1,32 +1,41 @@
+ /*
+-  Copyright 1999-2021 ImageMagick Studio LLC, a non-profit organization
++  Copyright @ 1999 ImageMagick Studio LLC, a non-profit organization
+   dedicated to making software imaging solutions freely available.
+-  
++
+   You may not use this file except in compliance with the License.  You may
+   obtain a copy of the License at
+-  
++
+     https://imagemagick.org/script/license.php
+-  
++
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+ 
+-  The ImageMagick progress monitor private methods.
++  MagickCore linked list private methods.
+ */
+-#ifndef MAGICKCORE_MONITOR_PRIVATE_H
+-#define MAGICKCORE_MONITOR_PRIVATE_H
++#ifndef MAGICKCORE_HASHMAP_PRIVATE_H
++#define MAGICKCORE_HASHMAP_PRIVATE_H
+ 
+ #if defined(__cplusplus) || defined(c_plusplus)
+ extern "C" {
+ #endif
+ 
+-extern MagickPrivate MagickBooleanType
+-  MonitorComponentGenesis(void);
++typedef struct _ElementInfo
++{
++  void
++    *value;
++
++  struct _ElementInfo
++    *next;
++} ElementInfo;
++
++extern MagickPrivate ElementInfo
++  *GetHeadElementInLinkedList(LinkedListInfo *);
+ 
+ extern MagickPrivate void
+-  MonitorComponentTerminus(void);
++  SetHeadElementInLinkedList(LinkedListInfo *,ElementInfo *);
+ 
+ #if defined(__cplusplus) || defined(c_plusplus)
+ }
+diff --git a/magick/hashmap.c b/magick/hashmap.c
+index b57bf3a..1705662 100644
+--- a/magick/hashmap.c
++++ b/magick/hashmap.c
+@@ -46,6 +46,7 @@
+ #include "magick/exception.h"
+ #include "magick/exception-private.h"
+ #include "magick/hashmap.h"
++#include "magick/hashmap-private.h"
+ #include "magick/locale_.h"
+ #include "magick/memory_.h"
+ #include "magick/semaphore.h"
+@@ -55,15 +56,6 @@
+ /*
+   Typedef declarations.
+ */
+-typedef struct _ElementInfo
+-{
+-  void
+-    *value;
+-
+-  struct _ElementInfo
+-    *next;
+-} ElementInfo;
+-
+ typedef struct _EntryInfo
+ {
+   size_t
+@@ -427,6 +419,36 @@ MagickExport LinkedListInfo *DestroyLinkedList(LinkedListInfo *list_info,
+ %                                                                             %
+ %                                                                             %
+ %                                                                             %
++%   G e t H e a d E l e m e n t I n L i n k e d L i s t                       %
++%                                                                             %
++%                                                                             %
++%                                                                             %
++%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
++%
++%  GetHeadElementInLinkedList() gets the head element in the linked-list.
++%
++%  The format of the GetHeadElementInLinkedList method is:
++%
++%      ElementInfo *GetHeadElementInLinkedList(LinkedListInfo *list_info)
++%
++%  A description of each parameter follows:
++%
++%    o list_info: the linked_list info.
++%
++*/
++MagickPrivate ElementInfo *GetHeadElementInLinkedList(
++  LinkedListInfo *list_info)
++{
++  assert(list_info != (LinkedListInfo *) NULL);
++  assert(list_info->signature == MagickCoreSignature);
++  return(list_info->head);
++}
++
++/*
++%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
++%                                                                             %
++%                                                                             %
++%                                                                             %
+ %   G e t L a s t V a l u e I n L i n k e d L i s t                           %
+ %                                                                             %
+ %                                                                             %
+@@ -1274,6 +1296,9 @@ MagickExport MagickBooleanType LinkedListToArray(LinkedListInfo *list_info,
+ %  to default values.  The capacity is an initial estimate.  The hashmap will
+ %  increase capacity dynamically as the demand requires.
+ %
++%  Prefer a hashmap over a linked-list if you do not require duplicate keys and
++%  the capacity is large.
++%
+ %  The format of the NewHashmap method is:
+ %
+ %      HashmapInfo *NewHashmap(const size_t capacity,
+@@ -1926,3 +1951,55 @@ MagickExport void ResetLinkedListIterator(LinkedListInfo *list_info)
+   list_info->next=list_info->head;
+   UnlockSemaphoreInfo(list_info->semaphore);
+ }
++
++/*
++%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
++%                                                                             %
++%                                                                             %
++%                                                                             %
++%   S e t H e a d E l e m e n t I n L i n k e d L i s t                       %
++%                                                                             %
++%                                                                             %
++%                                                                             %
++%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
++%
++%  SetHeadElementInLinkedList() sets the head element of the linked-list.
++%
++%  The format of the SetHeadElementInLinkedList method is:
++%
++%      SetHeadElementInLinkedList(LinkedListInfo *list_info,
++%        ElementInfo *element)
++%
++%  A description of each parameter follows:
++%
++%    o list_info: the linked-list info.
++%
++%    o element: the element to set as the head.
++%
++*/
++MagickPrivate void SetHeadElementInLinkedList(LinkedListInfo *list_info,
++  ElementInfo *element)
++{
++  ElementInfo
++    *prev;
++
++  assert(list_info != (LinkedListInfo *) NULL);
++  assert(list_info->signature == MagickCoreSignature);
++  assert(element != (ElementInfo *) NULL);
++  if (element == list_info->head)
++    return;
++  prev=list_info->head;
++  while (prev != (ElementInfo *) NULL)
++  {
++    if (prev->next == element)
++      {
++        prev->next=element->next;
++        element->next=list_info->head;
++        if (list_info->head == list_info->next)
++          list_info->next=element;
++        list_info->head=element;
++        break;
++      }
++    prev=prev->next;
++  }
++}

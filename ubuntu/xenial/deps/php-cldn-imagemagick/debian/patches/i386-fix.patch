@@ -1,0 +1,29 @@
+From: =?utf-8?q?Bastien_Roucari=C3=A8s?= <rouca@debian.org>
+Date: Tue, 31 Mar 2026 23:26:29 +0200
+Subject: Fix failure to convert for i386
+
+forwarded: mail to upstream
+---
+ coders/svg.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/coders/svg.c b/coders/svg.c
+index 7d1c40f..ca51674 100644
+--- a/coders/svg.c
++++ b/coders/svg.c
+@@ -320,11 +320,11 @@ static Image *RenderSVGImage(const ImageInfo *image_info,Image *image,
+     sqrt(image->x_resolution*image->y_resolution));
+   (void) FormatLocaleString(background,MagickPathExtent,
+     "rgb(%.20g%%,%.20g%%,%.20g%%)",
+-    100.0*QuantumScale*(MagickRealType) image->background_color.red,
+-    100.0*QuantumScale*(MagickRealType) image->background_color.green,
+-    100.0*QuantumScale*(MagickRealType) image->background_color.blue);
++    100.0*QuantumScale*(double) image->background_color.red,
++    100.0*QuantumScale*(double) image->background_color.green,
++    100.0*QuantumScale*(double) image->background_color.blue);
+   (void) FormatLocaleString(opacity,MagickPathExtent,"%.20g",QuantumScale*
+-    ((MagickRealType) QuantumRange-(MagickRealType)
++    ((double) QuantumRange-(double)
+     image->background_color.opacity));
+   (void) FormatLocaleString(command,MagickPathExtent,
+     GetDelegateCommands(delegate_info),input_filename,output_filename,density,

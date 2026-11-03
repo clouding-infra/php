@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+# Private GLib library under $(P) (php-repos.clouding.io): the Debian source package glib2.0 2.50.3-2+deb9u3 (Debian 9) (all its patches),
+# shared libraries only (no programs except glib-genmarshal glib-mkenums gdbus-codegen glib-compile-resources glib-compile-schemas gobject-query gresource, no static libraries, no documentation)
+P = /usr/lib/php-cldn/glib
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,-rpath,$(P)/lib
+%:
+	dh $@ --buildsystem=autoconf
+override_dh_auto_configure:
+	dh_auto_configure -- --prefix=$(P) --exec-prefix=$(P) --libdir=$(P)/lib --includedir=$(P)/include --bindir=$(P)/bin --sbindir=$(P)/sbin \
+		--libexecdir=$(P)/libexec --datarootdir=$(P)/share --mandir=$(P)/share/man --docdir=$(P)/share/doc --disable-static --with-pcre=internal --disable-libmount --disable-selinux --disable-fam --disable-gtk-doc --disable-man --disable-dtrace --disable-systemtap --disable-libelf --disable-xattr --with-python=/usr/bin/python
+override_dh_auto_test:
+	@echo "tests not run (built as a private library)"
+override_dh_install:
+	rm -rf debian/tmp$(P)/share/doc debian/tmp$(P)/share/man debian/tmp$(P)/share/locale debian/tmp$(P)/share/gtk-doc debian/tmp$(P)/share/bash-completion debian/tmp$(P)/share/gdb debian/tmp$(P)/share/gettext debian/tmp$(P)/share/glib-2.0/schemas debian/tmp$(P)/share/glib-2.0/gdb debian/tmp$(P)/etc debian/tmp$(P)/sbin debian/tmp$(P)/libexec debian/tmp$(P)/lib/*.la debian/tmp$(P)/lib/*.a debian/tmp$(P)/lib/cmake
+	if [ -d debian/tmp$(P)/bin ]; then find debian/tmp$(P)/bin -type f ! -name 'glib-genmarshal' ! -name 'glib-mkenums' ! -name 'gdbus-codegen' ! -name 'glib-compile-resources' ! -name 'glib-compile-schemas' ! -name 'gobject-query' ! -name 'gresource' -delete; find debian/tmp$(P)/bin -depth -type d -empty -delete; fi
+	rm -rf debian/tmp$(P)/lib/gio debian/tmp$(P)/libexec
+	dh_install --fail-missing
+override_dh_makeshlibs:
+	dh_makeshlibs -n

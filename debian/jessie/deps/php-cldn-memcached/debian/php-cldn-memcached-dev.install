@@ -1,0 +1,6 @@
+usr/lib/php-cldn/memcached/include
+usr/lib/php-cldn/memcached/lib/libmemcached.so
+usr/lib/php-cldn/memcached/lib/libmemcachedutil.so
+usr/lib/php-cldn/memcached/lib/libhashkit.so
+usr/lib/php-cldn/memcached/lib/pkgconfig
+usr/lib/php-cldn/memcached/lib/static

@@ -1,0 +1,24 @@
+Source: php-cldn-rdkafka
+Section: libs
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper (>= 9), pkg-config, libssl-dev, zlib1g-dev, libsasl2-dev
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php-cldn-rdkafka
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: private librdkafka library for the php-repos.clouding.io PHP extensions
+ The librdkafka library of the Debian source package librdkafka 2.0.2-1 (Debian 12) (all its patches)
+ installed only under /usr/lib/php-cldn/rdkafka for the PHP extension packages of
+ php-repos.clouding.io, which find it through their RPATH. It is not
+ registered with the dynamic linker and does not replace the librdkafka library of
+ the system.
+
+Package: php-cldn-rdkafka-dev
+Architecture: amd64
+Depends: php-cldn-rdkafka (= ${binary:Version}), ${misc:Depends}
+Description: build files for the private librdkafka library of the php-repos.clouding.io PHP packages
+ Headers and pkg-config files for building PHP extensions against
+ php-cldn-rdkafka (used only to build those packages).

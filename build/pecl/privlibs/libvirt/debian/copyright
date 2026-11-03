@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libvirt
+Source: Debian source package libvirt 6.0.0-7 (Debian, snapshot.debian.org)
+
+Files: *
+Copyright: the libvirt authors
+License: LGPL-2.1+
+ The full copyright and license text of the Debian source package libvirt 6.0.0-7 (Debian, snapshot.debian.org) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: LGPL-2.1+

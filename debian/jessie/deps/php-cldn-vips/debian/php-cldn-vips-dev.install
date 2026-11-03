@@ -1,0 +1,4 @@
+usr/lib/php-cldn/vips/include
+usr/lib/php-cldn/vips/lib/libvips.so
+usr/lib/php-cldn/vips/lib/libvips-cpp.so
+usr/lib/php-cldn/vips/lib/pkgconfig

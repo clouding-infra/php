@@ -1,0 +1,4 @@
+usr/lib/php-cldn/cares/include
+usr/lib/php-cldn/cares/lib/libcares.so
+usr/lib/php-cldn/cares/lib/pkgconfig
+usr/lib/php-cldn/cares/lib/static

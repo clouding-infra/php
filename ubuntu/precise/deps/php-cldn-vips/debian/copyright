@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: libvips
+Source: Debian source package vips 8.10.5-2+deb11u1 (Debian 11, security-maintained)
+
+Files: *
+Copyright: the libvips authors
+License: LGPL-2.1+
+ The full copyright and license text of the Debian source package vips 8.10.5-2+deb11u1 (Debian 11, security-maintained) applies unchanged.
+
+Files: debian/*
+Copyright: 2026 clouding.io
+License: LGPL-2.1+
