@@ -12,3 +12,14 @@ Restrictions: needs-root
 Tests: fpm
 Depends: apache2, php@PHP_VERSION@-fpm, wget
 Restrictions: needs-root
+
+Tests: upstream-tests
+Depends: php@PHP_VERSION@-cli,
+         php@PHP_VERSION@-cgi,
+         @TEST_DEPENDS@
+         locales-all | language-pack-de,
+         netbase,
+         openssl,
+# tzdata-legacy exists since trixie and noble, older tzdata has the legacy names
+         tzdata-legacy | base-files (<< 13~)
+Restrictions: rw-build-tree, allow-stderr, flaky

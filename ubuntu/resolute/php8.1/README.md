@@ -1,6 +1,6 @@
 # PHP 8.1 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `8.1.34-9+ubuntu26.04.1+cldn2`
+Published version: `8.1.34-14+ubuntu26.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php8.1 deps
@@ -8,14 +8,14 @@ deb https://php-repos.clouding.io/ubuntu resolute php8.1 deps
 
 ## Source
 
-Ondřej Surý's source package `php8.1 8.1.34-9+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 26.04 LTS (Resolute). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php8.1/`](../../../sources/sury/php8.1/).
+Ondřej Surý's source package `php8.1 8.1.34-14+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.1/`](../../../sources/sury/php8.1/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.1/`](../../../sources/apt/php8.1/)):
 
 ```
-12c2f1f4a1737c2d355b853a87d8dfef254722aa601c4766442db941ecc0e5ee  php8.1_8.1.34-9+ubuntu26.04.1+cldn2.dsc
+1ea5110eda831696434394d0bd4d6c748d4b8c2d7a9b6e8dc87426798c60d300  php8.1_8.1.34-14+ubuntu26.04.1+cldn1.dsc
 ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251  php8.1_8.1.34.orig.tar.xz
-e9dd66b246861b7a2c697c2365868e496a5ddfd6ad078a50347b8e30b2ffc6e5  php8.1_8.1.34-9+ubuntu26.04.1+cldn2.debian.tar.xz
+33753cd528994743ddfd2e32f661a5f3a58cebc3c8c9ef6e81af8188b4cfdb3d  php8.1_8.1.34-14+ubuntu26.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,19 +25,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.1 (8.1.34-9+ubuntu26.04.1+cldn2) resolute; urgency=medium
+php8.1 (8.1.34-14+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
-  * Rebuild of Sury 8.1.34-9+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 8.1.34-14+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     26.04 resolute (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 22:36:33 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 21:35:46 +0000
 ```
 
 ## Shared libraries

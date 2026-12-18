@@ -1,22 +1,137 @@
-php5.6 (5.6.40-105+ubuntu16.04.1+cldn2) xenial; urgency=medium
+php5.6 (5.6.40-109+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
-  * Rebuild of Sury 5.6.40-105+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 5.6.40-109+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     16.04 xenial (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 14:48:26 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 17:10:16 +0000
 
-php5.6 (5.6.40-105+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
+php5.6 (5.6.40-109+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
 
   * No-change backport to jammy.
 
- -- Ondřej Surý <ondrej@debian.org>  Thu, 22 Oct 2026 14:59:03 +0200
+ -- Ondřej Surý <ondrej@debian.org>  Thu, 19 Nov 2026 20:55:44 +0100
+
+php5.6 (5.6.40-109) unstable; urgency=medium
+
+  * Run the upstream test suite with autopkgtest instead of during the
+    build
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 18 Nov 2026 13:27:34 +0100
+
+php5.6 (5.6.40-108) unstable; urgency=medium
+
+  * Backported from 8.2.36
+   + [CVE-2026-129538] PHP-CGI out-of-bounds read and write during
+     PATH_INFO correction.
+   + [CVE-2026-129496] Timezone cache use-after-free can lead to remote
+     code execution.
+   + [CVE-2026-129289] PHP-FPM request smuggling through an unread HTTP
+     request body.
+   + [CVE-2026-129292] PHP-FPM status endpoint XSS via unescaped user and
+     script fields.
+   + [CVE-2026-129291] PHP-FPM epoll use-after-free can lead to local
+     privilege escalation.
+   + [CVE-2026-128090] PHAR OpenSSL signature bypass via algorithm
+     downgrade.
+   + [CVE-2026-126714] Partially overwritten session files can lead to
+     remote code execution.
+   + [CVE-2026-115560] Session serializer mismatch can lead to remote code
+     execution.
+   + [CVE-2026-15353] SOAP information disclosure through malformed array
+     dimensions.
+   + [CVE-2026-129506] SOAP use-after-free when processing DTD entity
+     references.
+   + [CVE-2026-128064] Mixed-case HTTPS and FTPS URLs can expose data in
+     plaintext.
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 17 Nov 2026 15:41:24 +0100
+
+php5.6 (5.6.40-107) unstable; urgency=medium
+
+  * Fix the PHP test suite during dh_auto_test
+  * Fix running the PHP test suite
+  * Adjust the gd tests to the system libgd instead of skipping them
+  * Don't use libimagequant in imagetruecolortopalette() (as in PHP 8.6)
+  * Skip the online tests in the PHP test suite
+  * Add upstream patch to skip the multicast test when unavailable
+  * Skip the tty tests in the PHP test suite
+  * Fix the remaining failures in the PHP test suite
+  * Fix openssl_csr_get_public_key() returning the private key with OpenSSL 3
+  * Add upstream patch to avoid a crash in round()
+  * Add upstream patch to fix the SOAP bailout handling
+  * Keep enchant_dict_is_in_session() as an alias of enchant_dict_is_added()
+  * Add upstream patch for the canonicalized locale forms in ICU >= 70.1
+  * Add upstream patch to fix the imap utf8_to_mutf7() configure check
+  * Add upstream patch to fix a crash in Locale::filterMatches()
+  * Add upstream patch to fix the CSR leaks in openssl
+  * Add upstream patch to fix a crash in openssl_pkey_export_to_file()
+  * Remove Canada/East-Saskatchewan from the time zone abbreviations
+  * Add upstream patch to fix run-tests.php with variables_order=GPCS
+  * Re-enable the upstream test suite
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 11 Nov 2026 14:04:53 +0100
+
+php5.6 (5.6.40-106) unstable; urgency=medium
+
+  * Backported from 8.2.34
+   + FILTER_SANITIZE_ENCODED does not encode 0xFF.
+   + [CVE-2026-91768] IPv6 ACL bypass in FastCGI listen.allowed_clients
+     due to partial address comparison.
+   + [CVE-2025-1218] Various packet overreads in mysqlnd wire protocol.
+   + [CVE-2026-91769] TLS hostname verification falls back to CN after
+     SAN mismatch.
+   + [CVE-2026-91767] Heap buffer overflow in
+     php_openssl_matches_wildcard_name() on crafted server certificate
+     wildcard CN.
+   + [CVE-2026-6103] Integer overflow in phar_tar_number() allowing TAR
+     archive entry injection.
+   + [CVE-2026-91765] Unbounded recursion in server-side
+     cleanup_xml_node().
+   + [CVE-2025-14181] Integer overflow to buffer overflow in SOAP HTTP
+     parsing.
+   + [CVE-2026-92842] Out-of-bounds read in convert.* stream filters when
+     line-break-chars contains NUL.
+   + [CVE-2026-91766] Cross-origin credential leak in HTTP stream wrapper
+     redirects.
+
+  * Backported from 8.2.33
+   + [CVE-2026-17543] SQL injection via E'...' backslash breakout.
+   + [CVE-2026-7260] Crash via recursive symlinks.
+
+  * Backported from 8.2.31
+   + [CVE-2026-6722] Stale SOAP_GLOBAL(ref_map) pointer with Apache Map.
+
+  * Backported from 8.1.34
+   + Null byte termination in dns_get_record().
+   + [CVE-2025-14177] Information Leak of Memory in getimagesize().
+
+  * Backported from 8.1.33
+   + [CVE-2025-1735] pgsql extension does not check for errors during
+     escaping.
+   + [CVE-2025-6491] NULL Pointer Dereference in PHP SOAP Extension via
+     Large XML Namespace Prefix.
+   + [CVE-2025-1220] Null byte termination in hostnames.
+
+  * Backported from 8.1.32
+   + [CVE-2025-1736] Stream HTTP wrapper header check might omit basic
+     auth header.
+   + Bug #79265: Improper injection of Host header when using fopen for
+     http requests.
+
+  * Backported from 8.1.31
+   + [CVE-2024-8929] Leak partial content of the heap through heap buffer
+     over-read.
+   + [CVE-2024-11236] Integer overflow in the firebird quoter causing OOB
+     writes.
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 09 Nov 2026 14:38:51 +0100
 
 php5.6 (5.6.40-105) unstable; urgency=medium
 

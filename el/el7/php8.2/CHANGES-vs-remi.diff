@@ -1,15 +1,28 @@
---- remi/php.spec	2026-10-21 00:00:00.000000000 +0000
-+++ cldn/php.spec	2026-10-24 18:30:04.000000000 +0000
-@@ -137,7 +137,7 @@
+--- remi/php.spec	2026-11-18 01:00:00.000000000 +0100
++++ cldn/php.spec	2026-11-21 07:13:20.000000000 +0100
+@@ -136,7 +136,7 @@
  Summary: PHP scripting language for creating dynamic web sites
  Name:    %{?scl_prefix}php
- Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
+ Version: %{upver}%{?rcver:~%{rcver}}
 -Release: 1%{?dist}
-+Release: 1.1%{?dist}.cldn2
++Release: 1.1%{?dist}.cldn1
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
-@@ -226,6 +226,7 @@
+@@ -209,8 +209,12 @@
+ # WIP
+ 
+ %if 0%{?rhel} != 8
++%if 0%{?rhel} == 7
++BuildRequires: gnupg2
++%else
+ BuildRequires: openpgpverify
+ %endif
++%endif
+ BuildRequires: bzip2-devel
+ BuildRequires: pkgconfig(libcurl)  >= 7.29.0
+ BuildRequires: libdb-devel
+@@ -223,6 +227,7 @@
  BuildRequires: %{?dtsprefix}libstdc++-devel
  # no pkgconfig to avoid compat-openssl10
  BuildRequires: openssl-devel >= 1.0.2
@@ -17,7 +30,18 @@
  BuildRequires: pkgconfig(sqlite3) >= 3.7.4
  BuildRequires: pkgconfig(zlib) >= 1.2.0.4
  BuildRequires: smtpdaemon
-@@ -275,15 +276,8 @@
+@@ -250,8 +255,10 @@
+ BuildRequires: %{?dtsprefix}systemtap-sdt-dtrace
+ %endif
+ %endif
++%if 0%{?gh_date}
+ BuildRequires: bison
+ BuildRequires: re2c
++%endif
+ # used for tests
+ BuildRequires: /bin/ps
+ %if %{with tzdata}
+@@ -270,15 +277,8 @@
  
  %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
  # For backwards-compatibility, pull the "php" command
@@ -33,7 +57,7 @@
  %else
  # For backwards-compatibility, require php-cli for the time being:
  Requires:   %{?scl_prefix}php-cli%{?_isa}      = %{version}-%{release}
-@@ -457,7 +451,6 @@
+@@ -452,7 +452,6 @@
  %endif
  Requires: zlib-devel%{?_isa}
  %if 0%{?fedora} || 0%{?rhel} >= 8
@@ -41,7 +65,7 @@
  %endif
  
  %description devel
-@@ -490,6 +483,7 @@
+@@ -485,6 +484,7 @@
  BuildRequires: pkgconfig(krb5)
  BuildRequires: pkgconfig(krb5-gssapi)
  BuildRequires: openssl-devel >= 1.0.2
@@ -49,7 +73,7 @@
  BuildRequires: libc-client-devel
  
  %description imap
-@@ -506,6 +500,7 @@
+@@ -501,6 +501,7 @@
  BuildRequires: pkgconfig(libsasl2)
  BuildRequires: openldap-devel
  BuildRequires: openssl-devel >= 1.0.2
@@ -57,7 +81,7 @@
  
  %description ldap
  The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
-@@ -560,6 +555,7 @@
+@@ -555,6 +556,7 @@
  Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
  BuildRequires: krb5-devel
  BuildRequires: openssl-devel >= 1.0.2
@@ -65,20 +89,34 @@
  BuildRequires: postgresql-devel
  
  %description pgsql
-@@ -840,9 +836,9 @@
+@@ -835,9 +837,9 @@
  # All files licensed under PHP version 3.01
  License:  PHP-3.01
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
--BuildRequires: pkgconfig(icu-i18n) >= 74
--BuildRequires: pkgconfig(icu-io)   >= 74
--BuildRequires: pkgconfig(icu-uc)   >= 74
+-BuildRequires: pkgconfig(icu-i18n) >= 78
+-BuildRequires: pkgconfig(icu-io)   >= 78
+-BuildRequires: pkgconfig(icu-uc)   >= 78
 +BuildRequires: pkgconfig(icu-i18n) >= 73
 +BuildRequires: pkgconfig(icu-io)   >= 73
 +BuildRequires: pkgconfig(icu-uc)   >= 73
  
  %description intl
  The %{?scl_prefix}php-intl package contains a dynamic shared object that will add
-@@ -1016,26 +1012,26 @@
+@@ -950,7 +952,13 @@
+ : Enable Dtrace build
+ %endif
+ 
++%if 0%{?rhel} == 7
++%if !0%{?gh_date}
++%{?gpgverify:%{gpgverify} --keyring='%{SOURCE20}' --signature='%{SOURCE21}' --data='%{SOURCE0}'}
++%endif
++%else
+ %{?openpgpverify:%{openpgpverify} --keyring='%{SOURCE20}' --signature='%{SOURCE21}' --data='%{SOURCE0}'}
++%endif
+ 
+ %setup -q -n php-%{upver}%{?rcver}
+ 
+@@ -1003,26 +1011,26 @@
  # ----- Manage known as failed test -------
  # affected by systzdata patch
  %if %{with tzdata}
@@ -112,14 +150,13 @@
  
  # Safety check for API version change.
  pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
-@@ -1868,6 +1864,11 @@
+@@ -1850,6 +1858,9 @@
  
  
  %changelog
-+* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
-+- rebuild for this release (php-repos.clouding.io)
-+- EL7 build-env: devtoolset-11 GCC, ICU 73 (Remi libicu73) instead of 74, OpenSSL 1.1.1 (EPEL openssl11)
-+- rebuild: maintainer/changelog address soporte@clouding.io
++* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
++- Rebuild with the 19 November PHP security fixes for EL7.
 +
- * Wed Oct 21 2026 Remi Collet <remi@remirepo.net> - 8.2.35-1
- - Update to 8.2.35 - http://www.php.net/releases/8_2_35.php
+ * Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.2.36-1
+ - Update to 8.2.36 - http://www.php.net/releases/8_2_36.php
+ - use ICU 78.3

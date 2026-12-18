@@ -1,6 +1,6 @@
 # PHP 7.3 for Debian 13 (Trixie)
 
-Published version: `7.3.33-35+0~20261021.144+debian13~1.gbpecf76f`
+Published version: `7.3.33-47+debsuryorg13.1+1`
 
 ```
 deb https://php-repos.clouding.io/debian trixie php7.3 deps

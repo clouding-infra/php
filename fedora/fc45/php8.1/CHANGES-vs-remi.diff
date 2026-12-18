@@ -1,11 +1,11 @@
---- remi/php.spec	2026-10-21 00:00:00.000000000 +0000
-+++ cldn/php.spec	2026-10-31 00:00:00.000000000 +0000
+--- remi/php.spec	2026-11-18 01:00:00.000000000 +0100
++++ cldn/php.spec	2026-11-18 01:00:00.000000000 +0100
 @@ -133,7 +133,7 @@
  Summary: PHP scripting language for creating dynamic web sites
  Name:    %{?scl_prefix}php
  Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
--Release: 6%{?dist}
-+Release: 6.1%{?dist}.cldn2
+-Release: 7%{?dist}
++Release: 7.1%{?dist}.cldn1
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
@@ -54,25 +54,10 @@
  BuildRequires: postgresql-devel
  
  %description pgsql
-@@ -1021,6 +1023,7 @@
+@@ -1022,6 +1024,7 @@
  %patch -P300 -p1 -b .datetests
  %patch -P301 -p1 -b .zlibng
  %patch -P302 -p1 -b .pcretests
 +%patch -P303 -p1 -b .cldnxml
  
  # WIP patch
- 
-@@ -1916,6 +1919,13 @@
- 
- 
- %changelog
-+* Sat Oct 31 2026 clouding.io build <soporte@clouding.io>
-+- rebuild for this release (php-repos.clouding.io)
-+- ext/xml: compatibility with libxml2 >= 2.13.2, entities in attribute values no longer passed to the
-+  character data handler (backport of the upstream PHP 8.2+ fix "Fix compatibility with libxml2 2.13.2")
-+- Fedora 45 build-env: no imap extension (Fedora no longer ships the c-client library)
-+- Fedora 45 build-env: built against Fedora's OpenSSL 3 compatibility package (openssl3-devel; Fedora ships OpenSSL 4)
-+
- * Wed Oct 21 2026 Remi Collet <remi@remirepo.net> - 8.1.34-6
- - Mitigation fix Avoid state corruption via bailout
-   CVE-2026-109618, CVE-2026-109619

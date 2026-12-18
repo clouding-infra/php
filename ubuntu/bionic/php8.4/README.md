@@ -1,6 +1,6 @@
 # PHP 8.4 for Ubuntu 18.04 LTS (Bionic)
 
-Published version: `8.4.27-1+ubuntu18.04.1+cldn2`
+Published version: `8.4.28-2+ubuntu18.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu bionic php8.4 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 1
 
 ## Source
 
-Ondřej Surý's source package `php8.4 8.4.27-1+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 18.04 LTS (Bionic). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php8.4/`](../../../sources/sury/php8.4/).
+Ondřej Surý's source package `php8.4 8.4.28-2+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.4/`](../../../sources/sury/php8.4/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.4/`](../../../sources/apt/php8.4/)):
 
 ```
-cefb47053511dc5bf1ba6340b899206740e99ab5ef69d3ea8bee9917b5a2f329  php8.4_8.4.27-1+ubuntu18.04.1+cldn2.dsc
-dcf93923b0e38e0d5252b25b796520b5a47761a08b3488b6d0b5d1115764d3f0  php8.4_8.4.27.orig.tar.xz
-17b8a541bc120634a346900f16df62cd1ab00bf653bbb728bc224caa03b1581f  php8.4_8.4.27-1+ubuntu18.04.1+cldn2.debian.tar.xz
+d895e2c1f0cf2b7f5c0c43f1b3b0db9b10f9f5d68fbd751b5ce1b175c78d8bbb  php8.4_8.4.28-2+ubuntu18.04.1+cldn1.dsc
+0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72  php8.4_8.4.28.orig.tar.xz
+9bb0a51cefc3cfd46b66a9bb5f07037238bf4e9a6282e5fa08b0d1ad281755fb  php8.4_8.4.28-2+ubuntu18.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,19 +27,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.4 (8.4.27-1+ubuntu18.04.1+cldn2) bionic; urgency=medium
+php8.4 (8.4.28-2+ubuntu18.04.1+cldn1) bionic; urgency=medium
 
-  * Rebuild of Sury 8.4.27-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 8.4.28-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     18.04 bionic (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sun, 25 Oct 2026 01:39:12 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 13:54:12 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

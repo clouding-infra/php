@@ -1,3 +1,9 @@
+php4-cldn (4.4.9-1+debian7.1+cldn5) wheezy; urgency=medium
+
+  * Apply the cumulative session file-write protection for CVE-2026-126714.
+
+ -- clouding.io <soporte@clouding.io>  Fri, 20 Nov 2026 00:00:00 +0000
+
 php4-cldn (4.4.9-1+debian7.1+cldn4) wheezy; urgency=low
 
   * Build for Debian 7 wheezy (also used for Ubuntu 12.04 precise), from

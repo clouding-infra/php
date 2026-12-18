@@ -1,6 +1,6 @@
 # PHP 7.4 for Ubuntu 16.04 LTS (Xenial)
 
-Published version: `1:7.4.33-31+ubuntu16.04.1+cldn2`
+Published version: `1:7.4.33-37+ubuntu16.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/ubuntu xenial php7.4 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 9
 
 ## Source
 
-Ondřej Surý's source package `php7.4 7.4.33-31+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 16.04 LTS (Xenial). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php7.4/`](../../../sources/sury/php7.4/).
+Ondřej Surý's source package `php7.4 7.4.33-37+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php7.4/`](../../../sources/sury/php7.4/).
 
 Our source package, as published (all its files are in [`sources/apt/php7.4/`](../../../sources/apt/php7.4/)):
 
 ```
-dc2c2595ca0acdf1290bcc0458f13954b7dfc7427f24f84633ef7ea69a7258a5  php7.4_7.4.33-31+ubuntu16.04.1+cldn2.dsc
+cb5ad884d3a90154cf7f7f53ee08773fff82f07ab82a7e0140683470d59da5f1  php7.4_7.4.33-37+ubuntu16.04.1+cldn1.dsc
 924846abf93bc613815c55dd3f5809377813ac62a9ec4eb3778675b82a27b927  php7.4_7.4.33.orig.tar.xz
-45e87d2a4120f98714858c6eeaec672dff3afa2faff9e98838f8d19963a822ad  php7.4_7.4.33-31+ubuntu16.04.1+cldn2.debian.tar.xz
+fbee4eb61c8b030441db75ef95937ee36fbbbb7531f608bb3c916890abf502e3  php7.4_7.4.33-37+ubuntu16.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,19 +27,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php7.4 (1:7.4.33-31+ubuntu16.04.1+cldn2) xenial; urgency=medium
+php7.4 (1:7.4.33-37+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
-  * Rebuild of Sury 1:7.4.33-31+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 1:7.4.33-37+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     16.04 xenial (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 20:13:29 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 16:17:23 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

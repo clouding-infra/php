@@ -1,0 +1,17 @@
+Source: php4-cldn
+Section: php
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: build-essential, file, patch, bzip2, apache2-dev, libxml2-dev, libssl-dev, libcurl4-openssl-dev, zlib1g-dev, libbz2-dev, libpng12-dev, libjpeg-dev, libgd2-xpm-dev, libxpm-dev, libmysqlclient-dev, libmcrypt-dev, libmhash-dev, flex, bison, re2c
+Standards-Version: 3.9.5
+Homepage: https://php-repos.clouding.io/
+
+Package: php4-cldn
+Architecture: amd64
+Depends: php4-cldn-cli (= ${binary:Version}), php4-cldn-cgi (= ${binary:Version}), php4-cldn-dev (= ${binary:Version}), libapache2-mod-php4-cldn (= ${binary:Version}), php4-cldn-mysql (= ${binary:Version}), php4-cldn-gd (= ${binary:Version}), php4-cldn-curl (= ${binary:Version}), php4-cldn-mcrypt (= ${binary:Version}), php4-cldn-mhash (= ${binary:Version})
+Description: PHP 4.4.9 for Ubuntu 14.04 with the php2shell mitigation (clouding.io)
+ PHP 4.4.9 (end of life since 2008) installed under /opt/php4-cldn, with the
+ clouding.io backport of the php2shell (CVE-2026-109618, CVE-2026-109619)
+ "Avoid state corruption via bailout" mitigation. Binary packages: php4-cldn,
+ php4-cldn-common, -cli, -cgi, -dev, -mysql, -gd, -curl, -mcrypt, -mhash and
+ libapache2-mod-php4-cldn. PHP 4 has many other known vulnerabilities.

@@ -1,6 +1,6 @@
 # PHP 7.4 for Fedora 44
 
-Published version: `php74-php 7.4.33-31.fc44.remi` (software collection `php74`, installed under `/opt/remi/php74`).
+Published version: `php74-php 7.4.33-32.fc44.remi` (software collection `php74`, installed under `/opt/remi/php74`).
 
 **Not rebuilt.** Remi Collet's own packages (rpms.remirepo.net) for this release already contain the php2shell fixes, so php-repos.clouding.io publishes them unchanged: the same signed RPMs, only the repository metadata is ours.
 

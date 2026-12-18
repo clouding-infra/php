@@ -7,7 +7,7 @@ Subject: libtool_fixes
  1 file changed, 2 deletions(-)
 
 diff --git a/configure.ac b/configure.ac
-index 359f22c..1fe1954 100644
+index b0ea82b..586056d 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -1601,8 +1601,6 @@ AC_PROVIDE_IFELSE([PHP_REQUIRE_CXX], [], [

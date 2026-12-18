@@ -1,6 +1,6 @@
 # PHP 5.6 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `5.6.40-105+ubuntu14.04.1+cldn2`
+Published version: `5.6.40-109+ubuntu14.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php5.6 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 8
 
 ## Source
 
-Ondřej Surý's source package `php5.6 5.6.40-105+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 14.04 LTS (Trusty). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
+Ondřej Surý's source package `php5.6 5.6.40-109+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
 
 Our source package, as published (all its files are in [`sources/apt/php5.6/`](../../../sources/apt/php5.6/)):
 
 ```
-4fa9f2611d30b6346422117c1f04e5630f3040e2d6a8bb0f992bd3cb51dc7840  php5.6_5.6.40-105+ubuntu14.04.1+cldn2.dsc
+43ee5e1a71642dfcd08eafdff0c6560658d7544bb5bbbb906d2475ed8ec02e86  php5.6_5.6.40-109+ubuntu14.04.1+cldn1.dsc
 1369a51eee3995d7fbd1c5342e5cc917760e276d561595b6052b21ace2656d1c  php5.6_5.6.40.orig.tar.xz
-14460e5203dab6b8cd462c2fd001ff5620e907b60faecfd8191999524fbd3f75  php5.6_5.6.40-105+ubuntu14.04.1+cldn2.debian.tar.gz
+c7798ff9f03ca9bd288005ed8c3f14cac17f542ecc00ac4df5fd74a47b5e15ab  php5.6_5.6.40-109+ubuntu14.04.1+cldn1.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,19 +27,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php5.6 (5.6.40-105+ubuntu14.04.1+cldn2) trusty; urgency=medium
+php5.6 (5.6.40-109+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
-  * Rebuild of Sury 5.6.40-105+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 5.6.40-109+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     14.04 trusty (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 15:42:25 +0000
+ -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 01:00:29 +0000
 ```
 
 ## Shared libraries

@@ -1,12 +1,12 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
---- sury/debian/compat	2026-10-22 08:02:38.000000000 +0200
-+++ cldn/debian/compat	2026-10-24 17:42:22.000000000 +0200
+--- sury/debian/compat	2026-11-18 13:27:34.000000000 +0100
++++ cldn/debian/compat	2026-11-21 02:00:27.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
 diff -ruN -x changelog sury/debian/control cldn/debian/control
---- sury/debian/control	2026-10-22 08:02:38.000000000 +0200
-+++ cldn/debian/control	2026-10-24 17:42:22.000000000 +0200
+--- sury/debian/control	2026-11-18 13:27:34.000000000 +0100
++++ cldn/debian/control	2026-11-21 02:00:27.000000000 +0100
 @@ -4,7 +4,7 @@
  Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
@@ -24,7 +24,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
                 libtidy-dev (>= 1:5.2.0),
                 libtool (>= 2.2),
                 libwebp-dev,
-@@ -376,7 +375,6 @@
+@@ -238,7 +237,6 @@
           php5.6-json,
           php5.6-opcache,
           procps,
@@ -32,7 +32,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           tzdata,
           ucf,
           ${misc:Depends},
-@@ -563,7 +561,6 @@
+@@ -264,7 +262,6 @@
           php5.6-cli,
           php5.6-common (= ${binary:Version}),
           procps,
@@ -41,10 +41,10 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           ucf,
           ${misc:Depends},
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
---- sury/debian/rules	2026-10-22 08:02:38.000000000 +0200
-+++ cldn/debian/rules	2026-10-24 17:42:22.000000000 +0200
-@@ -124,7 +124,7 @@
- endif
+--- sury/debian/rules	2026-11-18 13:27:34.000000000 +0100
++++ cldn/debian/rules	2026-11-21 02:00:27.000000000 +0100
+@@ -109,7 +109,7 @@
+ LIBTOOL_VERSION := $(shell dpkg-query -f'$${Version}' -W libtool)
  
  ifeq ($(DEB_HOST_ARCH_OS),linux)
 -  CONFIGURE_SYSTEMD := --with-fpm-systemd
@@ -52,7 +52,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
    CONFIGURE_APPARMOR := --with-fpm-apparmor
  endif
  
-@@ -134,7 +134,7 @@
+@@ -119,7 +119,7 @@
  export QUILT_DIFF_OPTS QUILT_NO_DIFF_TIMESTAMPS
  
  export PROG_SENDMAIL := /usr/sbin/sendmail
@@ -61,7 +61,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  DEB_CFLAGS_MAINT_APPEND += $(shell getconf LFS_CFLAGS)
  DEB_CXXFLAGS_MAINT_APPEND += -fpermissive -Wno-error=narrowing -Wno-error=format-security -Wno-deprecated -Wno-deprecated-declarations -fsigned-char -fno-strict-aliasing
  DEB_CXXFLAGS_MAINT_APPEND += $(shell getconf LFS_CFLAGS)
-@@ -284,7 +284,7 @@
+@@ -280,7 +280,7 @@
  #$(info Enabled config $(ext_config))
  
  %:

@@ -1,6 +1,6 @@
 # PHP 7.0 for Ubuntu 20.04 LTS (Focal)
 
-Published version: `7.0.33-92+ubuntu20.04.1+cldn2`
+Published version: `7.0.33-97+ubuntu20.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu focal php7.0 deps
@@ -8,14 +8,14 @@ deb https://php-repos.clouding.io/ubuntu focal php7.0 deps
 
 ## Source
 
-Ondřej Surý's source package `php7.0 7.0.33-92+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 20.04 LTS (Focal). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php7.0/`](../../../sources/sury/php7.0/).
+Ondřej Surý's source package `php7.0 7.0.33-97+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php7.0/`](../../../sources/sury/php7.0/).
 
 Our source package, as published (all its files are in [`sources/apt/php7.0/`](../../../sources/apt/php7.0/)):
 
 ```
-5664de4d98dfd369e87e87538441874a5ac2f275b9d51097e4597668a9dd71d0  php7.0_7.0.33-92+ubuntu20.04.1+cldn2.dsc
+be16968301e7b1499363874d85468b75bc23479d116f44b75fb0847649315689  php7.0_7.0.33-97+ubuntu20.04.1+cldn1.dsc
 ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php7.0_7.0.33.orig.tar.xz
-e13da07be6900205fc67ee208fc093c5999b6f2a4733ab7ad4048823cb50ea25  php7.0_7.0.33-92+ubuntu20.04.1+cldn2.debian.tar.xz
+c59cdf1db6d0633ced33b266eb950c910edd5ecb562b45a84fddb6f59ea8a052  php7.0_7.0.33-97+ubuntu20.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,19 +25,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php7.0 (7.0.33-92+ubuntu20.04.1+cldn2) focal; urgency=medium
+php7.0 (7.0.33-97+ubuntu20.04.1+cldn1) focal; urgency=medium
 
-  * Rebuild of Sury 7.0.33-92+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 7.0.33-97+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     20.04 focal (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 16:14:22 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 13:52:22 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

@@ -1,6 +1,6 @@
 # PHP 7.4 for Debian 12 (Bookworm)
 
-Published version: `1:7.4.33-31+0~20261021.121+debian12~1.gbpe9c428`
+Published version: `1:7.4.33-43+debsuryorg12.1+1`
 
 ```
 deb https://php-repos.clouding.io/debian bookworm php7.4 deps

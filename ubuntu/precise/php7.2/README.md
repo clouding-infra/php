@@ -1,6 +1,6 @@
 # PHP 7.2 for Ubuntu 12.04 LTS (Precise)
 
-Published version: `7.2.34-66+debian7.1+cldn2`
+Published version: `7.2.34-70+debian7.1+cldn1`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/ubuntu precise php7.2 deps

@@ -1,0 +1,7 @@
+# Rebuilt dependencies for Ubuntu 22.04 LTS (Jammy)
+
+Every non-PHP source package we rebuilt for this release (component `deps`).
+
+| source | version |
+|---|---|
+| [`php-defaults`](php-defaults/) | `108~+ubuntu22.04.1+deb.sury.org+1+cldn1` |

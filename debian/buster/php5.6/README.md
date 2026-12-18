@@ -1,6 +1,6 @@
 # PHP 5.6 for Debian 10 (Buster)
 
-Published version: `5.6.40-105+ubuntu18.04.1+cldn2`
+Published version: `5.6.40-109+ubuntu18.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/debian buster php5.6 deps

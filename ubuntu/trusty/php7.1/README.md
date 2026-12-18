@@ -1,6 +1,6 @@
 # PHP 7.1 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `7.1.33-80+ubuntu14.04.1+cldn2`
+Published version: `7.1.33-85+ubuntu14.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php7.1 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 8
 
 ## Source
 
-Ondřej Surý's source package `php7.1 7.1.33-80+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 14.04 LTS (Trusty). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php7.1/`](../../../sources/sury/php7.1/).
+Ondřej Surý's source package `php7.1 7.1.33-85+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php7.1/`](../../../sources/sury/php7.1/).
 
 Our source package, as published (all its files are in [`sources/apt/php7.1/`](../../../sources/apt/php7.1/)):
 
 ```
-a0c29dbfbdb729e3487aa0d0f47de83323b63da80dd552897ba870aed8b2cc39  php7.1_7.1.33-80+ubuntu14.04.1+cldn2.dsc
+e2f2a8a1b4d0346e3c40146f6eecf6afba0a65610cb1c7fb25c1cc4f6644812e  php7.1_7.1.33-85+ubuntu14.04.1+cldn1.dsc
 bd7c0a9bd5433289ee01fd440af3715309faf583f75832b64fe169c100d52968  php7.1_7.1.33.orig.tar.xz
-7b9d41e3967b17fcf7ade9caf6c137ee2f5c5c7cc8b60d472727ff3685d73fdd  php7.1_7.1.33-80+ubuntu14.04.1+cldn2.debian.tar.gz
+e0f42881d762d953b6db304747899ab2325379335f32291543bb246edcdb2e35  php7.1_7.1.33-85+ubuntu14.04.1+cldn1.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,19 +27,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php7.1 (7.1.33-80+ubuntu14.04.1+cldn2) trusty; urgency=medium
+php7.1 (7.1.33-85+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
-  * Rebuild of Sury 7.1.33-80+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 7.1.33-85+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     14.04 trusty (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 17:25:05 +0000
+ -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 00:30:48 +0000
 ```
 
 ## Shared libraries

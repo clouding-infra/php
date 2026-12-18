@@ -1,6 +1,6 @@
 # PHP 8.3 for CentOS / RHEL 7
 
-Published version: `php83-php 8.3.36-1.1.el7.cldn2` (software collection `php83`, installed under `/opt/remi/php83`, as Remi's).
+Published version: `php83-php 8.3.37-1.1.el7.cldn1` (software collection `php83`, installed under `/opt/remi/php83`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/7/x86_64/
@@ -8,12 +8,12 @@ baseurl=https://php-repos.clouding.io/el/7/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php83-php-8.3.36-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php83-php-8.3.37-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php83-php-8.3.36-1.1.el7.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi's source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):
+Our source RPM: `php83-php-8.3.37-1.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
-dd54693aa334c5c4d72e9aee96b082c2473750a18a6c1d105789c93a3b1692fd  php-8.3.36.tar.xz
+0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb  php-8.3.37.tar.xz
 ```
 
 ## What we changed, exactly
@@ -21,10 +21,8 @@ dd54693aa334c5c4d72e9aee96b082c2473750a18a6c1d105789c93a3b1692fd  php-8.3.36.tar
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
-- rebuild for this release (php-repos.clouding.io)
-- EL7 build-env: devtoolset-11 GCC, ICU 73 (Remi libicu73) instead of 74, OpenSSL 1.1.1 (EPEL openssl11)
-- rebuild: maintainer/changelog address soporte@clouding.io
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Rebuild with the 19 November PHP security fixes for EL7.
 ```
 
 ## Shared libraries

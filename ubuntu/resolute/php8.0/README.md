@@ -1,6 +1,6 @@
 # PHP 8.0 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `1:8.0.30-25+ubuntu26.04.1+cldn2`
+Published version: `1:8.0.30-31+ubuntu26.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php8.0 deps
@@ -8,15 +8,15 @@ deb https://php-repos.clouding.io/ubuntu resolute php8.0 deps
 
 ## Source
 
-Ondřej Surý's source package `php8.0 8.0.30-25+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 26.04 LTS (Resolute). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php8.0/`](../../../sources/sury/php8.0/).
+Ondřej Surý's source package `php8.0 8.0.30-31+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.0/`](../../../sources/sury/php8.0/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.0/`](../../../sources/apt/php8.0/)):
 
 ```
-ef5661efca3aef340c41b6930e0efb8bfefb3339deb67ee438a94ee1dee72993  php8.0_8.0.30-25+ubuntu26.04.1+cldn2.dsc
+bad32985432286ceb192c53bf41ad751a44f5813cf9da0e14ad658efb06ea9da  php8.0_8.0.30-31+ubuntu26.04.1+cldn1.dsc
 216ab305737a5d392107112d618a755dc5df42058226f1670e9db90e77d777d9  php8.0_8.0.30.orig.tar.xz
 e344925525577dede041e33636c842b8a8b0b84b3e8f40535e3d25dfc8a1313a  php8.0_8.0.30.orig.tar.xz.asc
-8dcf091e15b15095700524fad42f146a9b1f97c579ff3658191518fd3461de65  php8.0_8.0.30-25+ubuntu26.04.1+cldn2.debian.tar.xz
+1fa2f8154da36966edc0abaa93966ec647597a3e005d30d4b396fcfd1c68c5b7  php8.0_8.0.30-31+ubuntu26.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -26,19 +26,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.0 (1:8.0.30-25+ubuntu26.04.1+cldn2) resolute; urgency=medium
+php8.0 (1:8.0.30-31+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
-  * Rebuild of Sury 1:8.0.30-25+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 1:8.0.30-31+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     26.04 resolute (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 21:28:31 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 21:35:49 +0000
 ```
 
 ## Shared libraries

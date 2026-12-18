@@ -7,6 +7,10 @@
 - how to rebuild it;
 - how it was tested.
 
+## Published source metadata
+
+The byte-exact originals are published on [php-repos.clouding.io](https://php-repos.clouding.io/). For the Git copies with edited changelog addresses, [`sources/EDITED-METADATA.tsv`](sources/EDITED-METADATA.tsv) records the original and Git checksums and describes the descriptor and signature metadata changes.
+
 ## The rule we follow
 
 - **Fixed upstream packages are published unchanged.** When Ondřej Surý (deb.sury.org, Debian/Ubuntu) or Remi Collet (rpms.remirepo.net, EL/Fedora) already ship a release × PHP version with the fix, we publish their files as they are. These are marked **mirror** below.
@@ -41,14 +45,15 @@ tools/      the generators that wrote the per-version READMEs from the published
 | [Ubuntu 16.04 Xenial](ubuntu/xenial/) | 5.6 – 8.5 | ours |
 | [Ubuntu 18.04 Bionic](ubuntu/bionic/) | 5.6 – 8.5 | ours |
 | [Ubuntu 20.04 Focal](ubuntu/focal/) | 5.6 – 8.5 | ours |
-| [Ubuntu 22.04 Jammy](ubuntu/jammy/) | 5.6 – 8.5 | mirror (Sury) |
-| [Ubuntu 24.04 Noble](ubuntu/noble/) | 5.6 – 8.5 | mirror (Sury) |
+| [Ubuntu 22.04 Jammy](ubuntu/jammy/) | 5.6 – 8.5 | rebuilt from Sury sources |
+| [Ubuntu 24.04 Noble](ubuntu/noble/) | 5.6 – 8.5 | rebuilt from Sury sources |
 | [Ubuntu 26.04 Resolute](ubuntu/resolute/) | 5.6 – 8.5 | ours |
 | [Debian 7 Wheezy](debian/wheezy/) | 4.4, 5.6 – 8.5 | ours |
-| [Debian 8 Jessie](debian/jessie/) | 4.4, 5.6 – 8.5 | ours: same packages as Ubuntu 14.04 trusty |
+| [Debian 8 Jessie](debian/jessie/) | 4.4, 5.6 – 8.5 | ours: Jessie-specific PHP 4.4, Trusty packages for PHP 5.6 – 8.5 |
 | [Debian 9 Stretch](debian/stretch/) | 5.6 – 8.5 | ours: same packages as Ubuntu 16.04 xenial (own curl) |
 | [Debian 10 Buster](debian/buster/) | 5.6 – 8.5 | ours: same packages as Ubuntu 18.04 bionic |
-| [Debian 11 Bullseye](debian/bullseye/), [12 Bookworm](debian/bookworm/), [13 Trixie](debian/trixie/) | 5.6 – 8.5 | mirror (Sury) |
+| [Debian 11 Bullseye](debian/bullseye/) | 5.6 – 8.5 | rebuilt from Sury sources |
+| [Debian 12 Bookworm](debian/bookworm/), [13 Trixie](debian/trixie/) | 5.6 – 8.5 | mirror (Sury) |
 | [EL6](el/el6/) | 5.6 – 8.5 | ours |
 | [EL7](el/el7/) | 5.6 – 8.5 | ours |
 | [EL8](el/el8/), [EL9](el/el9/), [EL10](el/el10/) | 5.6 – 8.5 | ours for 5.6 – 7.3, mirror (Remi) for 7.4 – 8.5 |

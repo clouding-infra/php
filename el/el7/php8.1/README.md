@@ -1,6 +1,6 @@
 # PHP 8.1 for CentOS / RHEL 7
 
-Published version: `php81-php 8.1.34-6.1.el7.cldn2` (software collection `php81`, installed under `/opt/remi/php81`, as Remi's).
+Published version: `php81-php 8.1.34-7.1.el7.cldn1` (software collection `php81`, installed under `/opt/remi/php81`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/7/x86_64/
@@ -8,9 +8,9 @@ baseurl=https://php-repos.clouding.io/el/7/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php81-php-8.1.34-6.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php81-php-8.1.34-7.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php81-php-8.1.34-6.1.el7.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi's source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):
+Our source RPM: `php81-php-8.1.34-7.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251  php-8.1.34.tar.xz
@@ -21,10 +21,8 @@ ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251  php-8.1.34.tar
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
-- rebuild for this release (php-repos.clouding.io)
-- EL7 build-env: devtoolset-11 GCC, ICU 73 (Remi libicu73) instead of 74
-- rebuild: maintainer/changelog address soporte@clouding.io
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Rebuild with the 19 November PHP security fixes for EL7.
 ```
 
 ## Shared libraries

@@ -1,6 +1,6 @@
 # PHP 7.3 for RHEL 9 / AlmaLinux 9 / Rocky 9
 
-Published version: `php73-php 7.3.33-22.1.el9.cldn2` (software collection `php73`, installed under `/opt/remi/php73`, as Remi's).
+Published version: `php73-php 7.3.33-25.1.el9.cldn1` (software collection `php73`, installed under `/opt/remi/php73`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/9/x86_64/
@@ -8,9 +8,9 @@ baseurl=https://php-repos.clouding.io/el/9/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php73-php-7.3.33-22.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php73-php-7.3.33-25.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php73-php-7.3.33-22.1.el9.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/9/SRPMS/`](https://php-repos.clouding.io/el/9/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi's source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):
+Our source RPM: `php73-php-7.3.33-25.1.el9.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/9/SRPMS/`](https://php-repos.clouding.io/el/9/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 166eaccde933381da9516a2b70ad0f447d7cec4b603d07b9a916032b215b90cc  php-7.3.33.tar.xz
@@ -28,17 +28,15 @@ The PECL extensions built for this collection are listed in [`../pecl/`](../pecl
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
-- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
-  (backport from Ondrej Sury, php-repos.clouding.io)
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- rebuild for this release (php-repos.clouding.io)
 - build with OpenSSL 3.0: minimal OpenSSL 3.0 patch (backport from Ondrej Sury)
-- rebuild: maintainer/changelog address soporte@clouding.io
+Cumulative PHP critical security fixes of 19 November 2026
 ```
 
 Files we added to the source RPM:
 
 - [`php-cldn-openssl3.patch`](SOURCES/php-cldn-openssl3.patch)
-- [`php-cldn-php2shell-bailout.patch`](SOURCES/php-cldn-php2shell-bailout.patch)
 
 ## Shared libraries
 

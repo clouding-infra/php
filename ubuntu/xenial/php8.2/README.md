@@ -1,6 +1,6 @@
 # PHP 8.2 for Ubuntu 16.04 LTS (Xenial)
 
-Published version: `8.2.35-1+ubuntu16.04.1+cldn2`
+Published version: `8.2.36-2+ubuntu16.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/ubuntu xenial php8.2 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 9
 
 ## Source
 
-Ondřej Surý's source package `php8.2 8.2.35-1+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 16.04 LTS (Xenial). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php8.2/`](../../../sources/sury/php8.2/).
+Ondřej Surý's source package `php8.2 8.2.36-2+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.2/`](../../../sources/sury/php8.2/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.2/`](../../../sources/apt/php8.2/)):
 
 ```
-108b1bcabfabba357a6b415058fae05c4405c71b8e74f0f8f8d580f17ddc3dd7  php8.2_8.2.35-1+ubuntu16.04.1+cldn2.dsc
-5737b98601fe5ab1b8c5db0c82ed3158acb9283ed3081ffe2faffb9ac81455e6  php8.2_8.2.35.orig.tar.xz
-b2cab89afd19b130bfc1122e46f8c81b7b97d6770714f4b9f84698e3f5152b5a  php8.2_8.2.35-1+ubuntu16.04.1+cldn2.debian.tar.xz
+7020d5e4feffda243ddb2e752b1ddc06e3d7bf32b9ae2cad3a9f85f1ed6a0b0e  php8.2_8.2.36-2+ubuntu16.04.1+cldn1.dsc
+df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa  php8.2_8.2.36.orig.tar.xz
+bb5bbd134b7deac71d5361fafbf712d57bf1068871a599493bda3d8254307e61  php8.2_8.2.36-2+ubuntu16.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,19 +27,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.2 (8.2.35-1+ubuntu16.04.1+cldn2) xenial; urgency=medium
+php8.2 (8.2.36-2+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
-  * Rebuild of Sury 8.2.35-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 8.2.36-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     16.04 xenial (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 22:52:54 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 15:48:48 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

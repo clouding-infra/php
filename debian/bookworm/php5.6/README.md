@@ -1,6 +1,6 @@
 # PHP 5.6 for Debian 12 (Bookworm)
 
-Published version: `5.6.40-105+0~20261022.135+debian12~1.gbp37a17e`
+Published version: `5.6.40-114+debsuryorg12.1+1`
 
 ```
 deb https://php-repos.clouding.io/debian bookworm php5.6 deps

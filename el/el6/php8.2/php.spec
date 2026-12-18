@@ -73,6 +73,10 @@
 %bcond_with           imap
 %else
 %bcond_without        imap
+%if 0%{?rhel} == 6
+%global _without_firebird 1
+%global _without_enchant 1
+%endif
 %endif
 %if 0%{?rhel} >= 11
 %bcond_with           firebird
@@ -129,15 +133,14 @@
 
 %global gh_commit    e2e2d2997328951de813fd157b6b4bf8701d8607
 %global gh_short     %(c=%{gh_commit}; echo ${c:0:7})
-#global gh_date      20220530
 %global gh_owner     php
 %global gh_project   php-src
-%global upver        8.2.35
+%global upver        8.2.36
 
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
-Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
-Release: 1.1%{?dist}.cldn2
+Version: %{upver}%{?rcver:~%{rcver}}
+Release: 1.1%{?dist}.cldn1
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -148,14 +151,10 @@ Release: 1.1%{?dist}.cldn2
 License: PHP-3.01 AND Zend-2.0 AND BSD-2-Clause AND MIT AND Apache-1.0 AND NCSA AND BSL-1.0
 URL: http://www.php.net/
 
-%if 0%{?gh_date}
-Source0: https://github.com/%{gh_owner}/%{gh_project}/archive/%{gh_commit}/%{gh_project}-%{upver}-%{gh_short}.tar.gz
-%else
 Source0: http://www.php.net/distributions/php-%{upver}%{?rcver}.tar.xz
 # See https://secure.php.net/gpg-keys.php
 Source20: https://www.php.net/distributions/php-keyring.gpg
 Source21: https://www.php.net/distributions/php-%{upver}%{?rcver}.tar.xz.asc
-%endif
 Source1: php.conf
 Source2: php.ini
 Source3: macros.php
@@ -215,7 +214,13 @@ Patch302: php-8.2.28-zlibtests.patch
 # WIP
 
 BuildRequires: %{?scl_prefix}cldn-libs-devel
+%if 0%{?rhel} == 6
 BuildRequires: gnupg2
+%else
+%if 0%{?rhel} != 8
+BuildRequires: openpgpverify
+%endif
+%endif
 BuildRequires: bzip2-devel
 BuildRequires: pkgconfig(libcurl)  >= 7.29.0
 BuildRequires: db4-devel
@@ -949,17 +954,13 @@ in pure PHP.
 : Enable Dtrace build
 %endif
 
-%if 0%{?gh_date}
-: no gpg check for git snapshot
-%else
+%if 0%{?rhel} == 6
 %{?gpgverify:%{gpgverify} --keyring='%{SOURCE20}' --signature='%{SOURCE21}' --data='%{SOURCE0}'}
+%else
+%{?openpgpverify:%{openpgpverify} --keyring='%{SOURCE20}' --signature='%{SOURCE21}' --data='%{SOURCE0}'}
 %endif
 
-%if 0%{?gh_date}
-%setup -q -n %{gh_project}-%{gh_commit}
-%else
 %setup -q -n php-%{upver}%{?rcver}
-%endif
 
 %patch -P1 -p1 -b .mpmcheck
 %patch -P5 -p1 -b .includedir
@@ -1136,11 +1137,6 @@ export PHP_BUILD_ARCH="%{_arch}"
 # Force use of system libtool:
 libtoolize --force --copy
 cat $(aclocal --print-ac-dir)/{libtool,ltoptions,ltsugar,ltversion,lt~obsolete}.m4 >build/libtool.m4
-
-%if 0%{?gh_date}
-# Bison files
-scripts/dev/genfiles
-%endif
 
 # Regenerate configure scripts (patches change config.m4's)
 touch configure.ac
@@ -1847,7 +1843,12 @@ systemctl try-restart %{?scl:%{scl}-}php-fpm.service >/dev/null 2>&1 || :
 %dir %{_datadir}/php/preload
 
 
+
 %changelog
+* Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.2.36-1
+- Update to 8.2.36 - http://www.php.net/releases/8_2_36.php
+- use ICU 78.3
+
 * Tue Oct 27 2026 clouding.io build <soporte@clouding.io>
 - rebuild for this release (php-repos.clouding.io)
 - EL6 build-env: devtoolset-9 GCC; Remi icu69, gd-last, oniguruma5php, libsodium-last and EPEL7 argon2 rebuilt for EL6

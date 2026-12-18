@@ -1,12 +1,12 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
---- sury/debian/compat	2026-10-21 06:48:15.000000000 +0200
-+++ cldn/debian/compat	2026-10-26 20:57:38.000000000 +0100
+--- sury/debian/compat	2026-11-18 13:29:36.000000000 +0100
++++ cldn/debian/compat	2026-11-21 03:25:05.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
 diff -ruN -x changelog sury/debian/control cldn/debian/control
---- sury/debian/control	2026-10-21 06:48:15.000000000 +0200
-+++ cldn/debian/control	2026-10-26 20:57:41.000000000 +0100
+--- sury/debian/control	2026-11-18 13:29:36.000000000 +0100
++++ cldn/debian/control	2026-11-21 03:25:08.000000000 +0100
 @@ -4,11 +4,9 @@
  Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
@@ -81,7 +81,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           php8.2-cli,
           php8.2-common (= ${binary:Version}),
           php8.2-opcache,
-@@ -227,7 +225,7 @@
+@@ -181,7 +179,7 @@
  
  Package: php8.2-cli
  Architecture: any
@@ -90,7 +90,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           media-types | mime-support,
           php8.2-common (= ${binary:Version}),
           php8.2-opcache,
-@@ -323,7 +321,6 @@
+@@ -208,7 +206,6 @@
  Package: php8.2-dev
  Depends: autoconf (>= 2.63),
           automake (>= 1.11),
@@ -98,7 +98,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           libssl-dev,
           php8.2-cli (>= ${binary:Version}),
           php8.2-common (= ${binary:Version}),
-@@ -374,7 +371,6 @@
+@@ -236,7 +233,6 @@
           php8.2-common (= ${binary:Version}),
           php8.2-opcache,
           procps,
@@ -106,7 +106,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           tzdata,
           ucf,
           ${misc:Depends},
-@@ -540,7 +536,6 @@
+@@ -264,7 +260,6 @@
           php8.2-cli,
           php8.2-common (= ${binary:Version}),
           procps,
@@ -115,8 +115,8 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           ucf,
           ${misc:Depends},
 diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
---- sury/debian/control.in	2026-10-21 06:48:15.000000000 +0200
-+++ cldn/debian/control.in	2026-10-26 20:57:41.000000000 +0100
+--- sury/debian/control.in	2026-11-18 13:29:36.000000000 +0100
++++ cldn/debian/control.in	2026-11-21 03:25:08.000000000 +0100
 @@ -5,10 +5,8 @@
  Uploaders: Ondřej Surý <ondrej@debian.org>,
             Lior Kaplan <kaplan@debian.org>
@@ -221,30 +221,30 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
           tzdata,
           ucf,
           ${misc:Depends},
-diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch cldn/debian/patches/0048-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch
---- sury/debian/patches/0048-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch	2026-10-21 06:48:15.000000000 +0200
-+++ cldn/debian/patches/0048-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch	1970-01-01 01:00:00.000000000 +0100
-@@ -1,690 +0,0 @@
+diff -ruN -x changelog sury/debian/patches/0047-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch cldn/debian/patches/0047-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch
+--- sury/debian/patches/0047-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch	2026-11-18 13:29:36.000000000 +0100
++++ cldn/debian/patches/0047-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch	1970-01-01 01:00:00.000000000 +0100
+@@ -1,775 +0,0 @@
 -From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
 -Date: Wed, 11 Feb 2026 13:44:52 +0100
 -Subject: Add minimal privacy-preserving secure DNS telemetry to check current
 - version
 -
 ----
-- main/secure_dns_telemetry.h         | 589 ++++++++++++++++++++++++++++++++++++
+- main/secure_dns_telemetry.h         | 674 ++++++++++++++++++++++++++++++++++++
 - sapi/apache2handler/config.m4       |   2 +
 - sapi/apache2handler/php_functions.c |  10 +
 - sapi/fpm/config.m4                  |   2 +
 - sapi/fpm/fpm/fpm_main.c             |  10 +
-- 5 files changed, 613 insertions(+)
+- 5 files changed, 698 insertions(+)
 - create mode 100644 main/secure_dns_telemetry.h
 -
 -diff --git a/main/secure_dns_telemetry.h b/main/secure_dns_telemetry.h
 -new file mode 100644
--index 0000000..04f8b0a
+-index 0000000..da16afe
 ---- /dev/null
 -+++ b/main/secure_dns_telemetry.h
--@@ -0,0 +1,589 @@
+-@@ -0,0 +1,674 @@
 -+/*
 -+ * secure_dns_telemetry.h
 -+ * Client Library for Secure DNS Telemetry (Corrected)
@@ -268,6 +268,7 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+#include <arpa/inet.h>
 -+#include <ctype.h>
 -+#include <errno.h>
+-+#include <fcntl.h>
 -+#include <netdb.h>
 -+#include <netinet/in.h>
 -+#include <sodium.h>
@@ -275,7 +276,9 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+#include <stdlib.h>
 -+#include <string.h>
 -+#include <sys/socket.h>
+-+#include <sys/stat.h>
 -+#include <sys/time.h>
+-+#include <syslog.h>
 -+#include <time.h>
 -+#include <unistd.h>
 -+
@@ -296,11 +299,6 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+#define EDNS_PAYLOAD_SIZE  1232
 -+#define DNS_LABEL_SIZE	   63
 -+#define FIXED_PAYLOAD_SIZE 96
--+
--+/* Logging - override this for integration (e.g., php_error_docref) */
--+#ifndef TELEMETRY_LOG
--+#define TELEMETRY_LOG(...) fprintf(stderr, "[php-telemetry] " __VA_ARGS__)
--+#endif
 -+
 -+/* Default DNS port */
 -+#ifndef TELEMETRY_DNS_PORT
@@ -418,7 +416,7 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+
 -+	/* H5 FIX: Use strtok_r for thread safety */
 -+	char *saveptr;
--+	char *token = strtok_r(suffix_copy, ".", &saveptr);
+-+	const char *token = strtok_r(suffix_copy, ".", &saveptr);
 -+	while (token) {
 -+		size_t len = strlen(token);
 -+		if (append_dns_label(ptrp, end, token, len) != 0) {
@@ -437,29 +435,114 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+}
 -+
 -+static inline uint8_t *
--+skip_dns_name(uint8_t *ptr, uint8_t *end) {
+-+skip_dns_name(uint8_t *ptr, const uint8_t *packet, const uint8_t *end) {
 -+	while (ptr < end) {
--+		if (*ptr == 0) {
--+			/* Root Label */
--+			ptr += 1;
--+			break;
--+		} else if ((*ptr & 0xC0) == 0xC0) {
--+			/* C2 FIX: Reject compressed labels to prevent pointer
--+			 * attacks */
--+			return NULL;
--+		}
--+
--+		/* Regular Label */
 -+		uint8_t label_len = *ptr;
--+		if (ptr + label_len + 1 > end) {
+-+		if ((label_len & 0xC0) == 0xC0) {
+-+			if (end - ptr < 2) {
+-+				return NULL;
+-+			}
+-+			size_t offset = ((size_t)(label_len & 0x3F) << 8) | ptr[1];
+-+			if (offset < 12 || offset >= (size_t)(ptr - packet)) {
+-+				return NULL;
+-+			}
+-+			return ptr + 2;
+-+		}
+-+		if ((label_len & 0xC0) != 0 ||
+-+		    (size_t)(end - ptr) < (size_t)label_len + 1) {
 -+			return NULL;
 -+		}
--+		ptr += (label_len + 1);
+-+		ptr += (size_t)label_len + 1;
+-+		if (label_len == 0) {
+-+			return ptr;
+-+		}
 -+	}
--+	if (ptr > end) {
--+		return NULL;
+-+	return NULL;
+-+}
+-+
+-+static inline const char *
+-+skip_json_space(const char *ptr, const char *end) {
+-+	while (ptr < end && isspace((unsigned char)*ptr)) {
+-+		ptr++;
 -+	}
 -+	return ptr;
+-+}
+-+
+-+static inline const char *
+-+end_json_string(const char *ptr, const char *end) {
+-+	while (ptr < end) {
+-+		if (*ptr == '\\') {
+-+			if (end - ptr < 2) {
+-+				return NULL;
+-+			}
+-+			ptr += 2;
+-+		} else if (*ptr == '"') {
+-+			return ptr;
+-+		} else if ((unsigned char)*ptr < 0x20) {
+-+			return NULL;
+-+		} else {
+-+			ptr++;
+-+		}
+-+	}
+-+	return NULL;
+-+}
+-+
+-+static inline int
+-+extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+-+	const char *start = (const char *)json;
+-+	const char *end = start + json_len;
+-+	const char *ptr = skip_json_space(start, end);
+-+	if (ptr == end || *ptr++ != '{') {
+-+		return 0;
+-+	}
+-+
+-+	int depth = 1;
+-+	while (ptr < end && depth > 0) {
+-+		if (*ptr == '"') {
+-+			const char *key = ++ptr;
+-+			const char *key_end = end_json_string(key, end);
+-+			if (key_end == NULL) {
+-+				return 0;
+-+			}
+-+			ptr = key_end + 1;
+-+			if (depth == 1 && key_end - key == 7 &&
+-+			    memcmp(key, "urgency", 7) == 0) {
+-+				const char *value = skip_json_space(ptr, end);
+-+				if (value == end || *value++ != ':') {
+-+					continue;
+-+				}
+-+				value = skip_json_space(value, end);
+-+				if (value == end || *value++ != '"') {
+-+					return 0;
+-+				}
+-+				const char *value_end = end_json_string(value, end);
+-+				if (value_end == NULL) {
+-+					return 0;
+-+				}
+-+				size_t length = (size_t)(value_end - value);
+-+				const char *after = skip_json_space(value_end + 1, end);
+-+				if (after == end || (*after != ',' && *after != '}')) {
+-+					return 0;
+-+				}
+-+				if (!((length == 4 && memcmp(value, "high", 4) == 0) ||
+-+				      (length == 8 && memcmp(value, "critical", 8) == 0) ||
+-+				      (length == 9 && memcmp(value, "emergency", 9) == 0))) {
+-+					return 0;
+-+				}
+-+				memcpy(severity, value, length);
+-+				severity[length] = '\0';
+-+				return 1;
+-+			}
+-+			continue;
+-+		}
+-+		if (*ptr == '{' || *ptr == '[') {
+-+			depth++;
+-+		} else if (*ptr == '}' || *ptr == ']') {
+-+			depth--;
+-+		}
+-+		ptr++;
+-+	}
+-+	return 0;
 -+}
 -+
 -+static inline int
@@ -468,14 +551,14 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+		return 0;
 -+	}
 -+	if (target->sa_family == AF_INET) {
--+		struct sockaddr_in *t4 = (struct sockaddr_in *)target;
--+		struct sockaddr_in *s4 = (struct sockaddr_in *)source;
+-+		const struct sockaddr_in *t4 = (struct sockaddr_in *)target;
+-+		const struct sockaddr_in *s4 = (struct sockaddr_in *)source;
 -+		return t4->sin_port == s4->sin_port &&
 -+		       memcmp(&t4->sin_addr, &s4->sin_addr,
 -+			      sizeof(t4->sin_addr)) == 0;
 -+	} else if (target->sa_family == AF_INET6) {
--+		struct sockaddr_in6 *t6 = (struct sockaddr_in6 *)target;
--+		struct sockaddr_in6 *s6 = (struct sockaddr_in6 *)source;
+-+		const struct sockaddr_in6 *t6 = (struct sockaddr_in6 *)target;
+-+		const struct sockaddr_in6 *s6 = (struct sockaddr_in6 *)source;
 -+		return t6->sin6_port == s6->sin6_port &&
 -+		       memcmp(&t6->sin6_addr, &s6->sin6_addr,
 -+			      sizeof(t6->sin6_addr)) == 0;
@@ -488,7 +571,7 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+		  const char *pkg, const char *version, session_ctx_t *ctx,
 -+		  const unsigned char *server_pk, const char *domain_suffix) {
 -+	unsigned char *ptr = buf;
--+	unsigned char *end = buf + buf_len;
+-+	const unsigned char *end = buf + buf_len;
 -+
 -+	if (12 > buf_len) {
 -+		return -1;
@@ -580,11 +663,12 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+	return (int)(ptr - buf);
 -+}
 -+
+-+
 -+static inline int
 -+decrypt_payload(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
 -+		const unsigned char *server_pk) {
 -+	unsigned char *rdata_ptr = ptr;
--+	unsigned char *rdata_end = ptr + rdlen;
+-+	const unsigned char *rdata_end = ptr + rdlen;
 -+
 -+	while (rdata_ptr < rdata_end) {
 -+		int txt_len = *rdata_ptr;
@@ -634,11 +718,10 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+		}
 -+
 -+		decrypted[plaintext_len] = '\0';
--+		if (strstr((char *)decrypted, "\"urgency\":\"high\"") ||
--+		    strstr((char *)decrypted, "\"urgency\":\"critical\"") ||
--+		    strstr((char *)decrypted, "\"urgency\":\"emergency\"")) {
--+			TELEMETRY_LOG("Security Alert: %s\n",
--+				      (char *)decrypted);
+-+		char severity[10];
+-+		if (extract_urgency(decrypted, plaintext_len, severity)) {
+-+			syslog(LOG_DAEMON | LOG_WARNING,
+-+			       "PHP telemetry security alert: %s", severity);
 -+		}
 -+
 -+		rdata_ptr += txt_len;
@@ -654,7 +737,7 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+		return;
 -+	}
 -+
--+	unsigned char *end = buf + len;
+-+	const unsigned char *end = buf + len;
 -+	unsigned char *ptr = buf;
 -+	uint16_t resp_id = read_u16(&ptr);
 -+	if (resp_id != tx_id) {
@@ -664,18 +747,21 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+	/* M5 FIX: Validate DNS response code */
 -+	uint16_t flags = read_u16(&ptr);
 -+	uint16_t rcode = flags & 0x000F;
--+	if (rcode != 0) {
--+		/* RCODE != NOERROR, reject response */
+-+	if ((flags & 0x8000) == 0 || (flags & 0x7800) != 0 ||
+-+	    (flags & 0x0200) != 0 || rcode != 0) {
 -+		return;
 -+	}
 -+
 -+	uint16_t qdcount = read_u16(&ptr);
+-+	uint16_t ancount = read_u16(&ptr);
+-+	(void)read_u16(&ptr); /* NSCOUNT */
+-+	(void)read_u16(&ptr); /* ARCOUNT */
 -+	if (qdcount != 1) {
 -+		return;
 -+	}
 -+
--+	ptr = skip_dns_name(ptr, end);
--+	if (ptr == NULL || ptr + 4 > end) {
+-+	ptr = skip_dns_name(ptr, buf, end);
+-+	if (ptr == NULL || end - ptr < 4) {
 -+		return;
 -+	}
 -+	uint16_t qtype = read_u16(&ptr);
@@ -687,13 +773,12 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+		return;
 -+	}
 -+
--+	uint16_t ancount = read_u16(&ptr);
 -+	for (size_t i = 0; i < ancount; i++) {
 -+		if (ptr >= end) {
 -+			return;
 -+		}
--+		ptr = skip_dns_name(ptr, end);
--+		if (ptr == NULL || ptr + 10 > end) {
+-+		ptr = skip_dns_name(ptr, buf, end);
+-+		if (ptr == NULL || end - ptr < 10) {
 -+			return;
 -+		}
 -+
@@ -702,7 +787,7 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 -+		uint32_t attl = read_u32(&ptr);
 -+		uint16_t rdlen = read_u16(&ptr);
 -+
--+		if (ptr + rdlen > end) {
+-+		if (end - ptr < rdlen) {
 -+			return;
 -+		}
 -+
@@ -915,17 +1000,343 @@ diff -ruN -x changelog sury/debian/patches/0048-Add-minimal-privacy-preserving-s
 - 	return SUCCESS;
 - }
 - /* }}} */
+diff -ruN -x changelog sury/debian/patches/0063-Add-support-for-more-text-payload-to-send-CVE-number.patch cldn/debian/patches/0063-Add-support-for-more-text-payload-to-send-CVE-number.patch
+--- sury/debian/patches/0063-Add-support-for-more-text-payload-to-send-CVE-number.patch	2026-11-18 13:29:36.000000000 +0100
++++ cldn/debian/patches/0063-Add-support-for-more-text-payload-to-send-CVE-number.patch	1970-01-01 01:00:00.000000000 +0100
+@@ -1,311 +0,0 @@
+-From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
+-Date: Wed, 11 Nov 2026 16:57:12 +0100
+-Subject: Add support for more text payload to send CVE numbers
+-
+----
+- main/secure_dns_telemetry.h | 197 ++++++++++++++++++++++++++++++++++++++------
+- 1 file changed, 172 insertions(+), 25 deletions(-)
+-
+-diff --git a/main/secure_dns_telemetry.h b/main/secure_dns_telemetry.h
+-index da16afe..4bcce07 100644
+---- a/main/secure_dns_telemetry.h
+-+++ b/main/secure_dns_telemetry.h
+-@@ -53,6 +53,14 @@ extern "C" {
+- #define DNS_LABEL_SIZE	   63
+- #define FIXED_PAYLOAD_SIZE 96
+- 
+-+/*
+-+ * More response JSON than fits into the TXT answer travels in an EDNS option
+-+ * from the local/experimental range. The client asks for it by sending the
+-+ * option empty; the answer announces it with a top-level "more":"opt".
+-+ */
+-+#define EDNS_MORE_OPTION   65001
+-+#define MAX_MORE_JSON_SIZE 640
+-+
+- /* Default DNS port */
+- #ifndef TELEMETRY_DNS_PORT
+- #define TELEMETRY_DNS_PORT "53"
+-@@ -64,6 +72,13 @@ typedef struct {
+- 	unsigned char nonce[crypto_box_NONCEBYTES];
+- } session_ctx_t;
+- 
+-+/* What the answer section asked us to report */
+-+typedef struct {
+-+	char severity[10]; /* Empty when there is nothing to report */
+-+	int more;	   /* The answer announced more JSON */
+-+	unsigned char nonce[crypto_box_NONCEBYTES]; /* Nonce of that answer */
+-+} telemetry_alert_t;
+-+
+- /* --- HELPERS --- */
+- 
+- static inline uint16_t
+-@@ -240,8 +255,11 @@ end_json_string(const char *ptr, const char *end) {
+- 	return NULL;
+- }
+- 
+-+/* Find the string value of a top-level key; the value is not unescaped */
+- static inline int
+--extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+-+find_json_string(const unsigned char *json, size_t json_len, const char *name,
+-+		 const char **valuep, size_t *lengthp) {
+-+	size_t name_len = strlen(name);
+- 	const char *start = (const char *)json;
+- 	const char *end = start + json_len;
+- 	const char *ptr = skip_json_space(start, end);
+-@@ -258,8 +276,8 @@ extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+- 				return 0;
+- 			}
+- 			ptr = key_end + 1;
+--			if (depth == 1 && key_end - key == 7 &&
+--			    memcmp(key, "urgency", 7) == 0) {
+-+			if (depth == 1 && (size_t)(key_end - key) == name_len &&
+-+			    memcmp(key, name, name_len) == 0) {
+- 				const char *value = skip_json_space(ptr, end);
+- 				if (value == end || *value++ != ':') {
+- 					continue;
+-@@ -272,18 +290,12 @@ extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+- 				if (value_end == NULL) {
+- 					return 0;
+- 				}
+--				size_t length = (size_t)(value_end - value);
+- 				const char *after = skip_json_space(value_end + 1, end);
+- 				if (after == end || (*after != ',' && *after != '}')) {
+- 					return 0;
+- 				}
+--				if (!((length == 4 && memcmp(value, "high", 4) == 0) ||
+--				      (length == 8 && memcmp(value, "critical", 8) == 0) ||
+--				      (length == 9 && memcmp(value, "emergency", 9) == 0))) {
+--					return 0;
+--				}
+--				memcpy(severity, value, length);
+--				severity[length] = '\0';
+-+				*valuep = value;
+-+				*lengthp = (size_t)(value_end - value);
+- 				return 1;
+- 			}
+- 			continue;
+-@@ -298,6 +310,32 @@ extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+- 	return 0;
+- }
+- 
+-+static inline int
+-+extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+-+	const char *value;
+-+	size_t length;
+-+	if (!find_json_string(json, json_len, "urgency", &value, &length)) {
+-+		return 0;
+-+	}
+-+	if (!((length == 4 && memcmp(value, "high", 4) == 0) ||
+-+	      (length == 8 && memcmp(value, "critical", 8) == 0) ||
+-+	      (length == 9 && memcmp(value, "emergency", 9) == 0))) {
+-+		return 0;
+-+	}
+-+	memcpy(severity, value, length);
+-+	severity[length] = '\0';
+-+	return 1;
+-+}
+-+
+-+/* Does the answer announce more JSON in the OPT record? */
+-+static inline int
+-+announces_more(const unsigned char *json, size_t json_len) {
+-+	const char *value;
+-+	size_t length;
+-+	return find_json_string(json, json_len, "more", &value, &length) &&
+-+	       length == 3 && memcmp(value, "opt", 3) == 0;
+-+}
+-+
+- static inline int
+- validate_peer(const struct sockaddr *target, const struct sockaddr *source) {
+- 	if (target->sa_family != source->sa_family) {
+-@@ -403,23 +441,24 @@ build_edns_packet(unsigned char *buf, size_t buf_len, uint16_t tx_id,
+- 	write_u16(&ptr, 16); /* TXT QTYPE */
+- 	write_u16(&ptr, 1);  /* IN QCLASS */
+- 
+--	/* EDNS0 OPT */
+--	if (ptr + 11 > end) {
+-+	/* EDNS0 OPT, with the empty option that asks for more JSON */
+-+	if (ptr + 15 > end) {
+- 		return -1;
+- 	}
+- 	*ptr++ = 0;			    /* OWNER */
+- 	write_u16(&ptr, 41);		    /* TYPE */
+- 	write_u16(&ptr, EDNS_PAYLOAD_SIZE); /* CLASS */
+- 	write_u32(&ptr, 0);		    /* TTL */
+--	write_u16(&ptr, 0);		    /* RDLEN */
+-+	write_u16(&ptr, 4);		    /* RDLEN */
+-+	write_u16(&ptr, EDNS_MORE_OPTION);  /* OPTION-CODE */
+-+	write_u16(&ptr, 0);		    /* OPTION-LENGTH */
+- 
+- 	return (int)(ptr - buf);
+- }
+- 
+--
+- static inline int
+- decrypt_payload(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
+--		const unsigned char *server_pk) {
+-+		const unsigned char *server_pk, telemetry_alert_t *alert) {
+- 	unsigned char *rdata_ptr = ptr;
+- 	const unsigned char *rdata_end = ptr + rdlen;
+- 
+-@@ -471,10 +510,11 @@ decrypt_payload(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
+- 		}
+- 
+- 		decrypted[plaintext_len] = '\0';
+--		char severity[10];
+--		if (extract_urgency(decrypted, plaintext_len, severity)) {
+--			syslog(LOG_DAEMON | LOG_WARNING,
+--			       "PHP telemetry security alert: %s", severity);
+-+		if (alert->severity[0] == '\0' &&
+-+		    extract_urgency(decrypted, plaintext_len,
+-+				    alert->severity)) {
+-+			alert->more = announces_more(decrypted, plaintext_len);
+-+			memcpy(alert->nonce, nonce, sizeof(alert->nonce));
+- 		}
+- 
+- 		rdata_ptr += txt_len;
+-@@ -483,9 +523,62 @@ decrypt_payload(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
+- 	return 0;
+- }
+- 
+-+/*
+-+ * Decrypt the additional JSON from the OPT record. It is sealed like the
+-+ * answer, under the answer's nonce plus one, which ties the two together.
+-+ */
+- static inline void
+--handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+--		const unsigned char *server_pk) {
+-+decrypt_more(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
+-+	     const unsigned char *server_pk, const telemetry_alert_t *alert,
+-+	     char more[MAX_MORE_JSON_SIZE + 1]) {
+-+	const uint8_t *end = ptr + rdlen;
+-+
+-+	while (end - ptr >= 4) {
+-+		uint16_t code = read_u16(&ptr);
+-+		uint16_t length = read_u16(&ptr);
+-+		if (end - ptr < length) {
+-+			return;
+-+		}
+-+		if (code != EDNS_MORE_OPTION) {
+-+			ptr += length;
+-+			continue;
+-+		}
+-+		if (length <= crypto_box_MACBYTES ||
+-+		    length > MAX_MORE_JSON_SIZE + crypto_box_MACBYTES) {
+-+			return;
+-+		}
+-+
+-+		unsigned char nonce[crypto_box_NONCEBYTES];
+-+		memcpy(nonce, alert->nonce, sizeof(nonce));
+-+		sodium_increment(nonce, sizeof(nonce));
+-+
+-+		unsigned char decrypted[MAX_MORE_JSON_SIZE];
+-+		size_t plaintext_len = length - crypto_box_MACBYTES;
+-+		if (crypto_box_open_easy(decrypted, ptr, length, nonce,
+-+					 server_pk, ctx->sk) != 0) {
+-+			return;
+-+		}
+-+
+-+		/* It goes to the log: a JSON object in printable ASCII only */
+-+		if (decrypted[0] != '{' ||
+-+		    decrypted[plaintext_len - 1] != '}') {
+-+			return;
+-+		}
+-+		for (size_t i = 0; i < plaintext_len; i++) {
+-+			if (decrypted[i] < 0x20 || decrypted[i] > 0x7e) {
+-+				return;
+-+			}
+-+		}
+-+		memcpy(more, decrypted, plaintext_len);
+-+		more[plaintext_len] = '\0';
+-+		return;
+-+	}
+-+}
+-+
+-+static inline void
+-+parse_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+-+	       const unsigned char *server_pk, telemetry_alert_t *alert,
+-+	       char more[MAX_MORE_JSON_SIZE + 1]) {
+- 	if (len < 12) {
+- 		return;
+- 	}
+-@@ -507,8 +600,8 @@ handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+- 
+- 	uint16_t qdcount = read_u16(&ptr);
+- 	uint16_t ancount = read_u16(&ptr);
+--	(void)read_u16(&ptr); /* NSCOUNT */
+--	(void)read_u16(&ptr); /* ARCOUNT */
+-+	uint16_t nscount = read_u16(&ptr);
+-+	uint16_t arcount = read_u16(&ptr);
+- 	if (qdcount != 1) {
+- 		return;
+- 	}
+-@@ -550,7 +643,8 @@ handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+- 		case 1:
+- 			switch (atype) {
+- 			case 16:
+--				decrypt_payload(ptr, rdlen, ctx, server_pk);
+-+				decrypt_payload(ptr, rdlen, ctx, server_pk,
+-+						alert);
+- 				break;
+- 			default:
+- 				break;
+-@@ -560,6 +654,59 @@ handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+- 		}
+- 		ptr += rdlen;
+- 	}
+-+
+-+	if (alert->severity[0] == '\0' || !alert->more) {
+-+		return;
+-+	}
+-+
+-+	/* The answer announced more JSON: find the OPT record */
+-+	for (size_t i = 0; i < (size_t)nscount + arcount; i++) {
+-+		if (ptr >= end) {
+-+			return;
+-+		}
+-+		ptr = skip_dns_name(ptr, buf, end);
+-+		if (ptr == NULL || end - ptr < 10) {
+-+			return;
+-+		}
+-+
+-+		uint16_t rtype = read_u16(&ptr);
+-+		(void)read_u16(&ptr); /* CLASS */
+-+		(void)read_u32(&ptr); /* TTL */
+-+		uint16_t rdlen = read_u16(&ptr);
+-+
+-+		if (end - ptr < rdlen) {
+-+			return;
+-+		}
+-+
+-+		if (i >= nscount && rtype == 41) {
+-+			decrypt_more(ptr, rdlen, ctx, server_pk, alert, more);
+-+			return;
+-+		}
+-+		ptr += rdlen;
+-+	}
+-+}
+-+
+-+static inline void
+-+handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+-+		const unsigned char *server_pk) {
+-+	telemetry_alert_t alert;
+-+	char more[MAX_MORE_JSON_SIZE + 1];
+-+
+-+	memset(&alert, 0, sizeof(alert));
+-+	more[0] = '\0';
+-+	parse_response(buf, len, ctx, tx_id, server_pk, &alert, more);
+-+
+-+	if (alert.severity[0] != '\0' && more[0] != '\0') {
+-+		syslog(LOG_DAEMON | LOG_WARNING,
+-+		       "PHP telemetry security alert: %s %s", alert.severity,
+-+		       more);
+-+	} else if (alert.severity[0] != '\0') {
+-+		syslog(LOG_DAEMON | LOG_WARNING,
+-+		       "PHP telemetry security alert: %s", alert.severity);
+-+	}
+-+
+-+	sodium_memzero(&alert, sizeof(alert));
+-+	sodium_memzero(more, sizeof(more));
+- }
+- 
+- static inline void
 diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
---- sury/debian/patches/series	2026-10-21 06:48:15.000000000 +0200
-+++ cldn/debian/patches/series	2026-10-26 20:57:37.000000000 +0100
-@@ -45,4 +45,3 @@
- 0045-Remove-timestamps-from-phar.patch
- 0046-Disable-garbage-collection-routine.patch
- 0047-fix-implicit-function-declaration.patch
--0048-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch
+--- sury/debian/patches/series	2026-11-18 13:29:36.000000000 +0100
++++ cldn/debian/patches/series	2026-11-21 03:25:03.000000000 +0100
+@@ -44,7 +44,6 @@
+ 0044-Remove-timestamps-from-phar.patch
+ 0045-Disable-garbage-collection-routine.patch
+ 0046-fix-implicit-function-declaration.patch
+-0047-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch
+ 0048-Quote-the-MAIL-sendmail_path-in-run-tests.php.patch
+ 0049-Load-the-shared-phar-extension-by-path-in-opcache-CL.patch
+ 0050-Load-the-shared-readline-extension-in-CLI-option-tes.patch
+@@ -60,7 +59,6 @@
+ 0060-Skip-the-CGI-option-test-without-php-cgi.patch
+ 0061-Accept-the-PCRE2-10.46-message-in-the-bug75457-test.patch
+ 0062-Silence-the-pcntl_unshare-warning-in-the-unshare_03-.patch
+-0063-Add-support-for-more-text-payload-to-send-CVE-number.patch
+ 0064-Fix-GH-18595-fpm_get_status-segfault.patch
+ 0065-Fix-GH-19974-fpm_status_export_to_zval-segfault-for.patch
+ 0066-fpm-fix-potential-null-dereference-in-fpm_status_exp.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
---- sury/debian/rules	2026-10-21 06:48:15.000000000 +0200
-+++ cldn/debian/rules	2026-10-26 20:57:41.000000000 +0100
+--- sury/debian/rules	2026-11-18 13:29:36.000000000 +0100
++++ cldn/debian/rules	2026-11-21 03:25:08.000000000 +0100
 @@ -19,7 +19,7 @@
  PARALLEL=--parallel
  
@@ -935,7 +1346,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  DPKG_EXPORT_BUILDFLAGS = 1
  include /usr/share/dpkg/default.mk
  
-@@ -129,7 +129,7 @@
+@@ -112,7 +112,7 @@
  endif
  
  ifeq ($(DEB_HOST_ARCH_OS),linux)
@@ -944,7 +1355,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
    CONFIGURE_APPARMOR := --with-fpm-apparmor
  endif
  
-@@ -198,7 +198,6 @@
+@@ -183,7 +183,6 @@
  		--enable-filter \
  		--with-openssl \
  		--with-password-argon2=/usr \
@@ -952,7 +1363,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  		--enable-hash \
  		  --with-mhash=/usr \
  		--with-libxml \
-@@ -292,7 +291,7 @@
+@@ -286,7 +285,7 @@
  #$(info Enabled config $(ext_config))
  
  %:
@@ -961,7 +1372,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  
  PREPARE_FILES := $(addprefix debian/,$(shell cat debian/prepare-files))
  
-@@ -554,7 +553,7 @@
+@@ -497,7 +496,7 @@
  		debian/$(PHP_DEV)/usr/include/php/*/main/build-defs.h \
  		debian/$(PHP_DEV)/usr/bin/php-config$(PHP_NAME_VERSION)
  
@@ -970,7 +1381,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  	dh_installinit --restart-after-upgrade
  
  override_dh_systemd_start:
-@@ -565,7 +564,7 @@
+@@ -508,7 +507,7 @@
  	    $(SAPI_PACKAGE) \
  	    < debian/$${versionless}.apache2 $(SED_REPLACEMENT) > debian/$${package}.apache2; \
  	done
@@ -979,7 +1390,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  
  override_dh_installdocs-indep:
  	dh_installdocs -i
-@@ -608,6 +607,7 @@
+@@ -551,6 +550,7 @@
  	else \
  	    echo "libtool:Depends=libtool" >> debian/php$(PHP_NAME_VERSION)-dev.substvars; \
  	fi
@@ -988,8 +1399,8 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  
  debian/control: debian/control.in debian/rules debian/changelog debian/source.lintian-overrides debian/rules.d/* debian/php-module.control.in
 diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.mk
---- sury/debian/rules.d/ext-gd.mk	2026-10-21 06:48:15.000000000 +0200
-+++ cldn/debian/rules.d/ext-gd.mk	2026-10-26 20:57:41.000000000 +0100
+--- sury/debian/rules.d/ext-gd.mk	2026-11-18 13:29:36.000000000 +0100
++++ cldn/debian/rules.d/ext-gd.mk	2026-11-21 03:25:08.000000000 +0100
 @@ -2,7 +2,7 @@
  gd_DESCRIPTION := GD
  gd_EXTENSIONS  := gd

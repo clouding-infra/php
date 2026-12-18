@@ -1,6 +1,6 @@
 # PHP 5.6 for Debian 13 (Trixie)
 
-Published version: `5.6.40-105+0~20261022.135+debian13~1.gbp37a17e`
+Published version: `5.6.40-114+debsuryorg13.1+1`
 
 ```
 deb https://php-repos.clouding.io/debian trixie php5.6 deps

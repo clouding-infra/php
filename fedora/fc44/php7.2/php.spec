@@ -128,7 +128,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 29.1%{?dist}.cldn1
+Release: 32.1%{?dist}.cldn1
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -236,16 +236,17 @@ Patch237: php-cve-2026-14355.patch
 Patch238: php-cve-2026-9672.patch
 Patch239: php-cve-2026-17543.patch
 Patch240: php-cve-2026-7260.patch
+# One cumulative patch per version
+Patch241: php-from-8.2.34-to-7.2.patch
+Patch242: php-from-8.2.35-to-7.2.patch
+Patch243: php-from-8.2.36-to-7.2.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
 Patch300: php-7.0.10-datetests.patch
 # Revert changes for pcre < 8.34
 Patch301: php-7.0.0-oldpcre.patch
-# clouding.io: Sury backport, php2shell CVE-2026-109618/109619 (Avoid state corruption via bailout)
-Patch302: php-cldn-php2shell-bailout.patch
-# clouding.io: OpenSSL 3.0 support, Ondrej Sury 0086-Add-minimal-OpenSSL-3.0-patch.patch (noble build)
-Patch303: php-cldn-openssl3.patch
+Patch302: php-cldn-openssl3.patch
 
 # WIP
 
@@ -1038,6 +1039,9 @@ sed -e 's/php-devel/%{?scl_prefix}php-devel/' -i scripts/phpize.in
 %patch -P238 -p1 -b .cve9672
 %patch -P239 -p1 -b .cve17543
 %patch -P240 -p1 -b .cve7260
+%patch -P241 -p1 -b .from8234
+%patch -P242 -p1 -b .from8235
+%patch -P243 -p1 -b .from8236
 
 # Fixes for tests
 %patch -P300 -p1 -b .datetests
@@ -1047,8 +1051,7 @@ if ! pkg-config libpcre --atleast-version 8.34 ; then
 %patch -P301 -p1 -b .pcre834
 fi
 %endif
-%patch -P302 -p1 -b .cldnbailout
-%patch -P303 -p1 -b .cldnossl3
+%patch -P302 -p1 -b .cldnossl3
 
 # WIP patch
 
@@ -2010,11 +2013,46 @@ EOF
 
 
 %changelog
-* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
-- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
-  (backport from Ondrej Sury, php-repos.clouding.io)
-- build with OpenSSL 3.0: minimal OpenSSL 3.0 patch (backport from Ondrej Sury)
-- Fedora 44 build-env: GCC 14+ errors for incompatible pointer types, int-conversion and implicit declarations kept as warnings (C code built as GNU C17)
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 19 November 2026
+
+* Thu Nov 19 2026 Remi Collet <remi@remirepo.net> - 7.2.34-32
+- Fix PHP-CGI out-of-bounds read and write during PATH_INFO correction
+  CVE-2026-129538
+- Fix Timezone cache use-after-free can lead to remote code execution
+  CVE-2026-129496
+- Fix PHP-FPM request smuggling through an unread HTTP request body
+  CVE-2026-129289
+- Fix PHP-FPM status endpoint XSS via unescaped user and script fields
+  CVE-2026-129292
+- Fix PHP-FPM epoll use-after-free can lead to local privilege escalation
+  CVE-2026-129291
+- Fix PHAR OpenSSL signature bypass via algorithm downgrade
+  CVE-2026-128090
+- Fix Partially overwritten session files can lead to remote code execution
+  CVE-2026-126714
+- Mitigated Session serializer mismatch can lead to remote code execution
+  session.upload_progress.enabled is now off by default
+  CVE-2026-115560
+- Fix SOAP information disclosure through malformed array dimensions
+  CVE-2026-15353
+- Fix SOAP use-after-free when processing DTD entity references
+  CVE-2026-129506
+- Fix Mixed-case HTTPS and FTPS URLs can expose data in plaintext
+  CVE-2026-128064
+- Fix Denial of service through folded HTTP response headers
+  CVE-2026-127960
+- Fix Reference counting in php_request_shutdown causes Use-After-Free
+  CVE-2024-11235
+
+* Tue Oct 27 2026 Remi Collet <remi@remirepo.net> - 7.2.34-31
+- rebuild with proper patch (Avoid state corruption via bailout)
+
+* Sun Oct 25 2026 Remi Collet <remi@remirepo.net> - 7.2.34-30
+- Mitigation fix Avoid state corruption via bailout
+  CVE-2026-109618, CVE-2026-109619
+- Fix Unbounded recursion in server-side cleanup_xml_node()
+  CVE-2026-91765
 
 * Fri Aug  7 2026 Remi Collet <remi@remirepo.net> - 7.2.34-29
 - Fixed SQL injection via E'...' backslash breakout

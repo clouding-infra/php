@@ -1,2 +1,3 @@
 080-php2shell-CVE-2026-109618-109619.patch
 082-openssl-1.0-trusty.patch
+083-session-file-write.patch

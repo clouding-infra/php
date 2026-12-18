@@ -1,6 +1,6 @@
 # PHP 8.4 for Debian 13 (Trixie)
 
-Published version: `8.4.27-1+0~20261021.57+debian13~1.gbp7636b9`
+Published version: `8.4.29-1+debsuryorg13.1+1`
 
 ```
 deb https://php-repos.clouding.io/debian trixie php8.4 deps

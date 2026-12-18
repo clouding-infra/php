@@ -1,6 +1,6 @@
 # PHP 4.4 for Debian 7 (Wheezy)
 
-Published version: `4.4.9-1+debian7.1+cldn4`
+Published version: `4.4.9-1+debian7.1+cldn5`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php4.4 deps
@@ -15,9 +15,9 @@ PHP 4.4.9, from the Debian php4 source package (see the changelog below).
 Our source package, as published (all its files are in [`sources/apt/php4-cldn/`](../../../sources/apt/php4-cldn/)):
 
 ```
-a0175e7e06163625862dc2e859ca9e97e1dbacd0c5d16966a214606db109e276  php4-cldn_4.4.9-1+debian7.1+cldn4.dsc
+84e1bc2226c4cdfeb6d32cc0d51c76423f8b0a8a637e50c27a00b8bffa40f2d1  php4-cldn_4.4.9-1+debian7.1+cldn5.dsc
 2ac502d56ba3360fa4ea2e5c53ea6e35b6367a5654161f9aeec86a549b1656c2  php4-cldn_4.4.9.orig.tar.bz2
-0f67c61459d350023e6ce846fa56aa1cda518bff83efdbd58c513508367f0b62  php4-cldn_4.4.9-1+debian7.1+cldn4.debian.tar.gz
+70708e6bfae71d8e46fda00640de6f1b89825673184f3c6d8665a1b52ebb0256  php4-cldn_4.4.9-1+debian7.1+cldn5.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php4-cldn (4.4.9-1+debian7.1+cldn5) wheezy; urgency=medium
+
+  * Apply the cumulative session file-write protection for CVE-2026-126714.
+
+ -- clouding.io <soporte@clouding.io>  Fri, 20 Nov 2026 00:00:00 +0000
+
 php4-cldn (4.4.9-1+debian7.1+cldn4) wheezy; urgency=low
 
   * Build for Debian 7 wheezy (also used for Ubuntu 12.04 precise), from
@@ -51,6 +57,12 @@ php4-cldn (4.4.9-1+ubuntu14.04.1+cldn4) trusty; urgency=medium
 
  -- clouding.io <soporte@clouding.io>  Sun, 25 Oct 2026 05:00:00 +0200
 ```
+
+Patches in `debian/patches/series`:
+
+- [`080-php2shell-CVE-2026-109618-109619.patch`](debian/patches/080-php2shell-CVE-2026-109618-109619.patch)
+- [`082-openssl-1.0-trusty.patch`](debian/patches/082-openssl-1.0-trusty.patch)
+- [`083-session-file-write.patch`](debian/patches/083-session-file-write.patch)
 
 ## Shared libraries
 

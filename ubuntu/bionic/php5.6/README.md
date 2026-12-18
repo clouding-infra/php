@@ -1,6 +1,6 @@
 # PHP 5.6 for Ubuntu 18.04 LTS (Bionic)
 
-Published version: `5.6.40-105+ubuntu18.04.1+cldn2`
+Published version: `5.6.40-109+ubuntu18.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu bionic php5.6 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 1
 
 ## Source
 
-Ondřej Surý's source package `php5.6 5.6.40-105+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 18.04 LTS (Bionic). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
+Ondřej Surý's source package `php5.6 5.6.40-109+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
 
 Our source package, as published (all its files are in [`sources/apt/php5.6/`](../../../sources/apt/php5.6/)):
 
 ```
-9a54a0a0b97e373459cc197f1c4c80b528cc4e0add66c2f38c77ab3f4f9a6385  php5.6_5.6.40-105+ubuntu18.04.1+cldn2.dsc
+ff62b165eb2432c277b9c0e071d7989b4706b05d755c40f96b095cd044c00698  php5.6_5.6.40-109+ubuntu18.04.1+cldn1.dsc
 1369a51eee3995d7fbd1c5342e5cc917760e276d561595b6052b21ace2656d1c  php5.6_5.6.40.orig.tar.xz
-75d219a25bdd84430e7f47d87c6347f849905506b585901819f36266cdde1f1e  php5.6_5.6.40-105+ubuntu18.04.1+cldn2.debian.tar.xz
+0b8fb272450bdd697f8a708a33b1c1dc366630bfb10aa957991c89995e228726  php5.6_5.6.40-109+ubuntu18.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,19 +27,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php5.6 (5.6.40-105+ubuntu18.04.1+cldn2) bionic; urgency=medium
+php5.6 (5.6.40-109+ubuntu18.04.1+cldn1) bionic; urgency=medium
 
-  * Rebuild of Sury 5.6.40-105+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 5.6.40-109+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     18.04 bionic (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 14:50:28 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 15:23:19 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

@@ -1,6 +1,6 @@
 # PHP 8.0 for Debian 7 (Wheezy)
 
-Published version: `1:8.0.30-25+debian7.1+cldn2`
+Published version: `1:8.0.30-31+debian7.1+cldn1`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php8.0 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Ubuntu 1
 
 ## Source
 
-Ondřej Surý's source package `php8.0 8.0.30-25+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Debian 7 (Wheezy). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php8.0/`](../../../sources/sury/php8.0/).
+Ondřej Surý's source package `php8.0 8.0.30-31+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.0/`](../../../sources/sury/php8.0/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.0/`](../../../sources/apt/php8.0/)):
 
 ```
-16a369d63c74199cd41c79d145fbefc7b00d941015e175efdfa3f0ff5728ed48  php8.0_8.0.30-25+debian7.1+cldn2.dsc
+8b80ee5134d64fdb88ca5b69c151c63b003e7a59e81f6598865f47a2006c9afe  php8.0_8.0.30-31+debian7.1+cldn1.dsc
 216ab305737a5d392107112d618a755dc5df42058226f1670e9db90e77d777d9  php8.0_8.0.30.orig.tar.xz
-e8f68bb50734c0266b50ad9f52eeb1b63c96c6142bd509aa3487be9c11df68b8  php8.0_8.0.30-25+debian7.1+cldn2.debian.tar.gz
+8b38280b0c527f717943e8f833ab4d2ace013096eddbda96f9ac48e8d05495af  php8.0_8.0.30-31+debian7.1+cldn1.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,9 +27,9 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.0 (1:8.0.30-25+debian7.1+cldn2) wheezy; urgency=low
+php8.0 (1:8.0.30-31+debian7.1+cldn1) wheezy; urgency=low
 
-  * Rebuild of Sury 1:8.0.30-25+ubuntu22.04.1+deb.sury.org+1 for Debian
+  * Rebuild of Sury 1:8.0.30-31+ubuntu22.04.1+deb.sury.org+1 for Debian
     7 wheezy (also used for Ubuntu 12.04 precise) (php-
     repos.clouding.io). Debian 7 wheezy build-env: PHP's bundled PCRE
     and GD (wheezy's libpcre3 8.30 / libgd2 2.0.36 are older than Sury's
@@ -50,17 +50,16 @@ php8.0 (1:8.0.30-25+debian7.1+cldn2) wheezy; urgency=low
     C++11 for ICU on old GCC; -D__NO_STRING_INLINES on old glibc;
     odbc.pc for old unixODBC; private static zlib 1.2.11 when system
     zlib < 1.2.11; private static SQLite 3.31.1 when system SQLite <
-    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn2: phpapi
-    Provides and the phpX.Y-dev libtool dependency restored (the precise
-    minimum-version adjustment now runs inside Sury's
-    override_dh_gencontrol-arch recipe instead of replacing it).
+    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn1:
+    maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Mon, 26 Oct 2026 19:26:41 +0000
+ -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 02:29:12 +0000
 ```
 
 Patches of Sury's series we do not apply:
 
-- `0100-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch`
+- `0099-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch`
+- `0164-Add-support-for-more-text-payload-to-send-CVE-number.patch`
 
 ## Shared libraries
 

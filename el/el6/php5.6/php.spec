@@ -141,7 +141,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: %{?scl_prefix}php
 Version: 5.6.40
-Release: 47.1%{?dist}.cldn1
+Release: 47.1%{?dist}.cldn2
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -288,6 +288,10 @@ Patch301: php-5.6.0-oldpcre.patch
 Patch302: php-openssl-cert.patch
 # clouding.io: Sury backport, php2shell CVE-2026-109618/109619 (Avoid state corruption via bailout)
 Patch303: php-cldn-php2shell-bailout.patch
+Patch304: n19-CVE-2026-129289.patch
+Patch305: n19-CVE-2026-129496.patch
+Patch306: n19-CVE-2026-126714.patch
+Patch307: n19-CVE-2026-115560.patch
 
 # WIP
 
@@ -1088,7 +1092,8 @@ sed -e 's/php-devel/%{?scl_prefix}php-devel/' -i scripts/phpize.in
 %patch -P277 -p1 -b .cve7261
 %patch -P278 -p1 -b .cve7262
 %patch -P279 -p1 -b .cve6735
-%patch -P280 -p1 -b .gh22187
+echo 'Patch #280 (php-gh22187.patch):'
+/usr/bin/patch -p1 -b --suffix .gh22187 --fuzz=1 < %{_sourcedir}/php-gh22187.patch
 
 # Fixes for tests
 %patch -P300 -p1 -b .datetests
@@ -1101,6 +1106,10 @@ fi
 # New openssl certs
 %patch -P302 -p1 -b .renewcert
 %patch -P303 -p1 -b .cldnbailout
+%patch -P304 -p1 -b .cldnn19
+%patch -P305 -p1 -b .cldnn19
+%patch -P306 -p1 -b .cldnn19
+%patch -P307 -p1 -b .cldnn19
 rm -f ext/openssl/tests/bug65538_003.phpt
 
 # WIP patch
@@ -2040,6 +2049,9 @@ EOF
 
 
 %changelog
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 19 November 2026
+
 * Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
 - php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
   (backport from Ondrej Sury, php-repos.clouding.io)

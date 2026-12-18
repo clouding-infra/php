@@ -1,6 +1,6 @@
 # PHP 7.3 for Fedora 43
 
-Published version: `php73-php 7.3.33-22.1.fc43.cldn1` (software collection `php73`, installed under `/opt/remi/php73`, as Remi's).
+Published version: `php73-php 7.3.33-25.1.fc43.cldn1` (software collection `php73`, installed under `/opt/remi/php73`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/fedora/43/x86_64/
@@ -8,9 +8,9 @@ baseurl=https://php-repos.clouding.io/fedora/43/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php73-php-7.3.33-22.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php73-php-7.3.33-25.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php73-php-7.3.33-22.1.fc43.cldn1.src.rpm` (in [`https://php-repos.clouding.io/fedora/43/SRPMS/`](https://php-repos.clouding.io/fedora/43/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi's source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):
+Our source RPM: `php73-php-7.3.33-25.1.fc43.cldn1.src.rpm` (in [`https://php-repos.clouding.io/fedora/43/SRPMS/`](https://php-repos.clouding.io/fedora/43/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 166eaccde933381da9516a2b70ad0f447d7cec4b603d07b9a916032b215b90cc  php-7.3.33.tar.xz
@@ -28,17 +28,13 @@ The PECL extensions built for this collection are listed in [`../pecl/`](../pecl
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
-- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
-  (backport from Ondrej Sury, php-repos.clouding.io)
-- build with OpenSSL 3.0: minimal OpenSSL 3.0 patch (backport from Ondrej Sury)
-- Fedora 43 build-env: GCC 14+ errors for incompatible pointer types, int-conversion and implicit declarations kept as warnings (C code built as GNU C17)
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 19 November 2026
 ```
 
 Files we added to the source RPM:
 
 - [`php-cldn-openssl3.patch`](SOURCES/php-cldn-openssl3.patch)
-- [`php-cldn-php2shell-bailout.patch`](SOURCES/php-cldn-php2shell-bailout.patch)
 
 ## Shared libraries
 

@@ -1,6 +1,6 @@
 # PHP 8.3 for Debian 12 (Bookworm)
 
-Published version: `8.3.36-1+0~20261021.88+debian12~1.gbp250f7c`
+Published version: `8.3.38-1+debsuryorg12.1+1`
 
 ```
 deb https://php-repos.clouding.io/debian bookworm php8.3 deps

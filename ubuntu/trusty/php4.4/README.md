@@ -1,12 +1,10 @@
 # PHP 4.4 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `4.4.9-1+ubuntu14.04.1+cldn4`
+Published version: `4.4.9-1+ubuntu14.04.1+cldn5`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php4.4 deps
 ```
-
-The same source and binary packages are also published, unchanged, for [Debian 8 (Jessie)](../../../debian/jessie/php4.4/).
 
 ## Source
 
@@ -15,9 +13,9 @@ PHP 4.4.9, from the Debian php4 source package (see the changelog below).
 Our source package, as published (all its files are in [`sources/apt/php4-cldn/`](../../../sources/apt/php4-cldn/)):
 
 ```
-c6dad3accc14336bffb4ed14610affcafe80aa39c5c1d87dda66663db855b73b  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn4.dsc
+ca089606a861d7f694c9bece7f3450b137edcc78bdec5a9ec177ffbe8e70006c  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn5.dsc
 2ac502d56ba3360fa4ea2e5c53ea6e35b6367a5654161f9aeec86a549b1656c2  php4-cldn_4.4.9.orig.tar.bz2
-84f2ca50753e155d0ef2f6a7a4d2ee5ec1536228160e47e9371690bb461f982a  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn4.debian.tar.gz
+5187297d7812731261e23380eca1e2164298941705269afd27ee7d233b7c7716  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn5.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +25,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php4-cldn (4.4.9-1+ubuntu14.04.1+cldn5) trusty; urgency=medium
+
+  * Apply the cumulative session file-write protection for CVE-2026-126714.
+
+ -- clouding.io <soporte@clouding.io>  Fri, 20 Nov 2026 00:00:00 +0000
+
 php4-cldn (4.4.9-1+ubuntu14.04.1+cldn4) trusty; urgency=medium
 
   * PHP 4.4.9 under /opt/php4-cldn for Ubuntu 14.04 (php-repos.clouding.io), split
@@ -41,6 +45,13 @@ php4-cldn (4.4.9-1+ubuntu14.04.1+cldn4) trusty; urgency=medium
 
  -- clouding.io <soporte@clouding.io>  Sun, 25 Oct 2026 05:00:00 +0200
 ```
+
+Patches in `debian/patches/series`:
+
+- [`080-php2shell-CVE-2026-109618-109619.patch`](debian/patches/080-php2shell-CVE-2026-109618-109619.patch)
+- [`081-apache-2.4.patch`](debian/patches/081-apache-2.4.patch)
+- [`082-openssl-1.0-trusty.patch`](debian/patches/082-openssl-1.0-trusty.patch)
+- [`083-session-file-write.patch`](debian/patches/083-session-file-write.patch)
 
 ## Shared libraries
 
@@ -80,5 +91,5 @@ To fix a new issue: put the new patch in `work/src/php4.4/` as described in [`bu
 
 ## How it was tested
 
-- in a fresh `ubuntu:14.04` container and in the containers of debian/eol:jessie: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
+- in a fresh `ubuntu:14.04` container: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
 - the website upgrade script for this release and version, in a fresh container: nothing installed, upgrade, second run "already up to date", installed version from php-repos.clouding.io, refusal on another release ([`tests/`](../../../tests/)).

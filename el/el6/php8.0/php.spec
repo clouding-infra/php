@@ -70,6 +70,10 @@
 %bcond_with           zip
 # Optional extensions; to disable: pass "--without xxx" etc to rpmbuild/mock.
 %bcond_without        imap
+%if 0%{?rhel} == 6
+%global _without_firebird 1
+%global _without_enchant 1
+%endif
 %if 0%{?rhel} > 10
 %bcond_with           firebird
 %else
@@ -125,7 +129,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
-Release: 21.1%{?dist}.cldn1
+Release: 22.1%{?dist}.cldn1
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -248,8 +252,8 @@ Patch235: php-cve-2026-7260.patch
 Patch236: php-gh22643.patch
 # One cumulative patch per version
 Patch237: php-from-8.2.34-to-8.0.patch
-# Minimal mitigation
-Patch238: php-8.0-cve-2026-109618.patch
+Patch238: php-from-8.2.35-to-8.0.patch
+Patch239: php-from-8.2.36-to-8.0.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
@@ -1064,7 +1068,8 @@ rm ext/openssl/tests/p12_with_extra_certs.p12
 %patch -P235 -p1 -b .cve7260
 %patch -P236 -p1 -b .gh22643
 %patch -P237 -p1 -b .8234
-%patch -P238 -p1 -b .cve109618
+%patch -P238 -p1 -b .8235
+%patch -P239 -p1 -b .8236
 
 # Fixes for tests
 %patch -P300 -p1 -b .datetests
@@ -1952,6 +1957,36 @@ EOF
 
 
 %changelog
+* Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.1.34-7
+- Fix PHP-CGI out-of-bounds read and write during PATH_INFO correction
+  CVE-2026-129538
+- Fix Timezone cache use-after-free can lead to remote code execution
+  CVE-2026-129496
+- Fix PHP-FPM request smuggling through an unread HTTP request body
+  CVE-2026-129289
+- Fix PHP-FPM status endpoint XSS via unescaped user and script fields
+  CVE-2026-129292
+- Fix PHP-FPM epoll use-after-free can lead to local privilege escalation
+  CVE-2026-129291
+- Fix PHAR OpenSSL signature bypass via algorithm downgrade
+  CVE-2026-128090
+- Fix Partially overwritten session files can lead to remote code execution
+  CVE-2026-126714
+- Mitigated Session serializer mismatch can lead to remote code execution
+  session.upload_progress.enabled is now off by default
+  CVE-2026-115560
+- Fix SOAP information disclosure through malformed array dimensions
+  CVE-2026-15353
+- Fix SOAP use-after-free when processing DTD entity references
+  CVE-2026-129506
+- Fix Mixed-case HTTPS and FTPS URLs can expose data in plaintext
+  CVE-2026-128064
+- Fix Denial of service through folded HTTP response headers
+  CVE-2026-127960
+- Fix Reference counting in php_request_shutdown causes Use-After-Free
+  CVE-2024-11235
+- use ICU 78.3
+
 * Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
 - rebuild for this release (php-repos.clouding.io)
 - EL6 build-env: devtoolset-9 GCC; Remi icu69, gd-last, oniguruma5php, libsodium-last and EPEL7 argon2 rebuilt for EL6

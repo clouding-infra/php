@@ -1,6 +1,6 @@
 diff -ruN -x changelog sury/debian/control cldn/debian/control
---- sury/debian/control	2026-10-21 06:47:05.000000000 +0200
-+++ cldn/debian/control	2026-10-25 02:43:56.000000000 +0200
+--- sury/debian/control	2026-11-18 13:29:50.000000000 +0100
++++ cldn/debian/control	2026-11-20 16:42:31.000000000 +0100
 @@ -14,7 +14,6 @@
                 bison,
                 chrpath,
@@ -9,7 +9,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
                 flex,
                 freetds-dev,
                 libacl1-dev,
-@@ -438,29 +437,6 @@
+@@ -499,29 +498,6 @@
   .
   PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used
   open source general-purpose scripting language that is especially suited
@@ -20,11 +20,11 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
 -Depends: php-common (>= 2:95~),
 -         ucf,
 -         ${misc:Depends},
--         ${php-interbase:Depends},
 -         ${php:Depends},
+-	 ${php-interbase:Depends},
 -         ${shlibs:Depends}
 -Pre-Depends: ${misc:Pre-Depends},
--             ${php-interbase:Pre-Depends}
+-	     ${php-interbase:Pre-Depends}
 -Built-Using: ${php:Built-Using}
 -Replaces: ${php-interbase:Replaces}
 -Breaks: ${php-interbase:Breaks}
@@ -40,8 +40,8 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
  
  Package: php8.4-intl
 diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
---- sury/debian/control.in	2026-10-21 06:47:05.000000000 +0200
-+++ cldn/debian/control.in	2026-10-25 02:43:56.000000000 +0200
+--- sury/debian/control.in	2026-11-18 13:29:50.000000000 +0100
++++ cldn/debian/control.in	2026-11-20 16:42:31.000000000 +0100
 @@ -14,7 +14,6 @@
                 bison,
                 chrpath,
@@ -51,7 +51,7 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
                 freetds-dev,
                 libacl1-dev,
 diff -ruN -x changelog sury/debian/rules.d/ext-interbase.mk cldn/debian/rules.d/ext-interbase.mk
---- sury/debian/rules.d/ext-interbase.mk	2026-10-21 06:47:05.000000000 +0200
+--- sury/debian/rules.d/ext-interbase.mk	2026-11-18 13:29:50.000000000 +0100
 +++ cldn/debian/rules.d/ext-interbase.mk	1970-01-01 01:00:00.000000000 +0100
 @@ -1,8 +0,0 @@
 -ifneq ($(DEB_HOST_ARCH),$(filter $(DEB_HOST_ARCH),hurd-i386 m68k hppa ppc64))

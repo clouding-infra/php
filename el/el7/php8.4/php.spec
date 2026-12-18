@@ -90,17 +90,16 @@
 
 %global gh_commit    9ce6980b4d93d539341807087abef9217cb81351
 %global gh_short     %(c=%{gh_commit}; echo ${c:0:7})
-#global gh_date      20230605
 %global gh_owner     php
 %global gh_project   php-src
-%global upver        8.4.27
+%global upver        8.4.28
 #global rcver        RC1
 # TODO set PHP_EXTRA_VERSION for EOL version
 
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
-Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
-Release: 1.1%{?dist}.cldn2
+Version: %{upver}%{?rcver:~%{rcver}}
+Release: 1.1%{?dist}.cldn1
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -111,14 +110,10 @@ Release: 1.1%{?dist}.cldn2
 License: PHP-3.01 AND Zend-2.0 AND BSD-2-Clause AND MIT AND Apache-1.0 AND NCSA AND BSL-1.0
 URL: http://www.php.net/
 
-%if 0%{?gh_date}
-Source0: https://github.com/%{gh_owner}/%{gh_project}/archive/%{gh_commit}/%{gh_project}-%{upver}-%{gh_short}.tar.gz
-%else
 Source0: http://www.php.net/distributions/php-%{upver}%{?rcver}.tar.xz
 # See https://secure.php.net/gpg-keys.php
 Source20: https://www.php.net/distributions/php-keyring.gpg
 Source21: https://www.php.net/distributions/php-%{upver}%{?rcver}.tar.xz.asc
-%endif
 Source1: php.conf
 Source2: php.ini
 Source3: macros.php
@@ -170,8 +165,14 @@ Patch300: php-7.4.0-datetests.patch
 
 # WIP
 
+%if 0%{?rhel} != 8
 BuildRequires: %{?scl_prefix}cldn-libs-devel
+%if 0%{?rhel} == 7
 BuildRequires: gnupg2
+%else
+BuildRequires: openpgpverify
+%endif
+%endif
 BuildRequires: bzip2-devel
 BuildRequires: pkgconfig(libcurl)  >= 7.29.0
 BuildRequires: libdb-devel
@@ -213,10 +214,6 @@ BuildRequires: %{?dtsprefix}systemtap-sdt-devel
 %if 0%{?fedora} >= 41
 BuildRequires: %{?dtsprefix}systemtap-sdt-dtrace
 %endif
-%endif
-%if 0%{?gh_date}
-BuildRequires: bison
-BuildRequires: re2c >= 1.0.3
 %endif
 # used for tests
 BuildRequires: /bin/ps
@@ -840,17 +837,15 @@ in pure PHP.
 : Enable Dtrace build
 %endif
 
-%if 0%{?gh_date}
-: no gpg check for git snapshot
-%else
+%if 0%{?rhel} == 7
+%if !0%{?gh_date}
 %{?gpgverify:%{gpgverify} --keyring='%{SOURCE20}' --signature='%{SOURCE21}' --data='%{SOURCE0}'}
 %endif
-
-%if 0%{?gh_date}
-%setup -q -n %{gh_project}-%{gh_commit}
 %else
-%setup -q -n php-%{upver}%{?rcver}
+%{?openpgpverify:%{openpgpverify} --keyring='%{SOURCE20}' --signature='%{SOURCE21}' --data='%{SOURCE0}'}
 %endif
+
+%setup -q -n php-%{upver}%{?rcver}
 
 %patch -P1 -p1 -b .mpmcheck
 %patch -P5 -p1 -b .includedir
@@ -1023,11 +1018,6 @@ export PHP_BUILD_ARCH="%{_arch}"
 # Force use of system libtool:
 libtoolize --force --copy
 cat $(aclocal --print-ac-dir)/{libtool,ltoptions,ltsugar,ltversion,lt~obsolete}.m4 >build/libtool.m4
-
-%if 0%{?gh_date}
-# Bison files
-scripts/dev/genfiles
-%endif
 
 # Regenerate configure scripts (patches change config.m4's)
 touch configure.ac
@@ -1668,10 +1658,15 @@ fi
 
 
 %changelog
-* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
-- rebuild for this release (php-repos.clouding.io)
-- EL7 build-env: devtoolset-11 GCC, bundled PCRE2, internal crypt, no qdbm, ICU 73, OpenSSL 1.1.1 (EPEL openssl11), httpd instead of httpd-filesystem, unixODBC-devel, private libxml2 2.9.7/libxslt 1.1.32/libcurl 7.61.1 (php-cldn-libs), static zlib 1.2.11, no pdo_firebird
-- rebuild: maintainer/changelog address soporte@clouding.io
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Rebuild with the 19 November PHP security fixes for EL7.
+
+* Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.4.28-1
+- Update to 8.4.28 - http://www.php.net/releases/8_4_28.php
+
+* Wed Nov  4 2026 Remi Collet <remi@remirepo.net> - 8.4.28~RC1-1
+- update to 8.4.28RC1
+- use ICU 78.3
 
 * Thu Oct 22 2026 Remi Collet <remi@remirepo.net> - 8.4.27-1
 - Update to 8.4.27 - http://www.php.net/releases/8_4_27.php

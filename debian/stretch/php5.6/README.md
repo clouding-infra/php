@@ -1,6 +1,6 @@
 # PHP 5.6 for Debian 9 (Stretch)
 
-Published version: `5.6.40-105+ubuntu16.04.1+cldn2`
+Published version: `5.6.40-109+ubuntu16.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/debian stretch php5.6 deps

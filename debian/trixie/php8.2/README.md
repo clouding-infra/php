@@ -1,6 +1,6 @@
 # PHP 8.2 for Debian 13 (Trixie)
 
-Published version: `8.2.35-1+0~20261021.94+debian13~1.gbp8bff78`
+Published version: `8.2.37-1+debsuryorg13.1+1`
 
 ```
 deb https://php-repos.clouding.io/debian trixie php8.2 deps

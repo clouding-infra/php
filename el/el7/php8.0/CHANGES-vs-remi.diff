@@ -1,14 +1,25 @@
---- remi/php.spec	2026-10-21 00:00:00.000000000 +0000
-+++ cldn/php.spec	2026-10-24 17:19:00.000000000 +0000
+--- remi/php.spec	2026-10-21 02:00:00.000000000 +0200
++++ cldn/php.spec	2026-11-21 06:49:32.000000000 +0100
 @@ -125,7 +125,7 @@
  Summary: PHP scripting language for creating dynamic web sites
  Name:    %{?scl_prefix}php
  Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
 -Release: 21%{?dist}
-+Release: 21.1%{?dist}.cldn2
++Release: 22.1%{?dist}.cldn1
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
+@@ -247,8 +247,8 @@
+ Patch236: php-gh22643.patch
+ # One cumulative patch per version
+ Patch237: php-from-8.2.34-to-8.0.patch
+-# Minimal mitigation
+-Patch238: php-8.0-cve-2026-109618.patch
++Patch238: php-from-8.2.35-to-8.0.patch
++Patch239: php-from-8.2.36-to-8.0.patch
+ 
+ # Fixes for tests (300+)
+ # Factory is droped from system tzdata
 @@ -317,15 +317,8 @@
  
  %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
@@ -46,7 +57,17 @@
  
  %description intl
  The %{?scl_prefix}php-intl package contains a dynamic shared object that will add
-@@ -1098,38 +1090,38 @@
+@@ -1071,7 +1063,8 @@
+ %patch -P235 -p1 -b .cve7260
+ %patch -P236 -p1 -b .gh22643
+ %patch -P237 -p1 -b .8234
+-%patch -P238 -p1 -b .cve109618
++%patch -P238 -p1 -b .8235
++%patch -P239 -p1 -b .8236
+ 
+ # Fixes for tests
+ %patch -P300 -p1 -b .datetests
+@@ -1098,38 +1091,38 @@
  
  # ----- Manage known as failed test -------
  # affected by systzdata patch
@@ -101,14 +122,42 @@
  
  # Safety check for API version change.
  pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
-@@ -1974,6 +1966,11 @@
+@@ -1974,6 +1967,39 @@
  
  
  %changelog
-+* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
-+- rebuild for this release (php-repos.clouding.io)
-+- EL7 build-env: devtoolset-11 GCC, ICU 73 (Remi libicu73) instead of 74
-+- rebuild: maintainer/changelog address soporte@clouding.io
++* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
++- Rebuild with the 19 November PHP security fixes for EL7.
++
++* Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.1.34-7
++- Fix PHP-CGI out-of-bounds read and write during PATH_INFO correction
++  CVE-2026-129538
++- Fix Timezone cache use-after-free can lead to remote code execution
++  CVE-2026-129496
++- Fix PHP-FPM request smuggling through an unread HTTP request body
++  CVE-2026-129289
++- Fix PHP-FPM status endpoint XSS via unescaped user and script fields
++  CVE-2026-129292
++- Fix PHP-FPM epoll use-after-free can lead to local privilege escalation
++  CVE-2026-129291
++- Fix PHAR OpenSSL signature bypass via algorithm downgrade
++  CVE-2026-128090
++- Fix Partially overwritten session files can lead to remote code execution
++  CVE-2026-126714
++- Mitigated Session serializer mismatch can lead to remote code execution
++  session.upload_progress.enabled is now off by default
++  CVE-2026-115560
++- Fix SOAP information disclosure through malformed array dimensions
++  CVE-2026-15353
++- Fix SOAP use-after-free when processing DTD entity references
++  CVE-2026-129506
++- Fix Mixed-case HTTPS and FTPS URLs can expose data in plaintext
++  CVE-2026-128064
++- Fix Denial of service through folded HTTP response headers
++  CVE-2026-127960
++- Fix Reference counting in php_request_shutdown causes Use-After-Free
++  CVE-2024-11235
++- use ICU 78.3
 +
  * Wed Oct 21 2026 Remi Collet <remi@remirepo.net> - 8.0.30-21
  - Mitigation fix Avoid state corruption via bailout

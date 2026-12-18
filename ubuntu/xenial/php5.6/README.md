@@ -1,6 +1,6 @@
 # PHP 5.6 for Ubuntu 16.04 LTS (Xenial)
 
-Published version: `5.6.40-105+ubuntu16.04.1+cldn2`
+Published version: `5.6.40-109+ubuntu16.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/ubuntu xenial php5.6 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 9
 
 ## Source
 
-Ondřej Surý's source package `php5.6 5.6.40-105+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 16.04 LTS (Xenial). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
+Ondřej Surý's source package `php5.6 5.6.40-109+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
 
 Our source package, as published (all its files are in [`sources/apt/php5.6/`](../../../sources/apt/php5.6/)):
 
 ```
-1cca16cafcba1aef10b820f35ef6fdeaf4da84bf5a129624a01638ccb22cdaac  php5.6_5.6.40-105+ubuntu16.04.1+cldn2.dsc
+923469efbf3226b92bfdf80d4e7c7a880c2d23be3c640a3c321f231fd8bcf8dd  php5.6_5.6.40-109+ubuntu16.04.1+cldn1.dsc
 1369a51eee3995d7fbd1c5342e5cc917760e276d561595b6052b21ace2656d1c  php5.6_5.6.40.orig.tar.xz
-7293fe6e8702f8509b0356253eebddd24581ea5d5afd2b31f34382b3055bff0d  php5.6_5.6.40-105+ubuntu16.04.1+cldn2.debian.tar.xz
+80e8787b16f5df57ef7f905b5624875b01f992bea54cc04806c24891209f998a  php5.6_5.6.40-109+ubuntu16.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,19 +27,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php5.6 (5.6.40-105+ubuntu16.04.1+cldn2) xenial; urgency=medium
+php5.6 (5.6.40-109+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
-  * Rebuild of Sury 5.6.40-105+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 5.6.40-109+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     16.04 xenial (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 14:48:26 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 17:10:16 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

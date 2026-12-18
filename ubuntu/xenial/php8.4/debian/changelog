@@ -1,22 +1,73 @@
-php8.4 (8.4.27-1+ubuntu16.04.1+cldn2) xenial; urgency=medium
+php8.4 (8.4.28-2+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
-  * Rebuild of Sury 8.4.27-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 8.4.28-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     16.04 xenial (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sun, 25 Oct 2026 00:43:56 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 15:42:31 +0000
 
-php8.4 (8.4.27-1+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
+php8.4 (8.4.28-2+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
 
   * No-change backport to jammy.
 
- -- Ondřej Surý <ondrej@debian.org>  Wed, 21 Oct 2026 16:34:07 +0200
+ -- Ondřej Surý <ondrej@debian.org>  Thu, 19 Nov 2026 21:03:14 +0100
+
+php8.4 (8.4.28-2) unstable; urgency=medium
+
+  * Run the upstream test suite with autopkgtest instead of during the
+    build
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 18 Nov 2026 13:29:50 +0100
+
+php8.4 (8.4.28-1) unstable; urgency=medium
+
+  * New upstream version 8.4.28
+   + [CVE-2026-129538] PHP-CGI out-of-bounds read and write during
+     PATH_INFO correction.
+   + [CVE-2026-129496] Timezone cache use-after-free can lead to remote
+     code execution.
+   + [CVE-2026-129501] Double free during DOM XML serialization.
+   + [CVE-2026-129289] PHP-FPM request smuggling through an unread HTTP
+     request body.
+   + [CVE-2026-129292] PHP-FPM status endpoint XSS via unescaped user and
+     script fields.
+   + [CVE-2026-129291] PHP-FPM epoll use-after-free can lead to local
+     privilege escalation.
+   + [CVE-2026-128090] PHAR OpenSSL signature bypass via algorithm
+     downgrade.
+   + [CVE-2026-126714] Partially overwritten session files can lead to
+     remote code execution.
+   + [CVE-2026-115560] Session serializer mismatch can lead to remote code
+     execution.
+   + [CVE-2026-129481] Use-after-free after interrupted session
+     shutdown.
+   + [CVE-2026-15353] SOAP information disclosure through malformed array
+     dimensions.
+   + [CVE-2026-129506] SOAP use-after-free when processing DTD entity
+     references.
+   + [CVE-2026-128064] Mixed-case HTTPS and FTPS URLs can expose data in
+     plaintext.
+   + [CVE-2026-127960] Denial of service through folded HTTP response
+     headers.
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 18 Nov 2026 08:09:28 +0100
+
+php8.4 (8.4.27-2) unstable; urgency=medium
+
+  * Add patch to fix 'GC double-frees the SimpleXMLElement properties table'
+  * Improve the DNS parsing, print the urgency with syslog
+  * Fix the PHP test suite during dh_auto_test
+  * Fix running the PHP test suite
+  * Adjust the gd tests to the system libgd instead of skipping them
+  * Don't use libimagequant in imagetruecolortopalette() (as in PHP 8.6)
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 10 Nov 2026 13:01:00 +0100
 
 php8.4 (8.4.27-1) unstable; urgency=medium
 

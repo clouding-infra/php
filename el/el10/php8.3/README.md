@@ -1,6 +1,6 @@
 # PHP 8.3 for RHEL 10 / AlmaLinux 10 / Rocky 10
 
-Published version: `php83-php 8.3.36-1.el10.remi` (software collection `php83`, installed under `/opt/remi/php83`).
+Published version: `php83-php 8.3.37-1.el10.remi` (software collection `php83`, installed under `/opt/remi/php83`).
 
 **Not rebuilt.** Remi Collet's own packages (rpms.remirepo.net) for this release already contain the php2shell fixes, so php-repos.clouding.io publishes them unchanged: the same signed RPMs, only the repository metadata is ours.
 

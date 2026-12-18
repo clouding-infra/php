@@ -1,6 +1,6 @@
 # PHP 8.5 for Ubuntu 20.04 LTS (Focal)
 
-Published version: `8.5.12-1+ubuntu20.04.1+cldn2`
+Published version: `8.5.13-2+ubuntu20.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu focal php8.5 deps
@@ -8,14 +8,14 @@ deb https://php-repos.clouding.io/ubuntu focal php8.5 deps
 
 ## Source
 
-Ondřej Surý's source package `php8.5 8.5.12-1+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 20.04 LTS (Focal). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php8.5/`](../../../sources/sury/php8.5/).
+Ondřej Surý's source package `php8.5 8.5.13-2+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.5/`](../../../sources/sury/php8.5/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.5/`](../../../sources/apt/php8.5/)):
 
 ```
-8aca8e4f0d6f1fba232e768f2018832e311e6fe9137bd35a80088efb24e782a3  php8.5_8.5.12-1+ubuntu20.04.1+cldn2.dsc
-08bc2eba2a588654ade1357174aa646b761556c862dda0678345ee29ed481209  php8.5_8.5.12.orig.tar.xz
-9e348ff8793904a58de8d02913748334f6409762e4536a933e41190d0e2d96eb  php8.5_8.5.12-1+ubuntu20.04.1+cldn2.debian.tar.xz
+8c2d44e317c2f1f2c7ff1c8936e1fe52b743f06556ffdfb554cc8ef99218807a  php8.5_8.5.13-2+ubuntu20.04.1+cldn1.dsc
+607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f  php8.5_8.5.13.orig.tar.xz
+b2741848106e39c1dcaeeec70b680b29be6d5f4812455ae58f8246f4a54e43bd  php8.5_8.5.13-2+ubuntu20.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,19 +25,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.5 (8.5.12-1+ubuntu20.04.1+cldn2) focal; urgency=medium
+php8.5 (8.5.13-2+ubuntu20.04.1+cldn1) focal; urgency=medium
 
-  * Rebuild of Sury 8.5.12-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 8.5.13-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     20.04 focal (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sun, 25 Oct 2026 03:06:28 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 11:40:09 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

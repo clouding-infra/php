@@ -1,6 +1,6 @@
 # PHP 7.1 for Fedora 44
 
-Published version: `php71-php 7.1.33-34.1.fc44.cldn1` (software collection `php71`, installed under `/opt/remi/php71`, as Remi's).
+Published version: `php71-php 7.1.33-34.1.fc44.cldn2` (software collection `php71`, installed under `/opt/remi/php71`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/fedora/44/x86_64/
@@ -10,7 +10,7 @@ baseurl=https://php-repos.clouding.io/fedora/44/x86_64/
 
 Started from Remi Collet's `php71-php-7.1.33-34.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php71-php-7.1.33-34.1.fc44.cldn1.src.rpm` (in [`https://php-repos.clouding.io/fedora/44/SRPMS/`](https://php-repos.clouding.io/fedora/44/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi's source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):
+Our source RPM: `php71-php-7.1.33-34.1.fc44.cldn2.src.rpm` (in [`https://php-repos.clouding.io/fedora/44/SRPMS/`](https://php-repos.clouding.io/fedora/44/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 bd7c0a9bd5433289ee01fd440af3715309faf583f75832b64fe169c100d52968  php-7.1.33.tar.xz
@@ -37,6 +37,10 @@ Our `%changelog` entries. Each one names every change and the reason for it:
 
 Files we added to the source RPM:
 
+- [`n19-CVE-2026-115560.patch`](SOURCES/n19-CVE-2026-115560.patch)
+- [`n19-CVE-2026-126714.patch`](SOURCES/n19-CVE-2026-126714.patch)
+- [`n19-CVE-2026-129289.patch`](SOURCES/n19-CVE-2026-129289.patch)
+- [`n19-CVE-2026-129496.patch`](SOURCES/n19-CVE-2026-129496.patch)
 - [`php-cldn-openssl3.patch`](SOURCES/php-cldn-openssl3.patch)
 - [`php-cldn-php2shell-bailout.patch`](SOURCES/php-cldn-php2shell-bailout.patch)
 

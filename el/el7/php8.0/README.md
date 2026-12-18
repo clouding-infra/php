@@ -1,6 +1,6 @@
 # PHP 8.0 for CentOS / RHEL 7
 
-Published version: `php80-php 8.0.30-21.1.el7.cldn2` (software collection `php80`, installed under `/opt/remi/php80`, as Remi's).
+Published version: `php80-php 8.0.30-22.1.el7.cldn1` (software collection `php80`, installed under `/opt/remi/php80`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/7/x86_64/
@@ -8,9 +8,9 @@ baseurl=https://php-repos.clouding.io/el/7/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php80-php-8.0.30-21.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php80-php-8.0.30-21.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff). The spec changelog carries a borrowed Remi 8.1.34-7 entry. The PHP 8.0 packaging base is 8.0.30-21.
 
-Our source RPM: `php80-php-8.0.30-21.1.el7.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi's source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):
+Our source RPM: `php80-php-8.0.30-22.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 216ab305737a5d392107112d618a755dc5df42058226f1670e9db90e77d777d9  php-8.0.30.tar.xz
@@ -21,11 +21,14 @@ Our source RPM: `php80-php-8.0.30-21.1.el7.cldn2.src.rpm` (in [`https://php-repo
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
-- rebuild for this release (php-repos.clouding.io)
-- EL7 build-env: devtoolset-11 GCC, ICU 73 (Remi libicu73) instead of 74
-- rebuild: maintainer/changelog address soporte@clouding.io
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Rebuild with the 19 November PHP security fixes for EL7.
 ```
+
+Files we added to the source RPM:
+
+- [`php-from-8.2.35-to-8.0.patch`](SOURCES/php-from-8.2.35-to-8.0.patch)
+- [`php-from-8.2.36-to-8.0.patch`](SOURCES/php-from-8.2.36-to-8.0.patch)
 
 ## Shared libraries
 

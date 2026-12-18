@@ -1,6 +1,6 @@
 # PHP 5.6 for Debian 7 (Wheezy)
 
-Published version: `5.6.40-105+debian7.1+cldn2`
+Published version: `5.6.40-109+debian7.1+cldn1`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php5.6 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Ubuntu 1
 
 ## Source
 
-Ondřej Surý's source package `php5.6 5.6.40-105+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Debian 7 (Wheezy). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
+Ondřej Surý's source package `php5.6 5.6.40-109+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
 
 Our source package, as published (all its files are in [`sources/apt/php5.6/`](../../../sources/apt/php5.6/)):
 
 ```
-3f92e715cb35da3fba9ab212213176643174c7c241f8bec78f329d13c7af8d95  php5.6_5.6.40-105+debian7.1+cldn2.dsc
+4adeb1de86085fb30e39410ce90462e2fb7b867962ba96f4874c1ccb173c71b9  php5.6_5.6.40-109+debian7.1+cldn1.dsc
 1369a51eee3995d7fbd1c5342e5cc917760e276d561595b6052b21ace2656d1c  php5.6_5.6.40.orig.tar.xz
-ae424c84510de1e796deecc83955cde2449a2c6835c79071130a27e869ac2c64  php5.6_5.6.40-105+debian7.1+cldn2.debian.tar.gz
+7713281d0adaeaa5acf2e17a651b566816eeb1cce77166e8999f3c6fe832411b  php5.6_5.6.40-109+debian7.1+cldn1.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,14 +27,14 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php5.6 (5.6.40-105+debian7.1+cldn2) wheezy; urgency=low
+php5.6 (5.6.40-109+debian7.1+cldn1) wheezy; urgency=low
 
-  * Rebuild of Sury 5.6.40-105+ubuntu22.04.1+deb.sury.org+1 for Debian 7
+  * Rebuild of Sury 5.6.40-109+ubuntu22.04.1+deb.sury.org+1 for Debian 7
     wheezy (also used for Ubuntu 12.04 precise) (php-repos.clouding.io).
     Debian 7 wheezy build-env: PHP's bundled PCRE and GD (wheezy's
     libpcre3 8.30 / libgd2 2.0.36 are older than Sury's packaging
     needs), bundled libzip (wheezy has 0.10); libtidy 0.99; ext/tidy for
-    wheezy's libtidy 0.99 (upstream code; 0053-Adjust-tidy-extension-
+    wheezy's libtidy 0.99 (upstream code; 0052-Adjust-tidy-extension-
     for-tidy-html5.patch not applied); ICU 4.8 located with icu-config
     (--with-icu-dir=/usr; PHP < 7.2's pkg-config check needs ICU >= 49
     numbering); Also for Ubuntu 12.04 precise: no systemd dependency;
@@ -49,18 +49,17 @@ php5.6 (5.6.40-105+debian7.1+cldn2) wheezy; urgency=low
     C++11 for ICU on old GCC; -D__NO_STRING_INLINES on old glibc;
     odbc.pc for old unixODBC; private static zlib 1.2.11 when system
     zlib < 1.2.11; private static SQLite 3.31.1 when system SQLite <
-    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn2: phpapi
-    Provides and the phpX.Y-dev libtool dependency restored (the precise
-    minimum-version adjustment now runs inside Sury's
-    override_dh_gencontrol-arch recipe instead of replacing it).
+    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn1:
+    maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Mon, 26 Oct 2026 18:17:37 +0000
+ -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 02:56:03 +0000
 ```
 
 Patches of Sury's series we do not apply:
 
-- `0053-Adjust-tidy-extension-for-tidy-html5.patch`
-- `0251-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch`
+- `0052-Adjust-tidy-extension-for-tidy-html5.patch`
+- `0250-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch`
+- `0389-Add-support-for-more-text-payload-to-send-CVE-number.patch`
 
 ## Shared libraries
 

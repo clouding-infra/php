@@ -1,12 +1,12 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
---- sury/debian/compat	2026-10-21 06:47:05.000000000 +0200
-+++ cldn/debian/compat	2026-10-26 09:58:50.000000000 +0100
+--- sury/debian/compat	2026-11-18 13:29:50.000000000 +0100
++++ cldn/debian/compat	2026-11-20 23:38:17.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
 diff -ruN -x changelog sury/debian/control cldn/debian/control
---- sury/debian/control	2026-10-21 06:47:05.000000000 +0200
-+++ cldn/debian/control	2026-10-26 09:58:57.000000000 +0100
+--- sury/debian/control	2026-11-18 13:29:50.000000000 +0100
++++ cldn/debian/control	2026-11-20 23:38:22.000000000 +0100
 @@ -4,7 +4,7 @@
  Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
@@ -64,7 +64,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
                 libxslt1-dev (>= 1.0.18),
                 libzip-dev (>= 1.0.0),
                 locales-all | language-pack-de,
-@@ -372,7 +370,6 @@
+@@ -234,7 +232,6 @@
           php8.4-common (= ${binary:Version}),
           php8.4-opcache,
           procps,
@@ -72,20 +72,30 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           tzdata,
           ucf,
           ${misc:Depends},
-@@ -440,29 +437,6 @@
+@@ -262,7 +259,6 @@
+          php8.4-cli,
+          php8.4-common (= ${binary:Version}),
+          procps,
+-         systemd | systemd-tmpfiles,
+          tzdata,
+          ucf,
+          ${misc:Depends},
+@@ -499,29 +495,6 @@
+  .
+  PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used
   open source general-purpose scripting language that is especially suited
-  for web development and can be embedded into HTML.
- 
+- for web development and can be embedded into HTML.
+-
 -Package: php8.4-interbase
 -Architecture: any
 -Depends: php-common (>= 2:95~),
 -         ucf,
 -         ${misc:Depends},
--         ${php-interbase:Depends},
 -         ${php:Depends},
+-	 ${php-interbase:Depends},
 -         ${shlibs:Depends}
 -Pre-Depends: ${misc:Pre-Depends},
--             ${php-interbase:Pre-Depends}
+-	     ${php-interbase:Pre-Depends}
 -Built-Using: ${php:Built-Using}
 -Replaces: ${php-interbase:Replaces}
 -Breaks: ${php-interbase:Breaks}
@@ -97,22 +107,12 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
 - .
 - PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used
 - open source general-purpose scripting language that is especially suited
-- for web development and can be embedded into HTML.
--
+  for web development and can be embedded into HTML.
+ 
  Package: php8.4-intl
- Architecture: any
- Depends: php-common (>= 2:95~),
-@@ -515,7 +489,6 @@
-          php8.4-cli,
-          php8.4-common (= ${binary:Version}),
-          procps,
--         systemd | systemd-tmpfiles,
-          tzdata,
-          ucf,
-          ${misc:Depends},
 diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
---- sury/debian/control.in	2026-10-21 06:47:05.000000000 +0200
-+++ cldn/debian/control.in	2026-10-26 09:58:52.000000000 +0100
+--- sury/debian/control.in	2026-11-18 13:29:50.000000000 +0100
++++ cldn/debian/control.in	2026-11-20 23:38:18.000000000 +0100
 @@ -14,7 +14,6 @@
                 bison,
                 chrpath,
@@ -123,7 +123,7 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
                 libacl1-dev,
 diff -ruN -x changelog sury/debian/patches/cldn-gcc48-max-align-t.patch cldn/debian/patches/cldn-gcc48-max-align-t.patch
 --- sury/debian/patches/cldn-gcc48-max-align-t.patch	1970-01-01 01:00:00.000000000 +0100
-+++ cldn/debian/patches/cldn-gcc48-max-align-t.patch	2026-10-26 09:58:57.000000000 +0100
++++ cldn/debian/patches/cldn-gcc48-max-align-t.patch	2026-11-20 23:38:22.000000000 +0100
 @@ -0,0 +1,19 @@
 +Description: build with GCC 4.8 (Ubuntu 14.04): its libstdc++ has no std::max_align_t (GCC >= 4.9)
 + C++ sources (ext/intl) include zend_portability.h, which uses std::max_align_t in C++11 mode. GCC 4.8 only has the
@@ -146,7 +146,7 @@ diff -ruN -x changelog sury/debian/patches/cldn-gcc48-max-align-t.patch cldn/deb
 + 	char c;
 diff -ruN -x changelog sury/debian/patches/cldn-gcc48-no-sha-ni.patch cldn/debian/patches/cldn-gcc48-no-sha-ni.patch
 --- sury/debian/patches/cldn-gcc48-no-sha-ni.patch	1970-01-01 01:00:00.000000000 +0100
-+++ cldn/debian/patches/cldn-gcc48-no-sha-ni.patch	2026-10-26 09:58:57.000000000 +0100
++++ cldn/debian/patches/cldn-gcc48-no-sha-ni.patch	2026-11-20 23:38:22.000000000 +0100
 @@ -0,0 +1,16 @@
 +Description: build with GCC 4.8 (Ubuntu 14.04): no target("sha") attribute before GCC 4.9
 + ext/hash selects the SHA-NI SHA-256 code whenever the compiler supports __attribute__((target)), but GCC 4.8 does
@@ -165,18 +165,18 @@ diff -ruN -x changelog sury/debian/patches/cldn-gcc48-no-sha-ni.patch cldn/debia
 + # endif
 + #endif
 diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
---- sury/debian/patches/series	2026-10-21 06:47:05.000000000 +0200
-+++ cldn/debian/patches/series	2026-10-26 09:58:57.000000000 +0100
-@@ -45,3 +45,5 @@
- 0045-Add-missing-header-includes.patch
- 0046-Add-enable-rtld-deepbind-configure-flag.patch
- 0047-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch
+--- sury/debian/patches/series	2026-11-18 13:29:50.000000000 +0100
++++ cldn/debian/patches/series	2026-11-20 23:38:22.000000000 +0100
+@@ -54,3 +54,5 @@
+ 0054-Backport-gd-test-expectations-from-PHP-8.6.patch
+ 0055-Don-t-use-libimagequant-in-imagetruecolortopalette.patch
+ 0056-Add-support-for-more-text-payload-to-send-CVE-number.patch
 +cldn-gcc48-max-align-t.patch
 +cldn-gcc48-no-sha-ni.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
---- sury/debian/rules	2026-10-21 06:47:05.000000000 +0200
-+++ cldn/debian/rules	2026-10-26 09:58:50.000000000 +0100
-@@ -129,7 +129,7 @@
+--- sury/debian/rules	2026-11-18 13:29:50.000000000 +0100
++++ cldn/debian/rules	2026-11-20 23:38:17.000000000 +0100
+@@ -112,7 +112,7 @@
  endif
  
  ifeq ($(DEB_HOST_ARCH_OS),linux)
@@ -185,7 +185,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
    CONFIGURE_APPARMOR := --with-fpm-apparmor
  endif
  
-@@ -292,7 +292,7 @@
+@@ -286,7 +286,7 @@
  #$(info Enabled config $(ext_config))
  
  %:
@@ -195,7 +195,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  PREPARE_FILES := $(addprefix debian/,$(shell cat debian/prepare-files))
  
 diff -ruN -x changelog sury/debian/rules.d/ext-interbase.mk cldn/debian/rules.d/ext-interbase.mk
---- sury/debian/rules.d/ext-interbase.mk	2026-10-21 06:47:05.000000000 +0200
+--- sury/debian/rules.d/ext-interbase.mk	2026-11-18 13:29:50.000000000 +0100
 +++ cldn/debian/rules.d/ext-interbase.mk	1970-01-01 01:00:00.000000000 +0100
 @@ -1,8 +0,0 @@
 -ifneq ($(DEB_HOST_ARCH),$(filter $(DEB_HOST_ARCH),hurd-i386 m68k hppa ppc64))
@@ -207,8 +207,8 @@ diff -ruN -x changelog sury/debian/rules.d/ext-interbase.mk cldn/debian/rules.d/
 -  export interbase_DESCRIPTION
 -endif
 diff -ruN -x changelog sury/debian/rules.d/ext-pgsql.mk cldn/debian/rules.d/ext-pgsql.mk
---- sury/debian/rules.d/ext-pgsql.mk	2026-10-21 06:47:05.000000000 +0200
-+++ cldn/debian/rules.d/ext-pgsql.mk	2026-10-26 09:58:57.000000000 +0100
+--- sury/debian/rules.d/ext-pgsql.mk	2026-11-18 13:29:50.000000000 +0100
++++ cldn/debian/rules.d/ext-pgsql.mk	2026-11-20 23:38:22.000000000 +0100
 @@ -1,7 +1,7 @@
  ext_PACKAGES      += pgsql
  pgsql_DESCRIPTION := PostgreSQL
@@ -220,8 +220,8 @@ diff -ruN -x changelog sury/debian/rules.d/ext-pgsql.mk cldn/debian/rules.d/ext-
  export pgsql_EXTENSIONS
  export pgsql_DESCRIPTION
 diff -ruN -x changelog sury/debian/rules.d/opcache.mk cldn/debian/rules.d/opcache.mk
---- sury/debian/rules.d/opcache.mk	2026-10-21 06:47:05.000000000 +0200
-+++ cldn/debian/rules.d/opcache.mk	2026-10-26 09:58:57.000000000 +0100
+--- sury/debian/rules.d/opcache.mk	2026-11-18 13:29:50.000000000 +0100
++++ cldn/debian/rules.d/opcache.mk	2026-11-20 23:38:22.000000000 +0100
 @@ -3,7 +3,7 @@
  opcache_EXTENSIONS  := opcache
  opcache_PRIORITY    := 10

@@ -1,6 +1,6 @@
 # PHP 5.6 for Ubuntu 12.04 LTS (Precise)
 
-Published version: `5.6.40-105+debian7.1+cldn2`
+Published version: `5.6.40-109+debian7.1+cldn1`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/ubuntu precise php5.6 deps

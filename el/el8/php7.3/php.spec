@@ -128,7 +128,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 22.1%{?dist}.cldn2
+Release: 25.1%{?dist}.cldn1
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -236,12 +236,14 @@ Patch230: php-cve-2026-14355.patch
 Patch231: php-cve-2026-9672.patch
 Patch232: php-cve-2026-17543.patch
 Patch233: php-cve-2026-7260.patch
+# One cumulative patch per version
+Patch234: php-from-8.2.34-to-7.3.patch
+Patch235: php-from-8.2.35-to-7.3.patch
+Patch236: php-from-8.2.36-to-7.3.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
 Patch300: php-7.0.10-datetests.patch
-# clouding.io: Sury backport, php2shell CVE-2026-109618/109619 (Avoid state corruption via bailout)
-Patch301: php-cldn-php2shell-bailout.patch
 
 # WIP
 
@@ -1044,10 +1046,12 @@ sed -e 's/php-devel/%{?scl_prefix}php-devel/' -i scripts/phpize.in
 %patch -P231 -p1 -b .cve9672
 %patch -P232 -p1 -b .cve17543
 %patch -P233 -p1 -b .cve7260
+%patch -P234 -p1 -b .from8234
+%patch -P235 -p1 -b .from8235
+%patch -P236 -p1 -b .from8236
 
 # Fixes for tests
 %patch -P300 -p1 -b .datetests
-%patch -P301 -p1 -b .cldnbailout
 
 # WIP patch
 
@@ -2004,10 +2008,48 @@ EOF
 
 
 %changelog
-* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
-- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
-  (backport from Ondrej Sury, php-repos.clouding.io)
-- rebuild: maintainer/changelog address soporte@clouding.io
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 19 November 2026
+
+* Thu Nov 19 2026 Remi Collet <remi@remirepo.net> - 7.3.33-25
+- Fix PHP-CGI out-of-bounds read and write during PATH_INFO correction
+  CVE-2026-129538
+- Fix Timezone cache use-after-free can lead to remote code execution
+  CVE-2026-129496
+- Fix PHP-FPM request smuggling through an unread HTTP request body
+  CVE-2026-129289
+- Fix PHP-FPM status endpoint XSS via unescaped user and script fields
+  CVE-2026-129292
+- Fix PHP-FPM epoll use-after-free can lead to local privilege escalation
+  CVE-2026-129291
+- Fix PHAR OpenSSL signature bypass via algorithm downgrade
+  CVE-2026-128090
+- Fix Partially overwritten session files can lead to remote code execution
+  CVE-2026-126714
+- Mitigated Session serializer mismatch can lead to remote code execution
+  session.upload_progress.enabled is now off by default
+  CVE-2026-115560
+- Fix SOAP information disclosure through malformed array dimensions
+  CVE-2026-15353
+- Fix SOAP use-after-free when processing DTD entity references
+  CVE-2026-129506
+- Fix Mixed-case HTTPS and FTPS URLs can expose data in plaintext
+  CVE-2026-128064
+- Fix Denial of service through folded HTTP response headers
+  CVE-2026-127960
+- Fix Reference counting in php_request_shutdown causes Use-After-Free
+  CVE-2024-11235
+
+* Tue Oct 27 2026 Remi Collet <remi@remirepo.net> - 7.3.33-24
+- rebuild with proper patch (Avoid state corruption via bailout)
+
+* Sun Oct 25 2026 Remi Collet <remi@remirepo.net> - 7.3.33-23
+- Mitigation fix Avoid state corruption via bailout
+  CVE-2026-109618, CVE-2026-109619
+- Fix Unbounded recursion in server-side cleanup_xml_node()
+  CVE-2026-91765
+- Fix Integer overflow to buffer overflow in SOAP HTTP parsing
+  CVE-2025-14181
 
 * Fri Aug  7 2026 Remi Collet <remi@remirepo.net> - 7.3.33-22
 - Fixed SQL injection via E'...' backslash breakout

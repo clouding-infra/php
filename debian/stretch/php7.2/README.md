@@ -1,6 +1,6 @@
 # PHP 7.2 for Debian 9 (Stretch)
 
-Published version: `7.2.34-66+ubuntu16.04.1+cldn2`
+Published version: `7.2.34-70+ubuntu16.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/debian stretch php7.2 deps

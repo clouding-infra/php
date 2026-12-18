@@ -1,6 +1,6 @@
 # PHP 7.2 for RHEL 10 / AlmaLinux 10 / Rocky 10
 
-Published version: `php72-php 7.2.34-29.1.el10.cldn2` (software collection `php72`, installed under `/opt/remi/php72`, as Remi's).
+Published version: `php72-php 7.2.34-32.1.el10.cldn1` (software collection `php72`, installed under `/opt/remi/php72`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/10/x86_64/
@@ -8,9 +8,9 @@ baseurl=https://php-repos.clouding.io/el/10/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php72-php-7.2.34-29.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php72-php-7.2.34-32.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php72-php-7.2.34-29.1.el10.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/10/SRPMS/`](https://php-repos.clouding.io/el/10/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi's source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):
+Our source RPM: `php72-php-7.2.34-32.1.el10.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/10/SRPMS/`](https://php-repos.clouding.io/el/10/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 409e11bc6a2c18707dfc44bc61c820ddfd81e17481470f3405ee7822d8379903  php-7.2.34.tar.xz
@@ -28,18 +28,13 @@ The PECL extensions built for this collection are listed in [`../pecl/`](../pecl
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
-- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
-  (backport from Ondrej Sury, php-repos.clouding.io)
-- build with OpenSSL 3.0: minimal OpenSSL 3.0 patch (backport from Ondrej Sury)
-- EL10 build-env: GCC 14 errors for incompatible pointer types, int-conversion and implicit declarations kept as warnings
-- rebuild: maintainer/changelog address soporte@clouding.io
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 19 November 2026
 ```
 
 Files we added to the source RPM:
 
 - [`php-cldn-openssl3.patch`](SOURCES/php-cldn-openssl3.patch)
-- [`php-cldn-php2shell-bailout.patch`](SOURCES/php-cldn-php2shell-bailout.patch)
 
 ## Shared libraries
 

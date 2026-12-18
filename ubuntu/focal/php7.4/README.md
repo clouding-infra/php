@@ -1,6 +1,6 @@
 # PHP 7.4 for Ubuntu 20.04 LTS (Focal)
 
-Published version: `1:7.4.33-31+ubuntu20.04.1+cldn2`
+Published version: `1:7.4.33-37+ubuntu20.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu focal php7.4 deps
@@ -8,15 +8,15 @@ deb https://php-repos.clouding.io/ubuntu focal php7.4 deps
 
 ## Source
 
-Ondřej Surý's source package `php7.4 7.4.33-31+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 20.04 LTS (Focal). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php7.4/`](../../../sources/sury/php7.4/).
+Ondřej Surý's source package `php7.4 7.4.33-37+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php7.4/`](../../../sources/sury/php7.4/).
 
 Our source package, as published (all its files are in [`sources/apt/php7.4/`](../../../sources/apt/php7.4/)):
 
 ```
-3b0a0e791d25cb50760208664e40bbe76d9de446417fc5802d14ac932ff1ed95  php7.4_7.4.33-31+ubuntu20.04.1+cldn2.dsc
+afc2026afad66ac8dd83b451359d47dad9bce018277bb072101e3839f80696b0  php7.4_7.4.33-37+ubuntu20.04.1+cldn1.dsc
 924846abf93bc613815c55dd3f5809377813ac62a9ec4eb3778675b82a27b927  php7.4_7.4.33.orig.tar.xz
 569a01c7c605a4571fdf7dfadfff4215cc4a63ea5d474c7ec92bd7b4fecfffcb  php7.4_7.4.33.orig.tar.xz.asc
-68443d1b7a463bbd168b0a5c3362f4ac166275afc1c39267b2b88304183e6341  php7.4_7.4.33-31+ubuntu20.04.1+cldn2.debian.tar.xz
+8922ce91ba26bccec0161e73329c52d33186afad88ff9b0df08a15c0e0cad8b4  php7.4_7.4.33-37+ubuntu20.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -26,19 +26,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php7.4 (1:7.4.33-31+ubuntu20.04.1+cldn2) focal; urgency=medium
+php7.4 (1:7.4.33-37+ubuntu20.04.1+cldn1) focal; urgency=medium
 
-  * Rebuild of Sury 1:7.4.33-31+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 1:7.4.33-37+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     20.04 focal (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 20:42:09 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 13:37:38 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

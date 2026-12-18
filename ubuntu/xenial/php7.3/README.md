@@ -1,6 +1,6 @@
 # PHP 7.3 for Ubuntu 16.04 LTS (Xenial)
 
-Published version: `7.3.33-35+ubuntu16.04.1+cldn2`
+Published version: `7.3.33-41+ubuntu16.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/ubuntu xenial php7.3 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 9
 
 ## Source
 
-Ondřej Surý's source package `php7.3 7.3.33-35+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 16.04 LTS (Xenial). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php7.3/`](../../../sources/sury/php7.3/).
+Ondřej Surý's source package `php7.3 7.3.33-41+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php7.3/`](../../../sources/sury/php7.3/).
 
 Our source package, as published (all its files are in [`sources/apt/php7.3/`](../../../sources/apt/php7.3/)):
 
 ```
-848a85ccc08d621e7dcba7e8478c6a5dabaf1074102b8e22ae67f107a0ecb989  php7.3_7.3.33-35+ubuntu16.04.1+cldn2.dsc
+de9807639613530a22232d0edc728f5a5667bb5351c3c8cb2b3b89bfdcb82027  php7.3_7.3.33-41+ubuntu16.04.1+cldn1.dsc
 166eaccde933381da9516a2b70ad0f447d7cec4b603d07b9a916032b215b90cc  php7.3_7.3.33.orig.tar.xz
-ae0200e5ccef25d3e88737b88afa815014ac81ed6cfc821bb283df8a4bb24a87  php7.3_7.3.33-35+ubuntu16.04.1+cldn2.debian.tar.xz
+8c720eb4b0f0248e87b74a674f8b5624098bc304df766017508a90495cb1653e  php7.3_7.3.33-41+ubuntu16.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,19 +27,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php7.3 (7.3.33-35+ubuntu16.04.1+cldn2) xenial; urgency=medium
+php7.3 (7.3.33-41+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
-  * Rebuild of Sury 7.3.33-35+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 7.3.33-41+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     16.04 xenial (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 19:08:41 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 16:17:23 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

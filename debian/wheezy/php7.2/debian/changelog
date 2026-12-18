@@ -1,6 +1,6 @@
-php7.2 (7.2.34-66+debian7.1+cldn2) wheezy; urgency=low
+php7.2 (7.2.34-70+debian7.1+cldn1) wheezy; urgency=low
 
-  * Rebuild of Sury 7.2.34-66+ubuntu22.04.1+deb.sury.org+1 for Debian 7
+  * Rebuild of Sury 7.2.34-70+ubuntu22.04.1+deb.sury.org+1 for Debian 7
     wheezy (also used for Ubuntu 12.04 precise) (php-repos.clouding.io).
     Debian 7 wheezy build-env: PHP's bundled PCRE and GD (wheezy's
     libpcre3 8.30 / libgd2 2.0.36 are older than Sury's packaging
@@ -17,18 +17,133 @@ php7.2 (7.2.34-66+debian7.1+cldn2) wheezy; urgency=low
     C++11 for ICU on old GCC; -D__NO_STRING_INLINES on old glibc;
     odbc.pc for old unixODBC; private static zlib 1.2.11 when system
     zlib < 1.2.11; private static SQLite 3.31.1 when system SQLite <
-    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn2: phpapi
-    Provides and the phpX.Y-dev libtool dependency restored (the precise
-    minimum-version adjustment now runs inside Sury's
-    override_dh_gencontrol-arch recipe instead of replacing it).
+    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn1:
+    maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Mon, 26 Oct 2026 18:40:12 +0000
+ -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 02:05:48 +0000
 
-php7.2 (7.2.34-66+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
+php7.2 (7.2.34-70+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
 
   * No-change backport to jammy.
 
- -- Ondřej Surý <ondrej@debian.org>  Wed, 21 Oct 2026 16:17:42 +0200
+ -- Ondřej Surý <ondrej@debian.org>  Thu, 19 Nov 2026 20:58:11 +0100
+
+php7.2 (7.2.34-70) unstable; urgency=medium
+
+  * Run the upstream test suite with autopkgtest instead of during the
+    build
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 18 Nov 2026 13:27:58 +0100
+
+php7.2 (7.2.34-69) unstable; urgency=medium
+
+  * Backported from 8.2.36
+   + [CVE-2026-129538] PHP-CGI out-of-bounds read and write during
+     PATH_INFO correction.
+   + [CVE-2026-129496] Timezone cache use-after-free can lead to remote
+     code execution.
+   + [CVE-2026-129289] PHP-FPM request smuggling through an unread HTTP
+     request body.
+   + [CVE-2026-129292] PHP-FPM status endpoint XSS via unescaped user and
+     script fields.
+   + [CVE-2026-129291] PHP-FPM epoll use-after-free can lead to local
+     privilege escalation.
+   + [CVE-2026-128090] PHAR OpenSSL signature bypass via algorithm
+     downgrade.
+   + [CVE-2026-126714] Partially overwritten session files can lead to
+     remote code execution.
+   + [CVE-2026-115560] Session serializer mismatch can lead to remote code
+     execution.
+   + [CVE-2026-15353] SOAP information disclosure through malformed array
+     dimensions.
+   + [CVE-2026-129506] SOAP use-after-free when processing DTD entity
+     references.
+   + [CVE-2026-128064] Mixed-case HTTPS and FTPS URLs can expose data in
+     plaintext.
+   + [CVE-2026-127960] Denial of service through folded HTTP response
+     headers.
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 17 Nov 2026 15:56:20 +0100
+
+php7.2 (7.2.34-68) unstable; urgency=medium
+
+  * Fix the PHP test suite during dh_auto_test
+  * Fix running the PHP test suite
+  * Adjust the gd tests to the system libgd instead of skipping them
+  * Don't use libimagequant in imagetruecolortopalette() (as in PHP 8.6)
+  * Skip the online tests in the PHP test suite
+  * Add upstream patch to skip the multicast test when unavailable
+  * Skip the tty tests in the PHP test suite
+  * Fix the remaining failures in the PHP test suite
+  * Fix openssl_csr_get_public_key() returning the private key with OpenSSL 3
+  * Add upstream patch to avoid a crash in round()
+  * Add upstream patch to fix the SOAP bailout handling
+  * Keep enchant_dict_is_in_session() as an alias of enchant_dict_is_added()
+  * Add upstream patch for the canonicalized locale forms in ICU >= 70.1
+  * Add upstream patch to fix implicit function declarations in configure
+  * Add upstream patch to fix the imap utf8_to_mutf7() configure check
+  * Re-enable the upstream test suite
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 11 Nov 2026 14:05:45 +0100
+
+php7.2 (7.2.34-67) unstable; urgency=medium
+
+  * Backported from 8.2.34
+   + FILTER_SANITIZE_ENCODED does not encode 0xFF.
+   + [CVE-2026-91768] IPv6 ACL bypass in FastCGI listen.allowed_clients
+     due to partial address comparison.
+   + [CVE-2025-1218] Various packet overreads in mysqlnd wire protocol.
+   + [CVE-2026-91769] TLS hostname verification falls back to CN after
+     SAN mismatch.
+   + [CVE-2026-91767] Heap buffer overflow in
+     php_openssl_matches_wildcard_name() on crafted server certificate
+     wildcard CN.
+   + [CVE-2026-6103] Integer overflow in phar_tar_number() allowing TAR
+     archive entry injection.
+   + [CVE-2026-91765] Unbounded recursion in server-side
+     cleanup_xml_node().
+   + [CVE-2025-14181] Integer overflow to buffer overflow in SOAP HTTP
+     parsing.
+   + [CVE-2026-92842] Out-of-bounds read in convert.* stream filters when
+     line-break-chars contains NUL.
+   + [CVE-2026-91766] Cross-origin credential leak in HTTP stream wrapper
+     redirects.
+   + [CVE-2026-93682] Out-of-bounds read in the HTTP stream wrapper when
+     following a redirect with an empty Location header.
+
+  * Backported from 8.2.31
+   + [CVE-2026-7258] Consistently pass unsigned char to ctype.h
+     functions.
+
+  * Backported from 8.1.34
+   + Null byte termination in dns_get_record().
+
+  * Backported from 8.1.33
+   + [CVE-2025-1735] pgsql extension does not check for errors during
+     escaping.
+   + [CVE-2025-6491] NULL Pointer Dereference in PHP SOAP Extension via
+     Large XML Namespace Prefix.
+   + [CVE-2025-1220] Null byte termination in hostnames.
+
+  * Backported from 8.1.32
+   + Reoccurrence of #72714 in ext/xml.
+   + [CVE-2025-1736] Stream HTTP wrapper header check might omit basic
+     auth header.
+   + [CVE-2025-1861] Stream HTTP wrapper truncate redirect location to
+     1024 bytes.
+   + [CVE-2025-1734] Streams HTTP wrapper does not fail for headers
+     without colon.
+   + [CVE-2025-1217] Header parser of `http` stream wrapper does not
+     handle folded headers.
+   + Bug #78719: http wrapper silently ignores long Location headers.
+   + Bug #79265: Improper injection of Host header when using fopen for
+     http requests.
+
+  * Backported from 8.1.31
+   + [CVE-2024-8929] Leak partial content of the heap through heap buffer
+     over-read.
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 09 Nov 2026 14:02:29 +0100
 
 php7.2 (7.2.34-66) unstable; urgency=medium
 

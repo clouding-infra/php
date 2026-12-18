@@ -1,0 +1,9 @@
+#!/usr/bin/make -f
+# The published binaries are built with debian/cldn/build-split.sh and debian/cldn/package-split.sh in a
+# fresh ubuntu:14.04 container (see debian/cldn/README); these targets only apply/clean the patches.
+build build-arch build-indep:
+	@echo "see debian/cldn/README"
+binary binary-arch binary-indep:
+	@echo "see debian/cldn/README"; exit 1
+clean:
+	@true

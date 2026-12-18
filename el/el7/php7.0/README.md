@@ -1,6 +1,6 @@
 # PHP 7.0 for CentOS / RHEL 7
 
-Published version: `php70-php 7.0.33-47.1.el7.cldn2` (software collection `php70`, installed under `/opt/remi/php70`, as Remi's).
+Published version: `php70-php 7.0.33-47.1.el7.cldn3` (software collection `php70`, installed under `/opt/remi/php70`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/7/x86_64/
@@ -10,7 +10,7 @@ baseurl=https://php-repos.clouding.io/el/7/x86_64/
 
 Started from Remi Collet's `php70-php-7.0.33-47.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php70-php-7.0.33-47.1.el7.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi's source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):
+Our source RPM: `php70-php-7.0.33-47.1.el7.cldn3.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php-7.0.33.tar.xz
@@ -21,6 +21,9 @@ ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php-7.0.33.tar
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 19 November 2026
+
 * Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
 - php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
   (backport from Ondrej Sury, php-repos.clouding.io)
@@ -29,6 +32,10 @@ Our `%changelog` entries. Each one names every change and the reason for it:
 
 Files we added to the source RPM:
 
+- [`n19-CVE-2026-115560.patch`](SOURCES/n19-CVE-2026-115560.patch)
+- [`n19-CVE-2026-126714.patch`](SOURCES/n19-CVE-2026-126714.patch)
+- [`n19-CVE-2026-129289.patch`](SOURCES/n19-CVE-2026-129289.patch)
+- [`n19-CVE-2026-129496.patch`](SOURCES/n19-CVE-2026-129496.patch)
 - [`php-cldn-php2shell-bailout.patch`](SOURCES/php-cldn-php2shell-bailout.patch)
 
 ## Shared libraries

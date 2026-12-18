@@ -1,6 +1,6 @@
 # PHP 5.6 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `5.6.40-105+ubuntu26.04.1+cldn2`
+Published version: `5.6.40-109+ubuntu26.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php5.6 deps
@@ -8,14 +8,14 @@ deb https://php-repos.clouding.io/ubuntu resolute php5.6 deps
 
 ## Source
 
-Ondřej Surý's source package `php5.6 5.6.40-105+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 26.04 LTS (Resolute). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
+Ondřej Surý's source package `php5.6 5.6.40-109+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php5.6/`](../../../sources/sury/php5.6/).
 
 Our source package, as published (all its files are in [`sources/apt/php5.6/`](../../../sources/apt/php5.6/)):
 
 ```
-94c76cedc4840ac266053694e0abae8df32c8444c554294dcc03e051c0f5581e  php5.6_5.6.40-105+ubuntu26.04.1+cldn2.dsc
+ddc052648d0b3689fe0a8dd8cbf238b525b8d43858c002ac4cf920a259c30691  php5.6_5.6.40-109+ubuntu26.04.1+cldn1.dsc
 1369a51eee3995d7fbd1c5342e5cc917760e276d561595b6052b21ace2656d1c  php5.6_5.6.40.orig.tar.xz
-4af97c87b8df34d80ccdd1b886fd182170b963849ee476098cf550a818051e78  php5.6_5.6.40-105+ubuntu26.04.1+cldn2.debian.tar.xz
+94703bea7246e16250524fefa02012446f8eb999bc4c7a07385e58ec2d47495c  php5.6_5.6.40-109+ubuntu26.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,19 +25,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php5.6 (5.6.40-105+ubuntu26.04.1+cldn2) resolute; urgency=medium
+php5.6 (5.6.40-109+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
-  * Rebuild of Sury 5.6.40-105+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 5.6.40-109+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     26.04 resolute (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 14:52:20 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 22:38:30 +0000
 ```
 
 ## Shared libraries

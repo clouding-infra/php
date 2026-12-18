@@ -1,6 +1,6 @@
 # PHP 8.5 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `8.5.12-1+ubuntu14.04.1+cldn1`
+Published version: `8.5.13-2+ubuntu14.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php8.5 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 8
 
 ## Source
 
-Ondřej Surý's source package `php8.5 8.5.12-1+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 14.04 LTS (Trusty). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php8.5/`](../../../sources/sury/php8.5/).
+Ondřej Surý's source package `php8.5 8.5.13-2+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.5/`](../../../sources/sury/php8.5/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.5/`](../../../sources/apt/php8.5/)):
 
 ```
-d9183a9cd54f4419ced53fa03654170b461951dfd20db644330b52efc3856c08  php8.5_8.5.12-1+ubuntu14.04.1+cldn1.dsc
-08bc2eba2a588654ade1357174aa646b761556c862dda0678345ee29ed481209  php8.5_8.5.12.orig.tar.xz
-da915fe656dfaba4ee62545377dbb4d00838936a67a63a972a0a3de46abe665e  php8.5_8.5.12-1+ubuntu14.04.1+cldn1.debian.tar.gz
+2b82a1854ef3151a175a784093f730cd72c5ad14237db2e63e2a56e4f9ae994a  php8.5_8.5.13-2+ubuntu14.04.1+cldn1.dsc
+607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f  php8.5_8.5.13.orig.tar.xz
+64c0e578641921b21fc39f1f0aa42074b87200c8056cd9f2f38163a00c84f23d  php8.5_8.5.13-2+ubuntu14.04.1+cldn1.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,9 +27,9 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.5 (8.5.12-1+ubuntu14.04.1+cldn1) trusty; urgency=medium
+php8.5 (8.5.13-2+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
-  * Rebuild of Sury 8.5.12-1+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 8.5.13-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     14.04 trusty (php-repos.clouding.io). Trusty: private libxml2
     2.9.10, libcurl 7.68, libpq 12.22, ICU 66.1 (php-cldn-libxml2, php-
     cldn-curl, php-cldn-libpq, php-cldn-icu; Ubuntu focal sources) used
@@ -40,9 +40,10 @@ php8.5 (8.5.12-1+ubuntu14.04.1+cldn1) trusty; urgency=medium
     instead); C++11 for ICU on old GCC; -D__NO_STRING_INLINES on old
     glibc; odbc.pc for old unixODBC; private static zlib 1.2.11 when
     system zlib < 1.2.11; private static SQLite 3.31.1 when system
-    SQLite < 3.13; no pdo_firebird when Firebird < 3.0.
+    SQLite < 3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn1:
+    maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sun, 25 Oct 2026 15:09:53 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 22:38:21 +0000
 ```
 
 Patches we added to `debian/patches/series`:

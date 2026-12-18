@@ -1,6 +1,6 @@
 # PHP 7.4 for Debian 13 (Trixie)
 
-Published version: `1:7.4.33-31+0~20261021.121+debian13~1.gbpe9c428`
+Published version: `1:7.4.33-43+debsuryorg13.1+1`
 
 ```
 deb https://php-repos.clouding.io/debian trixie php7.4 deps

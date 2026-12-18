@@ -1,6 +1,6 @@
 # PHP 8.0 for Fedora 43
 
-Published version: `php80-php 8.0.30-21.fc43.remi` (software collection `php80`, installed under `/opt/remi/php80`).
+Published version: `php80-php 8.0.30-22.fc43.remi` (software collection `php80`, installed under `/opt/remi/php80`).
 
 **Not rebuilt.** Remi Collet's own packages (rpms.remirepo.net) for this release already contain the php2shell fixes, so php-repos.clouding.io publishes them unchanged: the same signed RPMs, only the repository metadata is ours.
 

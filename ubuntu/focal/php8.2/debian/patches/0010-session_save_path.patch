@@ -8,10 +8,10 @@ Subject: session_save_path
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/ext/session/session.c b/ext/session/session.c
-index c19d85b..71e348b 100644
+index 3a68f0f..ba609ce 100644
 --- a/ext/session/session.c
 +++ b/ext/session/session.c
-@@ -799,7 +799,7 @@ static PHP_INI_MH(OnUpdateRfc1867Freq) /* {{{ */
+@@ -815,7 +815,7 @@ static PHP_INI_MH(OnUpdateRfc1867Freq) /* {{{ */
  
  /* {{{ PHP_INI */
  PHP_INI_BEGIN()

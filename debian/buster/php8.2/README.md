@@ -1,6 +1,6 @@
 # PHP 8.2 for Debian 10 (Buster)
 
-Published version: `8.2.35-1+ubuntu18.04.1+cldn2`
+Published version: `8.2.36-2+ubuntu18.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/debian buster php8.2 deps

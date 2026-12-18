@@ -1,6 +1,6 @@
 # PHP 7.0 for Debian 7 (Wheezy)
 
-Published version: `7.0.33-92+debian7.1+cldn2`
+Published version: `7.0.33-97+debian7.1+cldn1`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php7.0 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Ubuntu 1
 
 ## Source
 
-Ondřej Surý's source package `php7.0 7.0.33-92+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Debian 7 (Wheezy). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php7.0/`](../../../sources/sury/php7.0/).
+Ondřej Surý's source package `php7.0 7.0.33-97+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php7.0/`](../../../sources/sury/php7.0/).
 
 Our source package, as published (all its files are in [`sources/apt/php7.0/`](../../../sources/apt/php7.0/)):
 
 ```
-2a1bd748956988d38d8355fa5f0f02c6357465a710092ea735f224b4bb240a28  php7.0_7.0.33-92+debian7.1+cldn2.dsc
+8aa7ad8bd7e6110f2de91ed95ebaeef7f3adce0c315de0c76673c23a77830518  php7.0_7.0.33-97+debian7.1+cldn1.dsc
 ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php7.0_7.0.33.orig.tar.xz
-21272764c7ad68f489b472db4c062ca2384543d10c2b6f8beb9d6dca7a826af0  php7.0_7.0.33-92+debian7.1+cldn2.debian.tar.gz
+f225452a28a7d013049731c861b7cde9baa4edc7001fe5f8d2354e6614a2fd66  php7.0_7.0.33-97+debian7.1+cldn1.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,14 +27,14 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php7.0 (7.0.33-92+debian7.1+cldn2) wheezy; urgency=low
+php7.0 (7.0.33-97+debian7.1+cldn1) wheezy; urgency=low
 
-  * Rebuild of Sury 7.0.33-92+ubuntu22.04.1+deb.sury.org+1 for Debian 7
+  * Rebuild of Sury 7.0.33-97+ubuntu22.04.1+deb.sury.org+1 for Debian 7
     wheezy (also used for Ubuntu 12.04 precise) (php-repos.clouding.io).
     Debian 7 wheezy build-env: PHP's bundled PCRE and GD (wheezy's
     libpcre3 8.30 / libgd2 2.0.36 are older than Sury's packaging
     needs), bundled libzip (wheezy has 0.10); libtidy 0.99; ext/tidy for
-    wheezy's libtidy 0.99 (upstream code; 0047-Adjust-tidy-extension-
+    wheezy's libtidy 0.99 (upstream code; 0046-Adjust-tidy-extension-
     for-tidy-html5.patch not applied); ICU 4.8 located with icu-config
     (--with-icu-dir=/usr; PHP < 7.2's pkg-config check needs ICU >= 49
     numbering); Also for Ubuntu 12.04 precise: no systemd dependency;
@@ -49,18 +49,17 @@ php7.0 (7.0.33-92+debian7.1+cldn2) wheezy; urgency=low
     C++11 for ICU on old GCC; -D__NO_STRING_INLINES on old glibc;
     odbc.pc for old unixODBC; private static zlib 1.2.11 when system
     zlib < 1.2.11; private static SQLite 3.31.1 when system SQLite <
-    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn2: phpapi
-    Provides and the phpX.Y-dev libtool dependency restored (the precise
-    minimum-version adjustment now runs inside Sury's
-    override_dh_gencontrol-arch recipe instead of replacing it).
+    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn1:
+    maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Mon, 26 Oct 2026 18:17:26 +0000
+ -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 02:53:46 +0000
 ```
 
 Patches of Sury's series we do not apply:
 
-- `0047-Adjust-tidy-extension-for-tidy-html5.patch`
-- `0221-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch`
+- `0046-Adjust-tidy-extension-for-tidy-html5.patch`
+- `0220-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch`
+- `0351-Add-support-for-more-text-payload-to-send-CVE-number.patch`
 
 ## Shared libraries
 

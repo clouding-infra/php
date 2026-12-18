@@ -1,6 +1,6 @@
 # PHP 7.4 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `1:7.4.33-31+ubuntu26.04.1+cldn2`
+Published version: `1:7.4.33-37+ubuntu26.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php7.4 deps
@@ -8,15 +8,15 @@ deb https://php-repos.clouding.io/ubuntu resolute php7.4 deps
 
 ## Source
 
-Ondřej Surý's source package `php7.4 7.4.33-31+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 26.04 LTS (Resolute). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php7.4/`](../../../sources/sury/php7.4/).
+Ondřej Surý's source package `php7.4 7.4.33-37+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php7.4/`](../../../sources/sury/php7.4/).
 
 Our source package, as published (all its files are in [`sources/apt/php7.4/`](../../../sources/apt/php7.4/)):
 
 ```
-2bb1bb69751bd3c7ff779079ac80fdac2029662fcbdcd2d05eda46557420aef7  php7.4_7.4.33-31+ubuntu26.04.1+cldn2.dsc
+67b66ef8d9ee3caf03e14d1483d9e8907584e9c30869275a02281d36cbf11081  php7.4_7.4.33-37+ubuntu26.04.1+cldn1.dsc
 924846abf93bc613815c55dd3f5809377813ac62a9ec4eb3778675b82a27b927  php7.4_7.4.33.orig.tar.xz
 569a01c7c605a4571fdf7dfadfff4215cc4a63ea5d474c7ec92bd7b4fecfffcb  php7.4_7.4.33.orig.tar.xz.asc
-023c0545ca25fdfd60614f2f50e2d56e3a53b2425afd16d4a4a3f7160ac883fa  php7.4_7.4.33-31+ubuntu26.04.1+cldn2.debian.tar.xz
+b317dcd3d6a76af585381f545345ecc6b2bea4ad2c8901d07c3cfaf4838dfa33  php7.4_7.4.33-37+ubuntu26.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -26,19 +26,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php7.4 (1:7.4.33-31+ubuntu26.04.1+cldn2) resolute; urgency=medium
+php7.4 (1:7.4.33-37+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
-  * Rebuild of Sury 1:7.4.33-31+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 1:7.4.33-37+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     26.04 resolute (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 20:17:48 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 21:35:53 +0000
 ```
 
 ## Shared libraries

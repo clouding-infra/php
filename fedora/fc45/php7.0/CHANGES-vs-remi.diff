@@ -1,5 +1,5 @@
---- remi/php.spec	2026-07-02 00:00:00.000000000 +0000
-+++ cldn/php.spec	2026-10-25 00:00:00.000000000 +0000
+--- remi/php.spec	2026-07-02 02:00:00.000000000 +0200
++++ cldn/php.spec	2026-10-25 02:00:00.000000000 +0200
 @@ -80,7 +80,7 @@
  
  # Optional components; pass "--with mssql" etc to rpmbuild.
@@ -14,11 +14,11 @@
  Name: %{?scl_prefix}php
  Version: %{upver}%{?rcver:~%{rcver}}
 -Release: 47%{?dist}
-+Release: 47.1%{?dist}.cldn1
++Release: 47.1%{?dist}.cldn2
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
-@@ -295,9 +295,14 @@
+@@ -295,9 +295,18 @@
  Patch301: php-7.0.0-oldpcre.patch
  # Renew openssl certs
  Patch302: php-openssl-cert.patch
@@ -26,6 +26,10 @@
 +Patch303: php-cldn-php2shell-bailout.patch
 +# clouding.io: OpenSSL 3.0 support, Ondrej Sury 0171-Add-minimal-OpenSSL-3.0-patch.patch (noble build)
 +Patch304: php-cldn-openssl3.patch
++Patch305: n19-CVE-2026-129289.patch
++Patch306: n19-CVE-2026-129496.patch
++Patch307: n19-CVE-2026-126714.patch
++Patch308: n19-CVE-2026-115560.patch
  
  # WIP
  
@@ -33,7 +37,7 @@
  BuildRequires: bzip2-devel, curl-devel >= 7.9, %{db_devel}
  BuildRequires: httpd-devel >= 2.0.46-1, pam-devel
  %if %{with_httpd2410}
-@@ -305,7 +310,7 @@
+@@ -305,7 +314,7 @@
  BuildRequires: httpd-filesystem
  %endif
  BuildRequires: libstdc++-devel
@@ -42,7 +46,7 @@
  %if %{with_sqlite3}
  # For SQLite3 extension
  BuildRequires: sqlite-devel >= 3.6.0
-@@ -352,6 +357,7 @@
+@@ -352,6 +361,7 @@
  # Don't provides extensions, or shared libraries (embedded)
  %{?filter_from_requires: %filter_from_requires /libphp7.*so/d}
  %{?filter_provides_in: %filter_provides_in %{_libdir}/.*\.so$}
@@ -50,7 +54,7 @@
  %{?filter_setup}
  
  
-@@ -453,6 +459,7 @@
+@@ -453,6 +463,7 @@
  
  
  %package common
@@ -58,16 +62,20 @@
  Group: Development/Languages
  Summary: Common files for PHP
  # All files licensed under PHP version 3.01, except
-@@ -1127,6 +1134,8 @@
+@@ -1127,6 +1138,12 @@
  %endif
  # New openssl certs
  %patch -P302 -p1 -b .renewcert
 +%patch -P303 -p1 -b .cldnbailout
 +%patch -P304 -p1 -b .cldnossl3
++%patch -P305 -p1 -b .cldnn19
++%patch -P306 -p1 -b .cldnn19
++%patch -P307 -p1 -b .cldnn19
++%patch -P308 -p1 -b .cldnn19
  rm ext/openssl/tests/bug65538_003.phpt
  
  # WIP patch
-@@ -1287,7 +1296,7 @@
+@@ -1287,7 +1304,7 @@
  touch configure.in
  ./buildconf --force
  
@@ -76,7 +84,7 @@
  export CFLAGS
  
  # Install extension modules in %{_libdir}/php/modules.
-@@ -1338,7 +1347,7 @@
+@@ -1338,7 +1355,7 @@
      --with-zlib \
      --with-layout=GNU \
      --with-kerberos \
@@ -85,7 +93,7 @@
  %if 0%{?fedora} >= 28 || 0%{?rhel} >= 6
      --with-system-tzdata \
  %endif
-@@ -1411,7 +1420,7 @@
+@@ -1411,7 +1428,7 @@
        --enable-wddx=shared \
        --with-snmp=shared,%{_root_prefix} \
        --enable-soap=shared \
@@ -94,7 +102,7 @@
        --enable-xmlreader=shared --enable-xmlwriter=shared \
        --with-curl=shared,%{_root_prefix} \
        --enable-pdo=shared \
-@@ -2071,6 +2080,15 @@
+@@ -2071,6 +2088,15 @@
  
  
  %changelog

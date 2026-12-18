@@ -1,6 +1,6 @@
 # PHP 8.3 for Debian 8 (Jessie)
 
-Published version: `8.3.36-1+ubuntu14.04.1+cldn2`
+Published version: `8.3.37-2+ubuntu14.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/debian jessie php8.3 deps

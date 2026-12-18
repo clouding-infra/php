@@ -1,6 +1,6 @@
 # PHP 7.3 for Ubuntu 18.04 LTS (Bionic)
 
-Published version: `7.3.33-35+ubuntu18.04.1+cldn2`
+Published version: `7.3.33-41+ubuntu18.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu bionic php7.3 deps
@@ -10,15 +10,15 @@ The same source and binary packages are also published, unchanged, for [Debian 1
 
 ## Source
 
-Ondřej Surý's source package `php7.3 7.3.33-35+ubuntu22.04.1+deb.sury.org+1` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on Ubuntu 18.04 LTS (Bionic). Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php7.3/`](../../../sources/sury/php7.3/).
+Ondřej Surý's source package `php7.3 7.3.33-41+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php7.3/`](../../../sources/sury/php7.3/).
 
 Our source package, as published (all its files are in [`sources/apt/php7.3/`](../../../sources/apt/php7.3/)):
 
 ```
-c9330881690a56e6db321a9ba1f3cbe1033c92acfe7f491dd74babdd73779338  php7.3_7.3.33-35+ubuntu18.04.1+cldn2.dsc
+89b653775fed3d2fedcd5975da0ca34116d75771c10b3a691f89da501ef3243d  php7.3_7.3.33-41+ubuntu18.04.1+cldn1.dsc
 166eaccde933381da9516a2b70ad0f447d7cec4b603d07b9a916032b215b90cc  php7.3_7.3.33.orig.tar.xz
 3d15cc09b4c35343ad15fd80b681f126a8efec8efde757e21c04fd54a56ba8d4  php7.3_7.3.33.orig.tar.xz.asc
-3233ef96176e55d7f952a4e0a8d572795b61bbcb1072fe0e0348d65553639c63  php7.3_7.3.33-35+ubuntu18.04.1+cldn2.debian.tar.xz
+9de3f2bc26a97e64f6fef4fba436fd348467fa2c2904311e1f8d9c9d0db73fd7  php7.3_7.3.33-41+ubuntu18.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -28,19 +28,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php7.3 (7.3.33-35+ubuntu18.04.1+cldn2) bionic; urgency=medium
+php7.3 (7.3.33-41+ubuntu18.04.1+cldn1) bionic; urgency=medium
 
-  * Rebuild of Sury 7.3.33-35+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+  * Rebuild of Sury 7.3.33-41+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
     18.04 bionic (php-repos.clouding.io). Build-env: libpq-dev version
     constraint relaxed to the release's libpq when it is < 10 (xenial
     PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
     ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
     unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
     private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
+    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
     maintainer/changelog address soporte@clouding.io.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 19:42:53 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 14:45:23 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

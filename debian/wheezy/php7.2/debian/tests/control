@@ -1,21 +1,25 @@
 Tests: cli
-Depends: php7.2-cli,
-         wget
+Depends: php7.2-cli, wget
 
 Tests: cgi
-Depends: apache2,
-         php7.2-cgi,
-         wget
+Depends: apache2, php7.2-cgi, wget
 Restrictions: needs-root
 
 Tests: mod-php
-Depends: apache2,
-         libapache2-mod-php7.2,
-         wget
+Depends: apache2, libapache2-mod-php7.2, wget
 Restrictions: needs-root
 
 Tests: fpm
-Depends: apache2,
-         php7.2-fpm,
-         wget
+Depends: apache2, php7.2-fpm, wget
 Restrictions: needs-root
+
+Tests: upstream-tests
+Depends: php7.2-cli,
+         php7.2-cgi,
+         php7.2-bcmath, php7.2-bz2, php7.2-common, php7.2-curl, php7.2-dba, php7.2-enchant, php7.2-gd, php7.2-gmp, php7.2-intl, php7.2-json, php7.2-mbstring, php7.2-opcache, php7.2-pspell, php7.2-readline, php7.2-recode, php7.2-soap, php7.2-sqlite3, php7.2-tidy, php7.2-xml, php7.2-xmlrpc, php7.2-zip,
+         locales-all | language-pack-de,
+         netbase,
+         openssl,
+# tzdata-legacy exists since trixie and noble, older tzdata has the legacy names
+         tzdata-legacy | base-files (<< 13~)
+Restrictions: rw-build-tree, allow-stderr, flaky

@@ -1,6 +1,6 @@
 # PHP 7.4 for CentOS / RHEL 7
 
-Published version: `php74-php 7.4.33-31.1.el7.cldn2` (software collection `php74`, installed under `/opt/remi/php74`, as Remi's).
+Published version: `php74-php 7.4.33-32.1.el7.cldn1` (software collection `php74`, installed under `/opt/remi/php74`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/7/x86_64/
@@ -8,9 +8,9 @@ baseurl=https://php-repos.clouding.io/el/7/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php74-php-7.4.33-31.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php74-php-7.4.33-32.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php74-php-7.4.33-31.1.el7.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi's source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):
+Our source RPM: `php74-php-7.4.33-32.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 924846abf93bc613815c55dd3f5809377813ac62a9ec4eb3778675b82a27b927  php-7.4.33.tar.xz
@@ -21,10 +21,7 @@ Our source RPM: `php74-php-7.4.33-31.1.el7.cldn2.src.rpm` (in [`https://php-repo
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-* Sat Oct 24 2026 clouding.io build <soporte@clouding.io>
-- rebuild for this release (php-repos.clouding.io)
-- EL7 build-env: devtoolset-11 GCC, ICU 73 (Remi libicu73) instead of 74
-- rebuild: maintainer/changelog address soporte@clouding.io
+
 ```
 
 ## Shared libraries

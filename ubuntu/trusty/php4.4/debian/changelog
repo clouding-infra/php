@@ -1,3 +1,9 @@
+php4-cldn (4.4.9-1+ubuntu14.04.1+cldn5) trusty; urgency=medium
+
+  * Apply the cumulative session file-write protection for CVE-2026-126714.
+
+ -- clouding.io <soporte@clouding.io>  Fri, 20 Nov 2026 00:00:00 +0000
+
 php4-cldn (4.4.9-1+ubuntu14.04.1+cldn4) trusty; urgency=medium
 
   * PHP 4.4.9 under /opt/php4-cldn for Ubuntu 14.04 (php-repos.clouding.io), split

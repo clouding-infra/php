@@ -74,6 +74,9 @@
 %global with_enchant   1
 
 # Build firebird extensions, you can disable using --without firebird
+%if 0%{?rhel} == 6
+%global _without_firebird 1
+%endif
 %if 0%{?rhel} > 10
 %bcond_with           firebird
 %else
@@ -118,7 +121,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
-Release: 31.1%{?dist}.cldn1
+Release: 32.1%{?dist}.cldn1
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -236,8 +239,8 @@ Patch240: php-cve-2026-7260.patch
 Patch241: php-gh22643.patch
 # One cumulative patch per version
 Patch242: php-from-8.2.34-to-7.4.patch
-# Minimal mitigation
-Patch243: php-7.4-cve-2026-109618.patch
+Patch243: php-from-8.2.35-to-7.4.patch
+Patch244: php-from-8.2.36-to-7.4.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
@@ -467,6 +470,7 @@ The %{?scl_prefix}php-common package contains files used by both
 the %{?scl_prefix}php package and the %{?scl_prefix}php-cli package.
 
 %package devel
+Requires: autoconf268
 Group: Development/Libraries
 Summary: Files needed for building PHP extensions
 Requires: %{?scl_prefix}php-cli%{?_isa} = %{version}-%{release}
@@ -1062,7 +1066,8 @@ rm ext/openssl/tests/p12_with_extra_certs.p12
 %patch -P240 -p1 -b .cve7260
 %patch -P241 -p1 -b .gh22643
 %patch -P242 -p1 -b .from8234
-%patch -P243 -p1 -b .cve109618
+%patch -P243 -p1 -b .from8235
+%patch -P244 -p1 -b .from8236
 
 # Fixes for tests
 %patch -P300 -p1 -b .datetests
@@ -1207,6 +1212,7 @@ exit 1
 
 
 %build
+sed -i -e 's/PHP_AUTOCONF=autoconf$/PHP_AUTOCONF=autoconf268/' -e 's/PHP_AUTOHEADER=autoheader$/PHP_AUTOHEADER=autoheader268/' scripts/phpize.in
 # This package fails to build with LTO due to undefined symbols.  LTO
 # was disabled in OpenSuSE as well, but with no real explanation why
 # beyond the undefined symbols.  It really shold be investigated further.
@@ -1813,9 +1819,9 @@ EOF
 
 %files common -f files.common
 %doc EXTENSIONS NEWS UPGRADING* README.REDIST.BINS *md docs
-%license LICENSE TSRM_LICENSE ZEND_LICENSE
-%license libmagic_LICENSE
-%license timelib_LICENSE
+%doc LICENSE TSRM_LICENSE ZEND_LICENSE
+%doc libmagic_LICENSE
+%doc timelib_LICENSE
 %doc php.ini-*
 %config(noreplace) %{_sysconfdir}/php.ini
 %dir %{_sysconfdir}/php.d
@@ -1858,7 +1864,7 @@ EOF
 
 %files fpm
 %doc php-fpm.conf.default www.conf.default
-%license fpm_LICENSE
+%doc fpm_LICENSE
 %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/session
 %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/wsdlcache
 %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/opcache
@@ -1913,11 +1919,11 @@ EOF
 %files xml -f files.xml
 %files xmlrpc -f files.xmlrpc
 %files mbstring -f files.mbstring
-%license libmbfl_LICENSE
+%doc libmbfl_LICENSE
 %files gd -f files.gd
 %files soap -f files.soap
 %files bcmath -f files.bcmath
-%license libbcmath_LICENSE
+%doc libbcmath_LICENSE
 %files gmp -f files.gmp
 %files dba -f files.dba
 %files pdo -f files.pdo
@@ -1952,14 +1958,38 @@ EOF
 
 
 %changelog
-* Sun Oct 25 2026 clouding.io build <soporte@clouding.io>
-- rebuild for this release (php-repos.clouding.io)
-- EL6 build-env: devtoolset-9 GCC; Remi icu69, gd-last, oniguruma5php, libsodium-last and EPEL7 argon2 rebuilt for EL6
-- EL6 build-env: Berkeley DB from db4-devel (EL6 package name)
-- EL6 build-env: libgd 2.3.3 from our EL6 rebuild of Remi's gd-last (gd3php elsewhere); krb5.pc, krb5-gssapi.pc and libsasl2.pc generated for EL6's krb5 1.10 / cyrus-sasl 2.1.23 (they ship none)
-- EL6 build-env: Apache httpd 2.2 layout as in Remi's PHP 7.3 package (apxs in /usr/sbin, module and PHP settings in one conf.d file; httpd 2.2 has no conf.modules.d)
-- EL6 build-env: php-fpm as a SysV service (no systemd on EL6): php-fpm.init and chkconfig/service scriptlets from Remi's PHP 7.3 package, without --with-fpm-systemd
-- EL6 build-env: private OpenSSL 1.1.1k, libxml2 2.9.7, libxslt 1.1.32, libcurl 7.61.1, libpq 13.23 and static zlib 1.2.11 / SQLite 3.26.0 (php74-cldn-libs, AlmaLinux 8 sources), bundled PCRE2, internal crypt, no qdbm, no pdo_firebird, httpd instead of httpd-filesystem
+* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 19 November 2026
+
+* Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 7.4.33-32
+- Fix PHP-CGI out-of-bounds read and write during PATH_INFO correction
+  CVE-2026-129538
+- Fix Timezone cache use-after-free can lead to remote code execution
+  CVE-2026-129496
+- Fix PHP-FPM request smuggling through an unread HTTP request body
+  CVE-2026-129289
+- Fix PHP-FPM status endpoint XSS via unescaped user and script fields
+  CVE-2026-129292
+- Fix PHP-FPM epoll use-after-free can lead to local privilege escalation
+  CVE-2026-129291
+- Fix PHAR OpenSSL signature bypass via algorithm downgrade
+  CVE-2026-128090
+- Fix Partially overwritten session files can lead to remote code execution
+  CVE-2026-126714
+- Mitigated Session serializer mismatch can lead to remote code execution
+  session.upload_progress.enabled is now off by default
+  CVE-2026-115560
+- Fix SOAP information disclosure through malformed array dimensions
+  CVE-2026-15353
+- Fix SOAP use-after-free when processing DTD entity references
+  CVE-2026-129506
+- Fix Mixed-case HTTPS and FTPS URLs can expose data in plaintext
+  CVE-2026-128064
+- Fix Denial of service through folded HTTP response headers
+  CVE-2026-127960
+- Fix Reference counting in php_request_shutdown causes Use-After-Free
+  CVE-2024-11235
+- use ICU 78.3
 
 * Wed Oct 21 2026 Remi Collet <remi@remirepo.net> - 7.4.33-31
 - Mitigation fix Avoid state corruption via bailout

@@ -135,7 +135,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 34.1%{?dist}.cldn1
+Release: 34.1%{?dist}.cldn2
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -270,6 +270,10 @@ Patch302: php-openssl-cert.patch
 Patch303: php-cldn-php2shell-bailout.patch
 # clouding.io: OpenSSL 3.0 support, Ondrej Sury 0126-Add-minimal-OpenSSL-3.0-patch.patch (noble build)
 Patch304: php-cldn-openssl3.patch
+Patch305: n19-CVE-2026-129289.patch
+Patch306: n19-CVE-2026-129496.patch
+Patch307: n19-CVE-2026-126714.patch
+Patch308: n19-CVE-2026-115560.patch
 
 # WIP
 
@@ -1068,6 +1072,10 @@ fi
 %patch -P302 -p1 -b .renewcert
 %patch -P303 -p1 -b .cldnbailout
 %patch -P304 -p1 -b .cldnossl3
+%patch -P305 -p1 -b .cldnn19
+%patch -P306 -p1 -b .cldnn19
+%patch -P307 -p1 -b .cldnn19
+%patch -P308 -p1 -b .cldnn19
 rm ext/openssl/tests/bug65538_003.phpt
 
 # WIP patch
