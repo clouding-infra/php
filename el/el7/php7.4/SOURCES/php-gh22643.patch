@@ -157,7 +157,6 @@ message, as it stringifies its class name argument.
 Restore the error handling before returning, as the other error paths of the
 constructor do.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  ext/date/php_date.c                           |  6 ++++-
  .../DatePeriod_uninitialized_interval.phpt    | 27 +++++++++++++++++++

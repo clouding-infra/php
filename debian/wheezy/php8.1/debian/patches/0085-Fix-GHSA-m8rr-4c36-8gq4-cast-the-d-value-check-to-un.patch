@@ -7,7 +7,6 @@ where the official fix a38418777f65780d9d622197677e90567690fc07 casts it:
 isalnum((unsigned char)*val). Before 8.2 the same check is duplicated in the
 CLI, CGI, FPM and phpdbg SAPIs, which the backport left uncast.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  sapi/cgi/cgi_main.c     | 2 +-
  sapi/cli/php_cli.c      | 2 +-
