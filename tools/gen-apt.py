@@ -5,10 +5,10 @@ For every release and PHP version it reads the public APT indexes (Sources, Pack
 pool, and writes <out>/{ubuntu,debian}/<release>/php<version>/: our debian/ directory, the exact difference from the
 Sury source package it started from, and a README (source, every change, shared libraries, rebuild, tests).
 Needs dpkg-dev (dpkg-source). usage: gen-apt.py <out-dir> <sury-sources-dir> [<backports-dir>]
-  <sury-sources-dir>/php<v>/*.dsc   Sury's jammy source packages the rebuilds started from (sources/sury in this repo)
+  <sury-sources-dir>/bases.tsv maps each release and package version to its verified Sury .dsc.
   <backports-dir>/<release>/php<v>/backports-used.txt   optional: release backports used during the build
 """
-import glob, gzip, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
+import csv, gzip, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
 
 REPO = 'https://php-repos.clouding.io'
 OUT, SURY = sys.argv[1], sys.argv[2]; BPD = sys.argv[3] if len(sys.argv) > 3 else None
@@ -32,6 +32,15 @@ DISTS = {  # codename: (os, title, kind, copy-of, container image, build script,
     'trixie': ('debian', 'Debian 13 (Trixie)', 'mirror', None, 'debian:trixie', None, None),
 }
 HTTP_ONLY = ('precise', 'wheezy', 'trusty', 'jessie', 'xenial', 'stretch')
+BASES = {}
+with open(os.path.join(SURY, 'bases.tsv'), newline='') as bindings:
+    for row in csv.DictReader(bindings, delimiter='\t'):
+        BASES[row['suite'], row['source'], row['published']] = row['base_dsc']
+EDITED = set()
+metadata = os.path.join(SURY, '..', 'EDITED-METADATA.tsv')
+if os.path.isfile(metadata):
+    with open(metadata, newline='') as bindings:
+        EDITED.update(row['original_name'] for row in csv.DictReader(bindings, delimiter='\t'))
 
 def fetch(path):
     """file from the public repository, cached"""
@@ -72,6 +81,13 @@ def source_dir(dist, comp, src):
     for f in files: shutil.copy(fetch('/%s/%s/%s' % (os_, src['Directory'], f)), os.path.join(d, f))
     dsc = [f for f in files if f.endswith('.dsc')][0]
     sh('dpkg-source', '--no-check', '-x', '--skip-patches', os.path.join(d, dsc), d + '/s')
+    if EDITED.intersection(files):
+        changelog = os.path.join(d, 's', 'debian', 'changelog')
+        with open(changelog, 'rb') as stream:
+            content = stream.read()
+        content = re.sub(rb'[A-Za-z0-9._%+-]+@clouding\.io\b', b'soporte@clouding.io', content, flags=re.I)
+        with open(changelog, 'wb') as stream:
+            stream.write(content)
     return d, d + '/s', files
 
 def our_entries(changelog):
@@ -122,10 +138,14 @@ def php_built(dist, v):
     t, src, files = source_dir(dist, 'php' + v, s); copytree(src + '/debian', D + '/debian')
     ours = our_entries(src + '/debian/changelog')
     base = None; added = removed = []
-    sd = glob.glob('%s/php%s/*.dsc' % (SURY, v)) if v != '4.4' else []
-    if sd:
-        t2 = tempfile.mkdtemp(dir=CACHE); sh('dpkg-source', '--no-check', '-x', '--skip-patches', sd[0], t2 + '/s')
-        base = os.path.basename(sd[0])[:-4].split('_', 1)[1]
+    base_dsc = BASES.get((dist, s['Package'], ver))
+    if v == '4.4':
+        added = [p for p in series(src + '/debian') if p and not p.startswith('#')]
+    if base_dsc:
+        t2 = tempfile.mkdtemp(dir=CACHE)
+        subprocess.run(['dpkg-source', '--no-check', '-x', '--skip-patches',
+                        os.path.join(SURY, s['Package'], base_dsc), t2 + '/s'], capture_output=True, check=True)
+        base = base_dsc[:-4].split('_', 1)[1]
         dif = sh('diff', '-ruN', '-x', 'changelog', t2 + '/s/debian', src + '/debian')
         write(D + '/CHANGES-vs-sury.diff', dif.replace(t2 + '/s/debian', 'sury/debian').replace(src + '/debian', 'cldn/debian'))
         a, b = series(t2 + '/s/debian'), series(src + '/debian')
@@ -135,16 +155,29 @@ def php_built(dist, v):
     bpt = ''
     if BPD and os.path.exists('%s/%s/php%s/backports-used.txt' % (BPD, dist, v)): bpt = open('%s/%s/php%s/backports-used.txt' % (BPD, dist, v)).read().strip()
     sums = '\n'.join('%s  %s' % (l.split()[0], l.split()[2]) for l in s.get('Checksums-Sha256', '').splitlines() if len(l.split()) == 3)
-    title = DISTS[dist][1]; copies = [c for c, x in DISTS.items() if x[2] == 'copy' and x[3] == dist]
+    title = DISTS[dist][1]
+    copies = [c for c, x in DISTS.items()
+              if x[2] == 'copy' and x[3] == dist and (c, v) != ('jessie', '4.4')]
     L = ['# PHP %s for %s' % (v, title), '', 'Published version: `%s`' % ver, '', '```', suite_line(dist, v), '```', '']
     if copies: L += ['The same source and binary packages are also published, unchanged, for %s.' % ', '.join('[%s](%s)' % (DISTS[c][1], link(c, v)) for c in copies), '']
     L += ['## Source', '']
-    if base: L += ["Ondřej Surý's source package `php%s %s` (deb.sury.org, its Ubuntu 22.04 upload), rebuilt natively on %s. Only `debian/` differs from Sury's: the complete difference is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded: our entries are below). Sury's source package is kept in [`sources/sury/php%s/`](../../../sources/sury/php%s/)." % (v, base, title, v, v), '']
-    else: L += ['PHP 4.4.9, from the Debian php4 source package (see the changelog below).', '']
+    if base:
+        L += [f"Ondřej Surý's source package `{s['Package']} {base}` is the packaging base. "
+              'The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) '
+              '(changelog excluded). The base source is kept in '
+              f"[`sources/sury/{s['Package']}/`](../../../sources/sury/{s['Package']}/).", '']
+    elif v == '4.4':
+        L += ['PHP 4.4.9, from the Debian php4 source package (see the changelog below).', '']
+    else:
+        L += ['A source comparison requires a verified Sury base for this published version.', '']
     L += ['Our source package, as published (all its files are in [`sources/apt/%s/`](../../../sources/apt/%s/)):' % (s['Package'], s['Package']), '', '```', sums, '```', '',
           'Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).', '',
           '## What we changed, exactly', '', 'Our changelog entries. Each one names every change and the reason for it:', '', '```', ours.rstrip(), '```', '']
-    if added: L += ['Patches we added to `debian/patches/series`:', ''] + ['- [`%s`](debian/patches/%s)' % (p, p) for p in added] + ['']
+    if EDITED.intersection(files):
+        L += ['The checksums above describe the byte-exact originals on php-repos.clouding.io. '
+              'The Git copies with edited metadata are listed in '
+              '[`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).', '']
+    if added: L += ['Patches in `debian/patches/series`:' if v == '4.4' else 'Patches we added to `debian/patches/series`:', ''] + ['- [`%s`](debian/patches/%s)' % (p, p) for p in added] + ['']
     if removed: L += ["Patches of Sury's series we do not apply:", ''] + ['- `%s`' % p for p in removed] + ['']
     if bpt: L += ['Build tools taken from the release\'s official `-backports` pocket during the build:', '', '```', bpt, '```', '']
     L += ['## Shared libraries', '',
@@ -154,11 +187,17 @@ def php_built(dist, v):
           "- **private copy**: `php-cldn-*` packages, installed under `/usr/lib/php-cldn/<library>` and found only through these packages' RPATH. They are not registered with the dynamic linker and do not replace the release's own library.", '',
           libtable(dist, 'php' + v, depnames[dist], s['Package']), '',
           "A library that appears in no column is compiled into PHP itself: PHP's bundled copies (for example PCRE, GD, zip) or a *private static* copy (zlib, SQLite), as the changelog above says for this release.", '',
-          '## How to rebuild', '', 'With Docker, from the root of this repository:', '', '```sh',
+          '## How to rebuild', '']
+    if DISTS[dist][5]:
+        L += ['With Docker, from the root of this repository:', '', '```sh',
           'build/debian/fetch-inputs.sh %s php%s     # prepares work/: Sury\'s source, the deps packages, private libraries, static sources' % (dist, v),
           'docker run --rm -v "$PWD/work:/work" %s /work/%s %s 4 php%s' % (DISTS[dist][4], DISTS[dist][5], DISTS[dist][6], v),
           'cat work/out/%s/php%s/build.exit           # 0 = success; packages in work/out/%s/php%s/packages/' % (dist, v, dist, v), '```', '',
-          'To fix a new issue: put the new patch in `work/src/php%s/` as described in [`build/README.md`](../../../build/README.md#fixing-a-new-issue), rebuild, test, publish.' % v, '',
+          'To fix a new issue: put the new patch in `work/src/php%s/` as described in [`build/README.md`](../../../build/README.md#fixing-a-new-issue), rebuild, test, publish.' % v, '']
+    else:
+        L += ['Use the published source package above with the build dependencies specified in '
+              '[`debian/control`](debian/control) for the target build environment.', '']
+    L += [
           '## How it was tested', '',
           '- in a fresh `%s` container%s: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;' % (DISTS[dist][4], ' and in the containers of ' + ', '.join(DISTS[c][4] for c in copies) if copies else ''),
           '- the website upgrade script for this release and version, in a fresh container: nothing installed, upgrade, second run "already up to date", installed version from php-repos.clouding.io, refusal on another release ([`tests/`](../../../tests/)).']
@@ -189,7 +228,10 @@ def deps(dist):
     rows = []; pecl = pecl_names(dist)
     for s in sorted(index(dist, 'deps', 'src'), key=lambda s: s['Package']):
         if s['Package'] in pecl or s['Package'].startswith(('php-', 'libvirt-php')) and not s['Package'].startswith('php-cldn-') and s['Package'] != 'php-defaults': continue
-        name, ver = s['Package'], s['Version']; D = os.path.join(ddir(dist), 'deps', name)
+        name, ver = s['Package'], s['Version']
+        if DISTS[dist][2] == 'mirror' and '+cldn' not in ver:
+            continue
+        D = os.path.join(ddir(dist), 'deps', name)
         t, src, files = source_dir(dist, 'deps', s)
         if os.path.isdir(src + '/debian'): copytree(src + '/debian', D + '/debian')
         ours = our_entries(src + '/debian/changelog') if os.path.exists(src + '/debian/changelog') else ''
@@ -203,12 +245,21 @@ def deps(dist):
 
 summary = {}
 for dist, x in DISTS.items():
-    vs = {}
+    vs = {}; kinds = {}
     for v in VERS:
-        r = {'built': php_built, 'copy': php_copy, 'mirror': php_mirror}[x[2]](dist, v)
-        if r: vs[v] = r
-    nd = deps(dist) if x[2] != 'mirror' else 0
+        kind = x[2]
+        if (dist, v) == ('jessie', '4.4') or (kind == 'mirror' and
+                any('+cldn' in s['Version'] for s in php_src(dist, v))):
+            kind = 'built'
+        r = {'built': php_built, 'copy': php_copy, 'mirror': php_mirror}[kind](dist, v)
+        if r:
+            vs[v] = r
+            if kind != x[2]:
+                kinds[v] = kind
+    nd = deps(dist) if x[2] != 'mirror' or kinds else 0
     summary[dist] = {'kind': x[2], 'versions': vs, 'deps': nd}
+    if kinds:
+        summary[dist]['version_kinds'] = kinds
     print(dist, x[2], len(vs), 'versions', nd, 'deps', flush=True)
 json.dump(summary, open(os.path.join(OUT, '.apt-summary.json'), 'w'), indent=1)
 shutil.rmtree(CACHE, ignore_errors=True)

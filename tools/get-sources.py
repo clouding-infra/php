@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Download and verify Clouding APT source files into a repository checkout."""
 import argparse
+import csv
 import gzip
 import hashlib
 from pathlib import Path
@@ -44,6 +45,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('out', type=Path, help='repository directory containing sources/')
     args = parser.parse_args()
+    edited = {}
+    manifest = args.out / 'sources' / 'EDITED-METADATA.tsv'
+    if manifest.is_file():
+        with manifest.open(newline='') as stream:
+            edited = {Path(row['repo_path']): row for row in csv.DictReader(stream, delimiter='\t')}
     seen = {}
     total = 0
 
@@ -78,10 +84,19 @@ def main():
                         destination = args.out / relative
                         if destination.exists():
                             content = destination.read_bytes()
+                        elif relative in edited:
+                            raise ValueError(f'Restore the edited file from Git: {relative}')
                         else:
                             url = f"{repository}/{fields['Directory']}/{quote(filename)}"
                             content = fetch(url)
-                        if (hashlib.sha256(content).hexdigest(), len(content)) != expected:
+                        actual = (hashlib.sha256(content).hexdigest(), len(content))
+                        row = edited.get(relative)
+                        if row:
+                            original = (row['original_sha256'], int(row['original_size']))
+                            git_copy = (row['git_sha256'], int(row['git_size']))
+                            if expected != original or actual != git_copy:
+                                raise ValueError(f'Edited source metadata mismatch: {relative}')
+                        elif actual != expected:
                             raise ValueError(f'Size or SHA-256 mismatch: {relative}')
                         if not destination.exists():
                             destination.parent.mkdir(parents=True, exist_ok=True)

@@ -5,12 +5,17 @@ For every release it reads the public repodata (primary.xml) and our source RPMs
 <out>/{el,fedora}/<release>/php<version>/: our spec file and patches, the exact difference from Remi's spec it started
 from, and a README (source, every change, shared libraries, rebuild, tests). Needs rpm2cpio and cpio.
 usage: gen-rpm.py <out-dir> <remi-srpms-dir>
+  <remi-srpms-dir>/bases.tsv maps built RPM rows to their verified Remi source RPMs.
 """
-import glob, gzip, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
+import csv, gzip, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
 import xml.etree.ElementTree as ET
 
 REPO = 'https://php-repos.clouding.io'
 OUT, REMI = sys.argv[1], sys.argv[2]
+BASES = {}
+with open(os.path.join(REMI, 'bases.tsv'), newline='') as bindings:
+    for row in csv.DictReader(bindings, delimiter='\t'):
+        BASES[row['suite'], row['built_srpm']] = row['base_srpm']
 CACHE = os.path.join(OUT, '.cache-rpm'); os.makedirs(CACHE, exist_ok=True)
 NS = {'c': 'http://linux.duke.edu/metadata/common', 'r': 'http://linux.duke.edu/metadata/rpm', 'm': 'http://linux.duke.edu/metadata/repo'}
 VERS = ['5.6', '7.0', '7.1', '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
@@ -101,23 +106,24 @@ for rel, (osd, tag, title, img) in RELS.items():
             elif not re.search(r'\.(tar\.(gz|xz|bz2)|tgz|zip)$', f): shutil.copy(os.path.join(d, f), D + '/SOURCES/' + f)
         tarballs = sorted(f for f in os.listdir(d) if re.search(r'\.(tar\.(gz|xz|bz2)|tgz|zip)$', f))
         sums = sh('sha256sum', *[os.path.join(d, f) for f in tarballs]).replace(d + '/', '').strip()
-        name = re.match(r'(.+)-[^-]+-[^-]+\.src\.rpm$', srpm).group(1); ver = re.match(r'.+-([^-]+)-[^-]+\.src\.rpm$', srpm).group(1)
-        base = sorted(glob.glob('%s/%s-%s-*.src.rpm' % (REMI, name, ver)))
-        diffnote = 'Remi\'s source RPM for exactly this version was not kept; the spec\'s `%changelog` below lists every change.'
+        base = BASES.get((tag, srpm))
+        diffnote = 'A spec comparison requires a verified Remi source RPM for this published build.'
         added = []
         if base:
-            b = unpack(base[-1]); bs = [f for f in os.listdir(b) if f.endswith('.spec')][0]
+            b = unpack(os.path.join(REMI, base)); bs = [f for f in os.listdir(b) if f.endswith('.spec')][0]
             dif = sh('diff', '-u', os.path.join(b, bs), os.path.join(d, spec)).replace(os.path.join(b, bs), 'remi/' + bs).replace(os.path.join(d, spec), 'cldn/' + spec)
             write(D + '/CHANGES-vs-remi.diff', dif)
             added = sorted(f for f in os.listdir(d) if not f.endswith('.spec') and f not in os.listdir(b) and f not in tarballs)
-            diffnote = 'Started from Remi Collet\'s `%s`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).' % os.path.basename(base[-1])
+            diffnote = 'Started from Remi Collet\'s `%s`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).' % base
+            if base == 'php80-php-8.0.30-21.remi.src.rpm' and '-8.0.30-22.1.' in srpm:
+                diffnote += ' The spec changelog carries a borrowed Remi 8.1.34-7 entry. The PHP 8.0 packaging base is 8.0.30-21.'
             shutil.rmtree(b)
         cl = spec_changelog(os.path.join(d, spec)); shutil.rmtree(d)
         others = sorted(set(p['srpm'] for p in pk if 'cldn' in p['srpm'] and (p['srpm'].startswith('php%s-' % xy)) and p['srpm'] != srpm
                             and (not p['srpm'].startswith('php%s-php-' % xy) or p['srpm'].startswith('php%s-php-pear-' % xy))))
         L = ['# PHP %s for %s' % (v, title), '', 'Published version: `php%s-php %s` (software collection `php%s`, installed under `/opt/remi/php%s`, as Remi\'s).' % (xy, nvr, xy, xy), '',
              '```', 'baseurl=%s/%s/x86_64/' % (REPO, rel), '```', '',
-             '## Source', '', diffnote, '', 'Our source RPM: `%s` (in [`%s/%s/SRPMS/`](%s/%s/SRPMS/)). Our spec file is [`%s`](%s); every patch and extra source file is in [`SOURCES/`](SOURCES/). The upstream tarballs are inside Remi\'s source RPM in [`sources/rpm/remi/`](../../../sources/rpm/remi/):' % (srpm, REPO, rel, REPO, rel, spec, spec), '',
+             '## Source', '', diffnote, '', 'Our source RPM: `%s` (in [`%s/%s/SRPMS/`](%s/%s/SRPMS/)). Our spec file is [`%s`](%s); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:' % (srpm, REPO, rel, REPO, rel, spec, spec), '',
              '```', sums, '```', '']
         if others: L += ['Other source RPMs of ours for this PHP version (collection metapackage, private libraries, PEAR):', ''] + ['- `%s`' % o for o in others] + ['']
         if any('cldn' in p['srpm'] and p['srpm'] != srpm and not p['srpm'].startswith('php%s-php-pear-' % xy) for p in coll):

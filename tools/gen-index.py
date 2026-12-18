@@ -24,8 +24,8 @@ NOTES = {
     'bionic': ('ubuntu', 'Ubuntu 18.04 LTS (Bionic)', ['Built from Sury\'s Ubuntu 22.04 source packages on bionic itself.', 'The same packages are published for [Debian 10 buster](../../debian/buster/).']),
     'focal': ('ubuntu', 'Ubuntu 20.04 LTS (Focal)', ['Built from Sury\'s Ubuntu 22.04 source packages on focal itself.']),
     'resolute': ('ubuntu', 'Ubuntu 26.04 LTS (Resolute)', ['Built from Sury\'s Ubuntu 22.04 source packages on resolute itself, with a rebuilt PCRE 8 (`pcre3`) in [`deps/`](deps/) for PHP 5.6 – 7.2.']),
-    'jammy': ('ubuntu', 'Ubuntu 22.04 LTS (Jammy)', ['**Mirror**: Ondřej Surý\'s own packages, which already contain the php2shell fixes, published unchanged.']),
-    'noble': ('ubuntu', 'Ubuntu 24.04 LTS (Noble)', ['**Mirror**: Ondřej Surý\'s own packages, which already contain the php2shell fixes, published unchanged.']),
+    'jammy': ('ubuntu', 'Ubuntu 22.04 LTS (Jammy)', ['The table identifies each Clouding rebuild and each mirrored Sury package.']),
+    'noble': ('ubuntu', 'Ubuntu 24.04 LTS (Noble)', ['The table identifies each Clouding rebuild and each mirrored Sury package.']),
     'wheezy': ('debian', 'Debian 7 (Wheezy)', [
         'Built natively on wheezy (glibc 2.13, GCC 4.7, Apache httpd 2.2), the oldest base: the same packages are published for [Ubuntu 12.04 precise](../../ubuntu/precise/). Every PHP version from 4.4 to 8.5 builds and passes all tests.',
         'What this release needed, all documented in each changelog:',
@@ -37,10 +37,10 @@ NOTES = {
         '  - **compiler**: `hardening=+all,-pie` on PHP ≥ 7.4;',
         '  - **telemetry**: built without Sury\'s DNS telemetry (no `telemetry.sury.org` queries).',
         'The APT line needs `[arch=amd64]`.']),
-    'jessie': ('debian', 'Debian 8 (Jessie)', ['The **same packages as [Ubuntu 14.04 trusty](../../ubuntu/trusty/)** (including PHP 4.4), tested on jessie.']),
+    'jessie': ('debian', 'Debian 8 (Jessie)', ['PHP 4.4 has a Jessie-specific release. The other PHP lines use the packages from [Ubuntu 14.04 trusty](../../ubuntu/trusty/).']),
     'stretch': ('debian', 'Debian 9 (Stretch)', ['The **same PHP packages as [Ubuntu 16.04 xenial](../../ubuntu/xenial/)**, tested on stretch.', 'Exception: stretch has its own curl build in [`deps/curl/`](deps/curl/). Xenial\'s libcurl3 needs xenial-only `libssl1.0.0` / `libpsl0`.']),
     'buster': ('debian', 'Debian 10 (Buster)', ['The **same packages as [Ubuntu 18.04 bionic](../../ubuntu/bionic/)**, tested on buster.']),
-    'bullseye': ('debian', 'Debian 11 (Bullseye)', ['**Mirror**: Ondřej Surý\'s own packages, which already contain the php2shell fixes, published unchanged.']),
+    'bullseye': ('debian', 'Debian 11 (Bullseye)', ['The table identifies each Clouding rebuild and each mirrored Sury package.']),
     'bookworm': ('debian', 'Debian 12 (Bookworm)', ['**Mirror**: Ondřej Surý\'s own packages, which already contain the php2shell fixes, published unchanged.']),
     'trixie': ('debian', 'Debian 13 (Trixie)', ['**Mirror**: Ondřej Surý\'s own packages, which already contain the php2shell fixes, published unchanged.']),
     'el6': ('el', 'CentOS / RHEL 6', [
@@ -67,7 +67,8 @@ for rel, (osd, title, notes) in NOTES.items():
     L = ['# %s' % title, ''] + [(n if n.startswith('  ') else '- ' + n) for n in notes] + ['', '| PHP | published version | built |', '|---|---|---|']
     if rel in apt:
         for v, ver in apt[rel]['versions'].items():
-            kind = {'built': 'ours', 'copy': 'ours (copy)', 'mirror': 'mirror (Sury)'}[apt[rel]['kind']]
+            row_kind = apt[rel].get('version_kinds', {}).get(v, apt[rel]['kind'])
+            kind = {'built': 'ours', 'copy': 'ours (copy)', 'mirror': 'mirror (Sury)'}[row_kind]
             L.append('| [%s](php%s/) | `%s` | %s |' % (v, v, ver, kind))
     else:
         for v, s in rpm.get(rel, {}).items():
