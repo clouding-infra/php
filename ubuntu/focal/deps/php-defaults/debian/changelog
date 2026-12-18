@@ -1,28 +1,95 @@
-php-defaults (101~+ubuntu20.04.1+cldn2) focal; urgency=medium
+php-defaults (108~+ubuntu20.04.1+cldn1) focal; urgency=medium
 
-  * Rebuild of Sury 101~+ubuntu22.04.1+deb.sury.org+1 for Ubuntu 20.04
-    focal (php-repos.clouding.io). Build-env: libpq-dev version
-    constraint relaxed to the release's libpq when it is < 10 (xenial
-    PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
-    ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
-    unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
-    private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn2:
-    maintainer/changelog address soporte@clouding.io.
+  * Build php-common 108 for the December PHP security packages
 
- -- clouding.io build <soporte@clouding.io>  Sat, 24 Oct 2026 14:44:29 +0000
+ -- Clouding PHP Packages <soporte@clouding.io>  Fri, 18 Dec 2026 15:30:11 +0000
 
-php-defaults (101~+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
+php-defaults (108+debsuryorg12.1+1) bookworm; urgency=medium
 
-  * No-change backport to jammy.
+  * No-change backport to bookworm.
 
- -- Ondřej Surý <ondrej@debian.org>  Thu, 12 Feb 2026 05:51:59 +0100
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 15 Dec 2026 20:09:52 +0100
 
-php-defaults (101~) unstable; urgency=medium
+php-defaults (108) unstable; urgency=medium
 
-  * Bump the default and supported version to PHP 8.5
+  * Upload to unstable
 
- -- Ondřej Surý <ondrej@debian.org>  Mon, 24 Nov 2025 14:54:28 +0100
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 08 Dec 2026 17:12:32 +0100
+
+php-defaults (108~exp4) experimental; urgency=medium
+
+  * Remove the php-fpm.sock alternative when PHP-FPM stops (GH-#2304)
+  * Make php-all-dev depend on php-common from the same release
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 30 Nov 2026 06:18:58 +0100
+
+php-defaults (108~exp3) experimental; urgency=medium
+
+  * Remove the phpdbg alternative with the path it was registered with
+  * Bump Standards-Version to 4.7.4, no changes needed
+  * Add php-dba dependency package (Closes: #909290)
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 28 Nov 2026 08:48:25 +0100
+
+php-defaults (108~exp2) experimental; urgency=medium
+
+  * Revert "Add php-dba dependency package (Closes: #909290)" until
+    PHP 8.6 transition is done.
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 27 Nov 2026 17:38:24 +0100
+
+php-defaults (108~exp1) experimental; urgency=medium
+
+  * Bump the default and supported version to PHP 8.6
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 24 Nov 2026 17:20:53 +0100
+
+php-defaults (107) unstable; urgency=medium
+
+  * Bump the $(PHP_DEB_VERSION) to be higher than version in unstable
+    (Closes: #1155155)
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 25 Nov 2026 06:08:33 +0100
+
+php-defaults (106) unstable; urgency=medium
+
+  * Workaround the invalid PHP 8.6 defaults upload to unstable
+    (Closes: #1155155)
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 24 Nov 2026 20:56:23 +0100
+
+php-defaults (105) unstable; urgency=medium
+
+  * Now really revert the bump to PHP 8.6; the control files hadn't
+    been regenerated.
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 24 Nov 2026 16:43:10 +0100
+
+php-defaults (104) unstable; urgency=medium
+
+  * Revert "Bump the default version to PHP 8.6"
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 24 Nov 2026 12:16:09 +0100
+
+php-defaults (103) unstable; urgency=medium
+
+  * Stop hiding update-alternatives failures in php-fpm-socket-helper
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 24 Nov 2026 12:12:32 +0100
+
+php-defaults (102) unstable; urgency=medium
+
+  * Bump the default version to PHP 8.6
+  * Regenerate d/control
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 20 Nov 2026 16:04:31 +0100
+
+php-defaults (101) unstable; urgency=medium
+
+  [ Gioele Barabucci ]
+  * d/control.in: Add procps dependency to php-common (Closes: #1136552)
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 16 Oct 2026 12:17:48 +0200
 
 php-defaults (100) unstable; urgency=medium
 

@@ -1,14 +1,16 @@
 From: Marcel Hernandez <e6990620@gmail.com>
 Date: Tue, 22 Sep 2026 00:09:01 +0200
 Subject: fpm: fix potential null dereference in fpm_status_export_to_zval()
----
- NEWS                      | 6 ++++++
- sapi/fpm/fpm/fpm_status.c | 3 +++
- 2 files changed, 9 insertions(+)
 
+---
+ sapi/fpm/fpm/fpm_status.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/sapi/fpm/fpm/fpm_status.c b/sapi/fpm/fpm/fpm_status.c
+index 8b5bd38..0483c56 100644
 --- a/sapi/fpm/fpm/fpm_status.c
 +++ b/sapi/fpm/fpm/fpm_status.c
-@@ -82,6 +82,9 @@
+@@ -82,6 +82,9 @@ int fpm_status_export_to_zval(zval *status)
  	int i;
  
  	scoreboard_p = fpm_scoreboard_copy(NULL, 1);

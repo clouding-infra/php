@@ -1,6 +1,6 @@
 # PHP 8.3 for Ubuntu 20.04 LTS (Focal)
 
-Published version: `8.3.37-2+ubuntu20.04.1+cldn1`
+Published version: `8.3.38-1+ubuntu20.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu focal php8.3 deps
@@ -8,14 +8,14 @@ deb https://php-repos.clouding.io/ubuntu focal php8.3 deps
 
 ## Source
 
-Ondřej Surý's source package `php8.3 8.3.37-2+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.3/`](../../../sources/sury/php8.3/).
+Ondřej Surý's source package `php8.3 8.3.38-1+debsuryorg12.1+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.3/`](../../../sources/sury/php8.3/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.3/`](../../../sources/apt/php8.3/)):
 
 ```
-3db92dc8aeacdc1cafd1ee875fe3b7ef046bff72ae2078a8bd42a8a98a7fcc9a  php8.3_8.3.37-2+ubuntu20.04.1+cldn1.dsc
-0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb  php8.3_8.3.37.orig.tar.xz
-aa1681e4f76abd12dd364f2bca092f5c16a7186256a7c840009803075228e978  php8.3_8.3.37-2+ubuntu20.04.1+cldn1.debian.tar.xz
+910d44cbc4fba7e91273099dcf8ad64ce5dfc30f0d38b8a978a1c545ec7b3f3a  php8.3_8.3.38-1+ubuntu20.04.1+cldn1.dsc
+c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415  php8.3_8.3.38.orig.tar.xz
+0858dc34b0c4a58db5fa213382990db01fe0f0a0ff177e3296c0ba0272ab7aea  php8.3_8.3.38-1+ubuntu20.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,19 +25,11 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.3 (8.3.37-2+ubuntu20.04.1+cldn1) focal; urgency=medium
+php8.3 (8.3.38-1+ubuntu20.04.1+cldn1) focal; urgency=medium
 
-  * Rebuild of Sury 8.3.37-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
-    20.04 focal (php-repos.clouding.io). Build-env: libpq-dev version
-    constraint relaxed to the release's libpq when it is < 10 (xenial
-    PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
-    ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
-    unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
-    private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
-    maintainer/changelog address soporte@clouding.io.
+  * Cumulative PHP critical security fixes of 17 December 2026
 
- -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 13:25:06 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 17:04:24 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

@@ -1,6 +1,6 @@
 # PHP 5.6 for Ubuntu 20.04 LTS (Focal)
 
-Published version: `5.6.40-109+ubuntu20.04.1+cldn1`
+Published version: `5.6.40-109+ubuntu20.04.1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu focal php5.6 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php5.6 5.6.40-109+ubuntu22.04.1+deb.sury.org+1` 
 Our source package, as published (all its files are in [`sources/apt/php5.6/`](../../../sources/apt/php5.6/)):
 
 ```
-17460b866999dfc7c3a6857439f56945782af96e99cb1e12cd3a53b4c5eddf2f  php5.6_5.6.40-109+ubuntu20.04.1+cldn1.dsc
+c1499120407327115b6ddfb0f2f619f9939596ec0c973be4b5e19d9f5e475f71  php5.6_5.6.40-109+ubuntu20.04.1+cldn2.dsc
 1369a51eee3995d7fbd1c5342e5cc917760e276d561595b6052b21ace2656d1c  php5.6_5.6.40.orig.tar.xz
-2f4d61da44fa7fd820c23ac19302dc44876f31eb0898ca548f02cd5cd93580d6  php5.6_5.6.40-109+ubuntu20.04.1+cldn1.debian.tar.xz
+80fd2b8c4a780a81379311f5fbe4e1f5a867dac81872928f77fc561137cfd13c  php5.6_5.6.40-109+ubuntu20.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php5.6 (5.6.40-109+ubuntu20.04.1+cldn2) focal; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026
+
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 13:55:32 +0000
+
 php5.6 (5.6.40-109+ubuntu20.04.1+cldn1) focal; urgency=medium
 
   * Rebuild of Sury 5.6.40-109+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
@@ -39,6 +45,13 @@ php5.6 (5.6.40-109+ubuntu20.04.1+cldn1) focal; urgency=medium
 
  -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 13:53:13 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

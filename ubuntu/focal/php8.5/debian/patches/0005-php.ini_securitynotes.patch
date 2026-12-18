@@ -7,7 +7,7 @@ Subject: php.ini_securitynotes
  1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/php.ini-development b/php.ini-development
-index 7dc7249..be41208 100644
+index 9628642..1256ffc 100644
 --- a/php.ini-development
 +++ b/php.ini-development
 @@ -315,6 +315,12 @@ serialize_precision = -1

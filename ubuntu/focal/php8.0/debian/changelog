@@ -1,3 +1,9 @@
+php8.0 (1:8.0.30-31+ubuntu20.04.1+cldn2) focal; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026
+
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 16:41:32 +0000
+
 php8.0 (1:8.0.30-31+ubuntu20.04.1+cldn1) focal; urgency=medium
 
   * Rebuild of Sury 1:8.0.30-31+ubuntu22.04.1+deb.sury.org+1 for Ubuntu

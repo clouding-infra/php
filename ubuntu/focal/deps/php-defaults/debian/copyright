@@ -1,5 +1,6 @@
-Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Author: Ondřej Surý <ondrej@debian.org>
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Contact: Ondřej Surý <ondrej@debian.org>
+Source: https://salsa.debian.org/php-team/php-defaults
 
 Files: *
 Copyright: 2015 Ondřej Surý
