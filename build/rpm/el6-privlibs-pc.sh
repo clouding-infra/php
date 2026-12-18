@@ -4,7 +4,7 @@ PL=/opt/remi/php$V/root/usr/lib64
 for pc in openssl libssl libcrypto libxml-2.0 libxslt libexslt libcurl zlib libpq sqlite3 libffi; do cp -f $PL/pkgconfig/$pc.pc /usr/lib64/pkgconfig/$pc.pc; done
 echo "  el6: private libs for the build: openssl $(pkg-config --modversion openssl), libxml2 $(pkg-config --modversion libxml-2.0), libxslt $(pkg-config --modversion libxslt), libcurl $(pkg-config --modversion libcurl), zlib $(pkg-config --modversion zlib) (static), libpq $(pkg-config --modversion libpq), sqlite $(pkg-config --modversion sqlite3) (static)"
 [ "$(pkg-config --modversion libffi)" = 3.1 ] && [ "$(pkg-config --modversion openssl)" = 1.1.1k ] && [ "$(pkg-config --modversion libxml-2.0)" = 2.9.7 ] && [ "$(pkg-config --modversion libcurl)" = 7.61.1 ] && [ "$(pkg-config --modversion zlib)" = 1.2.11 ] && [ "$(pkg-config --modversion libpq)" = 13.23 ] && [ "$(pkg-config --modversion sqlite3)" = 3.26.0 ] || { echo "  el6: private library versions not as expected"; exit 1; }
-if [ "$V" -ge 80 ]; then   # PHP >= 8.0 ext/sodium: the private static libsodium 1.0.18 (PHP 8.0 needs >= 1.0.15)
+if [ "$V" -ge 74 ]; then   # PHP >= 7.4 ext/sodium: the private static libsodium 1.0.18 of php$V-cldn-libs (PHP 8.0 needs >= 1.0.15; for 7.4 its -devel also provides pkgconfig(libsodium))
   cp -f /opt/remi/php$V/root/usr/sodium-static/lib64/pkgconfig/libsodium.pc /usr/lib64/pkgconfig/libsodium.pc
   [ "$(pkg-config --modversion libsodium)" = 1.0.18 ] || { echo "  el6: private libsodium not found"; exit 1; }; echo "  el6: libsodium $(pkg-config --modversion libsodium) (static)"
 fi

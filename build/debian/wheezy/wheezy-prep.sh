@@ -1,6 +1,6 @@
 # Sourced by build-wheezy.sh inside the unpacked Sury source (debian/ present), after the trusty-style edits
 # (debhelper compat 9, no systemd). Debian 7 wheezy build-env changes, all documented in the changelog (WHEEZYNOTE).
-# Same approach as trusty (its counterpart), PHP's bundled gd/zip/pcre allowed, mod_php for
+# User rulings 2026-10-25: same approach as trusty (its counterpart), PHP's bundled gd/zip/pcre allowed, mod_php for
 # wheezy's Apache 2.2.
 WHEEZYNOTE=""
 wn() { WHEEZYNOTE="$WHEEZYNOTE $1"; }
@@ -44,7 +44,7 @@ done
 grep -n 'apache2\.2-common\|apache2-prefork-dev' debian/control | head -3
 ! grep -qE 'dh-apache2|libgd-dev \(>=|apache2-dev \(>= 2\.4' debian/control
 wn "Debian 7 wheezy build-env: PHP's bundled PCRE and GD (wheezy's libpcre3 8.30 / libgd2 2.0.36 are older than Sury's packaging needs)$(dpkg --compare-versions "$PV" lt 7.3 && echo ', bundled libzip (wheezy has 0.10)'); libtidy 0.99;"
-# private libraries (as trusty: Ubuntu focal sources, /usr/lib/php-cldn/<lib>, RPATH only, built for wheezy in
+# private libraries (option A, as trusty: Ubuntu focal sources, /usr/lib/php-cldn/<lib>, RPATH only, built for wheezy in
 # wheezy-privlibs): ICU 57 (Debian stretch) for PHP >= 7.4 (needs ICU >= 50.1, wheezy has 4.8); libxml2 2.9.10 and libcurl 7.68 for
 # PHP 8.0-8.3 (need libxml2 >= 2.9.0 / libcurl >= 7.29; PHP >= 8.4 uses the trusty block with libpq too). WPRIV lists
 # them for the PKG_CONFIG_PATH/RPATH setup after the build dependencies are installed.
@@ -128,11 +128,18 @@ grep -n '^override_dh_installinit\|^override_dh_apache2\|dh-apache22' debian/rul
 ! grep -q 'systemd-tmpfiles' debian/control
 # the same packages are used for Ubuntu 12.04 precise: minimum library versions lowered to precise's where wheezy's
 # symbols files ask for more than the symbols used need (precise-substvars; verified by loading/testing on precise)
-if grep -q '^override_dh_gencontrol:' debian/rules; then
+if grep -qE '^override_dh_gencontrol-(arch|indep):' debian/rules; then
+  # Sury's PHP rules write their own substvars (phpapi Provides, libtool Depends) in override_dh_gencontrol-arch/-indep:
+  # run precise-substvars inside those recipes, just before their dh_gencontrol (a separate override_dh_gencontrol
+  # target would replace them and drop those substvars)
+  awk '/^override_dh_gencontrol-(arch|indep):/{t=1} t && /^\tdh_gencontrol/{print "\t/work/wheezy/precise-substvars"; t=0} {print}' debian/rules > debian/rules.new
+  cat debian/rules.new > debian/rules; rm debian/rules.new
+  [ "$(grep -c '/work/wheezy/precise-substvars' debian/rules)" -ge 1 ]; ! grep -q '^override_dh_gencontrol:' debian/rules
+elif grep -q '^override_dh_gencontrol:' debian/rules; then
   sed -i 's#^override_dh_gencontrol:$#override_dh_gencontrol:\n\t/work/wheezy/precise-substvars#' debian/rules
 else
   printf '\noverride_dh_gencontrol:\n\t/work/wheezy/precise-substvars\n\tdh_gencontrol\n' >> debian/rules
 fi
-grep -n -A2 '^override_dh_gencontrol' debian/rules
+grep -nE -B1 -A1 "precise-substvars|^override_dh_gencontrol" debian/rules || true
 wn "Also for Ubuntu 12.04 precise: no systemd dependency; libxml2/libedit2/libacl1 minimum versions set to precise's (all symbols present there).";
 wn "Apache httpd 2.2: mod_php built with wheezy's apxs2, module files in mods-available (2.2 access syntax), enabled with a2enmod on first install as wheezy's libapache2-mod-php5."
