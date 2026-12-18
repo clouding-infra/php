@@ -10,4 +10,4 @@ Every non-PHP source package we rebuilt for this release (component `deps`).
 | [`php-cldn-libvirt`](php-cldn-libvirt/) | `6.0.0-7+ubuntu18.04.1+cldn1` |
 | [`php-cldn-lz4`](php-cldn-lz4/) | `1.9.4-1+ubuntu18.04.1+cldn1` |
 | [`php-cldn-zstd`](php-cldn-zstd/) | `1.5.4+dfsg2-5+ubuntu18.04.1+cldn1` |
-| [`php-defaults`](php-defaults/) | `101~+ubuntu18.04.1+cldn2` |
+| [`php-defaults`](php-defaults/) | `108~+ubuntu18.04.1+cldn1` |

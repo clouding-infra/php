@@ -1,1 +1,9 @@
+php:Built-Using=
+php:Depends=
+php-@module@:Breaks=
+php-@module@:Conflicts=
+php-@module@:Depends=
+php-@module@:Pre-Depends=
+php-@module@:Recommends=
+php-@module@:Replaces=
 #EXTRA#

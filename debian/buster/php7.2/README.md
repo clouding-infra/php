@@ -1,6 +1,6 @@
 # PHP 7.2 for Debian 10 (Buster)
 
-Published version: `7.2.34-70+ubuntu18.04.1+cldn1`
+Published version: `7.2.34-70+ubuntu18.04.1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/debian buster php7.2 deps

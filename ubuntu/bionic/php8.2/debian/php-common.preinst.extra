@@ -15,12 +15,9 @@ if [ "$1" = "upgrade" ]; then
 		fi
 	    fi
 	    # Cleanup of the old symlinks (including broken symlinks)
-	    find /etc/php/ -type l | \
-		while read symlink; do
-		    if [ "$(readlink $symlink)" = "${inidir}/$inifile" ]; then
-			rm -f "${symlink}"
-		    fi
-		done
+	    if [ -d /etc/php ]; then
+		find /etc/php/ -type l -lname "${inidir}/${inifile}" -delete
+	    fi
 	done
     done
 fi

@@ -1,6 +1,6 @@
 # PHP 8.5 for Ubuntu 18.04 LTS (Bionic)
 
-Published version: `8.5.13-2+ubuntu18.04.1+cldn1`
+Published version: `8.5.14-1+ubuntu18.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/ubuntu bionic php8.5 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 1
 
 ## Source
 
-Ondřej Surý's source package `php8.5 8.5.13-2+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.5/`](../../../sources/sury/php8.5/).
+Ondřej Surý's source package `php8.5 8.5.14-1+debsuryorg12.1+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.5/`](../../../sources/sury/php8.5/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.5/`](../../../sources/apt/php8.5/)):
 
 ```
-e00fea9f5e53ceaba6c1d85d5c2c06d76ee185e118ad6c3babbf3a9aa4c0e900  php8.5_8.5.13-2+ubuntu18.04.1+cldn1.dsc
-607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f  php8.5_8.5.13.orig.tar.xz
-a48550f601281a9a37968f295aba6f3658edb2c5db464cf615b854db9be79a1e  php8.5_8.5.13-2+ubuntu18.04.1+cldn1.debian.tar.xz
+45960893cdc73e071b1f89f5a7db15136e3cb0fef2c3b381460bac969b2641cd  php8.5_8.5.14-1+ubuntu18.04.1+cldn1.dsc
+1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e  php8.5_8.5.14.orig.tar.xz
+87a1ac5f6b6e6949f0ba15f61ea63c9bdaf334d832dd7a84bb7cdd3b36d2aaf0  php8.5_8.5.14-1+ubuntu18.04.1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,19 +27,11 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.5 (8.5.13-2+ubuntu18.04.1+cldn1) bionic; urgency=medium
+php8.5 (8.5.14-1+ubuntu18.04.1+cldn1) bionic; urgency=medium
 
-  * Rebuild of Sury 8.5.13-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
-    18.04 bionic (php-repos.clouding.io). Build-env: libpq-dev version
-    constraint relaxed to the release's libpq when it is < 10 (xenial
-    PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead); C++11 for
-    ICU on old GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old
-    unixODBC; private static zlib 1.2.11 when system zlib < 1.2.11;
-    private static SQLite 3.31.1 when system SQLite < 3.13; no
-    pdo_firebird when Firebird < 3.0. Rebuild cldn1:
-    maintainer/changelog address soporte@clouding.io.
+  * Cumulative PHP critical security fixes of 17 December 2026
 
- -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 13:53:05 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 18:52:54 +0000
 ```
 
 Build tools taken from the release's official `-backports` pocket during the build:

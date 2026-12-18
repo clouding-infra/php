@@ -1,3 +1,9 @@
+php8.1 (8.1.34-14+ubuntu18.04.1+cldn2) bionic; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026
+
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 18:15:21 +0000
+
 php8.1 (8.1.34-14+ubuntu18.04.1+cldn1) bionic; urgency=medium
 
   * Rebuild of Sury 8.1.34-14+ubuntu22.04.1+deb.sury.org+1 for Ubuntu

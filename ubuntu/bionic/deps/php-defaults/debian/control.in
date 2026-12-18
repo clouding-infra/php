@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
 Uploaders: Ondřej Surý <ondrej@debian.org>,
            Lior Kaplan <kaplan@debian.org>
-Standards-Version: 4.5.0.2
+Standards-Version: 4.7.4
 Build-Depends: debhelper (>= 10)
 Vcs-Git: https://salsa.debian.org/php-team/php-defaults.git
 Vcs-Browser: https://salsa.debian.org/php-team/php-defaults
@@ -20,8 +20,8 @@ Description: server-side, HTML-embedded scripting language (Apache 2 module) (de
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on latest stable
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).
 
 Package: libphp-embed
 Architecture: all
@@ -35,8 +35,8 @@ Description: HTML-embedded scripting language (Embedded SAPI library) (default)
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on latest stable
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).
 
 Package: php
 Architecture: all
@@ -47,12 +47,13 @@ Description: server-side, HTML-embedded scripting language (default)
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on latest stable
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).
 
 Package: php-all-dev
 Architecture: all
-Depends: ${misc:Depends},
+Depends: php-common (>= ${binary:Version}),
+         ${misc:Depends},
          @PHP_DEV_PACKAGES@
 Description: package depending on all supported PHP development packages
  This package is a dependency package used as a build dependency for other
@@ -73,8 +74,8 @@ Description: server-side, HTML-embedded scripting language (CGI binary) (default
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on latest stable
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).
 
 Package: php-cli
 Architecture: all
@@ -88,14 +89,15 @@ Description: command-line interpreter for the PHP scripting language (default)
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on latest stable
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).
 
 Package: php-common
 Architecture: all
 Multi-Arch: foreign
 Section: php
-Depends: psmisc (>= 22.15-1~),
+Depends: procps,
+         psmisc (>= 22.15-1~),
          ${misc:Depends}
 Recommends: cron | cron-daemon | anacron | systemd-sysv
 Breaks: php-amqp (<< 2.1.2-5~),
@@ -160,8 +162,8 @@ Description: Files for PHP module development (default)
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on latest stable
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).
 
 Package: php-fpm
 Architecture: all
@@ -175,8 +177,8 @@ Description: server-side, HTML-embedded scripting language (FPM-CGI binary) (def
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on latest stable
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).
 
 Package: php-litespeed
 Architecture: all
@@ -190,8 +192,8 @@ Description: server-side, HTML-embedded scripting language (LiteSpeed binary) (d
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on latest stable
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).
 
 Package: php-phpdbg
 Architecture: all
@@ -205,5 +207,5 @@ Description: server-side, HTML-embedded scripting language (PHPDBG binary) (defa
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on latest stable
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).

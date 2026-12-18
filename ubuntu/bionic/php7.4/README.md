@@ -1,6 +1,6 @@
 # PHP 7.4 for Ubuntu 18.04 LTS (Bionic)
 
-Published version: `1:7.4.33-37+ubuntu18.04.1+cldn1`
+Published version: `1:7.4.33-37+ubuntu18.04.1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu bionic php7.4 deps
@@ -15,10 +15,10 @@ Ondřej Surý's source package `php7.4 7.4.33-37+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.4/`](../../../sources/apt/php7.4/)):
 
 ```
-bdd4e6c95e0e935565be39b8d668ccc09881de57a03de55994af9fd0ce1594c9  php7.4_7.4.33-37+ubuntu18.04.1+cldn1.dsc
+0daaab95189895e813a4f8699486f5077213057a4f765fcd3b5c284a301681f6  php7.4_7.4.33-37+ubuntu18.04.1+cldn2.dsc
 924846abf93bc613815c55dd3f5809377813ac62a9ec4eb3778675b82a27b927  php7.4_7.4.33.orig.tar.xz
 569a01c7c605a4571fdf7dfadfff4215cc4a63ea5d474c7ec92bd7b4fecfffcb  php7.4_7.4.33.orig.tar.xz.asc
-e034f561fecf74f23005b485469989271392c9abb02ddc725b20918e9c2421a0  php7.4_7.4.33-37+ubuntu18.04.1+cldn1.debian.tar.xz
+d6ea1e37554b40f0780bd1b31adf6926f7ddb149ddf3c3d5c822457bea368808  php7.4_7.4.33-37+ubuntu18.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -28,6 +28,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.4 (1:7.4.33-37+ubuntu18.04.1+cldn2) bionic; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026
+
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 18:14:10 +0000
+
 php7.4 (1:7.4.33-37+ubuntu18.04.1+cldn1) bionic; urgency=medium
 
   * Rebuild of Sury 1:7.4.33-37+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
@@ -42,6 +48,13 @@ php7.4 (1:7.4.33-37+ubuntu18.04.1+cldn1) bionic; urgency=medium
 
  -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 14:42:33 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

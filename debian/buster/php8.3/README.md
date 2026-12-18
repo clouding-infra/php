@@ -1,6 +1,6 @@
 # PHP 8.3 for Debian 10 (Buster)
 
-Published version: `8.3.37-2+ubuntu18.04.1+cldn1`
+Published version: `8.3.38-1+ubuntu18.04.1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/debian buster php8.3 deps
