@@ -1,2 +1,3 @@
-@package@: maintainer-script-empty prerm
+@package@: maintainer-script-empty [preinst]
+@package@: maintainer-script-empty [prerm]
 #EXTRA#

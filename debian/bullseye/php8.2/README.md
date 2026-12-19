@@ -1,6 +1,6 @@
 # PHP 8.2 for Debian 11 (Bullseye)
 
-Published version: `8.2.36-2+debsuryorg12.1+php+1+bullseye1+cldn1`
+Published version: `8.2.37-1+debsuryorg12.1+1+bullseye1+cldn1`
 
 ```
 deb https://php-repos.clouding.io/debian bullseye php8.2 deps
@@ -8,14 +8,14 @@ deb https://php-repos.clouding.io/debian bullseye php8.2 deps
 
 ## Source
 
-Ondřej Surý's source package `php8.2 8.2.36-2+debsuryorg12.1+php+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.2/`](../../../sources/sury/php8.2/).
+Ondřej Surý's source package `php8.2 8.2.37-1+debsuryorg12.1+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.2/`](../../../sources/sury/php8.2/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.2/`](../../../sources/apt/php8.2/)):
 
 ```
-b74329c8822cd5f5f62a05d7c669acf6cbc8950fdbf6a0e9b596f7760935029b  php8.2_8.2.36-2+debsuryorg12.1+php+1+bullseye1+cldn1.dsc
-df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa  php8.2_8.2.36.orig.tar.xz
-b2a91fd08c9f70b9b8644ff914ed7b07cb6e5fed2462ca2c0e45f0e3c6dc90e2  php8.2_8.2.36-2+debsuryorg12.1+php+1+bullseye1+cldn1.debian.tar.xz
+62701dd8123ed4dc1f3e08368008d4034e640fa4c25c9f87bb690b03396a1804  php8.2_8.2.37-1+debsuryorg12.1+1+bullseye1+cldn1.dsc
+aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263  php8.2_8.2.37.orig.tar.xz
+7d39127895ef704cb04ce6d0343565afa7b226df3f2a7b35ddd939199aaa8d97  php8.2_8.2.37-1+debsuryorg12.1+1+bullseye1+cldn1.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,12 +25,11 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.2 (8.2.36-2+debsuryorg12.1+php+1+bullseye1+cldn1) bullseye; urgency=medium
+php8.2 (8.2.37-1+debsuryorg12.1+1+bullseye1+cldn1) bullseye; urgency=medium
 
-  * Rebuild for Debian 11 with the cumulative vendor security fixes of
-    19 November 2026.
+  * Cumulative PHP critical security fixes of 17 December 2026
 
- -- clouding.io <soporte@clouding.io>  Fri, 20 Nov 2026 20:05:17 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 19:15:53 +0000
 ```
 
 ## Shared libraries

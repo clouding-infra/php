@@ -1,218 +1,1064 @@
-Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: php
-Upstream-Contact: https://bugs.php.net/
-Source: http://php.net/downloads.php
+Upstream-Contact: https://github.com/php/php-src/issues
+Source: https://www.php.net/downloads.php
+Comment:
+ A licence short name with a suffix (BSD-2-clause-NetBSD, BSD-3-clause-PCRE2,
+ Expat-NMSU and so on) is a licence of that family whose wording differs
+ from the text given under the plain name, mostly in the party that a
+ condition or the disclaimer names. Each has a stand-alone paragraph with
+ the text as the files it covers have it, so that every notice is
+ reproduced as it was written. Tools that read licences, licensecheck among
+ them, report all of these under the plain name. licensecheck also has
+ names of its own for three texts that are given here under another:
+ NTP for pbmplus, MIT-CMU for Brian-Gladman-3-Clause and Unicode-strict for
+ Unicode-mapping-tables. It reads the Apache-1.0 text of main/snprintf.c and
+ main/spprintf.c as BSD-4-clause as well.
 
 Files: *
-Copyright: 1999-2018 The PHP Group.
+Copyright: 1999-2024 The PHP Group
 License: PHP-3.01
-
-Files: TSRM/*
-Copyright: 1999-2006 Andi Gutmans, Sascha Schumann, Zeev Suraski.
-License: BSD-TSRM
-
-Files: pear/install-pear-nozlib.phar
-Copyright:
- 1996-2005 Daniel Stenberg <daniel@haxx.se>
- 1997-2006 The PHP Group
- 2004 The PEAR Group
- 2001-2015 The PEAR developers
- 2004-2005 Michael Wallner <mike@iworks.at>
- 2004-2008 Greg Beaver <cellog@php.net>
- Alexander Merz <alexmerz@php.net>
- Baba Buehler <baba@babaz.com>
- Bertrand Mansion <bmansion@mamasam.com>
- David C. Morse <morse@php.net>
- Hannes Magnusson <bjori@php.net>
- Hans Lellelid <hans@velum.net>
- Helgi Þormar Þorbjörnsson <helgi@php.net>
- Ian Eure <ieure@php.net>
- Mark Wiesemann <wiesemann@php.net>
- Martin Jansen <mj@php.net>
- Moritz Heidkamp <moritz.heidkamp@invision-team.de>
- Paul M. Jones <pmjones@php.net>
- Pierre-Alain Joye <paj@pearfr.org>
- Sara Golemon <pollita@php.net>
- Stephan Schmidt
- Sterling Hughes <sterling@php.net>
- Stig Bakken <ssb@php.net>
- Tatsuhiko Miyagawa
- Tomas V. V. Cox <cox@idecnet.com>
- Vincent Blavet <vincent@blavet.net>
- Wez Furlong <wez@thebrainroom.com>
- 1997-2008 Vincent Blavet <vincent@phpconcept.net>
- 2003 Sérgio Gonçalves Carvalho
- 2003-2008 Stephan Schmidt <schst@php.net>
- 2008 Chuck Burgess <ashnazg@php.net>
-License: BSD-2-clause and LGPL-3+
+Comment:
+ PHP is distributed under the PHP License, version 3.01, of the top-level
+ LICENSE file, which names the PHP Group with these years. The source files
+ carry "Copyright (c) The PHP Group" and say "This source file is subject to
+ version 3.01 of the PHP license, that is bundled with this package in the
+ file LICENSE". The Zend Engine in Zend/ has a licence of its own: see the
+ next paragraph.
+ .
+ README.REDIST.BINS is under this licence too: it only collects the notices
+ of the bundled code that the paragraphs below describe.
+ .
+ Some files under this paragraph name other licences or holders without
+ being under them. ext/mbstring/mbstring.c and ext/phar/phar.c only print,
+ in the output of phpinfo(), the licence of libmbfl and the notice of Tim
+ Kientzle (see ext/phar/tar.c). ext/gd/gd.c says "gd 1.2 is copyright 1994,
+ 1995, Quest Protein Database Center, Cold Spring Harbor Labs." and then
+ "Note that there is no code from the gd package in this file".
+ ext/intl/dateformat/dateformat_format_object.cpp has the header of PHP and
+ nothing else, whatever licensecheck reads into it.
+ sapi/cli/tests/001.phpt and sapi/cgi/tests/001.phpt quote the output of
+ "php -v", which has the line "Copyright (c) Zend Technologies".
+ .
+ Two data files carry a copyright notice and no licence, and fall under this
+ paragraph only because nothing describes them:
+ ext/standard/html_tables/mappings/ROMAN.TXT, which html_table_gen.php reads
+ to generate ext/standard/html_tables.h, and
+ ext/mbstring/tests/data/MacJapanese-SJIS.txt, which is test data. Both say
+ "Copyright: (c) 1994-2002, 2005 by Apple Computer, Inc., all rights
+ reserved.", disclaim warranty and state no terms of use or distribution.
 
 Files: Zend/*
 Copyright: 1999-2006 Zend Technologies Ltd.
-License: Zend-Engine-2.00
+ The PHP Group
+License: Zend-2.0
+Comment:
+ The Zend Engine, under the Zend Engine License, version 2.00, of
+ Zend/LICENSE, which names Zend Technologies Ltd. with these years. Its
+ source files carry "Copyright (c) Zend Technologies Ltd.
+ (http://www.zend.com)" and say "This source file is subject to version 2.00
+ of the Zend license, that is bundled with this package in the file
+ LICENSE". zend_weakrefs.c and zend_weakrefs.h say the same under "Copyright
+ (c) The PHP Group". The files of Zend/ without a notice, the tests among
+ them, follow Zend/LICENSE.
+
+Files: Zend/Optimizer/*
+ Zend/zend_atomic.c
+ Zend/zend_atomic.h
+ Zend/zend_bitset.h
+ Zend/zend_hrtime.c
+ Zend/zend_hrtime.h
+ Zend/zend_max_execution_timer.c
+ Zend/zend_max_execution_timer.h
+ Zend/zend_signal.c
+ Zend/zend_signal.h
+ Zend/zend_smart_str.c
+ Zend/zend_smart_str.h
+ Zend/zend_smart_str_public.h
+ Zend/zend_smart_string.h
+ Zend/zend_smart_string_public.h
+ Zend/zend_system_id.c
+ Zend/zend_system_id.h
+ Zend/zend_virtual_cwd.c
+ Zend/zend_virtual_cwd.h
+Copyright: The PHP Group
+License: PHP-3.01
+Comment:
+ Files of Zend/ whose header is that of PHP and not that of the Zend Engine:
+ "Copyright (c) The PHP Group" and "subject to version 3.01 of the PHP
+ license". zend_atomic.c and zend_atomic.h have that header without the
+ copyright line, and Zend/Optimizer/zend_func_infos.h, "a generated file",
+ has no notice.
+
+Files: Zend/asm/*
+Copyright: 2009, 2015 Oliver Kowalke
+ 2015 Edward Nevill
+ 2013 Thomas Sailer
+ 2013 Sergue E. Leontiev
+ 2018 Jiaxun Yang
+ 2024 Claudio Jeker
+License: BSL-1.0
+Comment:
+ The context switching routines of boost.context, compiled into every SAPI
+ for fibers. The files say "Distributed under the Boost Software License,
+ Version 1.0", and Zend/asm/LICENSE is its text. The files for loongarch64,
+ riscv64 and s390x say so without a copyright notice, and
+ save_xmm_x86_64_ms_masm.asm says nothing.
+
+Files: Zend/zend_ini_parser.c
+ Zend/zend_ini_parser.h
+ Zend/zend_language_parser.c
+ Zend/zend_language_parser.h
+Copyright: 1984, 1989-1990, 2000-2015, 2018-2021 Free Software Foundation, Inc.
+ Zend Technologies Ltd.
+License: Zend-2.0 and GPL-3+ with Bison-2.2 exception
+Comment:
+ Parsers "made by GNU Bison 3.8.2", shipped beside their grammars
+ (zend_ini_parser.y, zend_language_parser.y). The parser skeleton in them is
+ the Free Software Foundation's, under the GPL with the exception that lets
+ a work containing it be distributed "under terms of your choice"; the rest
+ comes from the grammars, which carry the header of the Zend Engine.
+ zend_ini_parser.c repeats that header.
+
+Files: ext/json/json_parser.tab.c
+ ext/json/json_parser.tab.h
+ sapi/phpdbg/phpdbg_parser.c
+ sapi/phpdbg/phpdbg_parser.h
+Copyright: 1984, 1989-1990, 2000-2015, 2018-2021 Free Software Foundation, Inc.
+ The PHP Group
+License: PHP-3.01 and GPL-3+ with Bison-2.2 exception
+Comment:
+ Parsers "made by GNU Bison 3.8.2", shipped beside their grammars
+ (json_parser.y, phpdbg_parser.y). The parser skeleton in them is the Free
+ Software Foundation's, under the GPL with the exception that lets a work
+ containing it be distributed "under terms of your choice"; the rest comes
+ from the grammars of PHP. json_parser.y carries the header of PHP, which
+ json_parser.tab.c repeats; phpdbg_parser.y has no notice.
+
+Files: build/config.guess
+ build/config.sub
+Copyright: 1992-2024 Free Software Foundation, Inc.
+License: GPL-3+ with Autoconf-data exception
+Comment:
+ Files of the build system. They take no part in the compiled programs;
+ php-dev installs the files of build/ that extensions need, as they are.
+
+Files: build/libtool.m4
+Copyright: 1996-2008 Free Software Foundation, Inc.
+License: FSFULLR and GPL-2+ with Autoconf-data exception
+Comment:
+ The macros of GNU Libtool, "Originally by Gordon Matzigkeit
+ <gord@gnu.ai.mit.edu>, 1996". The file itself is under the unlimited
+ permission of the Free Software Foundation; the text that it writes into
+ the generated libtool script is under the GPL with the exception for "a
+ program that contains a configuration script generated by Autoconf".
+
+Files: build/ltmain.sh
+Copyright: 1996-2001, 2003-2008 Free Software Foundation, Inc.
+License: GPL-2+ with Autoconf-data exception
+Comment:
+ GNU Libtool 1.5.26, "Originally by Gordon Matzigkeit
+ <gord@gnu.ai.mit.edu>, 1996", under the GPL with the exception for "a
+ program that contains a configuration script generated by Autoconf".
+
+Files: build/pkg.m4
+Copyright: 2004 Scott James Remnant <scott@netsplit.com>
+ 2012-2015 Dan Nicholson <dbn.lists@gmail.com>
+License: GPL-2+ with Autoconf-data exception
+
+Files: build/ax_func_which_gethostbyname_r.m4
+Copyright: 2008 Caolan McNamara <caolan@skynet.ie>
+ 2008 Daniel Richard G. <skunk@iskunk.org>
+License: GPL-2+ with Autoconf-macro exception
+
+Files: build/ax_check_compile_flag.m4
+ build/ax_gcc_func_attribute.m4
+ build/php_cxx_compile_stdcxx.m4
+Copyright: 2008 Guido U. Draheim <guidod@gmx.de>
+ 2011 Maarten Bosmans <mkbosmans@gmail.com>
+ 2013 Gabriele Svelto <gabriele.svelto@gmail.com>
+ 2008 Benjamin Kosnik <bkoz@redhat.com>
+ 2012 Zack Weinberg <zackw@panix.com>
+ 2013 Roy Stogner <roystgnr@ices.utexas.edu>
+ 2014, 2015 Google Inc.
+ 2015 Paul Norman <penorman@mac.com>
+ 2015 Moritz Klammler <moritz@klammler.eu>
+ 2016, 2018 Krzesimir Nowak <qdlacz@gmail.com>
+ 2019 Enji Cooper <yaneurabeya@gmail.com>
+ 2020 Jason Merrill <jason@redhat.com>
+ 2021 Jörn Heusipp <osmanx@problemloesungsmaschine.de>
+License: FSFAP
+Comment:
+ Macros of the Autoconf Archive: ax_check_compile_flag.m4 (Draheim,
+ Bosmans), ax_gcc_func_attribute.m4 (Svelto) and php_cxx_compile_stdcxx.m4
+ (the others).
+
+Files: build/shtool
+Copyright: 1994-2008 Ralf S. Engelschall <rse@engelschall.com>
+License: GPL-2+
+Comment:
+ GNU shtool. Its header adds: "Given that you include this file verbatim
+ into your own source tree, you are justified in saying that it remains
+ separate from your package, and that this way you are simply just using
+ GNU shtool."
+
+Files: configure
+Copyright: 1992-2017, 2020-2023 Free Software Foundation, Inc.
+ The PHP Group
+License: FSFUL and PHP-3.01 and GPL-2+ with Autoconf-data exception
+Comment:
+ Generated by GNU Autoconf 2.72 from configure.ac and the m4 files of PHP
+ and of Libtool, and shipped in the upstream tarball; the build regenerates
+ it with ./buildconf --force. The years are those of the notice of Autoconf
+ and of the notice that build/libtool.m4 writes into it.
+
+Files: TSRM/LICENSE
+ TSRM/TSRM.c
+ TSRM/TSRM.h
+Copyright: 1999-2011 Andi Gutmans, Sascha Schumann, Zeev Suraski
+License: BSD-TSRM
+Comment:
+ The Thread Safe Resource Manager. TSRM.c and TSRM.h are "subject to the
+ TSRM license, that is bundled with this package in the file LICENSE", which
+ is TSRM/LICENSE (there with the years 1999-2006). The other files of TSRM/
+ carry the header of PHP or nothing.
+
+Files: TSRM/threads.m4
+Copyright: 1999, 2000 Sascha Schumann
+License: BSD-2-clause-Schumann
+
+Files: pear/install-pear-nozlib.phar
+Copyright: 1997-2020 The Authors
+ 1997-2006 The PHP Group
+ 2001-2015 The PEAR developers
+ 1997-2009 Stig Bakken <ssb@php.net>
+ 1997-2009 Greg Beaver <cellog@php.net>
+ 1997-2009 Helgi Þormar Þorbjörnsson <helgi@php.net>
+ 1997-2009 Tomas V. V. Cox <cox@idecnet.com>
+ 1997-2009 Martin Jansen <mj@php.net>
+ 1997-2008 Vincent Blavet <vincent@phpconcept.net>
+ 2003-2008 Stephan Schmidt <schst@php.net>
+ 2003, 2004 Sérgio Gonçalves Carvalho <sergio.carvalho@portugalmail.com>
+ 2004 David Shafik and Synaptic Media
+ Alexander Merz <alexmerz@php.net>
+ Andrei Zmievski <andrei@php.net>
+ Bertrand Mansion <bmansion@mamasam.com>
+ Hannes Magnusson <bjori@php.net>
+ Hans Lellelid <hans@velum.net>
+ Nico Boehr
+ Pierre-Alain Joye <paj@pearfr.org>
+ Sterling Hughes <sterling@php.net>
+License: BSD-2-clause-owner and BSD-3-clause-XML-Util and LGPL-2.1+
+Comment:
+ The installer of PEAR, an archive of PHP source files that holds the
+ packages PEAR, Archive_Tar, Console_Getopt, Structures_Graph and XML_Util.
+ It takes no part in the binary packages: debian/rules passes
+ --without-pear. Most of its files say "@copyright 1997-2009 The Authors"
+ (some with other years up to 2020) and name the "New BSD License" by its
+ address at opensource.org. The licence texts in the archive are a
+ two-clause BSD licence, three times (the LICENSE of PEAR, in the name of
+ Stig Bakken, Gregory Beaver, Helgi Þormar Þorbjörnsson, Tomas V.V.Cox and
+ Martin Jansen with the years 1997-2009, and twice the header of
+ Archive/Tar.php, in the name of Vincent Blavet), and a three-clause one for
+ XML_Util (Stephan Schmidt). The files of Console_Getopt say "Copyright (c)
+ 2001-2015, The PEAR developers" and "subject to the BSD-2-Clause license".
+ The files of Structures_Graph state the GNU Lesser General Public License,
+ "either version 2.1 of the License, or (at your option) any later version";
+ its package.xml says LGPL-3.0+, which that covers. The holders without
+ years are from the @author tags.
 
 Files: ext/phar/tar.c
-Copyright: 2003-2007 Tim Kientzle
-	   1999-2015 The PHP Group.
-License: BSD-2-clause
+Copyright: The PHP Group
+ 2003-2009 Tim Kientzle
+License: PHP-3.01 and BSD-2-clause-libarchive
+Comment:
+ Under the header of PHP, phar_tar_octal() is "adapted from format_octal()
+ in libarchive", whose notice and licence the file reproduces
+ (README.REDIST.BINS, item 14).
+
+Files: ext/phar/zip.c
+Copyright: The PHP Group
+ 1999, 2003, 2004, 2005 Dieter Baron and Thomas Klausner
+License: PHP-3.01 and BSD-3-clause-libzip
+Comment:
+ Under the header of PHP, one function is "extracted from libzip"
+ (zip_dirent.c), whose notice and licence the file reproduces
+ (README.REDIST.BINS, item 15).
 
 Files: sapi/fpm/*
-Copyright: 2007-2009 Andrei Nigmatulin
-License: BSD-2-clause
+Copyright: 2004-2009 Andrei Nigmatulin
+ 2009 Jerome Loyet
+License: BSD-2-clause-FPM
+Comment:
+ The FastCGI Process Manager. sapi/fpm/LICENSE is in the name of Andrei
+ Nigmatulin (2007-2009). The files below sapi/fpm/fpm carry only a line such
+ as "(c) 2007,2008 Andrei Nigmatulin", "(c) 2004-2007 Andrei Nigmatulin"
+ (zlog) or "(c) 2009 Jerome Loyet", and the remaining files nothing, so all
+ of them follow that licence file.
+
+Files: sapi/fpm/fpm/events/*
+ sapi/fpm/fpm/fpm_main.c
+ sapi/fpm/php-fpm.8.in
+ sapi/fpm/status.html.in
+Copyright: The PHP Group
+ 2007-2009 Andrei Nigmatulin
+ 2011 Jerome Loyet
+License: PHP-3.01
+Comment:
+ Files of FPM that state the licence of PHP: the event back ends and
+ fpm_main.c with the header of PHP, the manual page with the notices of the
+ PHP Group and of Andrei Nigmatulin and "subject to version 3.01 of the PHP
+ license", status.html.in with "(c) 2011 Jerome Loyet" and "The PHP License,
+ version 3.01".
+
+Files: sapi/fpm/tests/fcgi.inc
+Copyright: Pierrick Charron <pierrick@adoy.net>
+License: Expat
+Comment:
+ "This file is part of PHP-FastCGI-Client."
+
+Files: sapi/litespeed/lsapidef.h
+ sapi/litespeed/lsapilib.c
+ sapi/litespeed/lsapilib.h
+ sapi/litespeed/lscriu.c
+ sapi/litespeed/lscriu.h
+Copyright: The PHP Group
+ 2002-2018 Lite Speed Technologies Inc.
+License: PHP-3.01 and BSD-3-clause-LiteSpeed
+Comment:
+ The LSAPI library of LiteSpeed. Each file has the header of PHP and, below
+ it, the notice of Lite Speed Technologies Inc. with a licence that names
+ that company.
+
+Files: sapi/cli/php_http_parser.c
+ sapi/cli/php_http_parser.h
+Copyright: 2009, 2010 Ryan Dahl <ry@tinyclouds.org>
+License: Expat
+Comment:
+ The HTTP parser of the built-in web server of the CLI. The files do not
+ have the header of PHP.
+
+Files: sapi/cli/ps_title.c
+Copyright: 1996-2015 The PostgreSQL Global Development Group
+ 1994 The Regents of the University of California
+License: PostgreSQL
+Comment:
+ "The following code is adopted from the PostgreSQL's ps_status(.h/.c)."
+ The file does not have the header of PHP; ps_title.h does.
+
+Files: win32/fnmatch.c
+ win32/fnmatch.h
+ win32/glob.c
+ win32/glob.h
+Copyright: 1989, 1992, 1993, 1994 The Regents of the University of California
+License: BSD-4-clause
+Comment:
+ The fnmatch() and glob() of BSD: fnmatch.c, glob.c and glob.h are "derived
+ from software contributed to Berkeley by Guido van Rossum". Like the rest
+ of win32/, these files are only built on Windows and take no part in the
+ binary packages.
+
+Files: win32/getrusage.c
+Copyright: The PHP Group
+ 2014 Nicira, Inc.
+License: PHP-3.01 and Apache-2.0
+Comment:
+ Under the header of PHP: "Parts of this file is based on code from the
+ OpenVSwitch project, that is released under the Apache 2.0 license and is
+ copyright 2014 Nicira, Inc. and have been modified to work with PHP."
+
+Files: win32/ioutil.c
+ win32/ioutil.h
+Copyright: The PHP Group
+ Joyent, Inc. and other Node contributors
+License: PHP-3.01 and Expat
+Comment:
+ Under the header of PHP: "This file integrates several modified parts from
+ the libuv project", followed by its notice and licence.
+
+Files: win32/param.h
+ win32/time.c
+ win32/time.h
+Copyright: 1994 The Downhill Project
+License: Downhill
+ Freely redistributable and modifiable.  Use at your own risk.
+Comment:
+ That sentence is all the files say about their terms. time.c was "Modified
+ by Shane Caraveo for use with PHP".
+
+Files: win32/winutil.c
+Copyright: The PHP Group
+ 2005-2010 Matthew Wilson and Synesis Software
+License: PHP-3.01
+Comment:
+ Under the header of PHP, php_win32_code_to_errno() is "based on the code
+ from the UNIXem project under the BSD like license. Modified for PHP by
+ ab@php.net", with the notice of Matthew Wilson and Synesis Software. The
+ file does not reproduce that licence and the tree does not ship it, so only
+ the licence of the file's own header is given here.
+
+Files: win32/wsyslog.c
+Copyright: 1996 the University of Washington
+License: University-of-Washington
+Comment:
+ The file does not have the header of PHP.
 
 Files: ext/bcmath/libbcmath/*
 Copyright: 1991, 1992, 1993, 1994, 1997 Free Software Foundation, Inc.
-	   2000 Philip A. Nelson
+ 2000 Philip A. Nelson
 License: LGPL-2+
+Comment:
+ The bundled bcmath library (README.REDIST.BINS, item 16), compiled into the
+ bcmath extension. The licence given is the one of the file headers: "GNU
+ Lesser General Public License [...] either version 2 of the License, or (at
+ your option) any later version". ext/bcmath/libbcmath/LICENSE is the text
+ of version 2.1, and README.md says "released under the GNU Lesser General
+ Public License v2.1".
+
+Files: ext/bcmath/libbcmath/src/convert.c
+ ext/bcmath/libbcmath/src/convert.h
+ ext/bcmath/libbcmath/src/floor_or_ceil.c
+ ext/bcmath/libbcmath/src/long2num.c
+ ext/bcmath/libbcmath/src/round.c
+Copyright: The PHP Group
+License: PHP-3.01
+Comment:
+ Files that PHP added to the library, with the header of PHP.
+
+Files: ext/calendar/dow.c
+ ext/calendar/french.c
+ ext/calendar/gregor.c
+ ext/calendar/jewish.c
+ ext/calendar/julian.c
+ ext/calendar/sdncal.h
+Copyright: 1993-1995 Scott E. Lee
+License: Scott-E-Lee
+ Permission granted to use, copy, modify, distribute and sell so long as
+ the above copyright and this permission statement are retained in all
+ copies.  THERE IS NO WARRANTY - USE AT YOUR OWN RISK.
+Comment:
+ The calendar conversion routines, compiled into the calendar extension.
+ These files do not have the header of PHP.
+
+Files: ext/filter/logical_filters.c
+Copyright: The PHP Group
+ 2009-10 Michael Rushton
+License: PHP-3.01 and Rushton
+Comment:
+ Under the header of PHP, the regular expressions that validate e-mail
+ addresses come with this note: "Michael's regex carries this copyright:
+ Copyright © Michael Rushton 2009-10 http://squiloople.com/ Feel free to use
+ and redistribute this code. But please keep this copyright notice."
+
+Files: ext/mysqlnd/config-win.h
+ ext/mysqlnd/mysqlnd_portability.h
+Copyright: Abandoned 1996 TCX DataKonsult AB & Monty Program KB & Detron HB
+License: public-domain
+Comment:
+ "Copyright Abandoned 1996 TCX DataKonsult AB & Monty Program KB & Detron HB
+ This file is public domain and comes with NO WARRANTY of any kind"
+
+Files: ext/opcache/zend_accelerator_util_funcs.c
+Copyright: The PHP Group
+ 1995-2005 Jean-loup Gailly and Mark Adler
+License: PHP-3.01 and Zlib
+Comment:
+ Under the header of PHP: "zend_adler32() is based on zlib implementation",
+ with the notices of Mark Adler and of Jean-loup Gailly and Mark Adler and
+ the licence of zlib.
+
+Files: run-tests.php
+Copyright: The PHP Group
+ 2002-2023 Sebastian Bergmann
+License: PHP-3.01 and BSD-3-clause
+Comment:
+ Under the header of PHP, the classes that compute differences carry "BSD
+ 3-Clause License", "Copyright (c) 2002-2023, Sebastian Bergmann" and "This
+ file is part of sebastian/diff." The file does not reproduce the licence
+ text of sebastian/diff and the tree does not ship it. The text given under
+ BSD-3-clause below is the LICENSE file of sebastian/diff 5.0.3, which has
+ that notice, from https://github.com/sebastianbergmann/diff, the address
+ that the file names.
+
+Files: Zend/zend_sort.c
+Copyright: Zend Technologies Ltd.
+ 2009-2012 the contributors listed at http://llvm.org/svn/llvm-project/libcxx/trunk/CREDITS.TXT
+License: Zend-2.0 and NCSA or Zend-2.0 and Expat
+Comment:
+ Under the header of the Zend Engine, zend_sort() is "Derived from LLVM's
+ libc++ implementation of std::sort", and the file reproduces the licence of
+ libc++: "dual licensed under both the University of Illinois "BSD-Like"
+ license and the MIT license. As a user of this code you may choose to use
+ it under either license."
+
+Files: Zend/zend_strtod.c
+Copyright: 1991, 2000, 2001 Lucent Technologies
+License: dtoa
+Comment:
+ "The author of this software is David M. Gay." The file has no other
+ notice.
 
 Files: ext/fileinfo/libmagic/*
-Copyright: 1985-1995 Ian F. Darwin
-	   1994-2009 Christos Zoulas <christos@zoulas.com>
+ ext/fileinfo/libmagic.patch
+ ext/fileinfo/magicdata.patch
+Copyright: 1986-1995 Ian F. Darwin
+ 2003, 2017 Christos Zoulas
 License: BSD-2-clause-libmagic
+Comment:
+ The bundled libmagic of file(1) (README.REDIST.BINS, item 1), compiled into
+ the fileinfo extension. ext/fileinfo/libmagic/LICENSE says "Software
+ written by Ian F. Darwin and others; maintained 1994- Christos Zoulas."
+ apptype.c has no copyright notice: "Adapted from: apptype.c, Written by
+ Eberhard Mattes and put into the file_public domain" (sic). is_tar.c and
+ tar.h say that they come from the public domain tar program of John
+ Gilmore. config.h has no notice. The two patches hold the changes of PHP to
+ libmagic and to its magic files. encoding.c has the same header as the
+ other files of Ian F. Darwin; nothing in it names the licence that
+ licensecheck reports for it.
+
+Files: ext/fileinfo/libmagic/cdf.c
+ ext/fileinfo/libmagic/cdf.h
+ ext/fileinfo/libmagic/cdf_time.c
+ ext/fileinfo/libmagic/der.c
+ ext/fileinfo/libmagic/der.h
+ ext/fileinfo/libmagic/is_csv.c
+ ext/fileinfo/libmagic/is_json.c
+ ext/fileinfo/libmagic/is_simh.c
+ ext/fileinfo/libmagic/readcdf.c
+Copyright: 2008, 2016, 2018, 2019, 2023 Christos Zoulas
+License: BSD-2-clause-NetBSD
+Comment:
+ Files of libmagic whose licence names the NetBSD Foundation in its
+ disclaimer.
+
+Files: ext/fileinfo/libmagic/strcasestr.c
+Copyright: 1990, 1993 The Regents of the University of California
+License: BSD-3-clause-UC
+Comment:
+ From NetBSD: "This code is derived from software contributed to Berkeley by
+ Chris Torek."
+
+Files: ext/fileinfo/data_file.c
+ ext/fileinfo/tests/magic*
+Copyright: 1986-1995 Ian F. Darwin
+ Christos Zoulas
+ 1996 Ignatios Souvatzis
+ 2001 Martin Pool
+ 2003 Andrew Tridgell
+ 2018 Alois Schloegl <alois.schloegl@gmail.com>
+License: BSD-2-clause-libmagic and BSD-2-clause-Souvatzis and Tridgell-Pool
+Comment:
+ The magic database of file(1). ext/fileinfo/tests/magic (and its copy with
+ a Japanese file name) is the database in source form, and data_file.c is
+ "a generated file", made by create_data_file.php from a compiled database
+ (magic.mgc) and compiled into the fileinfo extension. The database is part
+ of file(1) and under its licence; no notice in it names a year for Christos
+ Zoulas, who signs its sections. Four sections carry a notice of their own:
+ os9 (Ignatios Souvatzis, with its own licence text), rzip (Andrew Tridgell)
+ and librsync (Martin Pool), both with "You may do whatever you want with
+ this file", and the biomedical signal formats (Alois Schloegl, no terms of
+ his own). Other names in it ("GARMIN Corporation", "Gilles Vollant",
+ "InstallSHIELD") are strings that the database looks for in files.
 
 Files: ext/date/lib/*
-Copyright: 2015-2017 Derick Rethans
-	   2017 MongoDB, Inc.
+Copyright: 2015-2026 Derick Rethans
+ 2017-2019, 2021 MongoDB, Inc.
+ 1998-2017 Zend Technologies Ltd.
 License: Expat
+Comment:
+ The bundled timelib library, compiled into every SAPI. The years are those
+ of ext/date/lib/LICENSE.rst and of the file headers taken together.
+ timelib.c adds "Portions copyright (c) 1998-2017 Zend Technologies Ltd."
+ for timelib_strcasecmp and timelib_strncasecmp, "taken from PHP's
+ Zend/zend_operators.[hc] source files", and states no other licence for
+ them. astro.c says that its algorithms "are taken from a public domain
+ source by Paul Schlyter". timezonedb.h, timezonemap.h and fallbackmap.h are
+ generated tables and carry no notice.
 
 Files: ext/mbstring/libmbfl/*
-Copyright: 1998,1999,2000,2001 HappySize, Inc.
+Copyright: 1998-2002 HappySize, Inc.
+ 1999-2001 the PHP3 internationalization team
 License: LGPL-2.1
+Comment:
+ The bundled libmbfl, "streamable kanji code filter and converter"
+ (README.REDIST.BINS, item 2), compiled into the mbstring extension.
+ mbfl/mbfilter.c and mbfl/mbfilter.h say "released under the GNU Lesser
+ General Public License. (Version 2.1, February 1999)", and
+ ext/mbstring/libmbfl/LICENSE is that version. The other files say "GNU
+ Lesser General Public License (version 2)". The Lesser GPL has no version
+ 2, its first version is 2.1, so those files are taken to mean the licence
+ that is shipped with them. No notice says "or any later version". The
+ files without a notice (tables and the nls/ files) follow the LICENSE file.
+
+Files: ext/mbstring/libmbfl/filters/mbfilter_singlebyte.c
+ ext/mbstring/libmbfl/filters/mbfilter_singlebyte.h
+Copyright: The PHP Group
+License: PHP-3.01
+Comment:
+ These two files of libmbfl carry the header of PHP and not that of libmbfl.
 
 Files: debian/*
 Copyright: Ondřej Surý <ondrej@debian.org>
 License: Expat
 
-Files: debian/patches/0013-Add-support-for-use-of-the-system-timezone-database.patch
-Copyright: 2008 Red Hat, Inc.
-License: PHP-3.01
-
-Files: ext/standard/rand.c
-Copyright: 1997-2002 Makoto Matsumoto and Takuji Nishimura,
-	   2000-2003 Richard J. Wagner
-	   1999-2015 The PHP Group.
-License: BSD-3-clause and PHP-3.01
-
-Files: ext/pdo_odbc/odbc_driver.c
-Copyright: 1999-2015 The PHP Group.
-License: PHP-3.0
+Files: ext/random/engine_mt19937.c
+Copyright: 1997-2002 Makoto Matsumoto and Takuji Nishimura
+ 2000-2003 Richard J. Wagner
+ The PHP Group
+License: PHP-3.01 and BSD-3-clause-MT19937
+Comment:
+ The Mersenne Twister functions are based on the C++ class MTRand by Richard
+ J. Wagner, whose notice and licence the file reproduces below the header of
+ PHP.
 
 Files: ext/gd/tests/Rochester-Regular.otf
-Copyright: 2012 Sideshow
+ ext/gd/tests/Rochester-Regular.otf.LICENSE.txt
+Copyright: 2010 Font Diner, Inc DBA Sideshow
 License: Apache-2.0
+Comment:
+ A font used by the tests of gd. The name table of the font says "Copyright
+ (c) 2010 by Font Diner, Inc DBA Sideshow. All rights reserved. Available
+ under the Apache 2.0 licence."; the second file is the text of that
+ licence.
+
+Files: ext/gd/tests/Tuffy.ttf
+ ext/gd/tests/test8859.ttf
+Copyright: none claimed
+License: public-domain
+Comment:
+ Fonts used by the tests of gd. The name table of Tuffy.ttf says "This font,
+ including hint instructions, has been donated to the Public Domain.  Do
+ whatever you want with it."; that of test8859.ttf says "public domain".
+ Neither names its author.
+
+Files: ext/opcache/tests/jit/gh16821.phpt
+ ext/opcache/tests/jit/gh24206.phpt
+Copyright: 2011-2019 TerraFrost and other contributors
+ 2010-present Fabien Potencier
+ Fabien Potencier and Symfony contributors
+License: Expat
+Comment:
+ Tests with third-party PHP code and its licence in them: gh16821.phpt is
+ "heavily derived from phpseclib", gh24206.phpt is "Reduced from Symfony
+ Mime v7.4.13 CharacterStream (MIT)".
+
+Files: ext/phar/tests/tar/files/corrupt_tarmaker.php.inc
+ ext/phar/tests/tar/files/make.dangerous.tar.php.inc
+ ext/phar/tests/tar/files/tarmaker.php.inc
+ ext/phar/tests/zip/files/corrupt_zipmaker.php.inc
+Copyright: 1997-2005 The PHP Group
+License: LGPL-2.1+
+Comment:
+ Helpers of the tests of phar that derive from the PEAR package
+ File_Archive. corrupt_zipmaker.php.inc has its header: "@copyright
+ 1997-2005 The PHP Group", GNU Lesser General Public License "version 2.1 of
+ the License, or (at your option) any later version". The three tar makers
+ were "stolen from PEAR2_Pyrus_Developer_Creator_Tar by Greg Beaver, the
+ original author" and only say "This code is modified from Vincent Lascaux's
+ File_Archive package, which is licensed under the LGPL license", without a
+ version or a notice of their own.
 
 Files: ext/gd/libgd/*
-Copyright: 1991-2002, Thomas G. Lane
- 1994-2002, Cold Spring Harbor Laboratory
- 1996-2002, Thomas Boutell (Boutell.Com, Inc.)
- 1999-2002, Greg Roelofs
- 1999-2002, John Ellson <ellson@lucent.com>
- 1999-2002, Philip Warner
- 2000-2002, Maurice Szmurlo <Maurice.Szmurlo@info.unicaen.fr>
- 2000-2002, Johan Van den Brande <johan@vandenbrande.com>
- 2000-2002, Doug Becker <thebeckers@home.com>
- 2000-2009, Pierre-Alain Joye <pierre@libgd.org>
+Copyright: 1994-2004 Cold Spring Harbor Laboratory
+ 1996-2004 Thomas Boutell (Boutell.Com, Inc.)
+ 1999-2004 Philip Warner
+ 1999-2004 Greg Roelofs
+ 1999-2004 John Ellson <ellson@graphviz.org>
+ 2000-2007 Pierre-Alain Joye <pierre@libgd.org>
+ 2000-2004 Doug Becker <thebeckers@home.com>
+ 1991-2004 Thomas G. Lane
+ 1989 Jef Poskanzer and David Rowley
+ 1990, 1991, 1993 David Koblas
+ 2000-2004 Maurice Szmurlo <Maurice.Szmurlo@info.unicaen.fr>
+ 2000-2004 Johan Van den Brande <johan@vandenbrande.com>
+ 2004 Jaakko Hyvätti <jaakko.hyvatti@iki.fi>
+ Libor Skarvada <libor@informatics.muni.cz>
 License: GD
+Comment:
+ The bundled GD library. It takes no part in the binary packages:
+ debian/rules passes --with-external-gd. Its notices and its licence are
+ those of README.REDIST.BINS, item 13; the files themselves seldom carry
+ one. The fonts gdfontg, gdfontl and gdfontt were converted from bdf fonts
+ of which they say 'The original bdf was holding following copyright:
+ "Libor Skarvada, libor@informatics.muni.cz"'; gdfontmb and gdfonts say "No
+ copyright info was found in the original bdf." gd_topal.c is "adapted from
+ jquant2.c" of the Independent JPEG Group and says "For conditions of
+ distribution and use, see the accompanying README file", which the tree
+ does not ship: README.REDIST.BINS covers it with "Portions relating to
+ JPEG and to color quantization". The "(c)" that tools take for a
+ notice in gd.c is the argument of a function.
+
+Files: ext/gd/libgd/gd_gif_out.c
+ ext/gd/libgd/gd_wbmp.c
+Copyright: 1989 Jef Poskanzer
+ Johan Van den Brande <johan@vandenbrande.com>
+ 2000 Maurice Szmurlo <Maurice.Szmurlo@info.unicaen.fr>
+License: GD and pbmplus
+Comment:
+ Files of GD with a permission notice of their own: gd_gif_out.c has "Code
+ drawn from ppmtogif.c, from the pbmplus package" (Jef Poskanzer), gd_wbmp.c
+ the notice of Johan Van den Brande and, for the parts "from Maurice
+ Smurlo", that of Maurice Szmurlo.
+
+Files: ext/gd/libgd/gd_xbm.c
+Copyright: The PHP Group
+License: PHP-3.01
+Comment:
+ This file of the bundled GD library has the header of PHP.
+
+Files: ext/gd/libgd/gdft.c
+Copyright: 1999-2004 John Ellson <ellson@graphviz.org>
+ 1997-1998 Sun Microsystems, Inc.
+License: GD and TCL
+Comment:
+ A file of GD in which "gdTcl_UtfToUniChar is borrowed from Tcl" (tclUtf.c),
+ with the notice of Sun Microsystems and 'See the file "license.terms" for
+ information on usage and redistribution of this file'. The tree does not
+ ship that file. The terms of Tcl are taken to be those that
+ ext/standard/scanf.c reproduces from Tcl 8.3.0.
 
 Files: ext/hash/sha3/*
-Copyright: Guido Bertoni,Joan Daemen, Michaël Peeters, Gilles Van Assche and Ronny Van Keer
-License: CC0
+Copyright: Guido Bertoni, Joan Daemen, Michaël Peeters, Gilles Van Assche and Ronny Van Keer
+License: CC0-1.0
+Comment:
+ The Keccak Code Package. Its files say "To the extent possible under law,
+ the implementer has waived all copyright and related or neighboring rights
+ to the source code in this file" and name
+ http://creativecommons.org/publicdomain/zero/1.0/. The tree does not ship
+ the text of CC0 1.0: the one given here is the legal code published at that
+ address, without the notice of Creative Commons that precedes it.
 
 Files: ext/hash/sha3/*/brg_endian.h
-Copyright: 1998-2008, Brian Gladman
-License: BSD-3-clause
+Copyright: 1998-2008 Brian Gladman, Worcester, UK
+License: Brian-Gladman-3-Clause
 
-Files: ext/mbstring/oniguruma/src/st.h ext/mbstring/oniguruma/src/st.c
-Copyright: 1989 Peter Moore
+Files: ext/hash/xxhash/*
+Copyright: 2012-2020 Yann Collet
+License: BSD-2-clause-owner
+Comment:
+ The bundled xxHash (README.REDIST.BINS, item 19), compiled into every SAPI
+ with the rest of ext/hash.
+
+Files: ext/hash/murmur/*
+Copyright: none claimed; written by Austin Appleby and Shane Day
 License: public-domain
- This is a public domain general purpose hash table package.
+Comment:
+ PMurHash.c and PMurHash.h say "MurmurHash3 was written by Austin Appleby,
+ and is placed in the public domain. This implementation was written by
+ Shane Day, and is also public domain." PMurHash128.c and PMurHash128.h
+ repeat the first sentence and call themselves an "implementation of
+ MurmurHash3_128 [...] based on PMurHash implementation written by Shane
+ Day"; endianness.h has no notice.
 
-Files: ext/mbstring/oniguruma/
-Copyright: 2002-2015  K.Kosako
-License: BSD-2-clause
+Files: ext/hash/hash_sha_ni.c
+ ext/hash/hash_sha_sse2.c
+Copyright: 2018, 2021 Tarsnap Backup Inc.
+License: BSD-2-clause-author
+Comment:
+ "Original implementation from libcperciva" (README.REDIST.BINS, item 21).
 
-Files: ext/mbstring/ucgendat/
-Copyright: 1999-2003 The OpenLDAP Foundation
-License: OpenLDAP
+Files: ext/standard/crypt_freesec.c
+Copyright: 1994 David Burren
+License: BSD-3-clause-FreeSec
+Comment:
+ "FreeSec: libcrypt for NetBSD" (README.REDIST.BINS, item 4): "This version
+ is derived from the original implementation of FreeSec (release 1.1) by
+ David Burren", with changes signed by Solar Designer, who adds no notice.
 
-Files: ext/zip/lib/*
-Copyright: 1999-2008 Dieter Baron and Thomas Klausner
-License: BSD-3-clause
-
-Files: ext/zip/lib/config.h
-Copyright: 1999-2018 The PHP Group.
-License: PHP-3.01
-
-Files: ext/sqlite3/libsqlite/*
-Copyright: D. Richard Hipp <drh@hwaci.com>
+Files: ext/standard/crypt_blowfish.c
+ ext/standard/crypt_blowfish.h
+Copyright: 1998-2015 Solar Designer
 License: public-domain
- The files listed have been put on the public domain by the sqlite3
- contributors.
-
-Files: main/mergesort.c
-Copyright: 1992, 1993 The Regents of the University of California
-License: BSD-4-clause
-
-License: PHP-3.0
- --------------------------------------------------------------------
-                   The PHP License, version 3.0
- Copyright (c) 1999 - 2006 The PHP Group. All rights reserved.
- --------------------------------------------------------------------
- .
+Comment:
+ README.REDIST.BINS, item 5. "Written by Solar Designer <solar at
+ openwall.com> in 1998-2015. No copyright is claimed, and the software is
+ hereby placed in the public domain. In case this attempt to disclaim
+ copyright and place the software in the public domain is deemed null and
+ void, then the software is Copyright (c) 1998-2015 Solar Designer and it is
+ hereby released to the general public under the following terms:
  Redistribution and use in source and binary forms, with or without
- modification, is permitted provided that the following conditions
- are met:
- .
-   1. Redistributions of source code must retain the above copyright
-      notice, this list of conditions and the following disclaimer.
- .
-   2. Redistributions in binary form must reproduce the above copyright
-      notice, this list of conditions and the following disclaimer in
-      the documentation and/or other materials provided with the
-      distribution.
- .
-   3. The name "PHP" must not be used to endorse or promote products
-      derived from this software without prior written permission. For
-      written permission, please contact group@php.net.
- .
-   4. Products derived from this software may not be called "PHP", nor
-      may "PHP" appear in their name, without prior written permission
-      from group@php.net.  You may indicate that your software works in
-      conjunction with PHP by saying "Foo for PHP" instead of calling
-      it "PHP Foo" or "phpfoo"
- .
-   5. The PHP Group may publish revised and/or new versions of the
-      license from time to time. Each version will be given a
-      distinguishing version number.
-      Once covered code has been published under a particular version
-      of the license, you may always continue to use it under the terms
-      of that version. You may also choose to use such covered code
-      under the terms of any subsequent version of the license
-      published by the PHP Group. No one other than the PHP Group has
-      the right to modify the terms applicable to covered code created
-      under this License.
- .
-   6. Redistributions of any form whatsoever must retain the following
-      acknowledgment:
-      "This product includes PHP, freely available from
-      <http://www.php.net/>".
- .
- THIS SOFTWARE IS PROVIDED BY THE PHP DEVELOPMENT TEAM ``AS IS'' AND
- ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
- THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
- PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE PHP
- DEVELOPMENT TEAM OR ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
- INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
- (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
- SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
- STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
- OF THE POSSIBILITY OF SUCH DAMAGE.
+ modification, are permitted. There's ABSOLUTELY NO WARRANTY, express or
+ implied." (crypt_blowfish.h says the same with the years 2000-2011.)
+
+Files: ext/standard/crypt_sha256.c
+ ext/standard/crypt_sha512.c
+Copyright: none claimed; written by Ulrich Drepper <drepper@redhat.com>
+License: public-domain
+Comment:
+ "Released into the Public Domain by Ulrich Drepper <drepper@redhat.com>."
+ and "Windows VC++ port by Pierre Joye <pierre@php.net>". The files carry no
+ other notice.
+
+Files: ext/standard/md5.c
+ ext/standard/md5.h
+Copyright: The PHP Group
+License: PHP-3.01 and public-domain
+Comment:
+ Under the header of PHP: "This is an OpenSSL-compatible implementation of
+ the RSA Data Security, Inc. MD5 Message-Digest Algorithm (RFC 1321).
+ Written by Solar Designer <solar at openwall.com> in 2001, and placed in
+ the public domain. There's absolutely no warranty."
+
+Files: ext/standard/php_crypt_r.c
+Copyright: The PHP Group
+ Poul-Henning Kamp <phk@login.dknet.dk>
+License: PHP-3.01 and Beerware
+Comment:
+ Under the header of PHP: "License for the Unix md5crypt implementation
+ (md5_crypt)", which came "from FreeBSD" by way of OpenBSD and NetBSD.
+
+Files: ext/standard/base64.h
+Copyright: The PHP Group
+ 2005-2007 Nick Galbreath
+ 2013-2017 Alfred Klomp
+ 2015-2018 Wojciech Mula
+ 2016-2017 Matthieu Darbois
+License: PHP-3.01 and BSD-2-clause
+Comment:
+ Under the header of PHP, base64.h gives the notices and the licence of the
+ code that the SIMD implementations in base64.c are based on:
+ https://github.com/WojciechMula/base64simd (NEON, AVX512) and
+ https://github.com/aklomp/base64 (SSSE3, AVX2).
+
+Files: ext/standard/libavifinfo/*
+Copyright: 2021 Alliance for Open Media
+License: BSD-2-clause
+Comment:
+ The bundled avifinfo (README.REDIST.BINS, item 18), compiled into every
+ SAPI. Its files are "subject to the terms of the BSD 2 Clause License and
+ the Alliance for Open Media Patent License 1.0": the first is
+ ext/standard/libavifinfo/LICENSE, the second a patent licence, shipped as
+ ext/standard/libavifinfo/PATENTS.
+
+Files: main/snprintf.c
+Copyright: The PHP Group
+ 2002, 2006 Todd C. Miller <Todd.Miller@courtesan.com>
+ 1995-1998 The Apache Group
+License: PHP-3.01 and ISC and Apache-1.0
+Comment:
+ Under the header of PHP (README.REDIST.BINS, item 10), the file reproduces
+ the notice and the licence of Todd C. Miller and those of the Apache Group
+ for the parts that come from them.
+
+Files: main/spprintf.c
+Copyright: The PHP Group
+ 1995-1998 The Apache Group
+License: PHP-3.01 and Apache-1.0
+Comment:
+ Under the header of PHP, the file reproduces the notice and the licence of
+ the Apache Group.
+
+Files: main/strlcat.c
+ main/strlcpy.c
+Copyright: The PHP Group
+ 1998 Todd C. Miller <Todd.Miller@courtesan.com>
+License: PHP-3.01 and BSD-3-clause-Miller
+Comment:
+ strlcat() and strlcpy() from OpenBSD under the header of PHP
+ (README.REDIST.BINS, items 11 and 12).
+
+Files: ext/standard/uuencode.c
+ main/php_open_temporary_file.c
+Copyright: The PHP Group
+ 1983, 1988, 1993 The Regents of the University of California
+License: PHP-3.01 and BSD-4-clause
+Comment:
+ Under the header of PHP: uuencode.c has "Portions of this code are based on
+ Berkeley's uuencode/uudecode implementation" (1983, 1993;
+ README.REDIST.BINS, item 9), php_open_temporary_file.c is "Loosely based on
+ a tempnam() implementation by UCLA" (1988, 1993). Both reproduce the
+ licence of the University with its advertising clause.
+
+Files: main/reentrancy.c
+Copyright: The PHP Group
+ 1998 Softweyr LLC
+ 1988, 1993 The Regents of the University of California
+License: PHP-3.01 and BSD-4-clause-Softweyr
+Comment:
+ Under the header of PHP: "strtok_r, from Berkeley strtok", "Oct 13, 1998 by
+ Wes Peters <wes@softweyr.com>".
+
+Files: main/explicit_bzero.c
+Copyright: The PHP Group
+License: PHP-3.01 and public-domain
+Comment:
+ Under the header of PHP, the fallback implementation from OpenBSD: "Public
+ domain. Written by Matthew Dempsky."
+
+Files: ext/standard/scanf.c
+Copyright: The PHP Group
+ the Regents of the University of California, Sun Microsystems, Inc., Scriptics Corporation, and other parties
+License: PHP-3.01 and TCL
+Comment:
+ Under the header of PHP (README.REDIST.BINS, item 7): "Original code is
+ from TCL8.3.0 and bears the following copyright", which names these parties
+ without years.
+
+Files: ext/standard/strnatcmp.c
+Copyright: 2000 Martin Pool <mbp@humbug.org.au>
+License: Zlib
+Comment:
+ "Modified for PHP by Andrei Zmievski <andrei@ispi.net>"
+ (README.REDIST.BINS, item 8). The file does not have the header of PHP.
+
+Files: ext/standard/flock_compat.c
+Copyright: The PHP Group
+ 1997 the University of Washington
+License: PHP-3.01 and University-of-Washington
+Comment:
+ Under the header of PHP, the code for Windows is from the "Unix
+ compatibility routines" of Mark Crispin, with the notice and the licence of
+ the University of Washington.
+
+Files: ext/dom/lexbor/*
+Copyright: 2018-2026 Alexander Borisov
+License: Apache-2.0
+Comment:
+ The bundled Lexbor library (README.REDIST.BINS, item 20), compiled into the
+ dom extension. Its files carry notices such as "Copyright (C) 2018-2026
+ Alexander Borisov", with years that differ from file to file, and no
+ licence statement of their own: the licence is the one of
+ ext/dom/lexbor/LICENSE and ext/dom/lexbor/NOTICE. ext/dom/lexbor/patches
+ holds the changes that PHP applies to Lexbor, in mailbox format, and
+ ext/dom/lexbor/lexbor/selectors-adapted is Lexbor's selector code "Adapted
+ for PHP + libxml2", with Alexander Borisov's notice kept.
+
+Files: ext/dom/lexbor/lexbor/core/diyfp.c
+ ext/dom/lexbor/lexbor/core/diyfp.h
+ ext/dom/lexbor/lexbor/core/dtoa.c
+ ext/dom/lexbor/lexbor/core/dtoa.h
+ ext/dom/lexbor/lexbor/core/strtod.c
+ ext/dom/lexbor/lexbor/core/strtod.h
+Copyright: 2015-2019 NGINX, Inc.
+ 2019-2025 F5, Inc.
+ 2015-2021 Igor Sysoev
+ 2017-2025 Dmitry Volyntsev
+ 2019-2022 Alexander Borisov
+ 2022-2025 Vadim Zhestikov
+License: BSD-2-clause-author
+Comment:
+ Number conversion code of Lexbor that is based on the NGINX njs project and
+ keeps its licence.
+
+Files: ext/opcache/jit/ir/*
+Copyright: 2022 Zend by Perforce
+ 2025 Dmitry Stogov
+License: Expat
+Comment:
+ The embedded IR framework that the JIT is built on. Its files carry
+ "Copyright (C) 2022 Zend by Perforce." and no licence statement: the
+ licence is the "MIT License" of ext/opcache/jit/ir/LICENSE, which has
+ these two notices.
+
+Files: ext/opcache/jit/ir/dynasm/*
+Copyright: 2005-2023 Mike Pall
+License: Expat
+Comment:
+ DynASM, "Released under the MIT license"; dynasm.lua has the full text. It
+ is run during the build and its dasm_*.h are compiled into the JIT.
+
+Files: ext/opcache/jit/ir/dynasm/minilua.c
+Copyright: 1994-2012 Lua.org, PUC-Rio
+License: Expat
+Comment:
+ "This is a heavily customized and minimized copy of Lua 5.1.5.", built to
+ run DynASM during the build.
+
+Files: ext/pcre/pcre2lib/*
+Copyright: 1997-2012, 2015-2024 University of Cambridge
+ 2010-2019 Zoltan Herczeg
+License: BSD-3-clause-PCRE2
+Comment:
+ The bundled PCRE2 library (README.REDIST.BINS, item 3). It takes no part in
+ the binary packages: debian/rules passes --with-external-pcre. The files
+ name the University of Cambridge; of the JIT support (pcre2_jit_*) they say
+ "This module by Zoltan Herczeg", and his notice with these years is in
+ README.REDIST.BINS.
+
+Files: ext/pcre/pcre2lib/sljit/*
+Copyright: 2009-2019 Zoltan Herczeg <hzmester@freemail.hu>
+License: BSD-2-clause-sljit
+Comment:
+ The stack-less just-in-time compiler that PCRE2 bundles. Its files say
+ "Copyright Zoltan Herczeg (hzmester@freemail.hu). All rights reserved."
+ without a year; the years are from README.REDIST.BINS.
+
+Files: ext/mbstring/ucgendat/ucgendat.php
+Copyright: 1998-2007 The OpenLDAP Foundation
+ 2001 Computing Research Labs, New Mexico State University
+License: OpenLDAP and Expat-NMSU
+Comment:
+ "This is based on the ucgendat.c file from the OpenLDAP project", which in
+ turn is based on ucdata 2.5. The file is "not necessary to build PHP", only to
+ regenerate unicode_data.h and eaw_width.h. It names the OpenLDAP Public
+ License without a version: the text given here is version 2.8, which
+ README.REDIST.BINS reproduces for this file (item 17).
+
+Files: ext/mbstring/php_unicode.c
+ ext/mbstring/php_unicode.h
+Copyright: The PHP Group
+ 2001 Computing Research Labs, New Mexico State University
+License: PHP-3.01 and Expat-NMSU
+Comment:
+ Under the header of PHP: "Based on code from ucdata-2.5, which has the
+ following Copyright", followed by the notice and the permission of the
+ Computing Research Labs. The disclaimer of that licence is not repeated
+ here but is in ucgendat.php.
+
+Files: ext/mbstring/tests/data/8859-*.txt
+ ext/mbstring/tests/data/BIG5.txt
+ ext/mbstring/tests/data/EmojiSources.txt
+ ext/mbstring/tests/data/JISX0201.txt
+ ext/mbstring/tests/data/JISX0208.txt
+ ext/mbstring/tests/data/JISX0212.txt
+ ext/mbstring/tests/data/KOI8-*.txt
+ ext/mbstring/tests/data/SHIFTJIS.txt
+Copyright: 2015, 2016, 2019 Unicode, Inc.
+License: Unicode-3.0
+Comment:
+ Mapping tables of the Unicode Consortium, used by the tests of mbstring and
+ not part of any binary package. Their headers say "© 2015 Unicode®, Inc."
+ (2016 for the KOI8 tables, 2019 for EmojiSources.txt) and "For terms of
+ use, see http://www.unicode.org/terms_of_use.html". The tree does not ship
+ those terms. The page at that address says that all Unicode data files "are
+ subject to the terms and conditions of the free and open-source Unicode
+ License v3" and links to https://www.unicode.org/license.txt, which is the
+ text given here. 8859-16.txt also keeps an older line, "Copyright (c)
+ 1999-2001 Unicode, Inc. All Rights reserved."
+
+Files: ext/mbstring/tests/data/KSX1001.txt
+ ext/standard/html_tables/mappings/8859-1.TXT
+ ext/standard/html_tables/mappings/8859-15.TXT
+ ext/standard/html_tables/mappings/8859-5.TXT
+ ext/standard/html_tables/mappings/KOI8-R.TXT
+Copyright: 1991-2011 Unicode, Inc.
+License: Unicode-mapping-tables
+Comment:
+ Older mapping tables of the Unicode Consortium with the terms that the
+ files themselves state, given here from 8859-1.TXT (KSX1001.txt has
+ "magnetic media" for "optical media"). They allow use "in the
+ creation of products supporting the Unicode Standard" and copies of the
+ file, and do not mention modification. html_table_gen.php reads the four
+ files in ext/standard/html_tables/mappings to generate
+ ext/standard/html_tables.h, which is compiled into PHP; KSX1001.txt is test
+ data of mbstring.
+
+Files: ext/mbstring/tests/data/EUC-JP-2004.txt
+ ext/mbstring/tests/data/ISO-2022-JP-2004-JISX0213.txt
+ ext/mbstring/tests/data/SJIS-2004.txt
+Copyright: 2001 earthian@tama.or.jp
+ 2001 I'O
+ 2006, 2009 Project X0213
+License: X0213
+ You can use, modify, distribute this table freely.
+Comment:
+ Test data of mbstring; the three names are the notices of the tables as
+ they stand.
 
 License: PHP-3.01
  --------------------------------------------------------------------
                    The PHP License, version 3.01
- Copyright (c) 1999 - 2015 The PHP Group. All rights reserved.
+ Copyright (c) 1999 - 2024 The PHP Group. All rights reserved.
  --------------------------------------------------------------------
  .
  Redistribution and use in source and binary forms, with or without
@@ -266,7 +1112,12 @@ License: PHP-3.01
  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
  OF THE POSSIBILITY OF SUCH DAMAGE.
 
-License: Zend-Engine-2.00
+License: Zend-2.0
+ --------------------------------------------------------------------
+                 The Zend Engine License, Version 2.00
+ Copyright (c) 1999-2006 Zend Technologies Ltd. All rights reserved.
+ --------------------------------------------------------------------
+ .
  Redistribution and use in source and binary forms, with or without
  modification, is permitted provided that the following conditions
  are met:
@@ -338,7 +1189,121 @@ License: Expat
  CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  SOFTWARE.
 
+License: Expat-NMSU
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the "Software"),
+ to deal in the Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ and/or sell copies of the Software, and to permit persons to whom the
+ Software is furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+ THE COMPUTING RESEARCH LAB OR NEW MEXICO STATE UNIVERSITY BE LIABLE FOR ANY
+ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+ OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+ THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: NCSA
+ University of Illinois/NCSA
+ Open Source License
+ .
+ Copyright (c) 2009-2012 by the contributors listed at
+ http://llvm.org/svn/llvm-project/libcxx/trunk/CREDITS.TXT
+ .
+ All rights reserved.
+ .
+ Developed by:
+ .
+     LLVM Team
+ .
+     University of Illinois at Urbana-Champaign
+ .
+     http://llvm.org
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to
+ deal with the Software without restriction, including without limitation the
+ rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+ sell copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+ .
+     * Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimers.
+ .
+     * Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimers in the
+       documentation and/or other materials provided with the distribution.
+ .
+     * Neither the names of the LLVM Team, University of Illinois at
+       Urbana-Champaign, nor the names of its contributors may be used to
+       endorse or promote products derived from this Software without
+       specific prior written permission.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ CONTRIBUTORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+ WITH THE SOFTWARE.
+
 License: BSD-3-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ 3. Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived from
+    this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-clause-FreeSec
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. Neither the name of the author nor the names of other contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+
+License: BSD-3-clause-MT19937
  Redistribution and use in source and binary forms, with or without
  modification, are permitted provided that the following conditions
  are met:
@@ -361,6 +1326,223 @@ License: BSD-3-clause
  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
  EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
  PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-clause-PCRE2
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+     * Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+ .
+     * Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in the
+       documentation and/or other materials provided with the distribution.
+ .
+     * Neither the name of the University of Cambridge nor the names of its
+       contributors may be used to endorse or promote products derived from
+       this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+ LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-clause-UC
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. Neither the name of the University nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+
+License: BSD-3-clause-libzip
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+ 3. The names of the authors may not be used to endorse or promote
+    products derived from this software without specific prior
+    written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE AUTHORS ``AS IS'' AND ANY EXPRESS
+ OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY
+ DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE
+ GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER
+ IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-clause-LiteSpeed
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+ .
+     * Redistributions of source code must retain the above copyright
+       notice, this list of conditions and the following disclaimer.
+     * Redistributions in binary form must reproduce the above
+       copyright notice, this list of conditions and the following
+       disclaimer in the documentation and/or other materials provided
+       with the distribution.
+     * Neither the name of the Lite Speed Technologies Inc nor the
+       names of its contributors may be used to endorse or promote
+       products derived from this software without specific prior
+       written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-clause-XML-Util
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ .
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * The name of the author may not be used to endorse or promote products
+      derived from this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+ IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
+ OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-3-clause-Miller
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. The name of the author may not be used to endorse or promote products
+    derived from this software without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES,
+ INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+ AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL
+ THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+ ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-4-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ 3. All advertising materials mentioning features or use of this software
+    must display the following acknowledgement:
+  This product includes software developed by the University of
+  California, Berkeley and its contributors.
+ 4. Neither the name of the University nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+
+License: BSD-4-clause-Softweyr
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ .
+ 1. Redistributions of source code must retain the above copyright
+    notices, this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright
+    notices, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ .
+ 3. All advertising materials mentioning features or use of this software
+    must display the following acknowledgement:
+ .
+      This product includes software developed by Softweyr LLC, the
+      University of California, Berkeley, and its contributors.
+ .
+ 4. Neither the name of the University nor the names of its contributors
+    may be used to endorse or promote products derived from this software
+    without specific prior written permission.
+ .
+ THIS SOFTWARE IS PROVIDED BY SOFTWEYR LLC, THE REGENTS AND CONTRIBUTORS
+ ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL SOFTWEYR LLC, THE
+ REGENTS, OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+ TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
  PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
  LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
  NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
@@ -402,25 +1584,148 @@ License: LGPL-2.1
  On Debian systems, the complete text of the GNU Lesser General Public
  License version 2.1 can be found in ‘/usr/share/common-licenses/LGPL-2.1’.
 
-License: LGPL-3+
- This library is free software; you can redistribute it and/or
- modify it under the terms of the GNU Lesser General Public
- License as published by the Free Software Foundation; either
- version 3 of the License, or (at your option) any later version.
+License: LGPL-2.1+
+ This library is free software; you can redistribute it and/or modify
+ it under the terms of the GNU Lesser General Public License as published by
+ the Free Software Foundation; either version 2.1 of the License, or
+ (at your option) any later version.
  .
  This library is distributed in the hope that it will be useful,
  but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- Lesser General Public License for more details.
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Lesser General Public License for more details.
  .
- You should have received a copy of the GNU Lesser General Public
- License along with this library; if not, write to the Free Software
- Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
- .
- On Debian GNU/Linux systems, the complete text of the GNU Lesser General
- Public License can be found in `/usr/share/common-licenses/LGPL'.
+ On Debian systems, the complete text of the GNU Lesser General Public
+ License version 2.1 can be found in "/usr/share/common-licenses/LGPL-2.1".
 
-License: BSD-2-clause
+License: GPL-3+ with Bison-2.2 exception
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ .
+ As a special exception, you may create a larger work that contains
+ part or all of the Bison parser skeleton and distribute that work
+ under terms of your choice, so long as that work isn't itself a
+ parser generator using the skeleton or a modified version thereof
+ as a parser skeleton.  Alternatively, if you modify or redistribute
+ the parser skeleton itself, you may (at your option) remove this
+ special exception, which will cause the skeleton and the resulting
+ Bison output files to be licensed under the GNU General Public
+ License without this special exception.
+ .
+ This special exception was added by the Free Software Foundation in
+ version 2.2 of Bison.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-2+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: GPL-2+ with Autoconf-data exception
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ General Public License for more details.
+ .
+ As a special exception to the GNU General Public License, if you
+ distribute this file as part of a program that contains a
+ configuration script generated by Autoconf, you may include it under
+ the same distribution terms that you use for the rest of that
+ program.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: GPL-2+ with Autoconf-macro exception
+ This program is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the
+ Free Software Foundation; either version 2 of the License, or (at your
+ option) any later version.
+ .
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+ Public License for more details.
+ .
+ As a special exception, the respective Autoconf Macro's copyright owner
+ gives unlimited permission to copy, distribute and modify the configure
+ scripts that are the output of Autoconf when processing the Macro. You
+ need not follow the terms of the GNU General Public License when using
+ or distributing such scripts, even though portions of the text of the
+ Macro appear in them. The GNU General Public License (GPL) does govern
+ all other use of the material that constitutes the Autoconf Macro.
+ .
+ This special exception to the GPL applies to versions of the Autoconf
+ Macro released by the Autoconf Archive. When you make and distribute a
+ modified version of the Autoconf Macro, you may extend this special
+ exception to the GPL to apply to your modified version as well.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
+
+License: GPL-3+ with Autoconf-data exception
+ This file is free software; you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+ .
+ As a special exception to the GNU General Public License, if you
+ distribute this file as part of a program that contains a
+ configuration script generated by Autoconf, you may include it under
+ the same distribution terms that you use for the rest of that
+ program.  This Exception is an additional permission under section 7
+ of the GNU General Public License, version 3 ("GPLv3").
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: FSFAP
+ Copying and distribution of this file, with or without modification, are
+ permitted in any medium without royalty provided the copyright notice
+ and this notice are preserved.  This file is offered as-is, without any
+ warranty.
+
+License: FSFUL
+ This configure script is free software; the Free Software Foundation
+ gives unlimited permission to copy, distribute and modify it.
+
+License: FSFULLR
+ This file is free software; the Free Software Foundation gives
+ unlimited permission to copy and/or distribute it, with or without
+ modifications, as long as this notice is preserved.
+
+License: BSD-2-clause-libarchive
  Redistribution and use in source and binary forms, with or without
  modification, are permitted provided that the following conditions
  are met:
@@ -440,6 +1745,142 @@ License: BSD-2-clause
  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-2-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are
+ met:
+ .
+ - Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+ .
+ - Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+ IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+ TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+ TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-2-clause-author
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+
+License: BSD-2-clause-owner
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+     * Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+     * Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in the
+       documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-2-clause-Schumann
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ .
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY SASCHA SCHUMANN ``AS IS'' AND ANY
+ EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL SASCHA SCHUMANN OR
+ HIS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+ STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+ OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-2-clause-FPM
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ ARE DISCLAIMED.  IN NO EVENT SHALL AUTHOR OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+
+License: BSD-2-clause-sljit
+ Redistribution and use in source and binary forms, with or without modification, are
+ permitted provided that the following conditions are met:
+ .
+   1. Redistributions of source code must retain the above copyright notice, this list of
+      conditions and the following disclaimer.
+ .
+   2. Redistributions in binary form must reproduce the above copyright notice, this list
+      of conditions and the following disclaimer in the documentation and/or other materials
+      provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDER(S) AND CONTRIBUTORS ``AS IS'' AND ANY
+ EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT
+ SHALL THE COPYRIGHT HOLDER(S) OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+ INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+ TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+ BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+ ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 License: BSD-2-clause-libmagic
  Redistribution and use in source and binary forms, with or without
@@ -466,6 +1907,66 @@ License: BSD-2-clause-libmagic
  OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
  SUCH DAMAGE.
 
+License: BSD-2-clause-NetBSD
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
+ ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+ TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE FOUNDATION OR CONTRIBUTORS
+ BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+
+License: BSD-2-clause-Souvatzis
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in the
+    documentation and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+ IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+ ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: Tridgell-Pool
+ You may do whatever you want with this file.
+
+License: public-domain
+ The authors of these files have placed them in the public domain, or claim
+ no copyright in them. The Comment field of each paragraph that uses this
+ name quotes what the files themselves say.
+
+License: Beerware
+ "THE BEER-WARE LICENSE" (Revision 42):
+ <phk@login.dknet.dk> wrote this file.  As long as you retain this notice you
+ can do whatever you want with this stuff. If we meet some day, and you think
+ this stuff is worth it, you can buy me a beer in return.   Poul-Henning Kamp
+
+License: Rushton
+ Feel free to use and redistribute this code. But please keep this copyright notice.
+
 License: BSD-TSRM
  Redistribution and use in source and binary forms, with or without
  modification, are permitted provided that the following conditions are
@@ -491,14 +1992,11 @@ License: BSD-TSRM
  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 License: Apache-2.0
- Licensed to the Apache Software Foundation (ASF) under one or more
- contributor license agreements.  See the NOTICE file distributed with
- this work for additional information regarding copyright ownership.
- The ASF licenses this file to You under the Apache License, Version 2.0
- (the "License"); you may not use this file except in compliance with
- the License.  You may obtain a copy of the License at
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
  .
-      http://www.apache.org/licenses/LICENSE-2.0
+     http://www.apache.org/licenses/LICENSE-2.0
  .
  Unless required by applicable law or agreed to in writing, software
  distributed under the License is distributed on an "AS IS" BASIS,
@@ -506,8 +2004,192 @@ License: Apache-2.0
  See the License for the specific language governing permissions and
  limitations under the License.
  .
- On Debian systems, the full text of the Apache Software License version 2 can
- be found in the file `/usr/share/common-licenses/Apache-2.0'.
+ On Debian systems, the complete text of the Apache License, Version 2.0
+ can be found in "/usr/share/common-licenses/Apache-2.0".
+
+License: BSL-1.0
+ Boost Software License - Version 1.0 - August 17th, 2003
+ .
+ Permission is hereby granted, free of charge, to any person or organization
+ obtaining a copy of the software and accompanying documentation covered by
+ this license (the "Software") to use, reproduce, display, distribute,
+ execute, and transmit the Software, and to prepare derivative works of the
+ Software, and to permit third-parties to whom the Software is furnished to
+ do so, all subject to the following:
+ .
+ The copyright notices in the Software and this entire statement, including
+ the above license grant, this restriction and the following disclaimer,
+ must be included in all copies of the Software, in whole or in part, and
+ all derivative works of the Software, unless such copies or derivative
+ works are solely in the form of machine-executable object code generated by
+ a source language processor.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT
+ SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+ FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+ DEALINGS IN THE SOFTWARE.
+
+License: dtoa
+ Permission to use, copy, modify, and distribute this software for any
+ purpose without fee is hereby granted, provided that this entire notice
+ is included in all copies of any software which is or includes a copy
+ or modification of this software and in all copies of the supporting
+ documentation for such software.
+ .
+ THIS SOFTWARE IS BEING PROVIDED "AS IS", WITHOUT ANY EXPRESS OR IMPLIED
+ WARRANTY.  IN PARTICULAR, NEITHER THE AUTHOR NOR LUCENT MAKES ANY
+ REPRESENTATION OR WARRANTY OF ANY KIND CONCERNING THE MERCHANTABILITY
+ OF THIS SOFTWARE OR ITS FITNESS FOR ANY PARTICULAR PURPOSE.
+
+License: ISC
+ Permission to use, copy, modify, and distribute this software for any
+ purpose with or without fee is hereby granted, provided that the above
+ copyright notice and this permission notice appear in all copies.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+License: Apache-1.0
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ .
+ 1. Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+ .
+ 3. All advertising materials mentioning features or use of this
+    software must display the following acknowledgment:
+    "This product includes software developed by the Apache Group
+    for use in the Apache HTTP server project (http://www.apache.org/)."
+ .
+ 4. The names "Apache Server" and "Apache Group" must not be used to
+    endorse or promote products derived from this software without
+    prior written permission.
+ .
+ 5. Redistributions of any form whatsoever must retain the following
+    acknowledgment:
+    "This product includes software developed by the Apache Group
+    for use in the Apache HTTP server project (http://www.apache.org/)."
+ .
+ THIS SOFTWARE IS PROVIDED BY THE APACHE GROUP ``AS IS'' AND ANY
+ EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE APACHE GROUP OR
+ ITS CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+ STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+ OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: TCL
+ This software is copyrighted by the Regents of the University of
+ California, Sun Microsystems, Inc., Scriptics Corporation,
+ and other parties.  The following terms apply to all files associated
+ with the software unless explicitly disclaimed in individual files.
+ .
+ The authors hereby grant permission to use, copy, modify, distribute,
+ and license this software and its documentation for any purpose, provided
+ that existing copyright notices are retained in all copies and that this
+ notice is included verbatim in any distributions. No written agreement,
+ license, or royalty fee is required for any of the authorized uses.
+ Modifications to this software may be copyrighted by their authors
+ and need not follow the licensing terms described here, provided that
+ the new terms are clearly indicated on the first page of each file where
+ they apply.
+ .
+ IN NO EVENT SHALL THE AUTHORS OR DISTRIBUTORS BE LIABLE TO ANY PARTY
+ FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ ARISING OUT OF THE USE OF THIS SOFTWARE, ITS DOCUMENTATION, OR ANY
+ DERIVATIVES THEREOF, EVEN IF THE AUTHORS HAVE BEEN ADVISED OF THE
+ POSSIBILITY OF SUCH DAMAGE.
+ .
+ THE AUTHORS AND DISTRIBUTORS SPECIFICALLY DISCLAIM ANY WARRANTIES,
+ INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.  THIS SOFTWARE
+ IS PROVIDED ON AN "AS IS" BASIS, AND THE AUTHORS AND DISTRIBUTORS HAVE
+ NO OBLIGATION TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR
+ MODIFICATIONS.
+ .
+ GOVERNMENT USE: If you are acquiring this software on behalf of the
+ U.S. government, the Government shall have only "Restricted Rights"
+ in the software and related documentation as defined in the Federal
+ Acquisition Regulations (FARs) in Clause 52.227.19 (c) (2).  If you
+ are acquiring the software on behalf of the Department of Defense, the
+ software shall be classified as "Commercial Computer Software" and the
+ Government shall have only "Restricted Rights" as defined in Clause
+ 252.227-7013 (c) (1) of DFARs.  Notwithstanding the foregoing, the
+ authors grant the U.S. Government and others acting in its behalf
+ permission to use and distribute the software in accordance with the
+ terms specified in this license.
+
+License: Zlib
+ This software is provided 'as-is', without any express or implied
+ warranty.  In no event will the authors be held liable for any damages
+ arising from the use of this software.
+ .
+ Permission is granted to anyone to use this software for any purpose,
+ including commercial applications, and to alter it and redistribute it
+ freely, subject to the following restrictions:
+ .
+ 1. The origin of this software must not be misrepresented; you must not
+    claim that you wrote the original software. If you use this software
+    in a product, an acknowledgment in the product documentation would be
+    appreciated but is not required.
+ 2. Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+ 3. This notice may not be removed or altered from any source distribution.
+
+License: University-of-Washington
+ Permission to use, copy, modify, and distribute this software and its
+ documentation for any purpose and without fee is hereby granted, provided
+ that the above copyright notice appears in all copies and that both the
+ above copyright notice and this permission notice appear in supporting
+ documentation, and that the name of the University of Washington not be
+ used in advertising or publicity pertaining to distribution of the software
+ without specific, written prior permission.  This software is made available
+ "as is", and
+ THE UNIVERSITY OF WASHINGTON DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED,
+ WITH REGARD TO THIS SOFTWARE, INCLUDING WITHOUT LIMITATION ALL IMPLIED
+ WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, AND IN
+ NO EVENT SHALL THE UNIVERSITY OF WASHINGTON BE LIABLE FOR ANY SPECIAL,
+ INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, TORT
+ (INCLUDING NEGLIGENCE) OR STRICT LIABILITY, ARISING OUT OF OR IN CONNECTION
+ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+License: PostgreSQL
+ Permission to use, copy, modify, and distribute this software and its
+ documentation for any purpose, without fee, and without a written
+ agreement is hereby granted, provided that the above copyright notice
+ and this paragraph and the following two paragraphs appear in all copies.
+ .
+ IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR
+ DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING
+ LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION,
+ EVEN IF THE UNIVERSITY OF CALIFORNIA HAS BEEN ADVISED OF THE POSSIBILITY OF
+ SUCH DAMAGE.
+ .
+ THE UNIVERSITY OF CALIFORNIA SPECIFICALLY DISCLAIMS ANY WARRANTIES,
+ INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+ FITNESS FOR A PARTICULAR PURPOSE. THE SOFTWARE PROVIDED HEREUNDER IS ON AN
+ "AS IS" BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO OBLIGATIONS TO
+ PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
 
 License: GD
  Permission has been granted to copy, distribute and modify gd in any
@@ -525,7 +2207,15 @@ License: GD
  implied warranties of merchantability and fitness for a particular
  purpose, with respect to this code and accompanying documentation.
 
-License: CC0
+License: pbmplus
+ Permission to use, copy, modify, and distribute this software and its
+ documentation for any purpose and without fee is hereby granted, provided
+ that the above copyright notice appear in all copies and that both that
+ copyright notice and this permission notice appear in supporting
+ documentation.  This software is provided "as is" without express or
+ implied warranty.
+
+License: CC0-1.0
  Statement of Purpose
  .
  The laws of most jurisdictions throughout the world automatically
@@ -653,7 +2343,30 @@ License: CC0
      not a party to this document and has no duty or obligation with
      respect to this CC0 or use of the Work.
 
+License: Brian-Gladman-3-Clause
+ LICENSE TERMS
+ .
+ The redistribution and use of this software (with or without changes)
+ is allowed without the payment of fees or royalties provided that:
+ .
+  1. source code distributions include the above copyright notice, this
+     list of conditions and the following disclaimer;
+ .
+  2. binary distributions include the above copyright notice, this list
+     of conditions and the following disclaimer in their documentation;
+ .
+  3. the name of the copyright holder is not used to endorse products
+     built using this software without specific written permission.
+ .
+ DISCLAIMER
+ .
+ This software is provided 'as is' with no explicit or implied warranties
+ in respect of its properties, including, but not limited to, correctness
+ and/or fitness for purpose.
+
 License: OpenLDAP
+ The OpenLDAP Public License
+   Version 2.8, 17 August 2003
  .
  Redistribution and use of this software and associated documentation
  ("Software"), with or without modification, are permitted provided
@@ -670,57 +2383,88 @@ License: OpenLDAP
  3. Redistributions must contain a verbatim copy of this document.
  .
  The OpenLDAP Foundation may revise this license from time to time.
- Each revision is distinguished by a version number.  You may use this
- Software under terms of this license revision or under the terms of
- any subsequent revision of the license.
+ Each revision is distinguished by a version number.  You may use
+ this Software under terms of this license revision or under the
+ terms of any subsequent revision of the license.
  .
  THIS SOFTWARE IS PROVIDED BY THE OPENLDAP FOUNDATION AND ITS
  CONTRIBUTORS ``AS IS'' AND ANY EXPRESSED OR IMPLIED WARRANTIES,
- INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- IN NO EVENT SHALL THE OPENLDAP FOUNDATION, ITS CONTRIBUTORS, OR THE
- AUTHOR(S) OR OWNER(S) OF THE SOFTWARE BE LIABLE FOR ANY DIRECT,
- INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
- (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
- SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
- STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING
- IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY
+ AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT
+ SHALL THE OPENLDAP FOUNDATION, ITS CONTRIBUTORS, OR THE AUTHOR(S)
+ OR OWNER(S) OF THE SOFTWARE BE LIABLE FOR ANY DIRECT, INDIRECT,
+ INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+ BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+ LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+ ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  POSSIBILITY OF SUCH DAMAGE.
  .
  The names of the authors and copyright holders must not be used in
- advertising or otherwise to promote the sale, use or other dealing in
- this Software without specific, written prior permission.  Title to
- copyright in this Software shall at all times remain with copyright
+ advertising or otherwise to promote the sale, use or other dealing
+ in this Software without specific, written prior permission.  Title
+ to copyright in this Software shall at all times remain with copyright
  holders.
  .
  OpenLDAP is a registered trademark of the OpenLDAP Foundation.
-
-License: BSD-4-clause
- Redistribution and use in source and binary forms, with or without
- modification, are permitted provided that the following conditions
- are met:
- 1. Redistributions of source code must retain the above copyright
-    notice, this list of conditions and the following disclaimer.
- 2. Redistributions in binary form must reproduce the above copyright
-    notice, this list of conditions and the following disclaimer in the
-    documentation and/or other materials provided with the distribution.
- 3. All advertising materials mentioning features or use of this software
-    must display the following acknowledgement:
-	This product includes software developed by the University of
-	California, Berkeley and its contributors.
- 4. Neither the name of the University nor the names of its contributors
-    may be used to endorse or promote products derived from this software
-    without specific prior written permission.
  .
- THIS SOFTWARE IS PROVIDED BY THE AUTHOR(S) AND CONTRIBUTORS ``AS IS'' AND
- ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
- IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
- ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR(S) OR CONTRIBUTORS BE LIABLE
- FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
- DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
- OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
- LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
- OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
- SUCH DAMAGE.
+ Copyright 1999-2003 The OpenLDAP Foundation, Redwood City,
+ California, USA.  All Rights Reserved.  Permission to copy and
+ distribute verbatim copies of this document is granted.
+
+License: Unicode-3.0
+ UNICODE LICENSE V3
+ .
+ COPYRIGHT AND PERMISSION NOTICE
+ .
+ Copyright © 1991-2026 Unicode, Inc.
+ .
+ NOTICE TO USER: Carefully read the following legal agreement. BY
+ DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+ SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+ TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+ DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of data files and any associated documentation (the "Data Files") or
+ software and any associated documentation (the "Software") to deal in the
+ Data Files or Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, and/or sell
+ copies of the Data Files or Software, and to permit persons to whom the
+ Data Files or Software are furnished to do so, provided that either (a)
+ this copyright and permission notice appear with all copies of the Data
+ Files or Software, or (b) this copyright and permission notice appear in
+ associated Documentation.
+ .
+ THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+ KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+ THIRD PARTY RIGHTS.
+ .
+ IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+ BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+ OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+ WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+ FILES OR SOFTWARE.
+ .
+ Except as contained in this notice, the name of a copyright holder shall
+ not be used in advertising or otherwise to promote the sale, use or other
+ dealings in these Data Files or Software without prior written
+ authorization of the copyright holder.
+
+License: Unicode-mapping-tables
+ This file is provided as-is by Unicode, Inc. (The Unicode Consortium).
+ No claims are made as to fitness for any particular purpose.  No
+ warranties of any kind are expressed or implied.  The recipient
+ agrees to determine applicability of information provided.  If this
+ file has been provided on optical media by Unicode, Inc., the sole
+ remedy for any claim will be exchange of defective media within 90
+ days of receipt.
+ .
+ Unicode, Inc. hereby grants the right to freely use the information
+ supplied in this file in the creation of products supporting the
+ Unicode Standard, and to make copies of this file in any form for
+ internal or external distribution as long as this notice remains
+ attached.

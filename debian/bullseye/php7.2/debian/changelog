@@ -1,3 +1,9 @@
+php7.2 (7.2.34-70+debsuryorg12.1+php+1+bullseye1+cldn2) bullseye; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026
+
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 18:55:42 +0000
+
 php7.2 (7.2.34-70+debsuryorg12.1+php+1+bullseye1+cldn1) bullseye; urgency=medium
 
   * Rebuild for Debian 11 with the cumulative vendor security fixes of

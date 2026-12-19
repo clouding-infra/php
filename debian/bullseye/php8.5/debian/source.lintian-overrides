@@ -1,3 +1,1 @@
-php8.5 source: license-problem-json-evil README.REDIST.BINS
-php8.5 source: missing-build-dependency-for-dh_-command dh_systemd_start *
-php8.5 source: source-is-missing ext/standard/tests/image/*
+php8.5 source: source-is-missing [ext/standard/tests/image/*]

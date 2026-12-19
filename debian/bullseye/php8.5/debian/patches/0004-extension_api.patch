@@ -8,7 +8,7 @@ Subject: extension_api
  2 files changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/configure.ac b/configure.ac
-index 37de503..573ddef 100644
+index 9050cc6..cd1cab4 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -1355,12 +1355,14 @@ ZEND_MODULE_API_NO=$($EGREP '#define ZEND_MODULE_API_NO ' $srcdir/Zend/zend_modu

@@ -7,7 +7,7 @@ Subject: Override result of AC_PROG_LN_S to fix FTBFS on ppc64el
  1 file changed, 5 insertions(+)
 
 diff --git a/configure.ac b/configure.ac
-index c3a34d1..0354895 100644
+index 6304e95..f669de4 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -137,6 +137,11 @@ AC_PROG_CPP

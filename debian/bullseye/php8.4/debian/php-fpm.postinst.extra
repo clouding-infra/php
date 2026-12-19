@@ -17,6 +17,11 @@ else
     }
 fi
 
+if [ "$1" = "configure" ] && [ ! -e /var/log/php@PHP_VERSION@-fpm.log ]; then
+    # php-fpm would create the log as root:root 0600 on its first start
+    install -m 0640 -o root -g adm /dev/null /var/log/php@PHP_VERSION@-fpm.log
+fi
+
 if [ "$1" = "triggered" ] && [ "$2" = "/etc/php/@PHP_VERSION@/fpm/conf.d" ]; then
     invoke-rc.d php@PHP_VERSION@-fpm restart
 fi
