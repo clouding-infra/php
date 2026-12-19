@@ -6,7 +6,7 @@ ctype_config = --enable-ctype=shared
 exif_config = --enable-exif=shared
 fileinfo_config = --enable-fileinfo=shared
 ffi_config = --with-ffi=shared
-ftp_config = --enable-ftp=shared --with-openssl-dir=/usr
+ftp_config = --enable-ftp=shared
 gettext_config = --with-gettext=shared,/usr
 iconv_config = --with-iconv=shared
 pdo_config = --enable-pdo=shared

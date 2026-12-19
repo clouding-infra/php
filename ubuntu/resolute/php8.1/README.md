@@ -1,6 +1,6 @@
 # PHP 8.1 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `8.1.34-14+ubuntu26.04.1+cldn1`
+Published version: `8.1.34-14+ubuntu26.04.1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php8.1 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php8.1 8.1.34-14+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php8.1/`](../../../sources/apt/php8.1/)):
 
 ```
-1ea5110eda831696434394d0bd4d6c748d4b8c2d7a9b6e8dc87426798c60d300  php8.1_8.1.34-14+ubuntu26.04.1+cldn1.dsc
+fa032af76d9caf34217ee0cf8581abd87ddf76c0612ec7cb52d009e280530a73  php8.1_8.1.34-14+ubuntu26.04.1+cldn2.dsc
 ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251  php8.1_8.1.34.orig.tar.xz
-33753cd528994743ddfd2e32f661a5f3a58cebc3c8c9ef6e81af8188b4cfdb3d  php8.1_8.1.34-14+ubuntu26.04.1+cldn1.debian.tar.xz
+9e3e0547b9041d314662b0e6c4b4ca1e9a0d3fee87890eba85c54f64f33788f6  php8.1_8.1.34-14+ubuntu26.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.1 (8.1.34-14+ubuntu26.04.1+cldn2) resolute; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026
+
+ -- clouding.io build <soporte@clouding.io>  Sat, 19 Dec 2026 21:38:06 +0000
+
 php8.1 (8.1.34-14+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
   * Rebuild of Sury 8.1.34-14+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
@@ -39,6 +45,15 @@ php8.1 (8.1.34-14+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
  -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 21:35:46 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`0136-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0136-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`0144-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0144-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`0145-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0145-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](debian/patches/0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
+- [`0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](debian/patches/0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
+- [`0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 
 ## Shared libraries
 

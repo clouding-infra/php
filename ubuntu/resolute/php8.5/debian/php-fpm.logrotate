@@ -5,6 +5,7 @@
 	notifempty
 	compress
 	delaycompress
+	create 0640 root adm
 	postrotate
 		if [ -x /usr/lib/php/php@PHP_VERSION@-fpm-reopenlogs ]; then
 			/usr/lib/php/php@PHP_VERSION@-fpm-reopenlogs;

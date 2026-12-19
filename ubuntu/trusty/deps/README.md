@@ -23,4 +23,4 @@ Every non-PHP source package we rebuilt for this release (component `deps`).
 | [`php-cldn-rdkafka`](php-cldn-rdkafka/) | `2.0.2-1+ubuntu14.04.1+cldn1` |
 | [`php-cldn-vips`](php-cldn-vips/) | `8.10.5-2+deb11u1+ubuntu14.04.1+cldn1` |
 | [`php-cldn-zstd`](php-cldn-zstd/) | `1.5.4+dfsg2-5+ubuntu14.04.1+cldn1` |
-| [`php-defaults`](php-defaults/) | `101~+ubuntu14.04.1+cldn2` |
+| [`php-defaults`](php-defaults/) | `108~+ubuntu14.04.1+cldn1` |

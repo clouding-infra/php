@@ -1,3 +1,9 @@
+php7.3 (7.3.33-41+ubuntu26.04.1+cldn2) resolute; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026
+
+ -- clouding.io build <soporte@clouding.io>  Sat, 19 Dec 2026 18:34:27 +0000
+
 php7.3 (7.3.33-41+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
   * Rebuild of Sury 7.3.33-41+ubuntu22.04.1+deb.sury.org+1 for Ubuntu

@@ -1,6 +1,6 @@
 # PHP 7.0 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `7.0.33-97+ubuntu26.04.1+cldn1`
+Published version: `7.0.33-97+ubuntu26.04.1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php7.0 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php7.0 7.0.33-97+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.0/`](../../../sources/apt/php7.0/)):
 
 ```
-4390a6f3afc2fb231a0d3632c3732ec1ee3bb95af36de4c3900f11794c0e8ade  php7.0_7.0.33-97+ubuntu26.04.1+cldn1.dsc
+df60beaf82ec6f479a7ca32e1f24c18f9e1ec2cddcdef3bab7f56cf07eb65eda  php7.0_7.0.33-97+ubuntu26.04.1+cldn2.dsc
 ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php7.0_7.0.33.orig.tar.xz
-6d9974e367b33797ec51868c2f251c4c42a3744ae0ac7c33def9b9013968e905  php7.0_7.0.33-97+ubuntu26.04.1+cldn1.debian.tar.xz
+5fc241ee8c17a95238f53eb6f6f23ee47325e7b5197965d3c8703a1bf0b5a736  php7.0_7.0.33-97+ubuntu26.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.0 (7.0.33-97+ubuntu26.04.1+cldn2) resolute; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026
+
+ -- clouding.io build <soporte@clouding.io>  Sat, 19 Dec 2026 13:42:05 +0000
+
 php7.0 (7.0.33-97+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
   * Rebuild of Sury 7.0.33-97+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
@@ -39,6 +45,13 @@ php7.0 (7.0.33-97+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
  -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 22:12:54 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`0393-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0393-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 
 ## Shared libraries
 

@@ -10,5 +10,5 @@ Description: @description@ module for PHP [default]
  open source general-purpose scripting language that is especially suited
  for web development and can be embedded into HTML.
  .
- This package is a dependency package, which depends on Debian's default
- PHP version (currently @PHP_VERSION@).
+ This package is a dependency package, which depends on the default PHP
+ version (currently @PHP_VERSION@).
