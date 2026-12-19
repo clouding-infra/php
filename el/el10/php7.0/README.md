@@ -1,6 +1,6 @@
 # PHP 7.0 for RHEL 10 / AlmaLinux 10 / Rocky 10
 
-Published version: `php70-php 7.0.33-47.1.el10.cldn3` (software collection `php70`, installed under `/opt/remi/php70`, as Remi's).
+Published version: `php70-php 7.0.33-47.1.el10.cldn4` (software collection `php70`, installed under `/opt/remi/php70`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/10/x86_64/
@@ -10,7 +10,7 @@ baseurl=https://php-repos.clouding.io/el/10/x86_64/
 
 Started from Remi Collet's `php70-php-7.0.33-47.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php70-php-7.0.33-47.1.el10.cldn3.src.rpm` (in [`https://php-repos.clouding.io/el/10/SRPMS/`](https://php-repos.clouding.io/el/10/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php70-php-7.0.33-47.1.el10.cldn4.src.rpm` (in [`https://php-repos.clouding.io/el/10/SRPMS/`](https://php-repos.clouding.io/el/10/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php-7.0.33.tar.xz
@@ -28,6 +28,9 @@ The PECL extensions built for this collection are listed in [`../pecl/`](../pecl
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
 * Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
 - Cumulative PHP critical security fixes of 19 November 2026
 
@@ -45,6 +48,10 @@ Files we added to the source RPM:
 - [`n19-CVE-2026-126714.patch`](SOURCES/n19-CVE-2026-126714.patch)
 - [`n19-CVE-2026-129289.patch`](SOURCES/n19-CVE-2026-129289.patch)
 - [`n19-CVE-2026-129496.patch`](SOURCES/n19-CVE-2026-129496.patch)
+- [`n20-0393-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](SOURCES/n20-0393-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`n20-0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](SOURCES/n20-0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`n20-0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](SOURCES/n20-0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`n20-0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](SOURCES/n20-0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 - [`php-cldn-openssl3.patch`](SOURCES/php-cldn-openssl3.patch)
 - [`php-cldn-php2shell-bailout.patch`](SOURCES/php-cldn-php2shell-bailout.patch)
 

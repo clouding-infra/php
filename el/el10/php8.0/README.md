@@ -1,6 +1,6 @@
 # PHP 8.0 for RHEL 10 / AlmaLinux 10 / Rocky 10
 
-Published version: `php80-php 8.0.30-22.el10.remi` (software collection `php80`, installed under `/opt/remi/php80`).
+Published version: `php80-php 8.0.30-24.el10.remi` (software collection `php80`, installed under `/opt/remi/php80`).
 
 **Not rebuilt.** Remi Collet's own packages (rpms.remirepo.net) for this release already contain the php2shell fixes, so php-repos.clouding.io publishes them unchanged: the same signed RPMs, only the repository metadata is ours.
 

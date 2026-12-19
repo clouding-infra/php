@@ -56,18 +56,18 @@
   "8.5": "mirror 8.5.14-1.el9.remi"
  },
  "el10": {
-  "5.6": "ours 5.6.40-47.1.el10.cldn3",
-  "7.0": "ours 7.0.33-47.1.el10.cldn3",
-  "7.1": "ours 7.1.33-34.1.el10.cldn3",
-  "7.2": "ours 7.2.34-32.1.el10.cldn1",
-  "7.3": "ours 7.3.33-25.1.el10.cldn1",
-  "7.4": "mirror 7.4.33-32.el10.remi",
-  "8.0": "mirror 8.0.30-22.el10.remi",
-  "8.1": "mirror 8.1.34-7.el10.remi",
-  "8.2": "mirror 8.2.36-1.el10.remi",
-  "8.3": "mirror 8.3.37-1.el10.remi",
-  "8.4": "mirror 8.4.28-1.el10.remi",
-  "8.5": "mirror 8.5.13-1.el10.remi"
+  "5.6": "ours 5.6.40-47.1.el10.cldn4",
+  "7.0": "ours 7.0.33-47.1.el10.cldn4",
+  "7.1": "ours 7.1.33-34.1.el10.cldn4",
+  "7.2": "ours 7.2.34-32.1.el10.cldn2",
+  "7.3": "ours 7.3.33-25.1.el10.cldn2",
+  "7.4": "mirror 7.4.33-34.el10.remi",
+  "8.0": "mirror 8.0.30-24.el10.remi",
+  "8.1": "mirror 8.1.34-9.el10.remi",
+  "8.2": "mirror 8.2.37-1.el10.remi",
+  "8.3": "mirror 8.3.38-1.el10.remi",
+  "8.4": "mirror 8.4.29-1.el10.remi",
+  "8.5": "mirror 8.5.14-1.el10.remi"
  },
  "fc43": {
   "5.6": "ours 5.6.40-47.1.fc43.cldn2",
