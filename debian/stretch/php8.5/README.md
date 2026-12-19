@@ -1,6 +1,6 @@
 # PHP 8.5 for Debian 9 (Stretch)
 
-Published version: `8.5.13-2+ubuntu16.04.1+cldn1`
+Published version: `8.5.14-1+ubuntu16.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/debian stretch php8.5 deps

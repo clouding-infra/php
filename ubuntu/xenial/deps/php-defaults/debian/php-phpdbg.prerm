@@ -3,7 +3,7 @@
 set -e
 
 if [ "$1" = "remove" ] || [ "$1" = "deconfigure" ]; then
-    update-alternatives --remove phpdbg /usr/bin/phpdbg@PHP_VERSION@
+    update-alternatives --remove phpdbg /usr/bin/phpdbg.default
 fi
 
 #DEBHELPER#

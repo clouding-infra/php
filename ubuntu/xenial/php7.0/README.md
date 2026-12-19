@@ -1,6 +1,6 @@
 # PHP 7.0 for Ubuntu 16.04 LTS (Xenial)
 
-Published version: `7.0.33-97+ubuntu16.04.1+cldn1`
+Published version: `7.0.33-97+ubuntu16.04.1+cldn2`
 
 ```
 deb http://php-repos.clouding.io/ubuntu xenial php7.0 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php7.0 7.0.33-97+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.0/`](../../../sources/apt/php7.0/)):
 
 ```
-b366c6b96138271771fbb3ba7fd0f15feae6b939a1015d87add400856e1fb186  php7.0_7.0.33-97+ubuntu16.04.1+cldn1.dsc
+6d780a426e589c84ba068aae44f962b58c39c06d5acfa808e30335f45b64ebe3  php7.0_7.0.33-97+ubuntu16.04.1+cldn2.dsc
 ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php7.0_7.0.33.orig.tar.xz
-c9288e9ce96616fcec99d8041e94a7dc2df56b319e1dbc0f17e3929459c0440f  php7.0_7.0.33-97+ubuntu16.04.1+cldn1.debian.tar.xz
+7664f2f0c074908f69335ae2abfbe4822d02cffbb56687ceb6fea87ab44b24fe  php7.0_7.0.33-97+ubuntu16.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.0 (7.0.33-97+ubuntu16.04.1+cldn2) xenial; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026
+
+ -- clouding.io build <soporte@clouding.io>  Sat, 19 Dec 2026 03:09:30 +0000
+
 php7.0 (7.0.33-97+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
   * Rebuild of Sury 7.0.33-97+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
@@ -41,6 +47,13 @@ php7.0 (7.0.33-97+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
  -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 17:10:12 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`0393-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0393-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

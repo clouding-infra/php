@@ -1,6 +1,6 @@
 Package: @package@
 Architecture: any
-Depends: php-common (>= 2:95~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
          ${php:Depends},

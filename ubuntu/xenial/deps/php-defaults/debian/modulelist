@@ -1,6 +1,7 @@
 bcmath Bcmath
 bz2 bzip2
 curl CURL
+dba DBA
 enchant Enchant
 gd GD
 gmp GMP

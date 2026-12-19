@@ -706,10 +706,10 @@ index e754933..798f036 100644
    AS_CASE([$host_alias],
      [*aix*], [
 diff --git a/sapi/apache2handler/php_functions.c b/sapi/apache2handler/php_functions.c
-index b0434f2..b9ea532 100644
+index 4cbb793..1bf03e7 100644
 --- a/sapi/apache2handler/php_functions.c
 +++ b/sapi/apache2handler/php_functions.c
-@@ -463,12 +463,22 @@ PHP_INI_BEGIN()
+@@ -489,12 +489,22 @@ PHP_INI_BEGIN()
  	STD_PHP_INI_BOOLEAN("last_modified",	"0",	PHP_INI_ALL,	OnUpdateBool,	last_modified,	php_apache2_info_struct, php_apache2_info)
  PHP_INI_END()
  

@@ -706,10 +706,10 @@ index c295f04..12e4efd 100644
    *aix*)
      EXTRA_LDFLAGS="$EXTRA_LDFLAGS -Wl,-brtl -Wl,-bI:$APXS_LIBEXECDIR/httpd.exp"
 diff --git a/sapi/apache2handler/php_functions.c b/sapi/apache2handler/php_functions.c
-index 27b8aab..7bf905f 100644
+index 8277f3e..04c817e 100644
 --- a/sapi/apache2handler/php_functions.c
 +++ b/sapi/apache2handler/php_functions.c
-@@ -480,12 +480,22 @@ PHP_INI_BEGIN()
+@@ -506,12 +506,22 @@ PHP_INI_BEGIN()
  	STD_PHP_INI_BOOLEAN("last_modified",	"0",	PHP_INI_ALL,	OnUpdateBool,	last_modified,	php_apache2_info_struct, php_apache2_info)
  PHP_INI_END()
  

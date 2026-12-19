@@ -15,4 +15,4 @@ Every non-PHP source package we rebuilt for this release (component `deps`).
 | [`php-cldn-rabbitmq`](php-cldn-rabbitmq/) | `0.11.0-1+deb12u3+ubuntu16.04.1+cldn2` |
 | [`php-cldn-rdkafka`](php-cldn-rdkafka/) | `2.0.2-1+ubuntu16.04.1+cldn1` |
 | [`php-cldn-zstd`](php-cldn-zstd/) | `1.5.4+dfsg2-5+ubuntu16.04.1+cldn1` |
-| [`php-defaults`](php-defaults/) | `101~+ubuntu16.04.1+cldn2` |
+| [`php-defaults`](php-defaults/) | `108~+ubuntu16.04.1+cldn1` |
