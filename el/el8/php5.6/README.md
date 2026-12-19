@@ -1,6 +1,6 @@
 # PHP 5.6 for RHEL 8 / AlmaLinux 8 / Rocky 8
 
-Published version: `php56-php 5.6.40-47.1.el8.cldn3` (software collection `php56`, installed under `/opt/remi/php56`, as Remi's).
+Published version: `php56-php 5.6.40-47.1.el8.cldn4` (software collection `php56`, installed under `/opt/remi/php56`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/8/x86_64/
@@ -10,7 +10,7 @@ baseurl=https://php-repos.clouding.io/el/8/x86_64/
 
 Started from Remi Collet's `php56-php-5.6.40-47.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php56-php-5.6.40-47.1.el8.cldn3.src.rpm` (in [`https://php-repos.clouding.io/el/8/SRPMS/`](https://php-repos.clouding.io/el/8/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php56-php-5.6.40-47.1.el8.cldn4.src.rpm` (in [`https://php-repos.clouding.io/el/8/SRPMS/`](https://php-repos.clouding.io/el/8/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 4ea784f18c225fd3bb9b2477b42051119b289038e16df840bd4249784f875590  php-5.6.40-strip.tar.xz
@@ -21,6 +21,9 @@ Our source RPM: `php56-php-5.6.40-47.1.el8.cldn3.src.rpm` (in [`https://php-repo
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
 * Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
 - Cumulative PHP critical security fixes of 19 November 2026
 
@@ -36,6 +39,10 @@ Files we added to the source RPM:
 - [`n19-CVE-2026-126714.patch`](SOURCES/n19-CVE-2026-126714.patch)
 - [`n19-CVE-2026-129289.patch`](SOURCES/n19-CVE-2026-129289.patch)
 - [`n19-CVE-2026-129496.patch`](SOURCES/n19-CVE-2026-129496.patch)
+- [`n20-0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](SOURCES/n20-0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`n20-0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](SOURCES/n20-0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`n20-0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](SOURCES/n20-0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`n20-0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](SOURCES/n20-0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 - [`php-cldn-php2shell-bailout.patch`](SOURCES/php-cldn-php2shell-bailout.patch)
 
 ## Shared libraries
