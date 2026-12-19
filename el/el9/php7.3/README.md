@@ -1,6 +1,6 @@
 # PHP 7.3 for RHEL 9 / AlmaLinux 9 / Rocky 9
 
-Published version: `php73-php 7.3.33-25.1.el9.cldn1` (software collection `php73`, installed under `/opt/remi/php73`, as Remi's).
+Published version: `php73-php 7.3.33-25.1.el9.cldn2` (software collection `php73`, installed under `/opt/remi/php73`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/9/x86_64/
@@ -10,7 +10,7 @@ baseurl=https://php-repos.clouding.io/el/9/x86_64/
 
 Started from Remi Collet's `php73-php-7.3.33-25.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php73-php-7.3.33-25.1.el9.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/9/SRPMS/`](https://php-repos.clouding.io/el/9/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php73-php-7.3.33-25.1.el9.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/9/SRPMS/`](https://php-repos.clouding.io/el/9/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 166eaccde933381da9516a2b70ad0f447d7cec4b603d07b9a916032b215b90cc  php-7.3.33.tar.xz
@@ -28,6 +28,9 @@ The PECL extensions built for this collection are listed in [`../pecl/`](../pecl
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
 * Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
 - rebuild for this release (php-repos.clouding.io)
 - build with OpenSSL 3.0: minimal OpenSSL 3.0 patch (backport from Ondrej Sury)
@@ -36,6 +39,10 @@ Cumulative PHP critical security fixes of 19 November 2026
 
 Files we added to the source RPM:
 
+- [`n20-0267-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](SOURCES/n20-0267-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`n20-0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](SOURCES/n20-0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`n20-0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](SOURCES/n20-0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`n20-0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](SOURCES/n20-0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 - [`php-cldn-openssl3.patch`](SOURCES/php-cldn-openssl3.patch)
 
 ## Shared libraries
