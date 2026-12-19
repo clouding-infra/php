@@ -24,3 +24,5 @@ The built packages are attached to this repository's releases: one release per P
 The [Enterprise Linux 9 source receipts](rpm/el9-clouding-sources.tsv) record the published Clouding source RPM sizes and SHA-256 checksums. The [Remi mirror receipts](rpm/remi/el9-mirrors.tsv) map the Enterprise Linux 9 binary source references to the signed upstream files.
 
 The [Enterprise Linux 10 source receipts](rpm/el10-clouding-sources.tsv) record the published Clouding source RPM sizes and SHA-256 checksums. The [Remi mirror receipts](rpm/remi/el10-mirrors.tsv) map the Enterprise Linux 10 binary source references to the signed upstream files.
+
+The [Enterprise Linux 8 source receipts](rpm/el8-clouding-sources.tsv) record the published Clouding source RPM sizes and SHA-256 checksums. The [Remi mirror receipts](rpm/remi/el8-mirrors.tsv) map the Enterprise Linux 8 binary source references to the signed upstream files.
