@@ -20,3 +20,5 @@ Every source file used to build the packages of php-repos.clouding.io. The build
 Our EL/Fedora source RPMs (`*.cldnN.src.rpm`) are Remi's source RPMs plus the spec and patch changes documented in `el/` and `fedora/`. They are published at php-repos.clouding.io (`SRPMS/`).
 
 The built packages are attached to this repository's releases: one release per PHP version, one archive per distribution.
+
+The [Enterprise Linux 9 source receipts](rpm/el9-clouding-sources.tsv) record the published Clouding source RPM sizes and SHA-256 checksums. The [Remi mirror receipts](rpm/remi/el9-mirrors.tsv) map the Enterprise Linux 9 binary source references to the signed upstream files.

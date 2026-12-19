@@ -128,7 +128,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 25.1%{?dist}.cldn1
+Release: 25.1%{?dist}.cldn2
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -246,6 +246,10 @@ Patch236: php-from-8.2.36-to-7.3.patch
 Patch300: php-7.0.10-datetests.patch
 # clouding.io: OpenSSL 3.0 support, Ondrej Sury 0059-Add-minimal-OpenSSL-3.0-patch.patch (noble build)
 Patch301: php-cldn-openssl3.patch
+Patch302: n20-0267-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
+Patch303: n20-0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
+Patch304: n20-0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
+Patch305: n20-0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
 
 # WIP
 
@@ -1055,6 +1059,10 @@ sed -e 's/php-devel/%{?scl_prefix}php-devel/' -i scripts/phpize.in
 # Fixes for tests
 %patch -P300 -p1 -b .datetests
 %patch -P301 -p1 -b .cldnossl3
+%patch -P302 -p1
+%patch -P303 -p1
+%patch -P304 -p1
+%patch -P305 -p1
 
 # WIP patch
 
@@ -2011,6 +2019,9 @@ EOF
 
 
 %changelog
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
 * Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
 - rebuild for this release (php-repos.clouding.io)
 - build with OpenSSL 3.0: minimal OpenSSL 3.0 patch (backport from Ondrej Sury)

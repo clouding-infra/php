@@ -1,0 +1,6 @@
+published_srpm	bytes	sha256	source_directory	public_url
+php56-php-5.6.40-47.1.el9.cldn4.src.rpm	12959287	6d6c48631f297a9772c2db09aa7400440a44ab8d34c47e7f2d27ef8dc5a166b5	../../el/el9/php5.6/	https://php-repos.clouding.io/el/9/SRPMS/php56-php-5.6.40-47.1.el9.cldn4.src.rpm
+php70-php-7.0.33-47.1.el9.cldn4.src.rpm	12285763	754d20d9d8387453f4e15ea3757639f397f55f5c7c22cdbd2ef00115a0948d36	../../el/el9/php7.0/	https://php-repos.clouding.io/el/9/SRPMS/php70-php-7.0.33-47.1.el9.cldn4.src.rpm
+php71-php-7.1.33-34.1.el9.cldn4.src.rpm	12578115	9000faa978108195d39f68596722b00e7ec90cf9912c17293ece97464be8091c	../../el/el9/php7.1/	https://php-repos.clouding.io/el/9/SRPMS/php71-php-7.1.33-34.1.el9.cldn4.src.rpm
+php72-php-7.2.34-32.1.el9.cldn2.src.rpm	12660166	2bcb02042f10ae51e9073923d7ceb16c7907f719c1a0be4ed5ee3d00c243900a	../../el/el9/php7.2/	https://php-repos.clouding.io/el/9/SRPMS/php72-php-7.2.34-32.1.el9.cldn2.src.rpm
+php73-php-7.3.33-25.1.el9.cldn2.src.rpm	12500730	ddaea0f518024649d67b414690a6f0606bb80e2aa5fa5b32fa7cae374c2948cb	../../el/el9/php7.3/	https://php-repos.clouding.io/el/9/SRPMS/php73-php-7.3.33-25.1.el9.cldn2.src.rpm
