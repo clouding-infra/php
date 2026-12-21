@@ -1,15 +1,26 @@
 --- remi/php.spec	2026-11-19 01:00:00.000000000 +0100
-+++ cldn/php.spec	2026-11-20 20:53:52.000000000 +0100
++++ cldn/php.spec	2026-12-21 10:09:06.000000000 +0100
 @@ -128,7 +128,7 @@
  Summary: PHP scripting language for creating dynamic web sites
  Name:    %{?scl_prefix}php
  Version: %{upver}%{?rcver:~%{rcver}}
 -Release: 25%{?dist}
-+Release: 25.1%{?dist}.cldn1
++Release: 25.1%{?dist}.cldn2
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
-@@ -300,13 +300,7 @@
+@@ -244,6 +244,10 @@
+ # Fixes for tests (300+)
+ # Factory is droped from system tzdata
+ Patch300: php-7.0.10-datetests.patch
++Patch301: n20-0267-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
++Patch302: n20-0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
++Patch303: n20-0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
++Patch304: n20-0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
+ 
+ # WIP
+ 
+@@ -300,13 +304,7 @@
  %endif
  %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
  # httpd have threaded MPM by default
@@ -23,7 +34,18 @@
  %endif
  
  
-@@ -1079,23 +1073,23 @@
+@@ -1052,6 +1050,10 @@
+ 
+ # Fixes for tests
+ %patch -P300 -p1 -b .datetests
++%patch -P301 -p1
++%patch -P302 -p1
++%patch -P303 -p1
++%patch -P304 -p1
+ 
+ # WIP patch
+ 
+@@ -1079,23 +1081,23 @@
  
  # ----- Manage known as failed test -------
  # affected by systzdata patch
@@ -55,10 +77,13 @@
  
  # Safety check for API version change.
  pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
-@@ -2008,6 +2002,9 @@
+@@ -2008,6 +2010,12 @@
  
  
  %changelog
++* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
++- Cumulative PHP critical security fixes of 17 December 2026
++
 +* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
 +- Cumulative PHP critical security fixes of 19 November 2026
 +

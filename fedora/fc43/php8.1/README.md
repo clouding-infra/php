@@ -1,6 +1,6 @@
 # PHP 8.1 for Fedora 43
 
-Published version: `php81-php 8.1.34-7.fc43.remi` (software collection `php81`, installed under `/opt/remi/php81`).
+Published version: `php81-php 8.1.34-9.fc43.remi` (software collection `php81`, installed under `/opt/remi/php81`).
 
 **Not rebuilt.** Remi Collet's own packages (rpms.remirepo.net) for this release already contain the php2shell fixes, so php-repos.clouding.io publishes them unchanged: the same signed RPMs, only the repository metadata is ours.
 

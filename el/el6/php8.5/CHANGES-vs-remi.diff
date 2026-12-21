@@ -1,5 +1,5 @@
---- remi/php.spec	2026-11-18 01:00:00.000000000 +0100
-+++ cldn/php.spec	2026-11-21 06:25:24.000000000 +0100
+--- remi/php.spec	2026-12-16 01:00:00.000000000 +0100
++++ cldn/php.spec	2026-12-21 07:39:11.000000000 +0100
 @@ -38,10 +38,10 @@
  %global _httpd_confdir     %{_root_sysconfdir}/httpd/conf.d
  %global _httpd_moddir      %{_libdir}/httpd/modules
@@ -152,13 +152,16 @@
  Summary: Files needed for building PHP extensions
  Requires: %{?scl_prefix}php-cli%{?_isa} = %{version}-%{release}
  # always needed to build extension
-@@ -410,12 +415,11 @@
+@@ -410,7 +415,7 @@
  # see "php-config --libs"
  Requires: krb5-devel%{?_isa}
  Requires: libxml2-devel%{?_isa}
 -Requires: openssl-devel%{?_isa} >= 1.0.2
 +Requires: %{?scl_prefix}cldn-libs-devel%{?_isa}
- %if %{with libpcre}
+ %if %{with liburiparser}
+ Requires: uriparser-devel%{?_isa} >= %{liburiparser_minver}
+ %endif
+@@ -418,7 +423,6 @@
  Requires: pcre2-devel%{?_isa} >= 10.30
  %endif
  Requires: zlib-devel%{?_isa}
@@ -166,7 +169,7 @@
  Conflicts:  php-nikic-php-parser5 <  5.6.1
  
  %description devel
-@@ -428,9 +432,9 @@
+@@ -431,9 +435,9 @@
  # All files licensed under PHP version 3.01
  License:  PHP-3.01
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
@@ -178,16 +181,18 @@
  
  %description ldap
  The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
-@@ -484,7 +488,7 @@
+@@ -487,8 +491,8 @@
  Provides: %{?scl_prefix}php_database
  Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
  BuildRequires: krb5-devel
 -BuildRequires: openssl-devel >= 1.0.2
+-BuildRequires: libpq-devel
 +BuildRequires: openssl-devel
- BuildRequires: postgresql-devel
++BuildRequires: postgresql-devel
  
  %description pgsql
-@@ -522,7 +526,7 @@
+ The %{?scl_prefix}php-pgsql package add PostgreSQL database support to PHP.
+@@ -525,7 +529,7 @@
  %if %{with iodbc}
  BuildRequires: pkgconfig(libiodbc)
  %else
@@ -196,7 +201,7 @@
  %endif
  
  %description odbc
-@@ -637,7 +641,7 @@
+@@ -640,7 +644,7 @@
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
  %if %{with libgd}
  %if 0%{?rhel}
@@ -205,7 +210,7 @@
  %else
  BuildRequires: pkgconfig(gdlib) >= 2.3.3
  %endif
-@@ -684,7 +688,7 @@
+@@ -687,7 +691,7 @@
  Summary: A database abstraction layer module for PHP applications
  # All files licensed under PHP version 3.01
  License: PHP-3.01
@@ -214,7 +219,7 @@
  BuildRequires: tokyocabinet-devel
  BuildRequires: lmdb-devel
  %if %{with qdbm}
-@@ -730,9 +734,9 @@
+@@ -733,9 +737,9 @@
  # All files licensed under PHP version 3.01
  License:  PHP-3.01
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
@@ -227,7 +232,7 @@
  
  %description intl
  The %{?scl_prefix}php-intl package contains a dynamic shared object that will add
-@@ -839,7 +843,11 @@
+@@ -842,7 +846,11 @@
  : Enable Dtrace build
  %endif
  
@@ -239,7 +244,7 @@
  
  %setup -q -n php-%{upver}%{?rcver}
  
-@@ -865,6 +873,7 @@
+@@ -868,6 +876,7 @@
  
  # Fixes for tests
  %patch -P300 -p1 -b .datetests
@@ -247,7 +252,7 @@
  
  # WIP patch
  
-@@ -889,26 +898,26 @@
+@@ -892,26 +901,26 @@
  # ----- Manage known as failed test -------
  # affected by systzdata patch
  %if %{with tzdata}
@@ -282,7 +287,7 @@
  
  # Safety check for API version change.
  pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
-@@ -999,6 +1008,7 @@
+@@ -1002,6 +1011,7 @@
  
  
  %build
@@ -290,7 +295,7 @@
  # This package fails to build with LTO due to undefined symbols.  LTO
  # was disabled in OpenSuSE as well, but with no real explanation why
  # beyond the undefined symbols.  It really shold be investigated further.
-@@ -1025,7 +1035,7 @@
+@@ -1028,7 +1038,7 @@
  touch configure.ac
  ./buildconf --force
  
@@ -299,7 +304,7 @@
  export CFLAGS
  
  # Install extension modules in %{_libdir}/php/modules.
-@@ -1106,7 +1116,6 @@
+@@ -1109,7 +1119,6 @@
  pushd build-cgi
  
  build --enable-pcntl \
@@ -307,7 +312,7 @@
        --enable-phpdbg --enable-phpdbg-readline \
        --enable-mbstring=shared \
        --enable-mbregex \
-@@ -1119,7 +1128,7 @@
+@@ -1122,7 +1131,7 @@
        --with-xpm \
        --with-freetype \
  %endif
@@ -316,7 +321,7 @@
        --enable-calendar=shared \
        --enable-bcmath=shared \
        --with-bz2=shared \
-@@ -1160,7 +1169,7 @@
+@@ -1163,7 +1172,7 @@
        --with-pdo-odbc=shared,unixODBC \
  %endif
        --with-pdo-mysql=shared,mysqlnd \
@@ -325,7 +330,7 @@
        --with-pdo-sqlite=shared \
  %if %{with sqlite3}
        --with-sqlite3=shared \
-@@ -1219,7 +1228,6 @@
+@@ -1222,7 +1231,6 @@
  # Build php-fpm and embed
  pushd build-fpm
  build --enable-fpm \
@@ -333,7 +338,7 @@
        --with-fpm-selinux \
        --with-fpm-acl \
        --enable-embed \
-@@ -1293,9 +1301,9 @@
+@@ -1296,9 +1304,9 @@
  cp %{SOURCE9} modconf
  %endif
  
@@ -346,7 +351,7 @@
  
  sed -e 's:/var/lib:%{_localstatedir}/lib:' \
      -i $RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
-@@ -1333,17 +1341,17 @@
+@@ -1336,17 +1344,17 @@
  # tmpfiles.d
  # install -m 755 -d $RPM_BUILD_ROOT%{_prefix}/lib/tmpfiles.d
  # install -m 644 php-fpm.tmpfiles $RPM_BUILD_ROOT%{_prefix}/lib/tmpfiles.d/php-fpm.conf
@@ -374,7 +379,7 @@
  
  # Switch to UDS
  # FPM
-@@ -1381,6 +1389,7 @@
+@@ -1384,6 +1392,7 @@
  done
  
  TESTCMD="$TESTCMD --define extension_dir=$RPM_BUILD_ROOT%{_libdir}/php/modules"
@@ -382,7 +387,7 @@
  
  # Generate files lists and stub .ini files for each subpackage
  for mod in pgsql odbc ldap snmp \
-@@ -1496,30 +1505,22 @@
+@@ -1499,30 +1508,22 @@
  
  
  %post fpm
@@ -425,7 +430,7 @@
  
  %files
  %{_httpd_moddir}/libphp.so
-@@ -1532,14 +1533,13 @@
+@@ -1535,14 +1536,13 @@
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/wsdlcache
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/opcache
  %config(noreplace) %{_httpd_confdir}/%{name}.conf
@@ -444,7 +449,7 @@
  %doc php.ini-*
  %config(noreplace) %{_sysconfdir}/php.ini
  %config(noreplace) %{_sysconfdir}/php.d/10-opcache.ini
-@@ -1582,7 +1582,7 @@
+@@ -1585,7 +1585,7 @@
  
  %files fpm
  %doc php-fpm.conf.default www.conf.default
@@ -453,7 +458,7 @@
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/session
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/wsdlcache
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/opcache
-@@ -1591,10 +1591,7 @@
+@@ -1594,10 +1594,7 @@
  %config(noreplace) %{_sysconfdir}/php-fpm.d/www.conf
  %config(noreplace) %{_root_sysconfdir}/logrotate.d/%{?scl_prefix}php-fpm
  # {_prefix}/lib/tmpfiles.d/php-fpm.conf
@@ -465,7 +470,7 @@
  %{_sbindir}/php-fpm
  %dir %{_sysconfdir}/php-fpm.d
  # log owned by apache for log
-@@ -1629,11 +1626,11 @@
+@@ -1632,11 +1629,11 @@
  %files snmp -f files.snmp
  %files xml -f files.xml
  %files mbstring -f files.mbstring
@@ -479,15 +484,19 @@
  %files gmp -f files.gmp
  %files dba -f files.dba
  %files pdo -f files.pdo
-@@ -1660,6 +1657,7 @@
+@@ -1663,7 +1660,11 @@
  %dir %{_datadir}/php/preload
  
  
 +
  %changelog
- * Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.5.13-1
- - Update to 8.5.13 - http://www.php.net/releases/8_5_13.php
-@@ -1668,6 +1666,22 @@
++* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
++- Cumulative PHP critical security fixes of 17 December 2026
++
+ * Wed Dec 16 2026 Remi Collet <remi@remirepo.net> - 8.5.14-1
+ - Update to 8.5.14 - http://www.php.net/releases/8_5_14.php
+ 
+@@ -1680,6 +1681,22 @@
  - Update to 8.5.13RC1
  - use ICU 78.3
  

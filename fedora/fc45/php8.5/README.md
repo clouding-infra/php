@@ -1,6 +1,6 @@
 # PHP 8.5 for Fedora 45
 
-Published version: `php85-php 8.5.13-1.fc45.remi` (software collection `php85`, installed under `/opt/remi/php85`).
+Published version: `php85-php 8.5.14-1.fc45.remi` (software collection `php85`, installed under `/opt/remi/php85`).
 
 **Not rebuilt.** Remi Collet's own packages (rpms.remirepo.net) for this release already contain the php2shell fixes, so php-repos.clouding.io publishes them unchanged: the same signed RPMs, only the repository metadata is ours.
 

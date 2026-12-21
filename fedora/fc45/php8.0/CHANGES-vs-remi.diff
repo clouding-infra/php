@@ -1,15 +1,15 @@
 --- remi/php.spec	2026-10-21 02:00:00.000000000 +0200
-+++ cldn/php.spec	2026-11-18 01:00:00.000000000 +0100
++++ cldn/php.spec	2026-12-18 01:00:00.000000000 +0100
 @@ -125,7 +125,7 @@
  Summary: PHP scripting language for creating dynamic web sites
  Name:    %{?scl_prefix}php
  Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
 -Release: 21%{?dist}
-+Release: 22.1%{?dist}.cldn1
++Release: 22.1%{?dist}.cldn2
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
-@@ -247,14 +247,16 @@
+@@ -247,14 +247,22 @@
  Patch236: php-gh22643.patch
  # One cumulative patch per version
  Patch237: php-from-8.2.34-to-8.0.patch
@@ -25,10 +25,16 @@
  Patch302: php-8.0.30-pcretests.patch
 +# clouding.io: ext/xml compatibility with libxml2 >= 2.13.2 (backport of the PHP 8.2+ fix)
 +Patch303: php-cldn-xml-libxml2.patch
++Patch304: n20-0200-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
++Patch305: n20-0208-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
++Patch306: n20-0209-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
++Patch307: n20-0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
++Patch308: n20-0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch
++Patch309: n20-0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch
  
  # WIP
  
-@@ -270,7 +272,7 @@
+@@ -270,7 +278,7 @@
  %endif
  BuildRequires: %{?dtsprefix}libstdc++-devel
  # no pkgconfig to avoid compat-openssl10
@@ -37,7 +43,7 @@
  BuildRequires: pkgconfig(sqlite3) >= 3.7.4
  BuildRequires: pkgconfig(zlib) >= 1.2.0.4
  BuildRequires: smtpdaemon
-@@ -527,7 +529,7 @@
+@@ -527,7 +535,7 @@
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
  BuildRequires: pkgconfig(krb5)
  BuildRequires: pkgconfig(krb5-gssapi)
@@ -46,7 +52,7 @@
  BuildRequires: libc-client-devel
  
  %description imap
-@@ -543,7 +545,7 @@
+@@ -543,7 +551,7 @@
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
  BuildRequires: pkgconfig(libsasl2)
  BuildRequires: openldap-devel
@@ -55,7 +61,7 @@
  
  %description ldap
  The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
-@@ -597,7 +599,7 @@
+@@ -597,7 +605,7 @@
  Provides: %{?scl_prefix}php_database
  Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
  BuildRequires: krb5-devel
@@ -64,7 +70,7 @@
  BuildRequires: postgresql-devel
  
  %description pgsql
-@@ -876,9 +878,9 @@
+@@ -876,9 +884,9 @@
  # All files licensed under PHP version 3.01
  License: PHP
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
@@ -77,7 +83,7 @@
  
  %description intl
  The %{?scl_prefix}php-intl package contains a dynamic shared object that will add
-@@ -1071,12 +1073,14 @@
+@@ -1071,12 +1079,20 @@
  %patch -P235 -p1 -b .cve7260
  %patch -P236 -p1 -b .gh22643
  %patch -P237 -p1 -b .8234
@@ -90,13 +96,22 @@
  %patch -P301 -p1 -b .zlibng
  %patch -P302 -p1 -b .pcretests
 +%patch -P303 -p1 -b .cldnxml
++%patch -P304 -p1
++%patch -P305 -p1
++%patch -P306 -p1
++%patch -P307 -p1
++%patch -P308 -p1
++%patch -P309 -p1
  
  # WIP patch
  
-@@ -1974,6 +1978,36 @@
+@@ -1974,6 +1990,39 @@
  
  
  %changelog
++* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
++- Cumulative PHP critical security fixes of 17 December 2026
++
 +* Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.1.34-7
 +- Fix PHP-CGI out-of-bounds read and write during PATH_INFO correction
 +  CVE-2026-129538

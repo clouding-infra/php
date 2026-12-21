@@ -1,5 +1,5 @@
---- remi/php.spec	2026-11-18 01:00:00.000000000 +0100
-+++ cldn/php.spec	2026-11-21 07:13:20.000000000 +0100
+--- remi/php.spec	2026-12-15 01:00:00.000000000 +0100
++++ cldn/php.spec	2026-12-21 10:46:15.000000000 +0100
 @@ -136,7 +136,7 @@
  Summary: PHP scripting language for creating dynamic web sites
  Name:    %{?scl_prefix}php
@@ -81,14 +81,16 @@
  
  %description ldap
  The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
-@@ -555,6 +556,7 @@
+@@ -555,7 +556,8 @@
  Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
  BuildRequires: krb5-devel
  BuildRequires: openssl-devel >= 1.0.2
+-BuildRequires: libpq-devel
 +BuildRequires: openssl11-devel
- BuildRequires: postgresql-devel
++BuildRequires: postgresql-devel
  
  %description pgsql
+ The %{?scl_prefix}php-pgsql package add PostgreSQL database support to PHP.
 @@ -835,9 +837,9 @@
  # All files licensed under PHP version 3.01
  License:  PHP-3.01
@@ -150,10 +152,19 @@
  
  # Safety check for API version change.
  pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
-@@ -1850,6 +1858,9 @@
+@@ -1850,12 +1858,18 @@
  
  
  %changelog
++* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
++- Cumulative PHP critical security fixes of 17 December 2026
++
+ * Tue Dec 15 2026 Remi Collet <remi@remirepo.net> - 8.2.37-1
+ - Update to 8.2.37 - http://www.php.net/releases/8_2_37.php
+ 
+ * Tue Nov 24 2026 Remi Collet <remi@remirepo.net> - 8.2.36-2
+ - EL-10: rebuild using libpq
+ 
 +* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
 +- Rebuild with the 19 November PHP security fixes for EL7.
 +

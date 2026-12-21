@@ -1,6 +1,6 @@
 # PHP 8.5 for CentOS / RHEL 7
 
-Published version: `php85-php 8.5.13-1.1.el7.cldn1` (software collection `php85`, installed under `/opt/remi/php85`, as Remi's).
+Published version: `php85-php 8.5.14-1.1.el7.cldn1` (software collection `php85`, installed under `/opt/remi/php85`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/7/x86_64/
@@ -8,12 +8,12 @@ baseurl=https://php-repos.clouding.io/el/7/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php85-php-8.5.13-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php85-php-8.5.14-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php85-php-8.5.13-1.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php85-php-8.5.14-1.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
-607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f  php-8.5.13.tar.xz
+1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e  php-8.5.14.tar.xz
 ```
 
 Other source RPMs of ours for this PHP version (collection metapackage, private libraries, PEAR):
@@ -29,8 +29,8 @@ The PECL extensions built for this collection are listed in [`../pecl/`](../pecl
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
-- Rebuild with the 19 November PHP security fixes for EL7.
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
 ```
 
 ## Shared libraries

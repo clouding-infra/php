@@ -1,6 +1,6 @@
 # PHP 8.1 for CentOS / RHEL 6
 
-Published version: `php81-php 8.1.34-7.1.el6.cldn1` (software collection `php81`, installed under `/opt/remi/php81`, as Remi's).
+Published version: `php81-php 8.1.34-7.1.el6.cldn2` (software collection `php81`, installed under `/opt/remi/php81`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/6/x86_64/
@@ -10,7 +10,7 @@ baseurl=https://php-repos.clouding.io/el/6/x86_64/
 
 Started from Remi Collet's `php81-php-8.1.34-7.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php81-php-8.1.34-7.1.el6.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/6/SRPMS/`](https://php-repos.clouding.io/el/6/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php81-php-8.1.34-7.1.el6.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/6/SRPMS/`](https://php-repos.clouding.io/el/6/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251  php-8.1.34.tar.xz
@@ -32,11 +32,18 @@ The PECL extensions built for this collection are listed in [`../pecl/`](../pecl
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
 ```
 
 Files we added to the source RPM:
 
+- [`n20-0136-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](SOURCES/n20-0136-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`n20-0144-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](SOURCES/n20-0144-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`n20-0145-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](SOURCES/n20-0145-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`n20-0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](SOURCES/n20-0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
+- [`n20-0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](SOURCES/n20-0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
+- [`n20-0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](SOURCES/n20-0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 - [`php-fpm.init`](SOURCES/php-fpm.init)
 
 ## Shared libraries

@@ -1,6 +1,6 @@
 # PHP 8.0 for CentOS / RHEL 7
 
-Published version: `php80-php 8.0.30-22.1.el7.cldn1` (software collection `php80`, installed under `/opt/remi/php80`, as Remi's).
+Published version: `php80-php 8.0.30-22.1.el7.cldn2` (software collection `php80`, installed under `/opt/remi/php80`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/7/x86_64/
@@ -10,7 +10,7 @@ baseurl=https://php-repos.clouding.io/el/7/x86_64/
 
 Started from Remi Collet's `php80-php-8.0.30-21.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff). The spec changelog carries a borrowed Remi 8.1.34-7 entry. The PHP 8.0 packaging base is 8.0.30-21.
 
-Our source RPM: `php80-php-8.0.30-22.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php80-php-8.0.30-22.1.el7.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 216ab305737a5d392107112d618a755dc5df42058226f1670e9db90e77d777d9  php-8.0.30.tar.xz
@@ -21,12 +21,21 @@ Our source RPM: `php80-php-8.0.30-22.1.el7.cldn1.src.rpm` (in [`https://php-repo
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
 * Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
 - Rebuild with the 19 November PHP security fixes for EL7.
 ```
 
 Files we added to the source RPM:
 
+- [`n20-0200-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](SOURCES/n20-0200-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`n20-0208-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](SOURCES/n20-0208-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`n20-0209-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](SOURCES/n20-0209-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`n20-0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](SOURCES/n20-0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`n20-0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](SOURCES/n20-0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
+- [`n20-0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](SOURCES/n20-0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
 - [`php-from-8.2.35-to-8.0.patch`](SOURCES/php-from-8.2.35-to-8.0.patch)
 - [`php-from-8.2.36-to-8.0.patch`](SOURCES/php-from-8.2.36-to-8.0.patch)
 

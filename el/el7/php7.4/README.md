@@ -1,6 +1,6 @@
 # PHP 7.4 for CentOS / RHEL 7
 
-Published version: `php74-php 7.4.33-32.1.el7.cldn1` (software collection `php74`, installed under `/opt/remi/php74`, as Remi's).
+Published version: `php74-php 7.4.33-32.1.el7.cldn2` (software collection `php74`, installed under `/opt/remi/php74`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/7/x86_64/
@@ -10,7 +10,7 @@ baseurl=https://php-repos.clouding.io/el/7/x86_64/
 
 Started from Remi Collet's `php74-php-7.4.33-32.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php74-php-7.4.33-32.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php74-php-7.4.33-32.1.el7.cldn2.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
 924846abf93bc613815c55dd3f5809377813ac62a9ec4eb3778675b82a27b927  php-7.4.33.tar.xz
@@ -21,8 +21,16 @@ Our source RPM: `php74-php-7.4.33-32.1.el7.cldn1.src.rpm` (in [`https://php-repo
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
 ```
+
+Files we added to the source RPM:
+
+- [`n20-0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](SOURCES/n20-0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`n20-0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](SOURCES/n20-0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`n20-0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](SOURCES/n20-0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`n20-0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](SOURCES/n20-0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 
 ## Shared libraries
 

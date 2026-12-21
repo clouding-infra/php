@@ -1,6 +1,6 @@
 # PHP 8.4 for CentOS / RHEL 6
 
-Published version: `php84-php 8.4.28-1.1.el6.cldn1` (software collection `php84`, installed under `/opt/remi/php84`, as Remi's).
+Published version: `php84-php 8.4.29-1.1.el6.cldn1` (software collection `php84`, installed under `/opt/remi/php84`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/6/x86_64/
@@ -8,12 +8,12 @@ baseurl=https://php-repos.clouding.io/el/6/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php84-php-8.4.28-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php84-php-8.4.29-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php84-php-8.4.28-1.1.el6.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/6/SRPMS/`](https://php-repos.clouding.io/el/6/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php84-php-8.4.29-1.1.el6.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/6/SRPMS/`](https://php-repos.clouding.io/el/6/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
-0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72  php-8.4.28.tar.xz
+f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47  php-8.4.29.tar.xz
 ```
 
 Other source RPMs of ours for this PHP version (collection metapackage, private libraries, PEAR):
@@ -30,7 +30,8 @@ The PECL extensions built for this collection are listed in [`../pecl/`](../pecl
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
 ```
 
 Files we added to the source RPM:

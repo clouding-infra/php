@@ -1,6 +1,6 @@
 # PHP 8.2 for CentOS / RHEL 7
 
-Published version: `php82-php 8.2.36-1.1.el7.cldn1` (software collection `php82`, installed under `/opt/remi/php82`, as Remi's).
+Published version: `php82-php 8.2.37-1.1.el7.cldn1` (software collection `php82`, installed under `/opt/remi/php82`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/7/x86_64/
@@ -8,12 +8,12 @@ baseurl=https://php-repos.clouding.io/el/7/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php82-php-8.2.36-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php82-php-8.2.37-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php82-php-8.2.36-1.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php82-php-8.2.37-1.1.el7.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/7/SRPMS/`](https://php-repos.clouding.io/el/7/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
-df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa  php-8.2.36.tar.xz
+aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263  php-8.2.37.tar.xz
 ```
 
 ## What we changed, exactly
@@ -21,8 +21,8 @@ df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa  php-8.2.36.tar
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-* Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
-- Rebuild with the 19 November PHP security fixes for EL7.
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
 ```
 
 ## Shared libraries

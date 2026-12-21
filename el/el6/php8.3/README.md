@@ -1,6 +1,6 @@
 # PHP 8.3 for CentOS / RHEL 6
 
-Published version: `php83-php 8.3.37-1.1.el6.cldn1` (software collection `php83`, installed under `/opt/remi/php83`, as Remi's).
+Published version: `php83-php 8.3.38-1.1.el6.cldn1` (software collection `php83`, installed under `/opt/remi/php83`, as Remi's).
 
 ```
 baseurl=https://php-repos.clouding.io/el/6/x86_64/
@@ -8,12 +8,12 @@ baseurl=https://php-repos.clouding.io/el/6/x86_64/
 
 ## Source
 
-Started from Remi Collet's `php83-php-8.3.37-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
+Started from Remi Collet's `php83-php-8.3.38-1.remi.src.rpm`. The complete difference in the spec file is in [`CHANGES-vs-remi.diff`](CHANGES-vs-remi.diff).
 
-Our source RPM: `php83-php-8.3.37-1.1.el6.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/6/SRPMS/`](https://php-repos.clouding.io/el/6/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
+Our source RPM: `php83-php-8.3.38-1.1.el6.cldn1.src.rpm` (in [`https://php-repos.clouding.io/el/6/SRPMS/`](https://php-repos.clouding.io/el/6/SRPMS/)). Our spec file is [`php.spec`](php.spec); every patch and extra source file is in [`SOURCES/`](SOURCES/). These are the archive checksums from the published source RPM:
 
 ```
-0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb  php-8.3.37.tar.xz
+c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415  php-8.3.38.tar.xz
 ```
 
 Other source RPMs of ours for this PHP version (collection metapackage, private libraries, PEAR):
@@ -30,7 +30,8 @@ The PECL extensions built for this collection are listed in [`../pecl/`](../pecl
 Our `%changelog` entries. Each one names every change and the reason for it:
 
 ```
-
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
 ```
 
 Files we added to the source RPM:

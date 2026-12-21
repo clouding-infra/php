@@ -1,5 +1,5 @@
---- remi/php.spec	2026-11-18 01:00:00.000000000 +0100
-+++ cldn/php.spec	2026-11-21 06:25:24.000000000 +0100
+--- remi/php.spec	2026-12-16 01:00:00.000000000 +0100
++++ cldn/php.spec	2026-12-21 07:39:11.000000000 +0100
 @@ -38,10 +38,10 @@
  %global _httpd_confdir     %{_root_sysconfdir}/httpd/conf.d
  %global _httpd_moddir      %{_libdir}/httpd/modules
@@ -179,15 +179,17 @@
  
  %description ldap
  The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
-@@ -477,7 +480,7 @@
+@@ -477,8 +480,8 @@
  Provides: %{?scl_prefix}php_database
  Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
  BuildRequires: krb5-devel
 -BuildRequires: openssl-devel >= 1.0.2
+-BuildRequires: libpq-devel
 +BuildRequires: openssl-devel
- BuildRequires: postgresql-devel
++BuildRequires: postgresql-devel
  
  %description pgsql
+ The %{?scl_prefix}php-pgsql package add PostgreSQL database support to PHP.
 @@ -515,7 +518,7 @@
  %if %{with iodbc}
  BuildRequires: pkgconfig(libiodbc)
@@ -484,15 +486,19 @@
  %files gmp -f files.gmp
  %files dba -f files.dba
  %files pdo -f files.pdo
-@@ -1650,6 +1646,7 @@
+@@ -1650,7 +1646,11 @@
  %dir %{_datadir}/php/preload
  
  
 +
  %changelog
- * Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.4.28-1
- - Update to 8.4.28 - http://www.php.net/releases/8_4_28.php
-@@ -1658,6 +1655,22 @@
++* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
++- Cumulative PHP critical security fixes of 17 December 2026
++
+ * Wed Dec 16 2026 Remi Collet <remi@remirepo.net> - 8.4.29-1
+ - Update to 8.4.29 - http://www.php.net/releases/8_4_29.php
+ 
+@@ -1667,6 +1667,22 @@
  - update to 8.4.28RC1
  - use ICU 78.3
  
