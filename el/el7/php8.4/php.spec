@@ -92,7 +92,7 @@
 %global gh_short     %(c=%{gh_commit}; echo ${c:0:7})
 %global gh_owner     php
 %global gh_project   php-src
-%global upver        8.4.28
+%global upver        8.4.29
 #global rcver        RC1
 # TODO set PHP_EXTRA_VERSION for EOL version
 
@@ -1658,6 +1658,18 @@ fi
 
 
 %changelog
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
+* Wed Dec 16 2026 Remi Collet <remi@remirepo.net> - 8.4.29-1
+- Update to 8.4.29 - http://www.php.net/releases/8_4_29.php
+
+* Wed Dec  2 2026 Remi Collet <remi@remirepo.net> - 8.4.29~RC1-1
+- update to 8.4.29RC1
+
+* Tue Nov 24 2026 Remi Collet <remi@remirepo.net> - 8.4.28-2
+- EL-10: rebuild using libpq
+
 * Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
 - Rebuild with the 19 November PHP security fixes for EL7.
 

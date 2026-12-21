@@ -135,7 +135,7 @@
 %global gh_short     %(c=%{gh_commit}; echo ${c:0:7})
 %global gh_owner     php
 %global gh_project   php-src
-%global upver        8.2.36
+%global upver        8.2.37
 
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
@@ -1845,6 +1845,15 @@ systemctl try-restart %{?scl:%{scl}-}php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
+* Tue Dec 15 2026 Remi Collet <remi@remirepo.net> - 8.2.37-1
+- Update to 8.2.37 - http://www.php.net/releases/8_2_37.php
+
+* Tue Nov 24 2026 Remi Collet <remi@remirepo.net> - 8.2.36-2
+- EL-10: rebuild using libpq
+
 * Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.2.36-1
 - Update to 8.2.36 - http://www.php.net/releases/8_2_36.php
 - use ICU 78.3

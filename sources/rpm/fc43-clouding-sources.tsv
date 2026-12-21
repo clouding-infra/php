@@ -1,0 +1,6 @@
+published_srpm	bytes	sha256	source_directory	public_url
+php56-php-5.6.40-47.1.fc43.cldn3.src.rpm	13085530	ce3dd17375cd3e1f45ee4a5f22a0ac1ab28a6fcfed2f2c814239335f4b829d88	../../fedora/fc43/php5.6/	https://php-repos.clouding.io/fedora/43/SRPMS/php56-php-5.6.40-47.1.fc43.cldn3.src.rpm
+php70-php-7.0.33-47.1.fc43.cldn3.src.rpm	12421001	9dc2650edb85c0f868628dc2664de96ddfdda895a90bad7baebb3ea9379f95df	../../fedora/fc43/php7.0/	https://php-repos.clouding.io/fedora/43/SRPMS/php70-php-7.0.33-47.1.fc43.cldn3.src.rpm
+php71-php-7.1.33-34.1.fc43.cldn3.src.rpm	12706935	ac94058b93e13c99412023c41253e2800ec5c2fffae8eb08ae68c20cb602d033	../../fedora/fc43/php7.1/	https://php-repos.clouding.io/fedora/43/SRPMS/php71-php-7.1.33-34.1.fc43.cldn3.src.rpm
+php72-php-7.2.34-32.1.fc43.cldn2.src.rpm	12793827	dd8f620669eae94c53f67ef45cadf0f0e8c9ce1afc21c0dd087a021ab6ae25c5	../../fedora/fc43/php7.2/	https://php-repos.clouding.io/fedora/43/SRPMS/php72-php-7.2.34-32.1.fc43.cldn2.src.rpm
+php73-php-7.3.33-25.1.fc43.cldn2.src.rpm	12636214	fd5f6868a1720e638faa10eb3cf0be75278a873cbe11f9fe648b1bebde4a83ed	../../fedora/fc43/php7.3/	https://php-repos.clouding.io/fedora/43/SRPMS/php73-php-7.3.33-25.1.fc43.cldn2.src.rpm

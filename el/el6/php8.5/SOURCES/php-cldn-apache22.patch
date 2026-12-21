@@ -36,13 +36,14 @@ diff -ru a/sapi/apache2handler/php_apache.h b/sapi/apache2handler/php_apache.h
 diff -ru a/sapi/apache2handler/php_functions.c b/sapi/apache2handler/php_functions.c
 --- a/sapi/apache2handler/php_functions.c	2026-10-19 19:02:46.000000000 +0200
 +++ b/sapi/apache2handler/php_functions.c	2026-10-25 15:59:16.675587209 +0100
-@@ -16,6 +16,8 @@
+@@ -16,7 +16,9 @@
  
  #define ZEND_INCLUDE_FULL_WINDOWS_HEADERS
  
 +/* Apache 2.2: ap_loaded_modules is only declared for CORE_PRIVATE (as in PHP 8.3) */
 +#define CORE_PRIVATE
  #include "php.h"
+ #include "php_main.h"
  #ifdef strcasecmp
  # undef strcasecmp
 @@ -353,7 +355,12 @@
@@ -58,3 +59,13 @@ diff -ru a/sapi/apache2handler/php_functions.c b/sapi/apache2handler/php_functio
  #endif
  
  	for (n = 0; ap_loaded_modules[n]; ++n) {
+--- a/sapi/apache2handler/sapi_apache2.c
++++ b/sapi/apache2handler/sapi_apache2.c
+@@ -18,6 +18,7 @@
+ 
+ #define ZEND_INCLUDE_FULL_WINDOWS_HEADERS
+ 
++#define CORE_PRIVATE
+ #include "php.h"
+ #ifdef strcasecmp
+ # undef strcasecmp

@@ -137,7 +137,7 @@
 %global gh_short     %(c=%{gh_commit}; echo ${c:0:7})
 %global gh_owner     php
 %global gh_project   php-src
-%global upver        8.3.37
+%global upver        8.3.38
 # TODO set PHP_EXTRA_VERSION for EOL version
 
 Summary: PHP scripting language for creating dynamic web sites
@@ -1863,6 +1863,15 @@ systemctl try-restart %{?scl:%{scl}-}php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
+* Tue Dec 15 2026 Remi Collet <remi@remirepo.net> - 8.3.38-1
+- Update to 8.3.38 - http://www.php.net/releases/8_3_38.php
+
+* Tue Nov 24 2026 Remi Collet <remi@remirepo.net> - 8.3.37-2
+- EL-10: rebuild using libpq
+
 * Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.3.37-1
 - Update to 8.3.37 - http://www.php.net/releases/8_3_37.php
 - use ICU 78.3

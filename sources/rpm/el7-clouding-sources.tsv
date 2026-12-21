@@ -1,0 +1,13 @@
+published_srpm	bytes	sha256	source_directory	public_url
+php56-php-5.6.40-47.1.el7.cldn4.src.rpm	13000147	4ebe7fdb9574023be729adda86f7623284b56c0415ecbc0c43c77be752294a0c	../../el/el7/php5.6/	https://php-repos.clouding.io/el/7/SRPMS/php56-php-5.6.40-47.1.el7.cldn4.src.rpm
+php70-php-7.0.33-47.1.el7.cldn4.src.rpm	12332775	77a9442f3de1d279bd834a9982e97601f1f95c5aa636f99bc035d0cb512a4372	../../el/el7/php7.0/	https://php-repos.clouding.io/el/7/SRPMS/php70-php-7.0.33-47.1.el7.cldn4.src.rpm
+php71-php-7.1.33-34.1.el7.cldn4.src.rpm	12624459	6a3e447026f18ef069ba69aeff087da5783d36277a8b012b2b67006f7cb3526b	../../el/el7/php7.1/	https://php-repos.clouding.io/el/7/SRPMS/php71-php-7.1.33-34.1.el7.cldn4.src.rpm
+php72-php-7.2.34-32.1.el7.cldn2.src.rpm	12708835	0a8406a0265b5338f5cbbf4ec9942735dbf0bf8f7448a909b3b1ba3cb61825eb	../../el/el7/php7.2/	https://php-repos.clouding.io/el/7/SRPMS/php72-php-7.2.34-32.1.el7.cldn2.src.rpm
+php73-php-7.3.33-25.1.el7.cldn2.src.rpm	12552484	c11248de7de47708c83106ad57fe4d0d94773cb1bbc6b1cf1720177cf553945d	../../el/el7/php7.3/	https://php-repos.clouding.io/el/7/SRPMS/php73-php-7.3.33-25.1.el7.cldn2.src.rpm
+php74-php-7.4.33-32.1.el7.cldn2.src.rpm	10882439	7f26503a2a015977c379e334d7df2c0fdd744c22a9659289c20099bc013ccba6	../../el/el7/php7.4/	https://php-repos.clouding.io/el/7/SRPMS/php74-php-7.4.33-32.1.el7.cldn2.src.rpm
+php80-php-8.0.30-22.1.el7.cldn2.src.rpm	11293703	4babcecca1af12caadf1934a5342ded49b427c46106751790cff1e4ce0aa2161	../../el/el7/php8.0/	https://php-repos.clouding.io/el/7/SRPMS/php80-php-8.0.30-22.1.el7.cldn2.src.rpm
+php81-php-8.1.34-7.1.el7.cldn2.src.rpm	12243923	31ba880d1b34f5af34a835fef97c50cc93ab2f96f097efeda4c775b957ca28d8	../../el/el7/php8.1/	https://php-repos.clouding.io/el/7/SRPMS/php81-php-8.1.34-7.1.el7.cldn2.src.rpm
+php82-php-8.2.37-1.1.el7.cldn1.src.rpm	12459976	a1fc71d23a9d3d5c01e13d66c437b58c3d1227806b3648c05f7eec4923a48771	../../el/el7/php8.2/	https://php-repos.clouding.io/el/7/SRPMS/php82-php-8.2.37-1.1.el7.cldn1.src.rpm
+php83-php-8.3.38-1.1.el7.cldn1.src.rpm	12910292	64b23a23ee8fd06c9ea65a5ff83dfdc54996ce274c11710ab8fe42542af0befc	../../el/el7/php8.3/	https://php-repos.clouding.io/el/7/SRPMS/php83-php-8.3.38-1.1.el7.cldn1.src.rpm
+php84-php-8.4.29-1.1.el7.cldn1.src.rpm	14189649	f31ae1d5d0c7b083cc507ad4aba0deddba0ed2b857f9356bd5beb5bdbddba773	../../el/el7/php8.4/	https://php-repos.clouding.io/el/7/SRPMS/php84-php-8.4.29-1.1.el7.cldn1.src.rpm
+php85-php-8.5.14-1.1.el7.cldn1.src.rpm	14888414	0af63fbf0d5a06c96b1cdbd5bd7bd627a06ca14df0db8c215258fd7cb96e22c9	../../el/el7/php8.5/	https://php-repos.clouding.io/el/7/SRPMS/php85-php-8.5.14-1.1.el7.cldn1.src.rpm

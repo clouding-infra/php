@@ -128,7 +128,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 32.1%{?dist}.cldn1
+Release: 32.1%{?dist}.cldn2
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -247,6 +247,10 @@ Patch300: php-7.0.10-datetests.patch
 # Revert changes for pcre < 8.34
 Patch301: php-7.0.0-oldpcre.patch
 Patch302: php-cldn-openssl3.patch
+Patch303: n20-0300-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
+Patch304: n20-0307-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
+Patch305: n20-0308-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
+Patch306: n20-0311-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
 
 # WIP
 
@@ -1055,6 +1059,10 @@ if ! pkg-config libpcre --atleast-version 8.34 ; then
 fi
 %endif
 %patch -P302 -p1 -b .cldnossl3
+%patch -P303 -p1
+%patch -P304 -p1
+%patch -P305 -p1
+%patch -P306 -p1
 
 # WIP patch
 
@@ -2016,6 +2024,9 @@ EOF
 
 
 %changelog
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
 * Fri Nov 20 2026 clouding.io build <soporte@clouding.io>
 - Cumulative PHP critical security fixes of 19 November 2026
 

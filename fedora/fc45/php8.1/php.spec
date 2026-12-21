@@ -133,7 +133,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
-Release: 7.1%{?dist}.cldn1
+Release: 7.1%{?dist}.cldn2
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -227,6 +227,12 @@ Patch301: php-8.1.27-zlib-tests.patch
 Patch302: php-8.1.32-pcretests.patch
 # clouding.io: ext/xml compatibility with libxml2 >= 2.13.2 (backport of the PHP 8.2+ fix)
 Patch303: php-cldn-xml-libxml2.patch
+Patch304: n20-0136-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
+Patch305: n20-0144-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
+Patch306: n20-0145-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
+Patch307: n20-0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch
+Patch308: n20-0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch
+Patch309: n20-0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
 
 # WIP
 
@@ -1025,6 +1031,12 @@ sed -e 's/php-devel/%{?scl_prefix}php-devel/' -i scripts/phpize.in
 %patch -P301 -p1 -b .zlibng
 %patch -P302 -p1 -b .pcretests
 %patch -P303 -p1 -b .cldnxml
+%patch -P304 -p1
+%patch -P305 -p1
+%patch -P306 -p1
+%patch -P307 -p1
+%patch -P308 -p1
+%patch -P309 -p1
 
 # WIP patch
 
@@ -1921,6 +1933,9 @@ EOF
 
 
 %changelog
+* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
+- Cumulative PHP critical security fixes of 17 December 2026
+
 * Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.1.34-7
 - Fix PHP-CGI out-of-bounds read and write during PATH_INFO correction
   CVE-2026-129538
