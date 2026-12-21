@@ -1,6 +1,6 @@
 # PHP 4.4 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `4.4.9-1+ubuntu14.04.1+cldn5`
+Published version: `4.4.9-1+ubuntu14.04.1+cldn7`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php4.4 deps
@@ -13,9 +13,9 @@ PHP 4.4.9, from the Debian php4 source package (see the changelog below).
 Our source package, as published (all its files are in [`sources/apt/php4-cldn/`](../../../sources/apt/php4-cldn/)):
 
 ```
-ca089606a861d7f694c9bece7f3450b137edcc78bdec5a9ec177ffbe8e70006c  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn5.dsc
+569c690b61230c0fa12e9536ad0469c15776adecc62cff90e2a2140da014d8ef  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn7.dsc
 2ac502d56ba3360fa4ea2e5c53ea6e35b6367a5654161f9aeec86a549b1656c2  php4-cldn_4.4.9.orig.tar.bz2
-5187297d7812731261e23380eca1e2164298941705269afd27ee7d233b7c7716  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn5.debian.tar.xz
+dee28af24da6f127d95dc4a0591ce271aaa18cbea4aef1ca1b317b9e04aa9744  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn7.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,21 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php4-cldn (4.4.9-1+ubuntu14.04.1+cldn7) trusty; urgency=medium
+
+  * apache2handler: never start a PHP request inside a running one
+    (CVE-2026-151113, patch 085).
+  * apache2handler: stop the request after a bailout in an Apache include
+    (CVE-2026-150630, patch 086).
+
+ -- clouding.io build <soporte@clouding.io>  Mon, 21 Dec 2026 00:21:52 +0000
+
+php4-cldn (4.4.9-1+ubuntu14.04.1+cldn6) trusty; urgency=medium
+
+  * Apply the cumulative POSIX shell escaping fix for CVE-2026-128988.
+
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 14:15:56 +0000
+
 php4-cldn (4.4.9-1+ubuntu14.04.1+cldn5) trusty; urgency=medium
 
   * Apply the cumulative session file-write protection for CVE-2026-126714.
@@ -52,6 +67,9 @@ Patches in `debian/patches/series`:
 - [`081-apache-2.4.patch`](debian/patches/081-apache-2.4.patch)
 - [`082-openssl-1.0-trusty.patch`](debian/patches/082-openssl-1.0-trusty.patch)
 - [`083-session-file-write.patch`](debian/patches/083-session-file-write.patch)
+- [`084-shell-escaping-posix.patch`](debian/patches/084-shell-escaping-posix.patch)
+- [`085-apache2handler-defer-nested-request-CVE-2026-151113.patch`](debian/patches/085-apache2handler-defer-nested-request-CVE-2026-151113.patch)
+- [`086-apache2handler-include-bailout-CVE-2026-150630.patch`](debian/patches/086-apache2handler-include-bailout-CVE-2026-150630.patch)
 
 ## Shared libraries
 

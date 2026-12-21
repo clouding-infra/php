@@ -3,3 +3,5 @@
 082-openssl-1.0-trusty.patch
 083-session-file-write.patch
 084-shell-escaping-posix.patch
+085-apache2handler-defer-nested-request-CVE-2026-151113.patch
+086-apache2handler-include-bailout-CVE-2026-150630.patch
