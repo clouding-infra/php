@@ -117,7 +117,13 @@ def libtable(dist, comp, depnames, srcname):
     return '\n'.join(['| binary package | from the release | rebuilt by us (`deps` component) | private copy (`php-cldn-*`) |', '|---|---|---|---|'] + rows)
 
 def write(path, text):
-    os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'w', encoding='utf-8').write(text.rstrip() + '\n')
+    if path.endswith('.diff'):
+        content = text if text.endswith('\n') else text + '\n'
+    else:
+        content = text.rstrip() + '\n'
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', encoding='utf-8', newline='') as stream:
+        stream.write(content)
 
 def copytree(src, dst):
     if os.path.isdir(dst): shutil.rmtree(dst)
