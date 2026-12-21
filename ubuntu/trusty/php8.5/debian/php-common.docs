@@ -3,3 +3,4 @@ README.md
 UPGRADING
 UPGRADING.INTERNALS
 debian/README.Debian.security
+ext/lexbor/NOTICE

@@ -22,8 +22,6 @@ Build-Depends: debhelper (>= 9.20160709~),
                libcurl4-openssl-dev | libcurl-dev,
                libedit-dev (>= 2.11-20080614-4),
                libenchant-2-dev | libenchant-dev,
-               libevent-dev (>= 1.4.11),
-               libexpat1-dev (>= 1.95.2-2.1),
                libffi-dev,
                libfreetype6-dev,
                libgcrypt20-dev (>> 1.6.3) | libgcrypt11-dev (<< 1.5.4),
@@ -32,11 +30,8 @@ Build-Depends: debhelper (>= 9.20160709~),
                libgmp3-dev,
                php-cldn-icu-dev,
                libjpeg-dev | libjpeg62-dev,
-               libkrb5-dev,
                libldap2-dev,
                liblmdb-dev,
-               libmagic-dev,
-               libmhash-dev (>= 0.8.8),
                libnss-myhostname [linux-any],
                libonig-dev,
                libpam0g-dev,
@@ -52,7 +47,6 @@ Build-Depends: debhelper (>= 9.20160709~),
                libtidy-dev,
                libtool (>= 2.2),
                libwebp-dev,
-               libwrap0-dev,
                libxml2-dev (>= 2.9.4),
                php-cldn-libxslt-dev,
                libzip-dev (>= 1.0.0),
@@ -61,16 +55,15 @@ Build-Depends: debhelper (>= 9.20160709~),
                netcat-openbsd,
                php-common,
                re2c,
-               systemtap-sdt-dev,
                tzdata,
                unixodbc-dev,
                zlib1g-dev (>= 1.2.11)
 Build-Conflicts: bind-dev,
                  libxmlrpc-core-c3-dev
-Standards-Version: 4.5.0.0
+Standards-Version: 4.7.4
 Vcs-Git: https://salsa.debian.org/php-team/php.git -b debian/main/@PHP_VERSION@
 Vcs-Browser: https://salsa.debian.org/php-team/php/-/tree/debian/main/@PHP_VERSION@
-Homepage: http://www.php.net/
+Homepage: https://www.php.net/
 
 Package: libapache2-mod-php@PHP_VERSION@
 Section: httpd
@@ -202,12 +195,10 @@ Depends: autoconf (>= 2.63),
          libssl-dev,
          php@PHP_VERSION@-cli (>= ${binary:Version}),
          php@PHP_VERSION@-common (= ${binary:Version}),
-         pkg-config,
          shtool,
          ${libtool:Depends},
          ${misc:Depends},
-         ${perl:Depends}
-Conflicts: ${libtool:Conflicts}
+         ${pkgconf:Depends}
 Architecture: any
 Recommends: pkg-php-tools
 Suggests: dh-php

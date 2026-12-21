@@ -1,17 +1,17 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
---- sury/debian/compat	2026-11-18 13:29:50.000000000 +0100
-+++ cldn/debian/compat	2026-11-21 03:01:25.000000000 +0100
+--- sury/debian/compat	2026-12-15 21:55:09.000000000 +0100
++++ cldn/debian/compat	1970-01-01 01:00:00.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
 diff -ruN -x changelog sury/debian/control cldn/debian/control
---- sury/debian/control	2026-11-18 13:29:50.000000000 +0100
-+++ cldn/debian/control	2026-11-21 03:01:32.000000000 +0100
-@@ -4,17 +4,14 @@
+--- sury/debian/control	2026-12-15 21:55:09.000000000 +0100
++++ cldn/debian/control	1970-01-01 01:00:00.000000000 +0100
+@@ -4,52 +4,54 @@
  Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
             Lior Kaplan <kaplan@debian.org>
--Build-Depends: debhelper (>= 9.20160709~),
+-Build-Depends: debhelper (>= 10~),
 -               dh-apache2,
 +Build-Depends: debhelper (>= 9),
                 dpkg-dev (>= 1.16.1~),
@@ -21,13 +21,13 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
                 autoconf (>= 2.63),
                 automake,
                 bison,
-                chrpath,
-                default-libmysqlclient-dev | libmysqlclient-dev,
 -               firebird-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.5-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.1-dev [!hurd-any !m68k !hppa !ppc64],
-                flex,
++               chrpath,
++               default-libmysqlclient-dev | libmysqlclient-dev,
++               flex,
                 freetds-dev,
                 libacl1-dev,
-@@ -22,7 +19,7 @@
+                libapparmor-dev [linux-any],
                 libapr1-dev (>= 1.2.7-8),
                 libargon2-dev | libargon2-0-dev,
                 libbz2-dev,
@@ -36,24 +36,22 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
                 libdb-dev,
                 libedit-dev (>= 2.11-20080614-4),
                 libenchant-2-dev | libenchant-dev,
-@@ -31,10 +28,10 @@
                 libffi-dev,
                 libfreetype6-dev,
-                libgcrypt20-dev (>> 1.6.3) | libgcrypt11-dev (<< 1.5.4),
 -               libgd-dev (>= 2.1.0) | libgd2-dev,
++               libgcrypt20-dev (>> 1.6.3) | libgcrypt11-dev (<< 1.5.4),
 +               libjpeg-dev, libpng-dev, libfreetype6-dev, libxpm-dev,
-                libglib2.0-dev,
++               libglib2.0-dev,
                 libgmp3-dev,
 -               libicu-dev (>= 50.1),
 +               php-cldn-icu-dev,
                 libjpeg-dev | libjpeg62-dev,
-                libkrb5-dev,
                 libldap2-dev,
-@@ -44,24 +41,22 @@
+                liblmdb-dev,
                 libnss-myhostname [linux-any],
                 libonig-dev,
-                libpam0g-dev,
 -               libpcre2-dev (>= 10.30),
++               libpam0g-dev,
                 libpng-dev,
 -               libpq-dev (>= 10.0),
 +               php-cldn-libpq-dev,
@@ -69,9 +67,9 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
 +               libtidy-dev,
                 libtool (>= 2.2),
                 libwebp-dev,
-                libwrap0-dev,
 -               libxml2-dev (>= 2.9.4),
 -               libxslt1-dev (>= 1.0.18),
++               libwrap0-dev,
 +               php-cldn-libxml2-dev,
 +               php-cldn-libxslt-dev,
                 libzip-dev (>= 1.0.0),
@@ -80,7 +78,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
                 netbase,
                 netcat-openbsd,
                 php-common,
-@@ -80,7 +75,9 @@
+@@ -67,7 +69,9 @@
  Package: libapache2-mod-php8.4
  Section: httpd
  Architecture: any
@@ -91,7 +89,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           php8.4-cli,
           php8.4-common (= ${binary:Version}),
           php8.4-opcache,
-@@ -179,7 +176,7 @@
+@@ -166,7 +170,7 @@
  
  Package: php8.4-cli
  Architecture: any
@@ -100,7 +98,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           media-types | mime-support,
           php8.4-common (= ${binary:Version}),
           php8.4-opcache,
-@@ -206,7 +203,6 @@
+@@ -193,7 +197,6 @@
  Package: php8.4-dev
  Depends: autoconf (>= 2.63),
           automake (>= 1.11),
@@ -108,7 +106,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           libssl-dev,
           php8.4-cli (>= ${binary:Version}),
           php8.4-common (= ${binary:Version}),
-@@ -234,7 +230,6 @@
+@@ -219,7 +222,6 @@
           php8.4-common (= ${binary:Version}),
           php8.4-opcache,
           procps,
@@ -116,7 +114,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           tzdata,
           ucf,
           ${misc:Depends},
-@@ -262,7 +257,6 @@
+@@ -247,7 +249,6 @@
           php8.4-cli,
           php8.4-common (= ${binary:Version}),
           procps,
@@ -124,7 +122,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           tzdata,
           ucf,
           ${misc:Depends},
-@@ -499,29 +493,6 @@
+@@ -484,29 +485,6 @@
   .
   PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used
   open source general-purpose scripting language that is especially suited
@@ -132,14 +130,14 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
 -
 -Package: php8.4-interbase
 -Architecture: any
--Depends: php-common (>= 2:95~),
+-Depends: php-common (>= 2:103~),
 -         ucf,
 -         ${misc:Depends},
+-         ${php-interbase:Depends},
 -         ${php:Depends},
--	 ${php-interbase:Depends},
 -         ${shlibs:Depends}
 -Pre-Depends: ${misc:Pre-Depends},
--	     ${php-interbase:Pre-Depends}
+-             ${php-interbase:Pre-Depends}
 -Built-Using: ${php:Built-Using}
 -Replaces: ${php-interbase:Replaces}
 -Breaks: ${php-interbase:Breaks}
@@ -155,13 +153,15 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
  
  Package: php8.4-intl
 diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
---- sury/debian/control.in	2026-11-18 13:29:50.000000000 +0100
-+++ cldn/debian/control.in	2026-11-21 03:01:29.000000000 +0100
-@@ -5,16 +5,13 @@
+--- sury/debian/control.in	2026-12-15 21:55:09.000000000 +0100
++++ cldn/debian/control.in	1970-01-01 01:00:00.000000000 +0100
+@@ -4,15 +4,15 @@
+ Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
             Lior Kaplan <kaplan@debian.org>
- Build-Depends: debhelper (>= 9.20160709~),
+-Build-Depends: debhelper (>= 10~),
 -               dh-apache2,
++Build-Depends: debhelper (>= 9.20160709~),
                 dpkg-dev (>= 1.16.1~),
 -               apache2-bin (>= 2.4),
 -               apache2-dev (>= 2.4),
@@ -169,30 +169,31 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
                 autoconf (>= 2.63),
                 automake,
                 bison,
-                chrpath,
-                default-libmysqlclient-dev | libmysqlclient-dev,
 -               firebird-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.5-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.1-dev [!hurd-any !m68k !hppa !ppc64],
-                flex,
++               chrpath,
++               default-libmysqlclient-dev | libmysqlclient-dev,
++               flex,
                 freetds-dev,
                 libacl1-dev,
-@@ -31,10 +28,10 @@
+                libapparmor-dev [linux-any],
+@@ -25,31 +25,33 @@
+                libenchant-2-dev | libenchant-dev,
                 libffi-dev,
                 libfreetype6-dev,
-                libgcrypt20-dev (>> 1.6.3) | libgcrypt11-dev (<< 1.5.4),
 -               libgd-dev (>= 2.1.0) | libgd2-dev,
++               libgcrypt20-dev (>> 1.6.3) | libgcrypt11-dev (<< 1.5.4),
 +               libjpeg-dev, libpng-dev, libfreetype6-dev, libxpm-dev,
-                libglib2.0-dev,
++               libglib2.0-dev,
                 libgmp3-dev,
 -               libicu-dev (>= 50.1),
 +               php-cldn-icu-dev,
                 libjpeg-dev | libjpeg62-dev,
-                libkrb5-dev,
                 libldap2-dev,
-@@ -44,24 +41,23 @@
+                liblmdb-dev,
                 libnss-myhostname [linux-any],
                 libonig-dev,
-                libpam0g-dev,
 -               libpcre2-dev (>= 10.30),
++               libpam0g-dev,
                 libpng-dev,
                 libpq-dev (>= 10.0),
                 libqdbm-dev,
@@ -207,7 +208,6 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
 +               libtidy-dev,
                 libtool (>= 2.2),
                 libwebp-dev,
-                libwrap0-dev,
                 libxml2-dev (>= 2.9.4),
 -               libxslt1-dev (>= 1.0.18),
 +               php-cldn-libxslt-dev,
@@ -217,7 +217,7 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
                 netbase,
                 netcat-openbsd,
                 php-common,
-@@ -80,7 +76,9 @@
+@@ -67,7 +69,9 @@
  Package: libapache2-mod-php@PHP_VERSION@
  Section: httpd
  Architecture: any
@@ -228,7 +228,7 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
           php@PHP_VERSION@-cli,
           php@PHP_VERSION@-common (= ${binary:Version}),
           php@PHP_VERSION@-opcache,
-@@ -179,7 +177,7 @@
+@@ -166,7 +170,7 @@
  
  Package: php@PHP_VERSION@-cli
  Architecture: any
@@ -237,7 +237,7 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
           media-types | mime-support,
           php@PHP_VERSION@-common (= ${binary:Version}),
           php@PHP_VERSION@-opcache,
-@@ -206,7 +204,6 @@
+@@ -193,7 +197,6 @@
  Package: php@PHP_VERSION@-dev
  Depends: autoconf (>= 2.63),
           automake (>= 1.11),
@@ -245,7 +245,7 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
           libssl-dev,
           php@PHP_VERSION@-cli (>= ${binary:Version}),
           php@PHP_VERSION@-common (= ${binary:Version}),
-@@ -234,7 +231,6 @@
+@@ -219,7 +222,6 @@
           php@PHP_VERSION@-common (= ${binary:Version}),
           php@PHP_VERSION@-opcache,
           procps,
@@ -253,7 +253,7 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
           tzdata,
           ucf,
           ${misc:Depends},
-@@ -262,7 +258,6 @@
+@@ -247,7 +249,6 @@
           php@PHP_VERSION@-cli,
           php@PHP_VERSION@-common (= ${binary:Version}),
           procps,
@@ -262,7 +262,7 @@ diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
           ucf,
           ${misc:Depends},
 diff -ruN -x changelog sury/debian/patches/0046-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch cldn/debian/patches/0046-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch
---- sury/debian/patches/0046-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch	2026-11-18 13:29:50.000000000 +0100
+--- sury/debian/patches/0046-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch	2026-12-15 21:55:09.000000000 +0100
 +++ cldn/debian/patches/0046-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch	1970-01-01 01:00:00.000000000 +0100
 @@ -1,775 +0,0 @@
 -From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
@@ -973,10 +973,10 @@ diff -ruN -x changelog sury/debian/patches/0046-Add-minimal-privacy-preserving-s
 -   AS_CASE([$host_alias],
 -     [*aix*], [
 -diff --git a/sapi/apache2handler/php_functions.c b/sapi/apache2handler/php_functions.c
--index b0434f2..b9ea532 100644
+-index 4cbb793..1bf03e7 100644
 ---- a/sapi/apache2handler/php_functions.c
 -+++ b/sapi/apache2handler/php_functions.c
--@@ -463,12 +463,22 @@ PHP_INI_BEGIN()
+-@@ -489,12 +489,22 @@ PHP_INI_BEGIN()
 - 	STD_PHP_INI_BOOLEAN("last_modified",	"0",	PHP_INI_ALL,	OnUpdateBool,	last_modified,	php_apache2_info_struct, php_apache2_info)
 - PHP_INI_END()
 - 
@@ -1041,7 +1041,7 @@ diff -ruN -x changelog sury/debian/patches/0046-Add-minimal-privacy-preserving-s
 - }
 - /* }}} */
 diff -ruN -x changelog sury/debian/patches/0056-Add-support-for-more-text-payload-to-send-CVE-number.patch cldn/debian/patches/0056-Add-support-for-more-text-payload-to-send-CVE-number.patch
---- sury/debian/patches/0056-Add-support-for-more-text-payload-to-send-CVE-number.patch	2026-11-18 13:29:50.000000000 +0100
+--- sury/debian/patches/0056-Add-support-for-more-text-payload-to-send-CVE-number.patch	2026-12-15 21:55:09.000000000 +0100
 +++ cldn/debian/patches/0056-Add-support-for-more-text-payload-to-send-CVE-number.patch	1970-01-01 01:00:00.000000000 +0100
 @@ -1,311 +0,0 @@
 -From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
@@ -1357,8 +1357,8 @@ diff -ruN -x changelog sury/debian/patches/0056-Add-support-for-more-text-payloa
 - static inline void
 diff -ruN -x changelog sury/debian/patches/cldn-apache22.patch cldn/debian/patches/cldn-apache22.patch
 --- sury/debian/patches/cldn-apache22.patch	1970-01-01 01:00:00.000000000 +0100
-+++ cldn/debian/patches/cldn-apache22.patch	2026-11-21 03:01:28.000000000 +0100
-@@ -0,0 +1,57 @@
++++ cldn/debian/patches/cldn-apache22.patch	1970-01-01 01:00:00.000000000 +0100
+@@ -0,0 +1,58 @@
 +Description: Apache httpd 2.2 support for the apache2handler SAPI (EL6, php-repos.clouding.io)
 + PHP 8.4 removed the conditionals for Apache 2.2; this restores the ones PHP 8.3 still had:
 + CORE_PRIVATE (ap_loaded_modules), unixd_config (renamed ap_unixd_config in 2.4), APLOG_USE_MODULE only
@@ -1394,13 +1394,14 @@ diff -ruN -x changelog sury/debian/patches/cldn-apache22.patch cldn/debian/patch
 + extern module AP_MODULE_DECLARE_DATA php_module;
 +--- srcdir.orig/sapi/apache2handler/php_functions.c
 ++++ srcdir/sapi/apache2handler/php_functions.c
-+@@ -16,6 +16,8 @@
++@@ -16,7 +16,9 @@
 + 
 + #define ZEND_INCLUDE_FULL_WINDOWS_HEADERS
 + 
 ++/* Apache 2.2: ap_loaded_modules is only declared for CORE_PRIVATE (as in PHP 8.3) */
 ++#define CORE_PRIVATE
 + #include "php.h"
++ #include "php_main.h"
 + #ifdef strcasecmp
 + # undef strcasecmp
 +@@ -359,7 +361,12 @@
@@ -1418,7 +1419,7 @@ diff -ruN -x changelog sury/debian/patches/cldn-apache22.patch cldn/debian/patch
 + 	for (n = 0; ap_loaded_modules[n]; ++n) {
 diff -ruN -x changelog sury/debian/patches/cldn-gcc48-max-align-t.patch cldn/debian/patches/cldn-gcc48-max-align-t.patch
 --- sury/debian/patches/cldn-gcc48-max-align-t.patch	1970-01-01 01:00:00.000000000 +0100
-+++ cldn/debian/patches/cldn-gcc48-max-align-t.patch	2026-11-21 03:01:32.000000000 +0100
++++ cldn/debian/patches/cldn-gcc48-max-align-t.patch	1970-01-01 01:00:00.000000000 +0100
 @@ -0,0 +1,19 @@
 +Description: build with GCC 4.8 (Ubuntu 14.04): its libstdc++ has no std::max_align_t (GCC >= 4.9)
 + C++ sources (ext/intl) include zend_portability.h, which uses std::max_align_t in C++11 mode. GCC 4.8 only has the
@@ -1441,7 +1442,7 @@ diff -ruN -x changelog sury/debian/patches/cldn-gcc48-max-align-t.patch cldn/deb
 + 	char c;
 diff -ruN -x changelog sury/debian/patches/cldn-gcc48-no-sha-ni.patch cldn/debian/patches/cldn-gcc48-no-sha-ni.patch
 --- sury/debian/patches/cldn-gcc48-no-sha-ni.patch	1970-01-01 01:00:00.000000000 +0100
-+++ cldn/debian/patches/cldn-gcc48-no-sha-ni.patch	2026-11-21 03:01:32.000000000 +0100
++++ cldn/debian/patches/cldn-gcc48-no-sha-ni.patch	1970-01-01 01:00:00.000000000 +0100
 @@ -0,0 +1,16 @@
 +Description: build with GCC 4.8 (Ubuntu 14.04): no target("sha") attribute before GCC 4.9
 + ext/hash selects the SHA-NI SHA-256 code whenever the compiler supports __attribute__((target)), but GCC 4.8 does
@@ -1460,8 +1461,8 @@ diff -ruN -x changelog sury/debian/patches/cldn-gcc48-no-sha-ni.patch cldn/debia
 + # endif
 + #endif
 diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
---- sury/debian/patches/series	2026-11-18 13:29:50.000000000 +0100
-+++ cldn/debian/patches/series	2026-11-21 03:01:32.000000000 +0100
+--- sury/debian/patches/series	2026-12-15 21:55:09.000000000 +0100
++++ cldn/debian/patches/series	1970-01-01 01:00:00.000000000 +0100
 @@ -43,7 +43,6 @@
  0043-Disable-garbage-collection-routine.patch
  0044-Add-missing-header-includes.patch
@@ -1470,17 +1471,18 @@ diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
  0047-Quote-the-MAIL-sendmail_path-in-run-tests.php.patch
  0048-Load-the-shared-phar-extension-by-path-in-opcache-CL.patch
  0049-Load-the-shared-readline-extension-in-CLI-option-tes.patch
-@@ -53,4 +52,6 @@
+@@ -53,5 +52,7 @@
  0053-Accept-the-system-tzdata-version-in-timezone_version.patch
  0054-Backport-gd-test-expectations-from-PHP-8.6.patch
  0055-Don-t-use-libimagequant-in-imagetruecolortopalette.patch
 -0056-Add-support-for-more-text-payload-to-send-CVE-number.patch
+ 0057-Allow-building-with-libcurl-7.58-on-Ubuntu-bionic.patch
 +cldn-apache22.patch
 +cldn-gcc48-max-align-t.patch
 +cldn-gcc48-no-sha-ni.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
---- sury/debian/rules	2026-11-18 13:29:50.000000000 +0100
-+++ cldn/debian/rules	2026-11-21 03:01:28.000000000 +0100
+--- sury/debian/rules	2026-12-15 21:55:09.000000000 +0100
++++ cldn/debian/rules	1970-01-01 01:00:00.000000000 +0100
 @@ -19,7 +19,7 @@
  PARALLEL=--parallel
  
@@ -1490,7 +1492,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  DPKG_EXPORT_BUILDFLAGS = 1
  include /usr/share/dpkg/default.mk
  
-@@ -112,7 +112,7 @@
+@@ -113,7 +113,7 @@
  endif
  
  ifeq ($(DEB_HOST_ARCH_OS),linux)
@@ -1499,24 +1501,24 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
    CONFIGURE_APPARMOR := --with-fpm-apparmor
  endif
  
-@@ -183,7 +183,6 @@
+@@ -191,7 +191,6 @@
  		--enable-filter \
  		--with-openssl \
  		--with-password-argon2=/usr \
 -		--with-external-pcre \
- 		--enable-hash \
- 		  --with-mhash=/usr \
+ 		--with-mhash=/usr \
  		--with-libxml \
-@@ -286,7 +285,7 @@
+ 		--enable-session \
+@@ -290,7 +289,7 @@
  #$(info Enabled config $(ext_config))
  
  %:
--	dh $@ --with systemd --with apache2 --without=build-stamp --without autoreconf $(PARALLEL)
+-	dh $@ --with apache2 --without=build-stamp --without autoreconf $(PARALLEL)
 +	dh $@ --without=build-stamp --without autoreconf $(PARALLEL)
  
  PREPARE_FILES := $(addprefix debian/,$(shell cat debian/prepare-files))
  
-@@ -497,7 +496,7 @@
+@@ -509,7 +508,7 @@
  		debian/$(PHP_DEV)/usr/include/php/*/main/build-defs.h \
  		debian/$(PHP_DEV)/usr/bin/php-config$(PHP_NAME_VERSION)
  
@@ -1525,7 +1527,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  	dh_installinit --restart-after-upgrade
  
  override_dh_systemd_start:
-@@ -508,7 +507,7 @@
+@@ -520,7 +519,7 @@
  	    $(SAPI_PACKAGE) \
  	    < debian/$${versionless}.apache2 $(SED_REPLACEMENT) > debian/$${package}.apache2; \
  	done
@@ -1534,17 +1536,17 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  
  override_dh_installdocs-indep:
  	dh_installdocs -i
-@@ -551,6 +550,7 @@
- 	else \
- 	    echo "libtool:Depends=libtool" >> debian/php$(PHP_NAME_VERSION)-dev.substvars; \
- 	fi
+@@ -565,6 +564,7 @@
+ 	    exit 1; \
+ 	fi; \
+ 	echo "pkgconf:Depends=$(PKG_M4_PACKAGE)" >> debian/php$(PHP_NAME_VERSION)-dev.substvars
 +	/work/wheezy/precise-substvars
  	dh_gencontrol -a
  
  debian/control: debian/control.in debian/rules debian/changelog debian/source.lintian-overrides debian/rules.d/* debian/php-module.control.in
 diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.mk
---- sury/debian/rules.d/ext-gd.mk	2026-11-18 13:29:50.000000000 +0100
-+++ cldn/debian/rules.d/ext-gd.mk	2026-11-21 03:01:28.000000000 +0100
+--- sury/debian/rules.d/ext-gd.mk	2026-12-15 21:55:09.000000000 +0100
++++ cldn/debian/rules.d/ext-gd.mk	1970-01-01 01:00:00.000000000 +0100
 @@ -2,7 +2,7 @@
  gd_DESCRIPTION := GD
  gd_EXTENSIONS  := gd
@@ -1556,7 +1558,7 @@ diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.
  export gd_EXTENSIONS
  export gd_DESCRIPTION
 diff -ruN -x changelog sury/debian/rules.d/ext-interbase.mk cldn/debian/rules.d/ext-interbase.mk
---- sury/debian/rules.d/ext-interbase.mk	2026-11-18 13:29:50.000000000 +0100
+--- sury/debian/rules.d/ext-interbase.mk	2026-12-15 21:55:09.000000000 +0100
 +++ cldn/debian/rules.d/ext-interbase.mk	1970-01-01 01:00:00.000000000 +0100
 @@ -1,8 +0,0 @@
 -ifneq ($(DEB_HOST_ARCH),$(filter $(DEB_HOST_ARCH),hurd-i386 m68k hppa ppc64))
@@ -1568,8 +1570,8 @@ diff -ruN -x changelog sury/debian/rules.d/ext-interbase.mk cldn/debian/rules.d/
 -  export interbase_DESCRIPTION
 -endif
 diff -ruN -x changelog sury/debian/rules.d/ext-pgsql.mk cldn/debian/rules.d/ext-pgsql.mk
---- sury/debian/rules.d/ext-pgsql.mk	2026-11-18 13:29:50.000000000 +0100
-+++ cldn/debian/rules.d/ext-pgsql.mk	2026-11-21 03:01:32.000000000 +0100
+--- sury/debian/rules.d/ext-pgsql.mk	2026-12-15 21:55:09.000000000 +0100
++++ cldn/debian/rules.d/ext-pgsql.mk	1970-01-01 01:00:00.000000000 +0100
 @@ -1,7 +1,7 @@
  ext_PACKAGES      += pgsql
  pgsql_DESCRIPTION := PostgreSQL
@@ -1581,14 +1583,14 @@ diff -ruN -x changelog sury/debian/rules.d/ext-pgsql.mk cldn/debian/rules.d/ext-
  export pgsql_EXTENSIONS
  export pgsql_DESCRIPTION
 diff -ruN -x changelog sury/debian/rules.d/opcache.mk cldn/debian/rules.d/opcache.mk
---- sury/debian/rules.d/opcache.mk	2026-11-18 13:29:50.000000000 +0100
-+++ cldn/debian/rules.d/opcache.mk	2026-11-21 03:01:28.000000000 +0100
+--- sury/debian/rules.d/opcache.mk	2026-12-15 21:55:09.000000000 +0100
++++ cldn/debian/rules.d/opcache.mk	1970-01-01 01:00:00.000000000 +0100
 @@ -3,7 +3,7 @@
  opcache_EXTENSIONS  := opcache
  opcache_PRIORITY    := 10
  opcache_EXTENSION   := zend_extension
--opcache_config      := --enable-opcache --enable-opcache-file --enable-huge-code-pages
-+opcache_config      := --enable-opcache --disable-opcache-jit --enable-opcache-file --enable-huge-code-pages
+-opcache_config      := --enable-opcache --enable-huge-code-pages
++opcache_config      := --enable-opcache --disable-opcache-jit --enable-huge-code-pages
  export opcache_EXTENSIONS
  export opcache_DESCRIPTION
  export opcache_PRIORITY

@@ -1,6 +1,6 @@
 # PHP 8.4 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `8.4.28-2+ubuntu14.04.1+cldn1`
+Published version: `8.4.29-1+ubuntu14.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php8.4 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Debian 8
 
 ## Source
 
-Ondřej Surý's source package `php8.4 8.4.28-2+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.4/`](../../../sources/sury/php8.4/).
+Ondřej Surý's source package `php8.4 8.4.29-1+debsuryorg12.1+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.4/`](../../../sources/sury/php8.4/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.4/`](../../../sources/apt/php8.4/)):
 
 ```
-646e5b3f21c0b4fa8568fddb489e4400b6988b39e92358b87b617dac8495b0ba  php8.4_8.4.28-2+ubuntu14.04.1+cldn1.dsc
-0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72  php8.4_8.4.28.orig.tar.xz
-ced8f26e1d1ccde2042af2db0539b9782c1c501fd354c77477af810939209918  php8.4_8.4.28-2+ubuntu14.04.1+cldn1.debian.tar.gz
+c4bb1df7eda102e7401d4cd0d64b04baa24ac647efc6c14d786772c2914b4c41  php8.4_8.4.29-1+ubuntu14.04.1+cldn1.dsc
+f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47  php8.4_8.4.29.orig.tar.xz
+eafb1f25a9a4fa6d6e9b547a0ea8e14d3dbbc79bdd790c55fa1f671380eb32ab  php8.4_8.4.29-1+ubuntu14.04.1+cldn1.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,26 +27,11 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.4 (8.4.28-2+ubuntu14.04.1+cldn1) trusty; urgency=medium
+php8.4 (8.4.29-1+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
-  * Rebuild of Sury 8.4.28-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
-    14.04 trusty (php-repos.clouding.io). Trusty: private libxml2
-    2.9.10, libcurl 7.68, libpq 12.22, ICU 66.1 (php-cldn-libxml2, php-
-    cldn-curl, php-cldn-libpq, php-cldn-icu; Ubuntu focal sources) used
-    only by these packages through their RPATH. GCC 4.8: global
-    ::max_align_t (debian/patches/cldn-gcc48-max-align-t.patch). GCC
-    4.8: no SHA-NI SHA-256 code (debian/patches/cldn-gcc48-no-sha-
-    ni.patch). GCC 4.8: opcache without the JIT (the IR JIT crashed at
-    startup of CGI/FPM/Apache). Build-env: libpq-dev version constraint
-    relaxed to the release's libpq when it is < 10 (xenial PHP >= 8.4:
-    official PostgreSQL PGDG libpq 13 instead); C++11 for ICU on old
-    GCC; -D__NO_STRING_INLINES on old glibc; odbc.pc for old unixODBC;
-    private static zlib 1.2.11 when system zlib < 1.2.11; private static
-    SQLite 3.31.1 when system SQLite < 3.13; no pdo_firebird when
-    Firebird < 3.0. Rebuild cldn1: maintainer/changelog address
-    soporte@clouding.io.
+  * Cumulative PHP critical security fixes of 17 December 2026.
 
- -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 22:38:22 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 15:00:57 +0000
 ```
 
 Patches we added to `debian/patches/series`:

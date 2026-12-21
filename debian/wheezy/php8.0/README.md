@@ -1,6 +1,6 @@
 # PHP 8.0 for Debian 7 (Wheezy)
 
-Published version: `1:8.0.30-31+debian7.1+cldn1`
+Published version: `1:8.0.30-31+debian7.1+cldn2`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php8.0 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.0 8.0.30-31+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php8.0/`](../../../sources/apt/php8.0/)):
 
 ```
-8b80ee5134d64fdb88ca5b69c151c63b003e7a59e81f6598865f47a2006c9afe  php8.0_8.0.30-31+debian7.1+cldn1.dsc
+654ea8340d597a910eb8aafce5aa0fa2e83c616960154b337b0b64a60117d881  php8.0_8.0.30-31+debian7.1+cldn2.dsc
 216ab305737a5d392107112d618a755dc5df42058226f1670e9db90e77d777d9  php8.0_8.0.30.orig.tar.xz
-8b38280b0c527f717943e8f833ab4d2ace013096eddbda96f9ac48e8d05495af  php8.0_8.0.30-31+debian7.1+cldn1.debian.tar.gz
+f83d6b498f835308b16d565436416c70a84f1220021adb9bca479778b1e85354  php8.0_8.0.30-31+debian7.1+cldn2.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.0 (1:8.0.30-31+debian7.1+cldn2) wheezy; urgency=medium
+
+  * Apply the cumulative PHP security fixes of 17 December 2026.
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Sun, 20 Dec 2026 01:34:31 +0000
+
 php8.0 (1:8.0.30-31+debian7.1+cldn1) wheezy; urgency=low
 
   * Rebuild of Sury 1:8.0.30-31+ubuntu22.04.1+deb.sury.org+1 for Debian
@@ -55,6 +61,17 @@ php8.0 (1:8.0.30-31+debian7.1+cldn1) wheezy; urgency=low
 
  -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 02:29:12 +0000
 ```
+
+The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
+
+Patches we added to `debian/patches/series`:
+
+- [`0200-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0200-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`0208-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0208-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`0209-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0209-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](debian/patches/0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
+- [`0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](debian/patches/0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
 
 Patches of Sury's series we do not apply:
 

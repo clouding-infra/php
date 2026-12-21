@@ -1,6 +1,6 @@
 # PHP 8.2 for Debian 8 (Jessie)
 
-Published version: `8.2.36-2+ubuntu14.04.1+cldn1`
+Published version: `8.2.37-1+ubuntu14.04.1+cldn1`
 
 ```
 deb http://php-repos.clouding.io/debian jessie php8.2 deps

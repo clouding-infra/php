@@ -50,5 +50,6 @@
 0051-Accept-the-system-tzdata-version-in-timezone_version.patch
 0052-Backport-gd-test-expectations-from-PHP-8.6.patch
 0053-Don-t-use-libimagequant-in-imagetruecolortopalette.patch
+0055-Allow-building-with-libcurl-7.58-on-Ubuntu-bionic.patch
 cldn-apache22.patch
 cldn-gcc48-no-sha-ni.patch

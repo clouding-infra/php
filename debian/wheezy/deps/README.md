@@ -38,4 +38,4 @@ Every non-PHP source package we rebuilt for this release (component `deps`).
 | [`php-cldn-vips`](php-cldn-vips/) | `8.10.5-2+deb11u1+debian7.1+cldn1` |
 | [`php-cldn-zeromq`](php-cldn-zeromq/) | `4.3.4-6+debian7.1+cldn1` |
 | [`php-cldn-zstd`](php-cldn-zstd/) | `1.5.4+dfsg2-5+debian7.1+cldn1` |
-| [`php-defaults`](php-defaults/) | `101~+debian7.1+cldn1` |
+| [`php-defaults`](php-defaults/) | `108~+debian7.1+cldn1` |

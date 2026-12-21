@@ -1,6 +1,6 @@
 # PHP 8.0 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `1:8.0.30-31+ubuntu14.04.1+cldn1`
+Published version: `1:8.0.30-31+ubuntu14.04.1+cldn2`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php8.0 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.0 8.0.30-31+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php8.0/`](../../../sources/apt/php8.0/)):
 
 ```
-1fc68a6711a36253a7375b05d02f6827e2077f404694adbd2caa3077ef6448cb  php8.0_8.0.30-31+ubuntu14.04.1+cldn1.dsc
+420e6db3cccbc4301c6450114e9b55ab80bc3f16fdb40fbbdedd4930489c22df  php8.0_8.0.30-31+ubuntu14.04.1+cldn2.dsc
 216ab305737a5d392107112d618a755dc5df42058226f1670e9db90e77d777d9  php8.0_8.0.30.orig.tar.xz
-30506ba06fccc3e11e4f6e88c692d2c98996abc0a4d7ba9f2926408080320786  php8.0_8.0.30-31+ubuntu14.04.1+cldn1.debian.tar.gz
+641cf3c86cff8ffd02813a6163320274b0a82bd22c20d1144fa966cc05cc9dc6  php8.0_8.0.30-31+ubuntu14.04.1+cldn2.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.0 (1:8.0.30-31+ubuntu14.04.1+cldn2) trusty; urgency=medium
+
+  * Apply the cumulative PHP security fixes of 17 December 2026.
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Sun, 20 Dec 2026 01:34:24 +0000
+
 php8.0 (1:8.0.30-31+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
   * Rebuild of Sury 1:8.0.30-31+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
@@ -41,6 +47,17 @@ php8.0 (1:8.0.30-31+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
  -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 23:46:13 +0000
 ```
+
+The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
+
+Patches we added to `debian/patches/series`:
+
+- [`0200-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0200-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`0208-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0208-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`0209-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0209-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](debian/patches/0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
+- [`0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](debian/patches/0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
 
 ## Shared libraries
 

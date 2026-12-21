@@ -50,7 +50,7 @@ endif
 ZTS=$(shell echo $(DEB_SOURCE) | sed 's/php$(PHP_MAJOR_VERSION).$(PHP_MINOR_VERSION)//')
 ifeq ($(ZTS),-zts)
 $(warning Enabling ZTS build)
-CONFIGURE_ZTS        := --enable-maintainer-zts
+CONFIGURE_ZTS        := --enable-zts
 endif
 
 PHP_NAME_VERSION     := $(PHP_MAJOR_VERSION).$(PHP_MINOR_VERSION)$(ZTS)
@@ -105,6 +105,7 @@ MODULE_PACKAGE := \
 	versionless=$$(echo $${package} | $(SED) -e 's/$(PHP_NAME_VERSION)//g');
 
 LIBTOOL_VERSION := $(shell dpkg-query -f'$${Version}' -W libtool)
+PKG_M4_PACKAGE := $(shell dpkg-query -S /usr/share/aclocal/pkg.m4 2>/dev/null | cut -d: -f1)
 
 CONFIGURE_PCRE_JIT :=
 ifeq (,$(filter $(DEB_HOST_ARCH),$(SANE_ARCHS)))
@@ -122,6 +123,13 @@ QUILT_NO_DIFF_TIMESTAMPS := 1
 export QUILT_DIFF_OPTS QUILT_NO_DIFF_TIMESTAMPS
 
 export PROG_SENDMAIL := /usr/sbin/sendmail
+
+# unixODBC 2.3.4 in Ubuntu bionic ships no odbc.pc
+ifneq ($(shell pkg-config --exists odbc && echo yes),yes)
+export PDO_ODBC_CFLAGS := -I/usr/include
+export PDO_ODBC_LIBS := -lodbc
+endif
+
 DEB_CFLAGS_MAINT_APPEND += -Wall -pedantic -fsigned-char -fno-strict-aliasing
 DEB_CXXFLAGS_MAINT_APPEND += -Wall -pedantic -fsigned-char -fno-strict-aliasing
 DEB_CFLAGS_MAINT_APPEND += $(shell getconf LFS_CFLAGS)
@@ -183,14 +191,12 @@ COMMON_CONFIG := \
 		--enable-filter \
 		--with-openssl \
 		--with-password-argon2=/usr \
-		--enable-hash \
-		  --with-mhash=/usr \
+		--with-mhash=/usr \
 		--with-libxml \
 		--enable-session \
 		--with-sodium \
 		--with-system-tzdata \
 		--with-zlib=/usr \
-		  --with-zlib-dir=/usr \
 		$(CONFIGURE_ZTS) \
 		$(CONFIGURE_PCRE_JIT)
 
@@ -209,7 +215,6 @@ export apache2_config = \
 
 export cgi_config = \
 		--prefix=/usr --enable-cgi --enable-cli --disable-phpdbg \
-		--enable-force-cgi-redirect --enable-fastcgi \
 		--with-config-file-path=/etc/php/$(PHP_NAME_VERSION)/cgi \
 		--with-config-file-scan-dir=/etc/php/$(PHP_NAME_VERSION)/cgi/conf.d \
 		$(COMMON_CONFIG) \
@@ -239,7 +244,6 @@ export fpm_config = \
 		--with-config-file-path=/etc/php/$(PHP_NAME_VERSION)/fpm \
 		--with-config-file-scan-dir=/etc/php/$(PHP_NAME_VERSION)/fpm/conf.d \
 		$(COMMON_CONFIG) \
-		--with-libevent-dir=/usr \
 		$(CONFIGURE_SYSTEMD) \
 		$(CONFIGURE_APPARMOR)
 
@@ -372,7 +376,7 @@ prepare-files-stamp:
 	        if [ -f debian/php-sapi.$${tmpl} ]; then < debian/php-sapi.$${tmpl} $(SED_REPLACEMENT) > debian/$${package}.$${tmpl}; fi; \
 	        if [ -f debian/php-sapi.$${tmpl} ] && [ -x debian/php-sapi.$${tmpl} ]; then chmod +x debian/$${package}.$${tmpl}; fi; \
 	    done; \
-	    < debian/php-sapi.lintian-overrides $(SED_REPLACEMENT) | grep -E "^$${package}" > debian/$${package}.lintian-overrides; \
+	    < debian/php-sapi.lintian-overrides $(SED_REPLACEMENT) | grep -E "^$${package}" > debian/$${package}.lintian-overrides || rm -f debian/$${package}.lintian-overrides; \
 	done
 
 	for module in $(ext_PACKAGES); do \
@@ -390,6 +394,11 @@ prepare-files-stamp:
 	           -e "s,@PHP_API@,$${phpapi},g" | \
 		$(SED) -e '/\#EXTRA\#/ d' \
 	      > debian/$${package}.$${tmpl}; \
+	  done; \
+	  for script in preinst prerm; do \
+	    if [ -f debian/$${package}.$${script}.extra ]; then \
+	      $(SED) -i -e "/maintainer-script-empty \[$${script}\]/ d" debian/$${package}.lintian-overrides; \
+	    fi; \
 	  done; \
 	  provides=""; \
 	  for dsoname in $${extensions}; do \
@@ -476,15 +485,18 @@ override_dh_install-arch: remove-files-stamp prepare-fpm-pools
 	mkdir -p debian/$(PHP_COMMON)/usr/lib/php/$(PHP_NAME_VERSION)/
 	cat php.ini-production | tr "\t" " " | \
 	$(SED) -e'/disable_functions =/ s/$$/ $(PCNTL_FUNCTIONS)/g;' \
+	    -e's@/usr/share/doc/php[0-9.]*-common/@/usr/share/doc/$(PHP_COMMON)/@g;' \
 	    -e'/expose_php =/ s/On/Off/g;' \
 	  > debian/$(PHP_COMMON)/usr/lib/php/$(PHP_NAME_VERSION)/php.ini-production
 
 	cat php.ini-production | tr "\t" " " | \
 	$(SED) -e'/memory_limit =/ s/128M/-1/g;' \
+	    -e's@/usr/share/doc/php[0-9.]*-common/@/usr/share/doc/$(PHP_COMMON)/@g;' \
 	  > debian/$(PHP_COMMON)/usr/lib/php/$(PHP_NAME_VERSION)/php.ini-production.cli
 
 	cat php.ini-development | tr "\t" " " | \
 	$(SED) -e'/disable_functions =/ s/$$/ $(PCNTL_FUNCTIONS)/g;' \
+	    -e's@/usr/share/doc/php[0-9.]*-common/@/usr/share/doc/$(PHP_COMMON)/@g;' \
 	  > debian/$(PHP_COMMON)/usr/lib/php/$(PHP_NAME_VERSION)/php.ini-development
 
 	$(SED)	-i \
@@ -525,9 +537,6 @@ override_dh_installchangelogs-arch:
 override_dh_installchangelogs-indep:
 	dh_installchangelogs -i NEWS
 
-override_dh_strip:
-	dh_strip --dbgsym-migration='php$(PHP_NAME_VERSION)-dbg' || dh_strip
-
 override_dh_makeshlibs-arch:
 	dh_makeshlibs -a -p$(PHP_LIBEMBED) -V '$(PHP_LIBEMBED) (>= $(PHP_MAJOR_VERSION).$(PHP_MINOR_VERSION))'
 
@@ -549,7 +558,12 @@ override_dh_gencontrol-arch:
 	    echo "libtool:Depends=libtool (>= 2.4.6-0.1~)" >> debian/php$(PHP_NAME_VERSION)-dev.substvars; \
 	else \
 	    echo "libtool:Depends=libtool" >> debian/php$(PHP_NAME_VERSION)-dev.substvars; \
-	fi
+	fi; \
+	if [ -z "$(PKG_M4_PACKAGE)" ]; then \
+	    echo "No installed package ships /usr/share/aclocal/pkg.m4"; \
+	    exit 1; \
+	fi; \
+	echo "pkgconf:Depends=$(PKG_M4_PACKAGE)" >> debian/php$(PHP_NAME_VERSION)-dev.substvars
 	/work/wheezy/precise-substvars
 	dh_gencontrol -a
 

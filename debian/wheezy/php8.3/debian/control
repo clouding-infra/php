@@ -10,9 +10,7 @@ Build-Depends: debhelper (>= 9),
                autoconf (>= 2.63),
                automake,
                bison,
-               chrpath,
                firebird-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.5-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.1-dev [!hurd-any !m68k !hppa !ppc64],
-               flex,
                freetds-dev,
                libacl1-dev,
                libapparmor-dev [linux-any],
@@ -24,8 +22,6 @@ Build-Depends: debhelper (>= 9),
                libdb-dev,
                libedit-dev (>= 2.11-20080614-4),
                libenchant-2-dev | libenchant-dev,
-               libevent-dev (>= 1.4.11),
-               libexpat1-dev (>= 1.95.2-2.1),
                libffi-dev,
                libfreetype6-dev,
                libgcrypt20-dev (>> 1.6.3) | libgcrypt11-dev (<< 1.5.4),
@@ -37,8 +33,6 @@ Build-Depends: debhelper (>= 9),
                libkrb5-dev,
                libldap2-dev,
                liblmdb-dev,
-               libmagic-dev,
-               libmhash-dev (>= 0.8.8),
                libnss-myhostname [linux-any],
                libonig-dev,
                libpam0g-dev,
@@ -63,16 +57,15 @@ Build-Depends: debhelper (>= 9),
                netcat-openbsd,
                php-common,
                re2c,
-               systemtap-sdt-dev,
                tzdata,
                unixodbc-dev,
                zlib1g-dev
 Build-Conflicts: bind-dev,
                  libxmlrpc-core-c3-dev
-Standards-Version: 4.5.0.0
+Standards-Version: 4.7.4
 Vcs-Git: https://salsa.debian.org/php-team/php.git -b debian/main/8.3
 Vcs-Browser: https://salsa.debian.org/php-team/php/-/tree/debian/main/8.3
-Homepage: http://www.php.net/
+Homepage: https://www.php.net/
 
 Package: libapache2-mod-php8.3
 Section: httpd
@@ -208,12 +201,10 @@ Depends: autoconf (>= 2.63),
          libssl-dev,
          php8.3-cli (>= ${binary:Version}),
          php8.3-common (= ${binary:Version}),
-         pkg-config,
          shtool,
          ${libtool:Depends},
          ${misc:Depends},
-         ${perl:Depends}
-Conflicts: ${libtool:Conflicts}
+         ${pkgconf:Depends}
 Architecture: any
 Recommends: pkg-php-tools
 Suggests: dh-php
@@ -315,14 +306,14 @@ Description: XSL module for PHP (dummy)
 
 Package: php8.3-bcmath
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-bcmath:Depends},
          ${php:Depends},
-	 ${php-bcmath:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-bcmath:Pre-Depends}
+             ${php-bcmath:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-bcmath:Replaces}
 Breaks: ${php-bcmath:Breaks}
@@ -338,14 +329,14 @@ Description: Bcmath module for PHP
 
 Package: php8.3-bz2
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-bz2:Depends},
          ${php:Depends},
-	 ${php-bz2:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-bz2:Pre-Depends}
+             ${php-bz2:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-bz2:Replaces}
 Breaks: ${php-bz2:Breaks}
@@ -361,14 +352,14 @@ Description: bzip2 module for PHP
 
 Package: php8.3-common
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-common:Depends},
          ${php:Depends},
-	 ${php-common:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-common:Pre-Depends}
+             ${php-common:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-common:Replaces}
 Breaks: ${php-common:Breaks}
@@ -384,14 +375,14 @@ Description: documentation, examples and common module for PHP
 
 Package: php8.3-curl
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-curl:Depends},
          ${php:Depends},
-	 ${php-curl:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-curl:Pre-Depends}
+             ${php-curl:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-curl:Replaces}
 Breaks: ${php-curl:Breaks}
@@ -407,14 +398,14 @@ Description: CURL module for PHP
 
 Package: php8.3-dba
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-dba:Depends},
          ${php:Depends},
-	 ${php-dba:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-dba:Pre-Depends}
+             ${php-dba:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-dba:Replaces}
 Breaks: ${php-dba:Breaks}
@@ -430,14 +421,14 @@ Description: DBA module for PHP
 
 Package: php8.3-enchant
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-enchant:Depends},
          ${php:Depends},
-	 ${php-enchant:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-enchant:Pre-Depends}
+             ${php-enchant:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-enchant:Replaces}
 Breaks: ${php-enchant:Breaks}
@@ -453,14 +444,14 @@ Description: Enchant module for PHP
 
 Package: php8.3-gd
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-gd:Depends},
          ${php:Depends},
-	 ${php-gd:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-gd:Pre-Depends}
+             ${php-gd:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-gd:Replaces}
 Breaks: ${php-gd:Breaks}
@@ -476,14 +467,14 @@ Description: GD module for PHP
 
 Package: php8.3-gmp
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-gmp:Depends},
          ${php:Depends},
-	 ${php-gmp:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-gmp:Pre-Depends}
+             ${php-gmp:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-gmp:Replaces}
 Breaks: ${php-gmp:Breaks}
@@ -499,14 +490,14 @@ Description: GMP module for PHP
 
 Package: php8.3-imap
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-imap:Depends},
          ${php:Depends},
-	 ${php-imap:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-imap:Pre-Depends}
+             ${php-imap:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-imap:Replaces}
 Breaks: ${php-imap:Breaks}
@@ -522,14 +513,14 @@ Description: IMAP module for PHP
 
 Package: php8.3-interbase
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-interbase:Depends},
          ${php:Depends},
-	 ${php-interbase:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-interbase:Pre-Depends}
+             ${php-interbase:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-interbase:Replaces}
 Breaks: ${php-interbase:Breaks}
@@ -545,14 +536,14 @@ Description: Interbase module for PHP
 
 Package: php8.3-intl
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-intl:Depends},
          ${php:Depends},
-	 ${php-intl:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-intl:Pre-Depends}
+             ${php-intl:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-intl:Replaces}
 Breaks: ${php-intl:Breaks}
@@ -568,14 +559,14 @@ Description: Internationalisation module for PHP
 
 Package: php8.3-ldap
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-ldap:Depends},
          ${php:Depends},
-	 ${php-ldap:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-ldap:Pre-Depends}
+             ${php-ldap:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-ldap:Replaces}
 Breaks: ${php-ldap:Breaks}
@@ -591,14 +582,14 @@ Description: LDAP module for PHP
 
 Package: php8.3-mbstring
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-mbstring:Depends},
          ${php:Depends},
-	 ${php-mbstring:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-mbstring:Pre-Depends}
+             ${php-mbstring:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-mbstring:Replaces}
 Breaks: ${php-mbstring:Breaks}
@@ -614,14 +605,14 @@ Description: MBSTRING module for PHP
 
 Package: php8.3-mysql
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-mysql:Depends},
          ${php:Depends},
-	 ${php-mysql:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-mysql:Pre-Depends}
+             ${php-mysql:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-mysql:Replaces}
 Breaks: ${php-mysql:Breaks}
@@ -637,14 +628,14 @@ Description: MySQL module for PHP
 
 Package: php8.3-odbc
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-odbc:Depends},
          ${php:Depends},
-	 ${php-odbc:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-odbc:Pre-Depends}
+             ${php-odbc:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-odbc:Replaces}
 Breaks: ${php-odbc:Breaks}
@@ -660,14 +651,14 @@ Description: ODBC module for PHP
 
 Package: php8.3-opcache
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-opcache:Depends},
          ${php:Depends},
-	 ${php-opcache:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-opcache:Pre-Depends}
+             ${php-opcache:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-opcache:Replaces}
 Breaks: ${php-opcache:Breaks}
@@ -683,14 +674,14 @@ Description: Zend OpCache module for PHP
 
 Package: php8.3-pgsql
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-pgsql:Depends},
          ${php:Depends},
-	 ${php-pgsql:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-pgsql:Pre-Depends}
+             ${php-pgsql:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-pgsql:Replaces}
 Breaks: ${php-pgsql:Breaks}
@@ -706,14 +697,14 @@ Description: PostgreSQL module for PHP
 
 Package: php8.3-pspell
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-pspell:Depends},
          ${php:Depends},
-	 ${php-pspell:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-pspell:Pre-Depends}
+             ${php-pspell:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-pspell:Replaces}
 Breaks: ${php-pspell:Breaks}
@@ -729,14 +720,14 @@ Description: pspell module for PHP
 
 Package: php8.3-readline
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-readline:Depends},
          ${php:Depends},
-	 ${php-readline:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-readline:Pre-Depends}
+             ${php-readline:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-readline:Replaces}
 Breaks: ${php-readline:Breaks}
@@ -752,14 +743,14 @@ Description: readline module for PHP
 
 Package: php8.3-snmp
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-snmp:Depends},
          ${php:Depends},
-	 ${php-snmp:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-snmp:Pre-Depends}
+             ${php-snmp:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-snmp:Replaces}
 Breaks: ${php-snmp:Breaks}
@@ -775,14 +766,14 @@ Description: SNMP module for PHP
 
 Package: php8.3-soap
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-soap:Depends},
          ${php:Depends},
-	 ${php-soap:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-soap:Pre-Depends}
+             ${php-soap:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-soap:Replaces}
 Breaks: ${php-soap:Breaks}
@@ -798,14 +789,14 @@ Description: SOAP module for PHP
 
 Package: php8.3-sqlite3
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-sqlite3:Depends},
          ${php:Depends},
-	 ${php-sqlite3:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-sqlite3:Pre-Depends}
+             ${php-sqlite3:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-sqlite3:Replaces}
 Breaks: ${php-sqlite3:Breaks}
@@ -821,14 +812,14 @@ Description: SQLite3 module for PHP
 
 Package: php8.3-sybase
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-sybase:Depends},
          ${php:Depends},
-	 ${php-sybase:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-sybase:Pre-Depends}
+             ${php-sybase:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-sybase:Replaces}
 Breaks: ${php-sybase:Breaks}
@@ -844,14 +835,14 @@ Description: Sybase module for PHP
 
 Package: php8.3-tidy
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-tidy:Depends},
          ${php:Depends},
-	 ${php-tidy:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-tidy:Pre-Depends}
+             ${php-tidy:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-tidy:Replaces}
 Breaks: ${php-tidy:Breaks}
@@ -867,14 +858,14 @@ Description: tidy module for PHP
 
 Package: php8.3-xml
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-xml:Depends},
          ${php:Depends},
-	 ${php-xml:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-xml:Pre-Depends}
+             ${php-xml:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-xml:Replaces}
 Breaks: ${php-xml:Breaks}
@@ -890,14 +881,14 @@ Description: DOM, SimpleXML, XML, and XSL module for PHP
 
 Package: php8.3-zip
 Architecture: any
-Depends: php-common (>= 1:81~),
+Depends: php-common (>= 2:103~),
          ucf,
          ${misc:Depends},
+         ${php-zip:Depends},
          ${php:Depends},
-	 ${php-zip:Depends},
          ${shlibs:Depends}
 Pre-Depends: ${misc:Pre-Depends},
-	     ${php-zip:Pre-Depends}
+             ${php-zip:Pre-Depends}
 Built-Using: ${php:Built-Using}
 Replaces: ${php-zip:Replaces}
 Breaks: ${php-zip:Breaks}

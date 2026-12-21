@@ -33,13 +33,14 @@ Author: clouding.io <soporte@clouding.io>
  extern module AP_MODULE_DECLARE_DATA php_module;
 --- srcdir.orig/sapi/apache2handler/php_functions.c
 +++ srcdir/sapi/apache2handler/php_functions.c
-@@ -16,6 +16,8 @@
+@@ -16,7 +16,9 @@
  
  #define ZEND_INCLUDE_FULL_WINDOWS_HEADERS
  
 +/* Apache 2.2: ap_loaded_modules is only declared for CORE_PRIVATE (as in PHP 8.3) */
 +#define CORE_PRIVATE
  #include "php.h"
+ #include "php_main.h"
  #ifdef strcasecmp
  # undef strcasecmp
 @@ -359,7 +361,12 @@

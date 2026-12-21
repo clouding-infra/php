@@ -1,22 +1,22 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
---- sury/debian/compat	2026-11-18 13:29:43.000000000 +0100
-+++ cldn/debian/compat	2026-11-20 23:38:35.000000000 +0100
+--- sury/debian/compat	2026-12-15 21:52:22.000000000 +0100
++++ cldn/debian/compat	1970-01-01 01:00:00.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
 diff -ruN -x changelog sury/debian/control cldn/debian/control
---- sury/debian/control	2026-11-18 13:29:43.000000000 +0100
-+++ cldn/debian/control	2026-11-20 23:38:35.000000000 +0100
+--- sury/debian/control	2026-12-15 21:52:22.000000000 +0100
++++ cldn/debian/control	1970-01-01 01:00:00.000000000 +0100
 @@ -4,7 +4,7 @@
  Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
             Lior Kaplan <kaplan@debian.org>
--Build-Depends: debhelper (>= 9.20160709~),
+-Build-Depends: debhelper (>= 10~),
 +Build-Depends: debhelper (>= 9),
                 dh-apache2,
                 dpkg-dev (>= 1.16.1~),
                 apache2-bin (>= 2.4),
-@@ -54,7 +54,6 @@
+@@ -46,7 +46,6 @@
                 libsodium-dev,
                 libsqlite3-dev,
                 libssl-dev,
@@ -24,7 +24,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
                 libtidy-dev (>= 1:5.2.0),
                 libtool (>= 2.2),
                 libwebp-dev,
-@@ -235,7 +234,6 @@
+@@ -223,7 +222,6 @@
           php8.3-common (= ${binary:Version}),
           php8.3-opcache,
           procps,
@@ -32,7 +32,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           tzdata,
           ucf,
           ${misc:Depends},
-@@ -263,7 +261,6 @@
+@@ -251,7 +249,6 @@
           php8.3-cli,
           php8.3-common (= ${binary:Version}),
           procps,
@@ -41,9 +41,9 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           ucf,
           ${misc:Depends},
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
---- sury/debian/rules	2026-11-18 13:29:43.000000000 +0100
-+++ cldn/debian/rules	2026-11-20 23:38:35.000000000 +0100
-@@ -112,7 +112,7 @@
+--- sury/debian/rules	2026-12-15 21:52:22.000000000 +0100
++++ cldn/debian/rules	1970-01-01 01:00:00.000000000 +0100
+@@ -113,7 +113,7 @@
  endif
  
  ifeq ($(DEB_HOST_ARCH_OS),linux)
@@ -52,11 +52,3 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
    CONFIGURE_APPARMOR := --with-fpm-apparmor
  endif
  
-@@ -286,7 +286,7 @@
- #$(info Enabled config $(ext_config))
- 
- %:
--	dh $@ --with systemd --with apache2 --without=build-stamp --without autoreconf $(PARALLEL)
-+	dh $@ --with apache2 --without=build-stamp --without autoreconf $(PARALLEL)
- 
- PREPARE_FILES := $(addprefix debian/,$(shell cat debian/prepare-files))

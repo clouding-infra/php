@@ -1,3 +1,9 @@
+php8.0 (1:8.0.30-31+ubuntu14.04.1+cldn2) trusty; urgency=medium
+
+  * Apply the cumulative PHP security fixes of 17 December 2026.
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Sun, 20 Dec 2026 01:34:24 +0000
+
 php8.0 (1:8.0.30-31+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
   * Rebuild of Sury 1:8.0.30-31+ubuntu22.04.1+deb.sury.org+1 for Ubuntu

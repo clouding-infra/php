@@ -3,7 +3,7 @@ set -e
 
 # Author: Robie Basak <robie.basak@ubuntu.com>
 
-cd "$ADTTMP"
+cd "$AUTOPKGTEST_TMP"
 cat > hello.php <<EOT
 <?php echo "Hello, world!\n"; ?>
 EOT

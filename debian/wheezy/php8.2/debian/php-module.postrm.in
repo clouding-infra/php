@@ -32,12 +32,9 @@ if [ "$1" = "purge" ]; then
 	fi
 
 	# Final cleanup of possible leftover symlinks
-	find /etc/php/ -type l | \
-	    while read symlink; do
-		if [ "$(readlink $symlink)" = "${inidir}/$inifile" ]; then
-		    rm -f "${symlink}"
-		fi
-	    done
+	if [ -d /etc/php ]; then
+	    find /etc/php/ -type l -lname "${inidir}/${inifile}" -delete
+	fi
     done
 
     for dir in \

@@ -1,6 +1,6 @@
 # PHP 8.4 for Ubuntu 12.04 LTS (Precise)
 
-Published version: `8.4.28-2+debian7.1+cldn1`
+Published version: `8.4.29-1+debian7.1+cldn1`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/ubuntu precise php8.4 deps

@@ -54,5 +54,6 @@
 0054-Backport-gd-test-expectations-from-PHP-8.6.patch
 0055-Don-t-use-libimagequant-in-imagetruecolortopalette.patch
 0056-Add-support-for-more-text-payload-to-send-CVE-number.patch
+0057-Allow-building-with-libcurl-7.58-on-Ubuntu-bionic.patch
 cldn-gcc48-max-align-t.patch
 cldn-gcc48-no-sha-ni.patch

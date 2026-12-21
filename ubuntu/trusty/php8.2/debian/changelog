@@ -1,3 +1,51 @@
+php8.2 (8.2.37-1+ubuntu14.04.1+cldn1) trusty; urgency=medium
+
+  * Cumulative PHP critical security fixes of 17 December 2026.
+
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 15:00:57 +0000
+
+php8.2 (8.2.37-1+debsuryorg12.1+1) bookworm; urgency=medium
+
+  * No-change backport to bookworm.
+
+ -- Ondřej Surý <ondrej@debian.org>  Thu, 17 Dec 2026 15:35:26 +0100
+
+php8.2 (8.2.37-1) unstable; urgency=medium
+
+  * New upstream version 8.2.37
+   + [CVE-2026-151113] PHP Apache module use-after-free during internal
+     redirects.
+   + [CVE-2026-150630] PHP Apache module memory corruption after an
+     included script is aborted.
+   + [CVE-2024-8928] Temporary files left behind by aborted requests can
+     fill the disk.
+   + [CVE-2026-150739] Unbounded loop in DateTimeZone::getTransitions()
+     can lead to denial of service.
+   + [CVE-2026-150387] PHP-FPM sample status page XSS via status values
+     inserted as HTML.
+   + [CVE-2026-151070] MySQL string escaping bypass with the gb18030
+     charset can lead to SQL injection.
+   + [CVE-2026-151083] Mysqlnd over-reads in greeting and column
+     definition packets.
+   + [CVE-2026-150691] JIT memory corruption after a process is terminated
+     during a compilation.
+   + [CVE-2026-150690] OPcache shared cache type confusion can crash PHP
+     workers.
+   + [CVE-2026-151112] PDO Firebird BLOB fetch can return uninitialized
+     memory.
+   + [CVE-2026-150728] Session files handler leaks path existence in
+     strict mode.
+   + [CVE-2026-151055] SOAP WSDL schema attribute that refers to itself
+     can crash PHP.
+   + [CVE-2026-151056] SOAP WSDL schema group references resolved without
+     a depth limit can crash PHP.
+   + [CVE-2026-128988] Shell escaping bypass with legacy charsets can lead
+     to command injection.
+   + [CVE-2026-150185] Stale multibyte state in shell escaping can hang
+     requests on ZTS builds.
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 15 Dec 2026 21:48:15 +0100
+
 php8.2 (8.2.36-2+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
   * Rebuild of Sury 8.2.36-2+ubuntu22.04.1+deb.sury.org+1 for Ubuntu

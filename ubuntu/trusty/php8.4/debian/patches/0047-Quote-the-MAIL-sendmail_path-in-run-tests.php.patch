@@ -7,7 +7,7 @@ Subject: Quote the {MAIL:} sendmail_path in run-tests.php
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/run-tests.php b/run-tests.php
-index f684caf..c05967b 100755
+index 76c16b4..9db9267 100755
 --- a/run-tests.php
 +++ b/run-tests.php
 @@ -2100,7 +2100,7 @@ function run_test(string $php, $file, array $env): string

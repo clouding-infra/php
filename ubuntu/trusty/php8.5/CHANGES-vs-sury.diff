@@ -1,30 +1,32 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
---- sury/debian/compat	2026-11-18 13:29:57.000000000 +0100
-+++ cldn/debian/compat	2026-11-20 23:38:16.000000000 +0100
+--- sury/debian/compat	2026-12-16 06:50:05.000000000 +0100
++++ cldn/debian/compat	1970-01-01 01:00:00.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
 diff -ruN -x changelog sury/debian/control cldn/debian/control
---- sury/debian/control	2026-11-18 13:29:57.000000000 +0100
-+++ cldn/debian/control	2026-11-20 23:38:21.000000000 +0100
+--- sury/debian/control	2026-12-16 06:50:05.000000000 +0100
++++ cldn/debian/control	1970-01-01 01:00:00.000000000 +0100
 @@ -4,7 +4,7 @@
  Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
             Lior Kaplan <kaplan@debian.org>
--Build-Depends: debhelper (>= 9.20160709~),
+-Build-Depends: debhelper (>= 10~),
 +Build-Depends: debhelper (>= 9),
                 dh-apache2,
                 dpkg-dev (>= 1.16.1~),
                 apache2-bin (>= 2.4),
-@@ -14,7 +14,6 @@
+@@ -12,21 +12,23 @@
+                autoconf (>= 2.63),
+                automake,
                 bison,
-                chrpath,
-                default-libmysqlclient-dev | libmysqlclient-dev,
 -               firebird-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.5-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.1-dev [!hurd-any !m68k !hppa !ppc64],
-                flex,
++               chrpath,
++               default-libmysqlclient-dev | libmysqlclient-dev,
++               flex,
                 freetds-dev,
                 libacl1-dev,
-@@ -22,7 +21,7 @@
+                libapparmor-dev [linux-any],
                 libapr1-dev (>= 1.2.7-8),
                 libargon2-dev | libargon2-0-dev,
                 libbz2-dev,
@@ -32,18 +34,17 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
 +               php-cldn-curl-dev,
                 libedit-dev (>= 2.11-20080614-4),
                 libenchant-2-dev | libenchant-dev,
-                libevent-dev (>= 1.4.11),
-@@ -33,7 +32,7 @@
+                libffi-dev,
+                libfreetype6-dev,
                 libgd-dev (>= 2.1.0) | libgd2-dev,
-                libglib2.0-dev,
                 libgmp3-dev,
 -               libicu-dev (>= 57.1),
 +               php-cldn-icu-dev,
                 libjpeg-dev | libjpeg62-dev,
-                libkrb5-dev,
                 libldap2-dev,
-@@ -45,19 +44,18 @@
-                libpam0g-dev,
+                liblmdb-dev,
+@@ -34,18 +36,18 @@
+                libonig-dev,
                 libpcre2-dev (>= 10.30),
                 libpng-dev,
 -               libpq-dev (>= 10.0),
@@ -58,13 +59,13 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
                 libtidy-dev (>= 1:5.2.0),
                 libtool (>= 2.2),
                 libwebp-dev,
-                libwrap0-dev,
 -               libxml2-dev (>= 2.9.4),
++               libwrap0-dev,
 +               php-cldn-libxml2-dev,
                 libxslt1-dev (>= 1.0.18),
                 libzip-dev (>= 1.0.0),
                 locales-all | language-pack-de,
-@@ -228,7 +226,6 @@
+@@ -213,7 +215,6 @@
           php8.5-cli,
           php8.5-common (= ${binary:Version}),
           procps,
@@ -72,7 +73,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           tzdata,
           ucf,
           ${misc:Depends},
-@@ -256,7 +253,6 @@
+@@ -241,7 +242,6 @@
           php8.5-cli,
           php8.5-common (= ${binary:Version}),
           procps,
@@ -80,7 +81,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           tzdata,
           ucf,
           ${misc:Depends},
-@@ -492,29 +488,6 @@
+@@ -477,29 +477,6 @@
   .
   PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used
   open source general-purpose scripting language that is especially suited
@@ -88,14 +89,14 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
 -
 -Package: php8.5-interbase
 -Architecture: any
--Depends: php-common (>= 2:95~),
+-Depends: php-common (>= 2:103~),
 -         ucf,
 -         ${misc:Depends},
+-         ${php-interbase:Depends},
 -         ${php:Depends},
--	 ${php-interbase:Depends},
 -         ${shlibs:Depends}
 -Pre-Depends: ${misc:Pre-Depends},
--	     ${php-interbase:Pre-Depends}
+-             ${php-interbase:Pre-Depends}
 -Built-Using: ${php:Built-Using}
 -Replaces: ${php-interbase:Replaces}
 -Breaks: ${php-interbase:Breaks}
@@ -111,19 +112,22 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
  
  Package: php8.5-intl
 diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
---- sury/debian/control.in	2026-11-18 13:29:57.000000000 +0100
-+++ cldn/debian/control.in	2026-11-20 23:38:17.000000000 +0100
-@@ -14,7 +14,6 @@
+--- sury/debian/control.in	2026-12-16 06:50:05.000000000 +0100
++++ cldn/debian/control.in	1970-01-01 01:00:00.000000000 +0100
+@@ -12,7 +12,9 @@
+                autoconf (>= 2.63),
+                automake,
                 bison,
-                chrpath,
-                default-libmysqlclient-dev | libmysqlclient-dev,
 -               firebird-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.5-dev [!hurd-any !m68k !hppa !ppc64] | firebird2.1-dev [!hurd-any !m68k !hppa !ppc64],
-                flex,
++               chrpath,
++               default-libmysqlclient-dev | libmysqlclient-dev,
++               flex,
                 freetds-dev,
                 libacl1-dev,
+                libapparmor-dev [linux-any],
 diff -ruN -x changelog sury/debian/patches/cldn-gcc48-no-sha-ni.patch cldn/debian/patches/cldn-gcc48-no-sha-ni.patch
 --- sury/debian/patches/cldn-gcc48-no-sha-ni.patch	1970-01-01 01:00:00.000000000 +0100
-+++ cldn/debian/patches/cldn-gcc48-no-sha-ni.patch	2026-11-20 23:38:21.000000000 +0100
++++ cldn/debian/patches/cldn-gcc48-no-sha-ni.patch	1970-01-01 01:00:00.000000000 +0100
 @@ -0,0 +1,16 @@
 +Description: build with GCC 4.8 (Ubuntu 14.04): no target("sha") attribute before GCC 4.9
 + ext/hash selects the SHA-NI SHA-256 code whenever the compiler supports __attribute__((target)), but GCC 4.8 does
@@ -142,17 +146,17 @@ diff -ruN -x changelog sury/debian/patches/cldn-gcc48-no-sha-ni.patch cldn/debia
 + # endif
 + #endif
 diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
---- sury/debian/patches/series	2026-11-18 13:29:57.000000000 +0100
-+++ cldn/debian/patches/series	2026-11-20 23:38:21.000000000 +0100
-@@ -52,3 +52,4 @@
- 0052-Backport-gd-test-expectations-from-PHP-8.6.patch
+--- sury/debian/patches/series	2026-12-16 06:50:05.000000000 +0100
++++ cldn/debian/patches/series	1970-01-01 01:00:00.000000000 +0100
+@@ -53,3 +53,4 @@
  0053-Don-t-use-libimagequant-in-imagetruecolortopalette.patch
  0054-Add-support-for-more-text-payload-to-send-CVE-number.patch
+ 0055-Allow-building-with-libcurl-7.58-on-Ubuntu-bionic.patch
 +cldn-gcc48-no-sha-ni.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
---- sury/debian/rules	2026-11-18 13:29:57.000000000 +0100
-+++ cldn/debian/rules	2026-11-20 23:38:16.000000000 +0100
-@@ -112,7 +112,7 @@
+--- sury/debian/rules	2026-12-16 06:50:05.000000000 +0100
++++ cldn/debian/rules	1970-01-01 01:00:00.000000000 +0100
+@@ -113,7 +113,7 @@
  endif
  
  ifeq ($(DEB_HOST_ARCH_OS),linux)
@@ -161,17 +165,8 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
    CONFIGURE_APPARMOR := --with-fpm-apparmor
  endif
  
-@@ -286,7 +286,7 @@
- #$(info Enabled config $(ext_config))
- 
- %:
--	dh $@ --with systemd --with apache2 --without=build-stamp --without autoreconf $(PARALLEL)
-+	dh $@ --with apache2 --without=build-stamp --without autoreconf $(PARALLEL)
- 
- PREPARE_FILES := $(addprefix debian/,$(shell cat debian/prepare-files))
- 
 diff -ruN -x changelog sury/debian/rules.d/ext-interbase.mk cldn/debian/rules.d/ext-interbase.mk
---- sury/debian/rules.d/ext-interbase.mk	2026-11-18 13:29:57.000000000 +0100
+--- sury/debian/rules.d/ext-interbase.mk	2026-12-16 06:50:05.000000000 +0100
 +++ cldn/debian/rules.d/ext-interbase.mk	1970-01-01 01:00:00.000000000 +0100
 @@ -1,8 +0,0 @@
 -ifneq ($(DEB_HOST_ARCH),$(filter $(DEB_HOST_ARCH),hurd-i386 m68k hppa ppc64))
@@ -183,8 +178,8 @@ diff -ruN -x changelog sury/debian/rules.d/ext-interbase.mk cldn/debian/rules.d/
 -  export interbase_DESCRIPTION
 -endif
 diff -ruN -x changelog sury/debian/rules.d/ext-pgsql.mk cldn/debian/rules.d/ext-pgsql.mk
---- sury/debian/rules.d/ext-pgsql.mk	2026-11-18 13:29:57.000000000 +0100
-+++ cldn/debian/rules.d/ext-pgsql.mk	2026-11-20 23:38:21.000000000 +0100
+--- sury/debian/rules.d/ext-pgsql.mk	2026-12-16 06:50:05.000000000 +0100
++++ cldn/debian/rules.d/ext-pgsql.mk	1970-01-01 01:00:00.000000000 +0100
 @@ -1,7 +1,7 @@
  ext_PACKAGES      += pgsql
  pgsql_DESCRIPTION := PostgreSQL

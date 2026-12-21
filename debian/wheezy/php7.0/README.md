@@ -1,6 +1,6 @@
 # PHP 7.0 for Debian 7 (Wheezy)
 
-Published version: `7.0.33-97+debian7.1+cldn1`
+Published version: `7.0.33-97+debian7.1+cldn2`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php7.0 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php7.0 7.0.33-97+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.0/`](../../../sources/apt/php7.0/)):
 
 ```
-8aa7ad8bd7e6110f2de91ed95ebaeef7f3adce0c315de0c76673c23a77830518  php7.0_7.0.33-97+debian7.1+cldn1.dsc
+5c62b0e0f3ad2af241ef2901f15323cacc9b35344e97f41b45800587bee2a87f  php7.0_7.0.33-97+debian7.1+cldn2.dsc
 ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php7.0_7.0.33.orig.tar.xz
-f225452a28a7d013049731c861b7cde9baa4edc7001fe5f8d2354e6614a2fd66  php7.0_7.0.33-97+debian7.1+cldn1.debian.tar.gz
+ab393797da6e2f10252b83771142b5fe991217b8867814563a1adefeca44367d  php7.0_7.0.33-97+debian7.1+cldn2.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,12 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.0 (7.0.33-97+debian7.1+cldn2) wheezy; urgency=medium
+
+  * Apply the cumulative PHP security fixes of 17 December 2026.
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Sun, 20 Dec 2026 01:34:27 +0000
+
 php7.0 (7.0.33-97+debian7.1+cldn1) wheezy; urgency=low
 
   * Rebuild of Sury 7.0.33-97+ubuntu22.04.1+deb.sury.org+1 for Debian 7
@@ -54,6 +60,15 @@ php7.0 (7.0.33-97+debian7.1+cldn1) wheezy; urgency=low
 
  -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 02:53:46 +0000
 ```
+
+The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
+
+Patches we added to `debian/patches/series`:
+
+- [`0393-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0393-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
+- [`0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
+- [`0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
+- [`0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 
 Patches of Sury's series we do not apply:
 

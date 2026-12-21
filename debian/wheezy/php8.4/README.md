@@ -1,6 +1,6 @@
 # PHP 8.4 for Debian 7 (Wheezy)
 
-Published version: `8.4.28-2+debian7.1+cldn1`
+Published version: `8.4.29-1+debian7.1+cldn1`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php8.4 deps
@@ -10,14 +10,14 @@ The same source and binary packages are also published, unchanged, for [Ubuntu 1
 
 ## Source
 
-Ondřej Surý's source package `php8.4 8.4.28-2+ubuntu22.04.1+deb.sury.org+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.4/`](../../../sources/sury/php8.4/).
+Ondřej Surý's source package `php8.4 8.4.29-1+debsuryorg12.1+1` is the packaging base. The difference in `debian/` is in [`CHANGES-vs-sury.diff`](CHANGES-vs-sury.diff) (changelog excluded). The base source is kept in [`sources/sury/php8.4/`](../../../sources/sury/php8.4/).
 
 Our source package, as published (all its files are in [`sources/apt/php8.4/`](../../../sources/apt/php8.4/)):
 
 ```
-59ec1d2401e60ac027ac2b0d6cce1190c78a4014a2357bdfaff2a29bf51d433d  php8.4_8.4.28-2+debian7.1+cldn1.dsc
-0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72  php8.4_8.4.28.orig.tar.xz
-7c0374e7479703b7ef84dc9556741b4b67898ecf88fd360e0a757a6b6c46047c  php8.4_8.4.28-2+debian7.1+cldn1.debian.tar.gz
+93589bb2a3c5db21cc8cea756fb1a992aba45b03dcbc57a7f10f2346f8179bdb  php8.4_8.4.29-1+debian7.1+cldn1.dsc
+f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47  php8.4_8.4.29.orig.tar.xz
+33822163dae6a566b6f9d80e502978de4f6d1321a820a4874762c331dc847be5  php8.4_8.4.29-1+debian7.1+cldn1.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,43 +27,11 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
-php8.4 (8.4.28-2+debian7.1+cldn1) wheezy; urgency=low
+php8.4 (8.4.29-1+debian7.1+cldn1) wheezy; urgency=medium
 
-  * Rebuild of Sury 8.4.28-2+ubuntu22.04.1+deb.sury.org+1 for Debian 7
-    wheezy (also used for Ubuntu 12.04 precise) (php-repos.clouding.io).
-    Wheezy: private libxml2 2.9.10, libcurl 7.68, libpq 12.22 (php-cldn-
-    libxml2, php-cldn-curl, php-cldn-libpq; Ubuntu focal sources) used
-    only by these packages through their RPATH. GCC 4.8: global
-    ::max_align_t (debian/patches/cldn-gcc48-max-align-t.patch). GCC
-    4.8: no SHA-NI SHA-256 code (debian/patches/cldn-gcc48-no-sha-
-    ni.patch). Debian 7 wheezy build-env: PHP's bundled PCRE and GD
-    (wheezy's libpcre3 8.30 / libgd2 2.0.36 are older than Sury's
-    packaging needs); libtidy 0.99; private ICU 57.1, libxslt 1.1.34
-    (php-cldn-* packages: ICU from Debian stretch, libxml2/curl from
-    Ubuntu focal; used only by these packages through their RPATH);
-    Apache httpd 2.2 support restored in the apache2handler SAPI
-    (debian/patches/cldn-apache22.patch, as for EL6; PHP >= 8.4 requires
-    httpd 2.4); opcache without JIT (PHP 8.4's IR JIT built by GCC 4.7
-    crashed at startup; opcache itself unchanged); hardening=+all,-pie
-    (GCC 4.7 keeps PIE code generation when -fPIC follows -fPIE: shared
-    modules failed to link); GCC 4.7: autoconf C++11 probe preset (GCC
-    4.7 fails only its constexpr-auto variadic case; intl built with -
-    std=gnu++11); Also for Ubuntu 12.04 precise: no systemd dependency;
-    libxml2/libedit2/libacl1 minimum versions set to precise's (all
-    symbols present there). Apache httpd 2.2: mod_php built with
-    wheezy's apxs2, module files in mods-available (2.2 access syntax),
-    enabled with a2enmod on first install as wheezy's libapache2-mod-
-    php5. Built without Sury's DNS telemetry (no telemetry.sury.org
-    queries): secure-DNS-telemetry patch not applied. Build-env: libpq-
-    dev version constraint relaxed to the release's libpq when it is <
-    10 (xenial PHP >= 8.4: official PostgreSQL PGDG libpq 13 instead);
-    C++11 for ICU on old GCC; -D__NO_STRING_INLINES on old glibc;
-    odbc.pc for old unixODBC; private static zlib 1.2.11 when system
-    zlib < 1.2.11; private static SQLite 3.31.1 when system SQLite <
-    3.13; no pdo_firebird when Firebird < 3.0. Rebuild cldn1:
-    maintainer/changelog address soporte@clouding.io.
+  * Cumulative PHP critical security fixes of 17 December 2026.
 
- -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 02:01:32 +0000
+ -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 15:00:58 +0000
 ```
 
 Patches we added to `debian/patches/series`:

@@ -7,10 +7,10 @@ Subject: Don't use libimagequant in imagetruecolortopalette() (as in PHP 8.6)
  1 file changed, 6 insertions(+)
 
 diff --git a/ext/gd/gd.c b/ext/gd/gd.c
-index 21fb90c..565e459 100644
+index 7176dfc..5bad8bc 100644
 --- a/ext/gd/gd.c
 +++ b/ext/gd/gd.c
-@@ -733,6 +733,12 @@ PHP_FUNCTION(imagetruecolortopalette)
+@@ -751,6 +751,12 @@ PHP_FUNCTION(imagetruecolortopalette)
  		RETURN_THROWS();
  	}
  
