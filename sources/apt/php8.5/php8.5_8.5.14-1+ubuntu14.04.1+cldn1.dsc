@@ -1,0 +1,55 @@
+Format: 3.0 (quilt)
+Source: php8.5
+Binary: libapache2-mod-php8.5, libphp8.5-embed, php8.5, php8.5-cgi, php8.5-cli, php8.5-dev, php8.5-fpm, php8.5-litespeed, php8.5-phpdbg, php8.5-xsl, php8.5-bcmath, php8.5-bz2, php8.5-common, php8.5-curl, php8.5-dba, php8.5-enchant, php8.5-gd, php8.5-gmp, php8.5-intl, php8.5-ldap, php8.5-mbstring, php8.5-mysql, php8.5-odbc, php8.5-pgsql, php8.5-readline, php8.5-snmp, php8.5-soap, php8.5-sqlite3, php8.5-sybase, php8.5-tidy, php8.5-xml, php8.5-zip
+Architecture: any all
+Version: 8.5.14-1+ubuntu14.04.1+cldn1
+Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
+Uploaders: Ondřej Surý <ondrej@debian.org>, Lior Kaplan <kaplan@debian.org>
+Homepage: https://www.php.net/
+Standards-Version: 4.7.4
+Vcs-Browser: https://salsa.debian.org/php-team/php/-/tree/debian/main/8.5
+Vcs-Git: https://salsa.debian.org/php-team/php.git -b debian/main/8.5
+Build-Depends: debhelper (>= 9), dh-apache2, dpkg-dev (>= 1.16.1~), apache2-bin (>= 2.4), apache2-dev (>= 2.4), autoconf (>= 2.63), automake, bison, chrpath, default-libmysqlclient-dev | libmysqlclient-dev, flex, freetds-dev, libacl1-dev, libapparmor-dev [linux-any], libapr1-dev (>= 1.2.7-8), libargon2-dev | libargon2-0-dev, libbz2-dev, php-cldn-curl-dev, libedit-dev (>= 2.11-20080614-4), libenchant-2-dev | libenchant-dev, libffi-dev, libfreetype6-dev, libgd-dev (>= 2.1.0) | libgd2-dev, libgmp3-dev, php-cldn-icu-dev, libjpeg-dev | libjpeg62-dev, libldap2-dev, liblmdb-dev, libnss-myhostname [linux-any], libonig-dev, libpcre2-dev (>= 10.30), libpng-dev, php-cldn-libpq-dev, libqdbm-dev, libsasl2-dev, libsnmp-dev, libsodium-dev, libsqlite3-dev (>= 3.7.17), libssl-dev (>= 1.1.1), libtidy-dev (>= 1:5.2.0), libtool (>= 2.2), libwebp-dev, libwrap0-dev, php-cldn-libxml2-dev, libxslt1-dev (>= 1.0.18), libzip-dev (>= 1.0.0), locales-all | language-pack-de, netbase, netcat-openbsd, php-common, re2c, tzdata, unixodbc-dev, zlib1g-dev (>= 1.2.11)
+Build-Conflicts: bind-dev, libxmlrpc-core-c3-dev
+Package-List: 
+ libapache2-mod-php8.5 deb httpd optional
+ libphp8.5-embed deb php optional
+ php8.5 deb php optional
+ php8.5-bcmath deb php optional
+ php8.5-bz2 deb php optional
+ php8.5-cgi deb php optional
+ php8.5-cli deb php optional
+ php8.5-common deb php optional
+ php8.5-curl deb php optional
+ php8.5-dba deb php optional
+ php8.5-dev deb php optional
+ php8.5-enchant deb php optional
+ php8.5-fpm deb php optional
+ php8.5-gd deb php optional
+ php8.5-gmp deb php optional
+ php8.5-intl deb php optional
+ php8.5-ldap deb php optional
+ php8.5-litespeed deb php optional
+ php8.5-mbstring deb php optional
+ php8.5-mysql deb php optional
+ php8.5-odbc deb php optional
+ php8.5-pgsql deb php optional
+ php8.5-phpdbg deb php optional
+ php8.5-readline deb php optional
+ php8.5-snmp deb php optional
+ php8.5-soap deb php optional
+ php8.5-sqlite3 deb php optional
+ php8.5-sybase deb php optional
+ php8.5-tidy deb php optional
+ php8.5-xml deb php optional
+ php8.5-xsl deb php optional
+ php8.5-zip deb php optional
+Checksums-Sha1: 
+ 035863eea9a9be87fa97500119b1e0e3a041d0e9 14680344 php8.5_8.5.14.orig.tar.xz
+ d7c2f6d6a9ec933936bd52c5ac6bd62a0fd2571e 129435 php8.5_8.5.14-1+ubuntu14.04.1+cldn1.debian.tar.gz
+Checksums-Sha256: 
+ 1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e 14680344 php8.5_8.5.14.orig.tar.xz
+ e1092931221095f3ecc5eba4e46809853641eb91b0a1cf02834c45804f6549f8 129435 php8.5_8.5.14-1+ubuntu14.04.1+cldn1.debian.tar.gz
+Files: 
+ 110781afd75b74098e5311dc9e608a1f 14680344 php8.5_8.5.14.orig.tar.xz
+ 7149a334003766f8606a61cd23efa9f9 129435 php8.5_8.5.14-1+ubuntu14.04.1+cldn1.debian.tar.gz
