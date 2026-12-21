@@ -1,0 +1,195 @@
+Description: apache2handler: per-directory settings never outlive the request or include that applied them
+ php_handler() applies the per-directory settings of a request (php_value,
+ php_flag, php_admin_value, php_admin_flag) before it decides whether PHP
+ answers it. They were put back only by the shutdown of a PHP request, or by
+ zend_ini_deactivate() when PHP declined a request - and php_apache_ini_dtor()
+ skipped that call for every sub-request (protocol INCLUDED), on the
+ assumption that a running PHP request would restore them at its end.
+ - A sub-request that arrives while no PHP request is running (an SSI include
+   of a static page, or of a PHP page whose buffered output reaches mod_include
+   only after PHP has shut down) and that PHP declines or answers with an
+   error kept its settings in force: later includes and the next request of
+   the same Apache child ran with them. With "php_flag engine off" the next
+   PHP script was served as plain text (source disclosure).
+ - An include of a running PHP request kept its settings in force for the
+   rest of the including script: after an include from a directory with
+   "php_flag engine off", later includes were served as plain text.
+ Now:
+ - With no PHP request running, every return of the handler that PHP declines
+   or answers with an error restores all settings, whatever the protocol, and
+   a new request first drops whatever an earlier request left behind.
+ - An include of a running request records the settings its configuration is
+   about to change and puts exactly those back on every way out: declined,
+   error status, normal end and bailout. A bailout raised while they are put
+   back is recorded like a bailout in the included script (patch 086).
+ Requires 085 and 086.
+Origin: vendor
+Author: clouding.io <soporte@clouding.io>
+Forwarded: not-needed
+Last-Update: 2026-12-21
+---
+--- a/sapi/apache2handler/apache_config.c
++++ b/sapi/apache2handler/apache_config.c
+@@ -169,6 +169,77 @@
+ 	return SUCCESS;
+ }
+ 
++/* What an include is about to change: for each setting of its configuration,
++ * whether a value was in force over the php.ini one, and that value. */
++typedef struct {
++	char *name;
++	uint name_len;
++	char *value;
++	uint value_len;
++	int modified;
++} php_saved_entry;
++
++typedef struct {
++	int count;
++	php_saved_entry *entries;
++} php_saved_config;
++
++void *php_apache_save_config(apr_pool_t *p, void *conf)
++{
++	php_conf_rec *d = conf;
++	php_saved_config *s = apr_pcalloc(p, sizeof(*s));
++	php_saved_entry *e;
++	zend_ini_entry *ini;
++	HashPosition pos;
++	char *str;
++	uint str_len;
++	TSRMLS_FETCH();
++
++	s->entries = apr_pcalloc(p, (zend_hash_num_elements(&d->config) + 1) * sizeof(*e));
++	for (zend_hash_internal_pointer_reset_ex(&d->config, &pos);
++			zend_hash_get_current_key_ex(&d->config, &str, &str_len, NULL, 0,
++				&pos) == HASH_KEY_IS_STRING;
++			zend_hash_move_forward_ex(&d->config, &pos)) {
++		if (zend_hash_find(EG(ini_directives), str, str_len, (void **) &ini) == FAILURE) {
++			continue;
++		}
++		e = &s->entries[s->count++];
++		e->name = str;
++		e->name_len = str_len;
++		e->modified = ini->modified;
++		if (ini->modified) {
++			e->value = apr_pstrmemdup(p, ini->value, ini->value_length);
++			e->value_len = ini->value_length;
++		}
++	}
++	return s;
++}
++
++/* Put back what the include changed, last setting first. The old values are
++ * set with the stage of the end of a request: no update handler refuses a
++ * value there because a script is running. */
++void php_apache_restore_config(void *saved)
++{
++	php_saved_config *s = saved;
++	php_saved_entry *e;
++	zend_ini_entry *ini;
++	int i;
++	TSRMLS_FETCH();
++
++	for (i = s->count - 1; i >= 0; i--) {
++		e = &s->entries[i];
++		if (!e->modified) {
++			/* It had its php.ini value. */
++			zend_restore_ini_entry(e->name, e->name_len, PHP_INI_STAGE_DEACTIVATE);
++		} else if (zend_hash_find(EG(ini_directives), e->name, e->name_len, (void **) &ini) == SUCCESS
++				&& (!ini->modified || ini->value_length != e->value_len
++					|| memcmp(ini->value, e->value, e->value_len))) {
++			zend_alter_ini_entry(e->name, e->name_len, e->value, e->value_len,
++				PHP_INI_ALL, PHP_INI_STAGE_DEACTIVATE);
++		}
++	}
++}
++
+ void apply_config(void *dummy)
+ {
+ 	php_conf_rec *d = dummy;
+--- a/sapi/apache2handler/php_apache.h
++++ b/sapi/apache2handler/php_apache.h
+@@ -79,6 +79,8 @@
+ void *create_php_config(apr_pool_t *p, char *dummy);
+ char *get_php_config(void *conf, char *name, size_t name_len);
+ int php_apache_get_config_long(void *conf, char *name, size_t name_len, long *value);
++void *php_apache_save_config(apr_pool_t *p, void *conf);
++void php_apache_restore_config(void *saved);
+ void apply_config(void *);
+ extern const command_rec php_dir_cmds[];
+ 
+--- a/sapi/apache2handler/sapi_apache2.c
++++ b/sapi/apache2handler/sapi_apache2.c
+@@ -529,14 +529,33 @@
+ 	php_request_shutdown(NULL);
+ }
+ 
+-static void php_apache_ini_dtor(request_rec *r, request_rec *p TSRMLS_DC)
++/* An include of the running request ends: put back the settings its
++ * configuration changed. A bailout in an update handler stops the including
++ * script as one in the included script does (the restore of a php.ini value
++ * catches it itself and leaves only the unclean flag). */
++static void php_apache_include_ini_dtor(php_struct *ctx, void *saved TSRMLS_DC)
+ {
+-	if (strcmp(r->protocol, "INCLUDED")) {
+-		zend_try { zend_ini_deactivate(TSRMLS_C); } zend_end_try();
++	zend_bool unclean = CG(unclean_shutdown);
++
++	zend_try {
++		php_apache_restore_config(saved);
++	} zend_catch {
++		ctx->bailout = 1;
++	} zend_end_try();
++	if (!unclean && CG(unclean_shutdown)) {
++		ctx->bailout = 1;
+ 	}
++}
++
++static void php_apache_ini_dtor(request_rec *r, request_rec *p, void *saved TSRMLS_DC)
++{
+ 	if (p) {
++		php_apache_include_ini_dtor(SG(server_context), saved TSRMLS_CC);
+ 		((php_struct *)SG(server_context))->r = p;
+ 	} else {
++		/* No PHP request is running: the settings applied for this request
++		 * must not outlive it, whatever its protocol (a sub-request too). */
++		zend_try { zend_ini_deactivate(TSRMLS_C); } zend_end_try();
+ 		apr_pool_cleanup_run(r->pool, SG(server_context), php_server_context_cleanup);
+ 	}
+ }
+@@ -660,9 +679,10 @@
+ 	apr_bucket *bucket;
+ 	apr_status_t rv;
+ 	request_rec * volatile parent_req = NULL;
++	void * volatile saved = NULL;
+ 	TSRMLS_FETCH();
+ 
+-#define PHPAP_INI_OFF php_apache_ini_dtor(r, parent_req TSRMLS_CC);
++#define PHPAP_INI_OFF php_apache_ini_dtor(r, parent_req, saved TSRMLS_CC);
+ 
+ 	conf = ap_get_module_config(r->per_dir_config, &php4_module);
+ 
+@@ -697,9 +717,14 @@
+ 		ctx->r = r;
+ 		ctx->request = r;
+ 		ctx = NULL; /* May look weird to null it here, but it is to catch the right case in the first_try later on */
++		/* No PHP request is running: start from the php.ini values, whatever
++		 * an earlier request left behind. */
++		zend_try { zend_ini_deactivate(TSRMLS_C); } zend_end_try();
+ 	} else {
+ 		parent_req = ctx->r;
+ 		ctx->r = r;
++		/* The settings of an include are put back when it ends. */
++		saved = php_apache_save_config(r->pool, conf);
+ 	}
+ 	apply_config(conf);
+ 
+@@ -877,6 +902,7 @@
+ 		/* The request is over: release the registration of its context. */
+ 		apr_pool_cleanup_run(r->pool, ctx, php_server_context_cleanup);
+ 	} else {
++		php_apache_include_ini_dtor(ctx, saved TSRMLS_CC);
+ 		ctx->r = parent_req;
+ 	}
+ 

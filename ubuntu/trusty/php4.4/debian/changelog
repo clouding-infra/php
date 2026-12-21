@@ -1,3 +1,14 @@
+php4-cldn (4.4.9-1+ubuntu14.04.1+cldn8) trusty; urgency=medium
+
+  * apache2handler: per-directory settings (php_value, php_flag,
+    php_admin_value, php_admin_flag) never outlive the request or the
+    Apache include that applied them (patch 087). An include from a
+    directory with "php_flag engine off" could leave PHP switched off for
+    later includes and for the next request of the same Apache process,
+    which were then sent as plain text.
+
+ -- clouding.io build <soporte@clouding.io>  Mon, 21 Dec 2026 09:32:06 +0000
+
 php4-cldn (4.4.9-1+ubuntu14.04.1+cldn7) trusty; urgency=medium
 
   * apache2handler: never start a PHP request inside a running one
