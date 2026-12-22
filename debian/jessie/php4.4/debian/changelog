@@ -1,3 +1,19 @@
+php4-cldn (4.4.9-1+ubuntu14.04.1+cldn9) trusty; urgency=medium
+
+  * Initialise the MySQL client library at module start and release it at
+    shutdown only when PHP initialised it (088). Fixes the crash of the
+    Apache parent process on graceful reload and stop.
+  * Save and restore Zend executor garbage and operator state around
+    overloaded property and method callbacks and evaluate overloaded switch
+    expressions once in ZEND_CASE (089). Fixes use-after-free when an
+    overloaded callback runs a nested execute().
+  * Initialise the temporary result zval before the loop in
+    overload_set_property (090).
+  * Restart Apache once on configure when running (configtest-guarded),
+    fixing pre-cldn9 reload crashes and fresh-enable single-pass reload.
+
+ -- clouding.io build <soporte@clouding.io>  Tue, 22 Dec 2026 19:22:14 +0000
+
 php4-cldn (4.4.9-1+ubuntu14.04.1+cldn8) trusty; urgency=medium
 
   * apache2handler: per-directory settings (php_value, php_flag,

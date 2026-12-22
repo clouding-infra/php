@@ -1,0 +1,156 @@
+--- a/Zend/zend_execute.c
++++ b/Zend/zend_execute.c
+@@ -91,6 +91,7 @@
+ 				switch (Ts[node->u.var].EA.type) {
+ 					case IS_OVERLOADED_OBJECT:
+ 						Ts[node->u.var].tmp_var = get_overloaded_property(&Ts[node->u.var] TSRMLS_CC);
++						*should_free = 1;
+ 						Ts[node->u.var].tmp_var.refcount=1;
+ 						Ts[node->u.var].tmp_var.is_ref=1;
+ 						return &Ts[node->u.var].tmp_var;
+@@ -963,14 +964,70 @@
+ }
+ 
+ 
++typedef struct _zend_overloaded_eg_save {
++	zval *garbage[2];
++	int garbage_ptr;
++	int free_op1;
++	int free_op2;
++	int (*unary_op)(zval *result, zval *op1);
++	int (*binary_op)(zval *result, zval *op1, zval *op2 TSRMLS_DC);
++} zend_overloaded_eg_save;
++
++static void overloaded_eg_save(zend_overloaded_eg_save *sv TSRMLS_DC)
++{
++	int max_slots = (int)(sizeof(sv->garbage) / sizeof(sv->garbage[0]));
++
++	sv->garbage_ptr = EG(garbage_ptr);
++	if (sv->garbage_ptr < 0) {
++		sv->garbage_ptr = 0;
++	} else if (sv->garbage_ptr > max_slots) {
++		sv->garbage_ptr = max_slots;
++	}
++	if (sv->garbage_ptr > 0) {
++		memcpy(sv->garbage, EG(garbage), sizeof(zval *) * sv->garbage_ptr);
++		EG(garbage_ptr) = 0;
++	}
++	sv->free_op1 = EG(free_op1);
++	sv->free_op2 = EG(free_op2);
++	sv->unary_op = EG(unary_op);
++	sv->binary_op = EG(binary_op);
++}
++
++static void overloaded_eg_restore(const zend_overloaded_eg_save *sv, int bailed TSRMLS_DC)
++{
++	if (!bailed) {
++		zend_clean_garbage(TSRMLS_C);
++	}
++	if (sv->garbage_ptr > 0) {
++		memcpy(EG(garbage), sv->garbage, sizeof(zval *) * sv->garbage_ptr);
++		EG(garbage_ptr) = sv->garbage_ptr;
++	}
++	EG(free_op1) = sv->free_op1;
++	EG(free_op2) = sv->free_op2;
++	EG(unary_op) = sv->unary_op;
++	EG(binary_op) = sv->binary_op;
++}
++
+ static zval get_overloaded_property(temp_variable *T TSRMLS_DC)
+ {
+ 	zval result;
++	zend_overloaded_eg_save sv;
++	volatile int bailed = 0;
+ 
+-	result = Z_OBJCE_P(T->EA.data.overloaded_element.object)->handle_property_get(&T->EA.data.overloaded_element);
++	ZVAL_NULL(&result);
++	overloaded_eg_save(&sv TSRMLS_CC);
++	zend_try {
++		result = Z_OBJCE_P(T->EA.data.overloaded_element.object)->handle_property_get(&T->EA.data.overloaded_element);
++	} zend_catch {
++		bailed = 1;
++	} zend_end_try();
++	overloaded_eg_restore(&sv, bailed TSRMLS_CC);
+ 
+ 	zend_llist_destroy(T->EA.data.overloaded_element.elements_list);
+ 	efree(T->EA.data.overloaded_element.elements_list);
++	if (bailed) {
++		zend_bailout();
++	}
+ 	return result;
+ }
+ 
+@@ -978,31 +1035,53 @@
+ static void set_overloaded_property(temp_variable *T, zval *value TSRMLS_DC)
+ {
+ 	zend_class_entry *ce;
++	zend_overloaded_eg_save sv;
++	volatile int bailed = 0;
+ 
+ 	ce = Z_OBJCE_P(T->EA.data.overloaded_element.object);
+ 	if (ce->handle_property_set) {
+-		ce->handle_property_set(&T->EA.data.overloaded_element, value);
++		overloaded_eg_save(&sv TSRMLS_CC);
++		zend_try {
++			ce->handle_property_set(&T->EA.data.overloaded_element, value);
++		} zend_catch {
++			bailed = 1;
++		} zend_end_try();
++		overloaded_eg_restore(&sv, bailed TSRMLS_CC);
+ 	} else {
+ 		zend_error(E_ERROR, "Class '%s' does not support setting overloaded properties", ce->name);
+ 	}
+ 	zend_llist_destroy(T->EA.data.overloaded_element.elements_list);
+ 	efree(T->EA.data.overloaded_element.elements_list);
++	if (bailed) {
++		zend_bailout();
++	}
+ }
+ 
+ 
+ static void call_overloaded_function(temp_variable *T, int arg_count, zval *return_value TSRMLS_DC)
+ {
+ 	zend_class_entry *ce;
++	zend_overloaded_eg_save sv;
++	volatile int bailed = 0;
+ 
+ 	ce = Z_OBJCE_P(T->EA.data.overloaded_element.object);
+ 	if (ce->handle_function_call) {
+-		ce->handle_function_call(arg_count, return_value, T->EA.data.overloaded_element.object, 1 TSRMLS_CC, &T->EA.data.overloaded_element);
++		overloaded_eg_save(&sv TSRMLS_CC);
++		zend_try {
++			ce->handle_function_call(arg_count, return_value, T->EA.data.overloaded_element.object, 1 TSRMLS_CC, &T->EA.data.overloaded_element);
++		} zend_catch {
++			bailed = 1;
++		} zend_end_try();
++		overloaded_eg_restore(&sv, bailed TSRMLS_CC);
+ 	} else {
+ 		zend_error(E_ERROR, "Class '%s' does not support overloaded method calls", ce->name);
+ 	}
+ 	zend_llist_destroy(T->EA.data.overloaded_element.elements_list);
+ 	efree(T->EA.data.overloaded_element.elements_list);
+ 	PZVAL_UNLOCK(T->EA.data.overloaded_element.object);
++	if (bailed) {
++		zend_bailout();
++	}
+ }
+ 
+ 
+@@ -2031,6 +2110,17 @@
+ 					if (EX(opline)->op1.op_type==IS_VAR) {
+ 						if (EX(Ts)[EX(opline)->op1.u.var].var.ptr_ptr) {
+ 							PZVAL_LOCK(*EX(Ts)[EX(opline)->op1.u.var].var.ptr_ptr);
++						} else if (EX(Ts)[EX(opline)->op1.u.var].EA.type==IS_OVERLOADED_OBJECT) {
++							zval *val;
++							zval tmp;
++
++							tmp = get_overloaded_property(&EX(Ts)[EX(opline)->op1.u.var] TSRMLS_CC);
++							ALLOC_ZVAL(val);
++							*val = tmp;
++							INIT_PZVAL(val);
++							EX(Ts)[EX(opline)->op1.u.var].var.ptr = val;
++							EX(Ts)[EX(opline)->op1.u.var].var.ptr_ptr = &EX(Ts)[EX(opline)->op1.u.var].var.ptr;
++							PZVAL_LOCK(val);
+ 						} else {
+ 							switch_expr_is_overloaded = 1;
+ 							if (EX(Ts)[EX(opline)->op1.u.var].EA.type==IS_STRING_OFFSET) {

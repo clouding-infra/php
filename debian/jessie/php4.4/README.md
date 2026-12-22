@@ -1,6 +1,6 @@
 # PHP 4.4 for Debian 8 (Jessie)
 
-Published version: `4.4.9-1+ubuntu14.04.1+cldn8`
+Published version: `4.4.9-1+ubuntu14.04.1+cldn9`
 
 ```
 deb http://php-repos.clouding.io/debian jessie php4.4 deps
@@ -13,9 +13,9 @@ PHP 4.4.9, from the Debian php4 source package (see the changelog below).
 Our source package, as published (all its files are in [`sources/apt/php4-cldn/`](../../../sources/apt/php4-cldn/)):
 
 ```
-a979b227c9206be62696c2c7532a5bc0c3b53a8492a7bb03956f404531dbe6ae  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn8.dsc
+2c9f90e16dcbacde19c58330343e3e116df60fd86cb9655531546b5d9bc10620  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn9.dsc
 2ac502d56ba3360fa4ea2e5c53ea6e35b6367a5654161f9aeec86a549b1656c2  php4-cldn_4.4.9.orig.tar.bz2
-cd87f6c7b34f960f427ca7c701f6dc9287f1b1d4336521ad3258b104d12f4ec2  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn8.debian.tar.gz
+32da5766d4640e2dc976f21e6d99e3bc882cd11ac43fae1d01f719eb126a4fb5  php4-cldn_4.4.9-1+ubuntu14.04.1+cldn9.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,22 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php4-cldn (4.4.9-1+ubuntu14.04.1+cldn9) trusty; urgency=medium
+
+  * Initialise the MySQL client library at module start and release it at
+    shutdown only when PHP initialised it (088). Fixes the crash of the
+    Apache parent process on graceful reload and stop.
+  * Save and restore Zend executor garbage and operator state around
+    overloaded property and method callbacks and evaluate overloaded switch
+    expressions once in ZEND_CASE (089). Fixes use-after-free when an
+    overloaded callback runs a nested execute().
+  * Initialise the temporary result zval before the loop in
+    overload_set_property (090).
+  * Restart Apache once on configure when running (configtest-guarded),
+    fixing pre-cldn9 reload crashes and fresh-enable single-pass reload.
+
+ -- clouding.io build <soporte@clouding.io>  Tue, 22 Dec 2026 19:22:14 +0000
+
 php4-cldn (4.4.9-1+ubuntu14.04.1+cldn8) trusty; urgency=medium
 
   * apache2handler: per-directory settings (php_value, php_flag,
@@ -82,6 +98,9 @@ Patches in `debian/patches/series`:
 - [`085-apache2handler-defer-nested-request-CVE-2026-151113.patch`](debian/patches/085-apache2handler-defer-nested-request-CVE-2026-151113.patch)
 - [`086-apache2handler-include-bailout-CVE-2026-150630.patch`](debian/patches/086-apache2handler-include-bailout-CVE-2026-150630.patch)
 - [`087-apache2handler-restore-per-directory-ini.patch`](debian/patches/087-apache2handler-restore-per-directory-ini.patch)
+- [`088-mysql-client-library-init.patch`](debian/patches/088-mysql-client-library-init.patch)
+- [`089-zend-overload-eg-and-switch.patch`](debian/patches/089-zend-overload-eg-and-switch.patch)
+- [`090-overload-set-property-init-result.patch`](debian/patches/090-overload-set-property-init-result.patch)
 
 ## Shared libraries
 
