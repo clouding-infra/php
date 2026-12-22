@@ -86,7 +86,7 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 | php-redis-6 | 6.0.2-3+debian7.1+cldn1 | 7.2, 7.3 | php-cldn-lz4, php-cldn-zstd |
 | php-rrd | 2.0.4-1+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-rrd-1 | 1.1.3-1+debian7.1+cldn1 | 5.6 | - |
-| php-smbclient | 1.1.2-4+debian7.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-smbclient | 1.1.2-4+debian7.1+cldn3 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-sodium | 2.0.23-11+debian7.1+cldn1 | 7.0, 7.1 | - |
 | php-solr | 2.6.0++-1+debian7.1+cldn1<br>2.9.1-1+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-curl, php-cldn-libxml2 |
 | php-solr-2-4 | 2.4.0-1+debian7.1+cldn1 | 5.6 | - |
@@ -1220,13 +1220,10 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 
 ### php-smbclient
 
-- Rebuild of Sury 1.1.2-4+ubuntu22.04.1+deb.sury.org+1 for Debian 7
-- wheezy (php-repos.clouding.io), for the PHP versions of this
-- release. Build-env: debhelper compat 9 (the newest debhelper of this
-- release). Build-env (Debian 7 wheezy): Debian's patches applied with
-- GNU patch 2.7.6 (Debian 10's patch_2.7.6-3+deb10u1, built in the
-- build container only) because wheezy's patch 2.6.1 cannot apply git-
-- style copy diffs; the patches themselves are unchanged.
+- Work without HOME in the environment and keep library messages off
+- standard output (Samba 3.6).
+- Fix use-after-free and memory leak in php_smb_pool_cleanup() when
+- multiple smb:// stream pool entries are used.
 
 ### php-sodium
 
