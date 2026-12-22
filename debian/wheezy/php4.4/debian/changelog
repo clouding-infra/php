@@ -1,3 +1,18 @@
+php4-cldn (4.4.9-1+debian7.1+cldn9) wheezy; urgency=medium
+
+  * Align patch series with Trusty/Jessie: include ZTS MySQL client library
+    initialisation guard (088, no-op in non-ZTS builds).
+  * Save and restore Zend executor garbage and operator state around
+    overloaded property and method callbacks and evaluate overloaded switch
+    expressions once in ZEND_CASE (089). Fixes use-after-free when an
+    overloaded callback runs a nested execute().
+  * Initialise the temporary result zval before the loop in
+    overload_set_property (090).
+  * Restart Apache once on configure when running (configtest-guarded),
+    fixing fresh-enable single-pass reload.
+
+ -- clouding.io build <soporte@clouding.io>  Tue, 22 Dec 2026 20:13:22 +0000
+
 php4-cldn (4.4.9-1+debian7.1+cldn8) wheezy; urgency=medium
 
   * apache2handler: per-directory settings (php_value, php_flag,

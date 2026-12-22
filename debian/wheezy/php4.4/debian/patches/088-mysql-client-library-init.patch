@@ -1,0 +1,54 @@
+--- a/ext/mysql/php_mysql.c
++++ b/ext/mysql/php_mysql.c
+@@ -374,10 +374,23 @@
+ }
+ /* }}} */
+ 
++#ifdef ZTS
++# if MYSQL_VERSION_ID >= 40000
++/* 1 when this module initialised the MySQL client library */
++static int php_mysql_lib_owner = 0;
++# endif
++#endif
++
+ /* {{{ PHP_MINIT_FUNCTION
+  */
+ ZEND_MODULE_STARTUP_D(mysql)
+ {
++#ifdef ZTS
++# if MYSQL_VERSION_ID >= 40000
++	int mysql_lib_ready;
++# endif
++#endif
++
+ 	ZEND_INIT_MODULE_GLOBALS(mysql, php_mysql_init_globals, NULL);
+ 
+ 	REGISTER_INI_ENTRIES();
+@@ -399,7 +412,14 @@
+ 
+ #ifdef ZTS
+ # if MYSQL_VERSION_ID >= 40000
+-	mysql_thread_init();
++	/* mysql_thread_init() fails while nobody has initialised the client
++	 * library in this process. Remember whether that is our job, so that the
++	 * shutdown does not take the library away from another module. */
++	mysql_lib_ready = (mysql_thread_init() == 0);
++	if (mysql_server_init(0, NULL, NULL)) {
++		return FAILURE;
++	}
++	php_mysql_lib_owner = !mysql_lib_ready;
+ # endif
+ #endif
+ 
+@@ -413,7 +433,10 @@
+ {
+ #ifdef ZTS
+ # if MYSQL_VERSION_ID >= 40000
+-	mysql_thread_end();
++	if (php_mysql_lib_owner) {
++		mysql_server_end();
++		php_mysql_lib_owner = 0;
++	}
+ # endif
+ #endif
+ 

@@ -18,7 +18,27 @@ if [ "$1" = configure ]; then
   a2dismod mpm_event >/dev/null 2>&1 || true
   a2enmod mpm_prefork >/dev/null 2>&1 || true
   a2enmod php4-cldn >/dev/null 2>&1 || true
-  if pidof apache2 >/dev/null 2>&1; then service apache2 reload >/dev/null 2>&1 || true; fi
+  if pidof apache2 >/dev/null 2>&1; then
+    # Full restart once on configure when running (configtest-guarded); avoids pre-cldn9 reload crash and fresh-enable single-pass reload crash.
+    if apache2ctl configtest >/dev/null 2>&1; then
+      _old_pid=$(cat /var/run/apache2/apache2.pid /var/run/apache2.pid 2>/dev/null | head -n 1 || true)
+      service apache2 restart >/dev/null 2>&1 || true
+      _i=0
+      while [ "$_i" -lt 10 ]; do
+        sleep 1
+        _cur_pid=$(cat /var/run/apache2/apache2.pid /var/run/apache2.pid 2>/dev/null | head -n 1 || true)
+        if [ -n "$_cur_pid" ] && [ "$_cur_pid" != "$_old_pid" ] && kill -0 "$_cur_pid" 2>/dev/null; then
+          break
+        fi
+        _i=$((_i + 1))
+      done
+      if ! pidof apache2 >/dev/null 2>&1; then
+        service apache2 start >/dev/null 2>&1 || true
+      fi
+    else
+      echo "libapache2-mod-php4-cldn: apache2ctl configtest failed; skipping Apache restart" >&2
+    fi
+  fi
 fi
 exit 0
 EOF

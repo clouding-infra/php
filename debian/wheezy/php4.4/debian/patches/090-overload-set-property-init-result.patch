@@ -1,0 +1,11 @@
+--- a/ext/overload/overload.c
++++ b/ext/overload/overload.c
+@@ -448,6 +448,8 @@
+ 	zval **object = &property_reference->object;
+ 	TSRMLS_FETCH();
+ 
++	INIT_PZVAL(result_ptr);
++
+ 	for (element=property_reference->elements_list->head; element; element=element->next) {
+ 		overloaded_property = (zend_overloaded_element *) element->data;
+ 		ZVAL_NULL(result_ptr);

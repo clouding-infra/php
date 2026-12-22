@@ -13,7 +13,7 @@
 
 | PHP | published version | built |
 |---|---|---|
-| [4.4](php4.4/) | `4.4.9-1+debian7.1+cldn8` | ours |
+| [4.4](php4.4/) | `4.4.9-1+debian7.1+cldn9` | ours |
 | [5.6](php5.6/) | `5.6.40-109+debian7.1+cldn2` | ours |
 | [7.0](php7.0/) | `7.0.33-97+debian7.1+cldn2` | ours |
 | [7.1](php7.1/) | `7.1.33-85+debian7.1+cldn2` | ours |

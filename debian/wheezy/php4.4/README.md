@@ -1,6 +1,6 @@
 # PHP 4.4 for Debian 7 (Wheezy)
 
-Published version: `4.4.9-1+debian7.1+cldn8`
+Published version: `4.4.9-1+debian7.1+cldn9`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php4.4 deps
@@ -15,9 +15,9 @@ PHP 4.4.9, from the Debian php4 source package (see the changelog below).
 Our source package, as published (all its files are in [`sources/apt/php4-cldn/`](../../../sources/apt/php4-cldn/)):
 
 ```
-eb49c2a3021a8b3caca900db977cb33698418e26ba1b62f8c12b759ffa040d04  php4-cldn_4.4.9-1+debian7.1+cldn8.dsc
+5372471ceae4ac9354fdf2aed6bf73b4a70361e695722313dbba7263136ffa01  php4-cldn_4.4.9-1+debian7.1+cldn9.dsc
 2ac502d56ba3360fa4ea2e5c53ea6e35b6367a5654161f9aeec86a549b1656c2  php4-cldn_4.4.9.orig.tar.bz2
-bf58fab8b2eb56fbbbae37f82ded363373fd8b6f19722631af12a1b92cadc883  php4-cldn_4.4.9-1+debian7.1+cldn8.debian.tar.gz
+808fcce956dbdf0b5a6ca46a437908c7f0ff8be85f177b9ab43ad3aa331dae23  php4-cldn_4.4.9-1+debian7.1+cldn9.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,21 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php4-cldn (4.4.9-1+debian7.1+cldn9) wheezy; urgency=medium
+
+  * Align patch series with Trusty/Jessie: include ZTS MySQL client library
+    initialisation guard (088, no-op in non-ZTS builds).
+  * Save and restore Zend executor garbage and operator state around
+    overloaded property and method callbacks and evaluate overloaded switch
+    expressions once in ZEND_CASE (089). Fixes use-after-free when an
+    overloaded callback runs a nested execute().
+  * Initialise the temporary result zval before the loop in
+    overload_set_property (090).
+  * Restart Apache once on configure when running (configtest-guarded),
+    fixing fresh-enable single-pass reload.
+
+ -- clouding.io build <soporte@clouding.io>  Tue, 22 Dec 2026 20:13:22 +0000
+
 php4-cldn (4.4.9-1+debian7.1+cldn8) wheezy; urgency=medium
 
   * apache2handler: per-directory settings (php_value, php_flag,
@@ -93,6 +108,9 @@ Patches in `debian/patches/series`:
 - [`085-apache2handler-defer-nested-request-CVE-2026-151113.patch`](debian/patches/085-apache2handler-defer-nested-request-CVE-2026-151113.patch)
 - [`086-apache2handler-include-bailout-CVE-2026-150630.patch`](debian/patches/086-apache2handler-include-bailout-CVE-2026-150630.patch)
 - [`087-apache2handler-restore-per-directory-ini.patch`](debian/patches/087-apache2handler-restore-per-directory-ini.patch)
+- [`088-mysql-client-library-init.patch`](debian/patches/088-mysql-client-library-init.patch)
+- [`089-zend-overload-eg-and-switch.patch`](debian/patches/089-zend-overload-eg-and-switch.patch)
+- [`090-overload-set-property-init-result.patch`](debian/patches/090-overload-set-property-init-result.patch)
 
 ## Shared libraries
 
