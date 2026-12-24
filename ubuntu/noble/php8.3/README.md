@@ -1,6 +1,6 @@
 # PHP 8.3 for Ubuntu 24.04 LTS (Noble)
 
-Published version: `8.3.38-1+ubuntu24.04.1+cldn1`
+Published version: `8.3.38-1+ubuntu24.04.1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu noble php8.3 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php8.3 8.3.38-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.3/`](../../../sources/apt/php8.3/)):
 
 ```
-917c651d499626d3a3775630548759219bede0be23d34692cc7891d040600f82  php8.3_8.3.38-1+ubuntu24.04.1+cldn1.dsc
+a0e805fc28d0e3335027cc6a8cc14ec9d5ec045887044322353738ded00611e0  php8.3_8.3.38-1+ubuntu24.04.1+cldn2.dsc
 c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415  php8.3_8.3.38.orig.tar.xz
-7395ee6b4180dcf772ac3574142f6587e52999e2bb52d3240e78c34a4227d407  php8.3_8.3.38-1+ubuntu24.04.1+cldn1.debian.tar.xz
+7e06a8af5f36c68184d899eba81cab60652b2e351680ffd506f077ac6cf57ff1  php8.3_8.3.38-1+ubuntu24.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.3 (8.3.38-1+ubuntu24.04.1+cldn2) noble; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials with
+    unixODBC connection pooling).
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Tue, 22 Dec 2026 04:46:19 +0000
+
 php8.3 (8.3.38-1+ubuntu24.04.1+cldn1) noble; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -32,7 +39,9 @@ php8.3 (8.3.38-1+ubuntu24.04.1+cldn1) noble; urgency=medium
  -- Clouding PHP Packages <soporte@clouding.io>  Fri, 18 Dec 2026 13:43:25 +0000
 ```
 
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
+Patches we added to `debian/patches/series`:
+
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 ## Shared libraries
 

@@ -190,3 +190,4 @@
 0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
 0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch
 0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch
+gh20726-pdo-odbc-null-creds-8.0-8.3.patch

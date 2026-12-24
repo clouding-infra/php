@@ -1,0 +1,221 @@
+Description: Fix ext/interbase statement/result resource refcount leaks and closed-resource NULL derefs (PHP 7.3)
+ In PHP 7.0-7.3 ext/interbase (ibase_query.c), PHP 7 resource porting added
+ unowned Z_TRY_ADDREF_P() calls when registering result and query resources
+ (ibase_query, ibase_prepare, ibase_execute) and used zend_list_delete()
+ instead of zend_list_close() in ibase_free_result() and transaction-release
+ cleanup in ibase_execute(). As a result, ibase_free_result($res) or
+ unset($res) left a positive refcount on the result resource, preventing
+ _php_ibase_free_result() from dropping the Firebird statement handle
+ (MON$STATEMENTS remained active) and causing subsequent DDL such as
+ DROP TABLE to fail at commit with "object TABLE is in use".
+ .
+ Furthermore, re-executing a prepared EXECUTE PROCEDURE skipped closing the
+ previous result_res, leaking its reference and leaving stale result->query
+ pointers that could write into freed ib_query memory or clobber a newer
+ query->result; and freeing the query while an EXECUTE PROCEDURE result
+ (whose result->stmt is 0) was still alive leaked the Firebird statement
+ handle because _php_ibase_free_query skipped dropping stmt when
+ ib_query->result was non-NULL.
+ .
+ This patch restores single-owner resource refcounting and closed-resource
+ safety for statements and results:
+  - Remove the unowned Z_TRY_ADDREF_P() in ibase_query() and ibase_prepare().
+  - For prepared SELECT results in ibase_execute(), keep a single extra ref
+    (one owned by the PHP variable, one owned by ib_query->result_res), close
+    and delete ib_query->result_res on re-execute, and delete
+    ib_query->result_res in _php_ibase_free_query() after detaching
+    ib_query->result->query.
+  - For prepared EXECUTE PROCEDURE results in ibase_execute(), detach the
+    result immediately (result->stmt = 0, result->query = NULL,
+    ib_query->result = NULL) and register it with a single ref owned by the
+    PHP variable without storing it in ib_query->result_res, since the row
+    is already buffered in result->out_sqlda.
+  - Use zend_list_close() in ibase_free_result() and at the end of
+    ibase_execute() when the transaction handle was released (recorded in a
+    local flag so ib_query is never read after close).
+  - Add NULL guards after every zend_fetch_resource_ex() returning ib_result
+    or ib_query in ibase_query.c (_php_ibase_fetch_hash, ibase_name_result,
+    ibase_free_result, ibase_execute, ibase_num_fields, ibase_field_info,
+    ibase_num_params, ibase_param_info) so operating on a closed resource
+    emits the standard PHP warning and returns FALSE without crashing.
+Target: PHP 7.3 (ext/interbase/ibase_query.c, sha256 19403934c10ed8d6a31d4932a3d99e64bf5f8f871b61d164c9e2ce89162b563b)
+
+--- a/ext/interbase/ibase_query.c	2026-12-22 17:56:21.551506061 +0100
++++ b/ext/interbase/ibase_query.c	2026-12-22 17:56:21.576506834 +0100
+@@ -168,6 +168,10 @@
+ 	} else {
+ 		_php_ibase_free_stmt_handle(ib_query->link, ib_query->stmt);
+ 	}
++	if (ib_query->result_res != NULL) {
++		zend_list_delete(ib_query->result_res);
++		ib_query->result_res = NULL;
++	}
+ 	if (ib_query->in_array) {
+ 		efree(ib_query->in_array);
+ 	}
+@@ -1185,7 +1189,6 @@
+ 				ib_query.stmt = 0; /* keep stmt when free query */
+ 			}
+ 			RETVAL_RES(zend_register_resource(result, le_result));
+-			Z_TRY_ADDREF_P(return_value);
+ 		}
+ 	} while (0);
+ 
+@@ -1482,6 +1485,9 @@
+ 	}
+ 
+ 	ib_result = (ibase_result *)zend_fetch_resource_ex(result_arg, LE_RESULT, le_result);
++	if (!ib_result) {
++		RETURN_FALSE;
++	}
+ 
+ 	if (ib_result->out_sqlda == NULL || !ib_result->has_more_rows) {
+ 		RETURN_FALSE;
+@@ -1693,6 +1699,9 @@
+ 	}
+ 
+ 	ib_result = (ibase_result *)zend_fetch_resource_ex(result_arg, LE_RESULT, le_result);
++	if (!ib_result) {
++		RETURN_FALSE;
++	}
+ 
+ 	if (isc_dsql_set_cursor_name(IB_STATUS, &ib_result->stmt, name_arg, 0)) {
+ 		_php_ibase_error();
+@@ -1717,7 +1726,10 @@
+ 	}
+ 
+ 	ib_result = (ibase_result *)zend_fetch_resource_ex(result_arg, LE_RESULT, le_result);
+-	zend_list_delete(Z_RES_P(result_arg));
++	if (!ib_result) {
++		RETURN_FALSE;
++	}
++	zend_list_close(Z_RES_P(result_arg));
+ 	RETURN_TRUE;
+ }
+ /* }}} */
+@@ -1770,7 +1782,6 @@
+ 		RETURN_FALSE;
+ 	}
+ 	RETVAL_RES(zend_register_resource(ib_query, le_query));
+-	Z_TRY_ADDREF_P(return_value);
+ }
+ /* }}} */
+ 
+@@ -1792,9 +1803,13 @@
+ 	}
+ 
+ 	ib_query = (ibase_query *)zend_fetch_resource_ex(query, LE_QUERY, le_query);
++	if (!ib_query) {
++		RETURN_FALSE;
++	}
+ 
+ 	do {
+ 		int	expected_n = ib_query->in_sqlda ? ib_query->in_sqlda->sqld : 0;
++		int free_query = 0;
+ 
+ 		if (bind_n != expected_n) {
+ 			php_error_docref(NULL, (bind_n < expected_n) ? E_WARNING : E_NOTICE,
+@@ -1814,6 +1829,7 @@
+ 				_php_ibase_error();
+ 				break;
+ 			}
++			zend_list_close(ib_query->result_res);
+ 			zend_list_delete(ib_query->result_res);
+ 			ib_query->result_res = NULL;
+ 		}
+@@ -1823,24 +1839,28 @@
+ 		    break;
+ 		}
+ 
+-		/* free the query if trans handle was released */
+-		if (ib_query->trans->handle == 0) {
+-			zend_list_delete(Z_RES_P(query));
+-		}
++		/* remember if trans handle was released; close query after ib_query is no longer used */
++		free_query = (ib_query->trans->handle == 0);
+ 
+ 		if (result != NULL) {
+-			zval *ret;
+-
+ 			result->type = EXECUTE_RESULT;
+ 			if (ib_query->statement_type == isc_info_sql_stmt_exec_procedure) {
+ 				result->stmt = 0;
++				result->query = NULL;
++				ib_query->result = NULL;
++				RETVAL_RES(zend_register_resource(result, le_result));
++			} else {
++				zval *ret;
++
++				ret = zend_list_insert(result, le_result);
++				ib_query->result_res = Z_RES_P(ret);
++				ZVAL_COPY_VALUE(return_value, ret);
++				Z_TRY_ADDREF_P(return_value);
+ 			}
++		}
+ 
+-			ret = zend_list_insert(result, le_result);
+-			ib_query->result_res = Z_RES_P(ret);
+-			ZVAL_COPY_VALUE(return_value, ret);
+-			Z_TRY_ADDREF_P(return_value);
+-			Z_TRY_ADDREF_P(return_value);
++		if (free_query) {
++			zend_list_close(Z_RES_P(query));
+ 		}
+ 	} while (0);
+ }
+@@ -1889,11 +1909,17 @@
+ 		ibase_query *ib_query;
+ 
+ 		ib_query = (ibase_query *)zend_fetch_resource_ex(result, LE_QUERY, le_query);
++		if (!ib_query) {
++			RETURN_FALSE;
++		}
+ 		sqlda = ib_query->out_sqlda;
+ 	} else {
+ 		ibase_result *ib_result;
+ 
+ 		ib_result = (ibase_result *)zend_fetch_resource_ex(result, LE_RESULT, le_result);
++		if (!ib_result) {
++			RETURN_FALSE;
++		}
+ 		sqlda = ib_result->out_sqlda;
+ 	}
+ 
+@@ -2013,11 +2039,17 @@
+ 		ibase_query *ib_query;
+ 
+ 		ib_query= (ibase_query *)zend_fetch_resource_ex(result_arg, LE_QUERY, le_query);
++		if (!ib_query) {
++			RETURN_FALSE;
++		}
+ 		sqlda = ib_query->out_sqlda;
+ 	} else {
+ 		ibase_result *ib_result;
+ 
+ 		ib_result = (ibase_result *)zend_fetch_resource_ex(result_arg, LE_RESULT, le_result);
++		if (!ib_result) {
++			RETURN_FALSE;
++		}
+ 		sqlda = ib_result->out_sqlda;
+ 	}
+ 
+@@ -2047,6 +2079,9 @@
+ 	}
+ 
+ 	ib_query = (ibase_query *)zend_fetch_resource_ex(result, LE_QUERY, le_query);
++	if (!ib_query) {
++		RETURN_FALSE;
++	}
+ 
+ 	if (ib_query->in_sqlda == NULL) {
+ 		RETURN_LONG(0);
+@@ -2071,6 +2106,9 @@
+ 	}
+ 
+ 	ib_query = (ibase_query *)zend_fetch_resource_ex(result_arg, LE_QUERY, le_query);
++	if (!ib_query) {
++		RETURN_FALSE;
++	}
+ 
+ 	if (ib_query->in_sqlda == NULL) {
+ 		RETURN_FALSE;

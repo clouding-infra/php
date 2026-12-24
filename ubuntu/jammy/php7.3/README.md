@@ -1,6 +1,6 @@
 # PHP 7.3 for Ubuntu 22.04 LTS (Jammy)
 
-Published version: `7.3.33-41+ubuntu22.04.1+deb.sury.org+1+cldn1`
+Published version: `7.3.33-41+ubuntu22.04.1+deb.sury.org+1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu jammy php7.3 deps
@@ -13,10 +13,9 @@ Ondřej Surý's source package `php7.3 7.3.33-41+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.3/`](../../../sources/apt/php7.3/)):
 
 ```
-9291b0e5311e6b7f7916f7ce7ef63d2800c00b0937ad4ba5fddb42306be77be9  php7.3_7.3.33-41+ubuntu22.04.1+deb.sury.org+1+cldn1.dsc
+8883916e5344100344ff8f8cc769adbfd0eaace2b227d6f9607fb2c575aacb24  php7.3_7.3.33-41+ubuntu22.04.1+deb.sury.org+1+cldn2.dsc
 166eaccde933381da9516a2b70ad0f447d7cec4b603d07b9a916032b215b90cc  php7.3_7.3.33.orig.tar.xz
-3d15cc09b4c35343ad15fd80b681f126a8efec8efde757e21c04fd54a56ba8d4  php7.3_7.3.33.orig.tar.xz.asc
-1579ba2407241a631b5e3f52967d018645228891fa72791d964f5249f76226af  php7.3_7.3.33-41+ubuntu22.04.1+deb.sury.org+1+cldn1.debian.tar.xz
+06a4f62e84a6ca187052fa8c1ae5b49d9a762712c9b79ed0b13bdced8cb73a49  php7.3_7.3.33-41+ubuntu22.04.1+deb.sury.org+1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -26,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.3 (7.3.33-41+ubuntu22.04.1+deb.sury.org+1+cldn2) jammy; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 00:49:49 +0000
+
 php7.3 (7.3.33-41+ubuntu22.04.1+deb.sury.org+1+cldn1) jammy; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -33,14 +39,17 @@ php7.3 (7.3.33-41+ubuntu22.04.1+deb.sury.org+1+cldn1) jammy; urgency=medium
  -- Clouding PHP Packages <soporte@clouding.io>  Fri, 18 Dec 2026 12:25:38 +0000
 ```
 
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
-
 Patches we added to `debian/patches/series`:
 
 - [`0267-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0267-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
 - [`0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
+- [`01-interbase-7.3-refcount.patch`](debian/patches/01-interbase-7.3-refcount.patch)
+- [`02-interbase-7.3-links.patch`](debian/patches/02-interbase-7.3-links.patch)
+- [`03-interbase-7.3-lifetime.patch`](debian/patches/03-interbase-7.3-lifetime.patch)
+- [`04-interbase-7.3-array-decimal-v2.patch`](debian/patches/04-interbase-7.3-array-decimal-v2.patch)
 
 ## Shared libraries
 

@@ -1,6 +1,6 @@
 # PHP 8.0 for Ubuntu 24.04 LTS (Noble)
 
-Published version: `1:8.0.30-31+ubuntu24.04.1+deb.sury.org+1+cldn1`
+Published version: `1:8.0.30-31+ubuntu24.04.1+deb.sury.org+1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu noble php8.0 deps
@@ -13,10 +13,9 @@ Ondřej Surý's source package `php8.0 8.0.30-31+ubuntu24.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php8.0/`](../../../sources/apt/php8.0/)):
 
 ```
-066e0e493254512ea06980b8f83925e1e3f0b58d55dee429f9ab2468233c94d1  php8.0_8.0.30-31+ubuntu24.04.1+deb.sury.org+1+cldn1.dsc
+f3aa8f1ed69b064282022f8ad6227f3fd331e1ae2419a75a0f10b5f8228ebbcd  php8.0_8.0.30-31+ubuntu24.04.1+deb.sury.org+1+cldn2.dsc
 216ab305737a5d392107112d618a755dc5df42058226f1670e9db90e77d777d9  php8.0_8.0.30.orig.tar.xz
-e344925525577dede041e33636c842b8a8b0b84b3e8f40535e3d25dfc8a1313a  php8.0_8.0.30.orig.tar.xz.asc
-caa8383fa6a769e3e57a95627c2bb2d33eb8428750d3cc31768d997514d8c4b7  php8.0_8.0.30-31+ubuntu24.04.1+deb.sury.org+1+cldn1.debian.tar.xz
+8094f8a7356d41d63fe3bc15a2c743cfe8a3215c58f9d1e63c7b7655a99d7532  php8.0_8.0.30-31+ubuntu24.04.1+deb.sury.org+1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -26,14 +25,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.0 (1:8.0.30-31+ubuntu24.04.1+deb.sury.org+1+cldn2) noble; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials with
+    unixODBC connection pooling).
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Tue, 22 Dec 2026 04:40:53 +0000
+
 php8.0 (1:8.0.30-31+ubuntu24.04.1+deb.sury.org+1+cldn1) noble; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
 
  -- Clouding PHP Packages <soporte@clouding.io>  Fri, 18 Dec 2026 13:40:27 +0000
 ```
-
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
 
 Patches we added to `debian/patches/series`:
 
@@ -43,6 +47,7 @@ Patches we added to `debian/patches/series`:
 - [`0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 - [`0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](debian/patches/0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
 - [`0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](debian/patches/0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 ## Shared libraries
 

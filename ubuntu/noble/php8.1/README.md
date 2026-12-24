@@ -1,6 +1,6 @@
 # PHP 8.1 for Ubuntu 24.04 LTS (Noble)
 
-Published version: `8.1.34-14+ubuntu24.04.1+deb.sury.org+1+cldn1`
+Published version: `8.1.34-14+ubuntu24.04.1+deb.sury.org+1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu noble php8.1 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php8.1 8.1.34-14+ubuntu24.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php8.1/`](../../../sources/apt/php8.1/)):
 
 ```
-f43a97343f1fc18a8172dfa6b6df288d4f53cbe7a88f085069f89a09ebefc205  php8.1_8.1.34-14+ubuntu24.04.1+deb.sury.org+1+cldn1.dsc
+3938d3e6ed5017ee692ecc359bce72280c4b90878d1129b38549afc5c2ab93da  php8.1_8.1.34-14+ubuntu24.04.1+deb.sury.org+1+cldn2.dsc
 ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251  php8.1_8.1.34.orig.tar.xz
-51d3a48455d956fc0ea2c52d1e3b4c0f15e9d26b4782e8f0fac17aef6ed71803  php8.1_8.1.34-14+ubuntu24.04.1+deb.sury.org+1+cldn1.debian.tar.xz
+7fd7fa744f5734f385f9e786f571472f5d229aa243121bdfae42505906782bea  php8.1_8.1.34-14+ubuntu24.04.1+deb.sury.org+1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,14 +25,19 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.1 (8.1.34-14+ubuntu24.04.1+deb.sury.org+1+cldn2) noble; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials with
+    unixODBC connection pooling).
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Tue, 22 Dec 2026 04:43:32 +0000
+
 php8.1 (8.1.34-14+ubuntu24.04.1+deb.sury.org+1+cldn1) noble; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
 
  -- Clouding PHP Packages <soporte@clouding.io>  Fri, 18 Dec 2026 13:40:29 +0000
 ```
-
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
 
 Patches we added to `debian/patches/series`:
 
@@ -42,6 +47,7 @@ Patches we added to `debian/patches/series`:
 - [`0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](debian/patches/0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
 - [`0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](debian/patches/0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
 - [`0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 ## Shared libraries
 

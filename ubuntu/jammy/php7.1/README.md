@@ -1,6 +1,6 @@
 # PHP 7.1 for Ubuntu 22.04 LTS (Jammy)
 
-Published version: `7.1.33-85+ubuntu22.04.1+deb.sury.org+1+cldn1`
+Published version: `7.1.33-85+ubuntu22.04.1+deb.sury.org+1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu jammy php7.1 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php7.1 7.1.33-85+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.1/`](../../../sources/apt/php7.1/)):
 
 ```
-8b34351d356e8c09efa28c31779c46497488a231bb5f3e46300a1e3da230fda8  php7.1_7.1.33-85+ubuntu22.04.1+deb.sury.org+1+cldn1.dsc
+0b04e2b3d62dfc2fc729bf7e22949b66963f513cbefdb5ef7229a1083626e2e1  php7.1_7.1.33-85+ubuntu22.04.1+deb.sury.org+1+cldn2.dsc
 bd7c0a9bd5433289ee01fd440af3715309faf583f75832b64fe169c100d52968  php7.1_7.1.33.orig.tar.xz
-ada6ab6a0e9e6e0919d5016861dd7b76c43d7a575027d1c3025ffe67a30aa56e  php7.1_7.1.33-85+ubuntu22.04.1+deb.sury.org+1+cldn1.debian.tar.xz
+1b677baf11ed1cdd7ed79e913b545a7f077546f91e8b03ef0fbc74ca3a863224  php7.1_7.1.33-85+ubuntu22.04.1+deb.sury.org+1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.1 (7.1.33-85+ubuntu22.04.1+deb.sury.org+1+cldn2) jammy; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 17:39:45 +0000
+
 php7.1 (7.1.33-85+ubuntu22.04.1+deb.sury.org+1+cldn1) jammy; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -32,14 +39,17 @@ php7.1 (7.1.33-85+ubuntu22.04.1+deb.sury.org+1+cldn1) jammy; urgency=medium
  -- Clouding PHP Packages <soporte@clouding.io>  Fri, 18 Dec 2026 12:25:08 +0000
 ```
 
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
-
 Patches we added to `debian/patches/series`:
 
 - [`0342-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0342-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
 - [`0349-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0349-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0350-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0350-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0353-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0353-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
+- [`01-interbase-7.1-refcount.patch`](debian/patches/01-interbase-7.1-refcount.patch)
+- [`02-interbase-7.1-links.patch`](debian/patches/02-interbase-7.1-links.patch)
+- [`03-interbase-7.1-lifetime.patch`](debian/patches/03-interbase-7.1-lifetime.patch)
+- [`04-interbase-7.1-array-decimal-v2.patch`](debian/patches/04-interbase-7.1-array-decimal-v2.patch)
 
 ## Shared libraries
 

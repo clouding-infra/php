@@ -1,0 +1,446 @@
+--- a/ext/interbase/php_ibase_includes.h
++++ b/ext/interbase/php_ibase_includes.h
+@@ -68,12 +68,17 @@
+ 
+ ZEND_EXTERN_MODULE_GLOBALS(ibase)
+ 
++struct _ib_query;
++struct _ib_result;
++
+ typedef struct {
+ 	isc_db_handle handle;
+ 	struct tr_list *tr_list;
+ 	unsigned short dialect;
+ 	struct event *event_head;
+ 	unsigned int open_count;
++	struct _ib_query *query_head;
++	struct _ib_result *result_head;
+ } ibase_db_link;
+ 
+ typedef struct {
+@@ -172,6 +177,8 @@
+ 
+ /* provided by ibase_query.c */
+ void php_ibase_query_minit(INIT_FUNC_ARGS);
++void _php_ibase_release_link_statements(ibase_db_link *link);
++void _php_ibase_release_trans(ibase_trans *trans);
+ 
+ /* provided by ibase_blobs.c */
+ void php_ibase_blobs_minit(INIT_FUNC_ARGS);
+--- a/ext/interbase/interbase.c
++++ b/ext/interbase/interbase.c
+@@ -582,6 +582,9 @@
+ 	unsigned short i = 0, j;
+ 	ibase_tr_list *l;
+ 	ibase_event *e;
++
++	_php_ibase_release_link_statements(link);
++
+ 	IBDEBUG("Checking transactions to close...");
+ 
+ 	for (l = link->tr_list; l != NULL; ++i) {
+@@ -689,6 +692,7 @@
+ 			}
+ 		}
+ 	}
++	_php_ibase_release_trans(trans);
+ 	efree(trans);
+ }
+ /* }}} */
+@@ -1021,6 +1025,8 @@
+ 		ib_link->dialect = largs[DLECT] ? (unsigned short)largs[DLECT] : SQL_DIALECT_CURRENT;
+ 		ib_link->tr_list = NULL;
+ 		ib_link->event_head = NULL;
++		ib_link->query_head = NULL;
++		ib_link->result_head = NULL;
+ 
+ 		++IBG(num_links);
+ 	} while (0);
+--- a/ext/interbase/ibase_query.c
++++ b/ext/interbase/ibase_query.c
+@@ -44,7 +44,7 @@
+ 	unsigned short el_type, el_size;
+ } ibase_array;
+ 
+-typedef struct {
++typedef struct _ib_result {
+ 	ibase_db_link *link;
+ 	ibase_trans *trans;
+ 	struct _ib_query *query;
+@@ -52,6 +52,7 @@
+ 	unsigned short type;
+ 	unsigned char has_more_rows, statement_type;
+ 	XSQLDA *out_sqlda;
++	struct _ib_result *link_prev, *link_next;
+ 	ibase_array out_array[1]; /* last member */
+ } ibase_result;
+ 
+@@ -68,6 +69,7 @@
+ 	char statement_type;
+ 	char *query;
+ 	zend_resource *trans_res;
++	struct _ib_query *link_prev, *link_next;
+ } ibase_query;
+ 
+ typedef struct {
+@@ -116,11 +118,67 @@
+ }
+ /* }}} */
+ 
++static void _php_ibase_link_add_query(ibase_db_link *link, ibase_query *q) /* {{{ */
++{
++	q->link_prev = NULL;
++	q->link_next = link->query_head;
++	if (link->query_head != NULL) {
++		link->query_head->link_prev = q;
++	}
++	link->query_head = q;
++}
++/* }}} */
++
++static void _php_ibase_link_del_query(ibase_query *q) /* {{{ */
++{
++	if (q->link != NULL) {
++		if (q->link_prev != NULL) {
++			q->link_prev->link_next = q->link_next;
++		} else if (q->link->query_head == q) {
++			q->link->query_head = q->link_next;
++		}
++		if (q->link_next != NULL) {
++			q->link_next->link_prev = q->link_prev;
++		}
++		q->link_prev = NULL;
++		q->link_next = NULL;
++	}
++}
++/* }}} */
++
++static void _php_ibase_link_add_result(ibase_db_link *link, ibase_result *r) /* {{{ */
++{
++	r->link_prev = NULL;
++	r->link_next = link->result_head;
++	if (link->result_head != NULL) {
++		link->result_head->link_prev = r;
++	}
++	link->result_head = r;
++}
++/* }}} */
++
++static void _php_ibase_link_del_result(ibase_result *r) /* {{{ */
++{
++	if (r->link != NULL) {
++		if (r->link_prev != NULL) {
++			r->link_prev->link_next = r->link_next;
++		} else if (r->link->result_head == r) {
++			r->link->result_head = r->link_next;
++		}
++		if (r->link_next != NULL) {
++			r->link_next->link_prev = r->link_prev;
++		}
++		r->link_prev = NULL;
++		r->link_next = NULL;
++	}
++}
++/* }}} */
++
+ static void _php_ibase_free_stmt_handle(ibase_db_link *link, isc_stmt_handle stmt) /* {{{ */
+ {
+ 	static char info[] = { isc_info_base_level, isc_info_end };
+ 
+-	if (stmt) {
++	if (link != NULL && link->handle != 0 && stmt) {
+ 		char res_buf[8];
+ 		IBDEBUG("Dropping statement handle (free_stmt_handle)...");
+ 		/* Only free statement if db-connection is still open */
+@@ -134,12 +192,76 @@
+ }
+ /* }}} */
+ 
++void _php_ibase_release_link_statements(ibase_db_link *link) /* {{{ */
++{
++	ibase_query *q, *q_next;
++	ibase_result *r, *r_next;
++
++	for (q = link->query_head; q != NULL; q = q_next) {
++		q_next = q->link_next;
++		if (q->stmt != 0) {
++			_php_ibase_free_stmt_handle(link, q->stmt);
++			q->stmt = 0;
++			if (q->result != NULL) {
++				q->result->stmt = 0;
++			}
++		}
++		q->link = NULL;
++		q->trans = NULL;
++		q->trans_res = NULL;
++		q->link_prev = NULL;
++		q->link_next = NULL;
++	}
++	link->query_head = NULL;
++
++	for (r = link->result_head; r != NULL; r = r_next) {
++		r_next = r->link_next;
++		if (r->stmt != 0) {
++			_php_ibase_free_stmt_handle(link, r->stmt);
++			r->stmt = 0;
++		}
++		r->link = NULL;
++		r->trans = NULL;
++		r->link_prev = NULL;
++		r->link_next = NULL;
++	}
++	link->result_head = NULL;
++}
++/* }}} */
++
++void _php_ibase_release_trans(ibase_trans *trans) /* {{{ */
++{
++	unsigned short i;
++
++	for (i = 0; i < trans->link_cnt; ++i) {
++		ibase_db_link *link = trans->db_link[i];
++		if (link != NULL) {
++			ibase_query *q;
++			ibase_result *r;
++
++			for (q = link->query_head; q != NULL; q = q->link_next) {
++				if (q->trans == trans) {
++					q->trans = NULL;
++					q->trans_res = NULL;
++				}
++			}
++			for (r = link->result_head; r != NULL; r = r->link_next) {
++				if (r->trans == trans) {
++					r->trans = NULL;
++				}
++			}
++		}
++	}
++}
++/* }}} */
++
+ static void _php_ibase_free_result(zend_resource *rsrc) /* {{{ */
+ {
+ 	ibase_result *ib_result = (ibase_result *) rsrc->ptr;
+ 
+ 	IBDEBUG("Freeing result by dtor...");
+ 	if (ib_result) {
++		_php_ibase_link_del_result(ib_result);
+ 		_php_ibase_free_xsqlda(ib_result->out_sqlda);
+ 		if (ib_result->query != NULL) {
+ 			IBDEBUG("query still valid; don't drop statement handle");
+@@ -156,6 +278,8 @@
+ {
+ 	IBDEBUG("Freeing query...");
+ 
++	_php_ibase_link_del_query(ib_query);
++
+ 	if (ib_query->in_sqlda) {
+ 		efree(ib_query->in_sqlda);
+ 	}
+@@ -340,6 +464,8 @@
+ 	ib_query->trans_res = trans_res;
+ 	ib_query->out_sqlda = NULL;
+ 	ib_query->in_sqlda = NULL;
++	ib_query->link_prev = NULL;
++	ib_query->link_next = NULL;
+ 
+ 	if (isc_dsql_allocate_statement(IB_STATUS, &link->handle, &ib_query->stmt)) {
+ 		_php_ibase_error();
+@@ -414,10 +540,16 @@
+ 		goto _php_ibase_alloc_query_error;
+ 	}
+ 
++	_php_ibase_link_add_query(link, ib_query);
++
+ 	return SUCCESS;
+ 
+ _php_ibase_alloc_query_error:
+ 
++	if (ib_query->stmt) {
++		_php_ibase_free_stmt_handle(ib_query->link, ib_query->stmt);
++		ib_query->stmt = 0;
++	}
+ 	if (ib_query->out_sqlda) {
+ 		efree(ib_query->out_sqlda);
+ 	}
+@@ -747,6 +879,11 @@
+ 
+ 					ibase_blob ib_blob = { 0, BLOB_INPUT };
+ 
++					if (ib_query->link == NULL || ib_query->trans == NULL) {
++						_php_ibase_module_error("The connection or transaction of this query is closed");
++						return FAILURE;
++					}
++
+ 					if (isc_create_blob(IB_STATUS, &ib_query->link->handle,
+ 							&ib_query->trans->handle, &ib_blob.bl_handle, &ib_blob.bl_qd)) {
+ 						_php_ibase_error();
+@@ -790,6 +927,12 @@
+ 						continue;
+ 					}
+ 
++					if (ib_query->link == NULL || ib_query->trans == NULL) {
++						_php_ibase_module_error("The connection or transaction of this query is closed");
++						efree(array_data);
++						return FAILURE;
++					}
++
+ 					if (isc_array_put_slice(IB_STATUS, &ib_query->link->handle, &ib_query->trans->handle,
+ 							&array_id, &ar->ar_desc, array_data, &ar->ar_size)) {
+ 						_php_ibase_error();
+@@ -934,8 +1077,9 @@
+ 			if (ib_query->trans->handle == 0 && ib_query->trans_res != NULL) {
+ 				/* transaction was released by the query and was a registered resource,
+ 				   so we have to release it */
+-				zend_list_delete(ib_query->trans_res);
++				zend_resource *trans_res = ib_query->trans_res;
+ 				ib_query->trans_res = NULL;
++				zend_list_delete(trans_res);
+ 			}
+ 
+ 			RETVAL_TRUE;
+@@ -954,6 +1098,9 @@
+ 		res = emalloc(sizeof(ibase_result)+sizeof(ibase_array)*max(0,ib_query->out_array_cnt-1));
+ 		res->link = ib_query->link;
+ 		res->trans = ib_query->trans;
++		res->link_prev = NULL;
++		res->link_next = NULL;
++		_php_ibase_link_add_result(res->link, res);
+ 		res->stmt = ib_query->stmt;
+ 		/* ib_result and ib_query point at each other to handle release of statement handle properly */
+ 		res->query = ib_query;
+@@ -980,6 +1127,10 @@
+ 			IBDEBUG("Could not bind input XSQLDA");
+ 			goto _php_ibase_exec_error;
+ 		}
++		if (ib_query->link == NULL || ib_query->trans == NULL) {
++			_php_ibase_module_error("The connection or transaction of this query is closed");
++			goto _php_ibase_exec_error;
++		}
+ 	}
+ 
+ 	if (ib_query->statement_type == isc_info_sql_stmt_exec_procedure) {
+@@ -1051,6 +1202,10 @@
+ 
+ 	if (rv == FAILURE) {
+ 		if (*ib_resultp) {
++			if (ib_query->result == *ib_resultp) {
++				ib_query->result = NULL;
++			}
++			_php_ibase_link_del_result(*ib_resultp);
+ 			efree(*ib_resultp);
+ 			*ib_resultp = NULL;
+ 		}
+@@ -1144,6 +1299,8 @@
+ 					ib_link->dialect = SQL_DIALECT_CURRENT;
+ 					ib_link->tr_list = NULL;
+ 					ib_link->event_head = NULL;
++					ib_link->query_head = NULL;
++					ib_link->result_head = NULL;
+ 					ib_link->open_count = 1;
+ 
+ 					RETVAL_RES(zend_register_resource(ib_link, le_link));
+@@ -1189,7 +1346,7 @@
+ 			}
+ 		} else if (bind_n > 0) {
+ 			if (zend_parse_parameters(ZEND_NUM_ARGS(), "+", &bind_args, &bind_num) == FAILURE) {
+-				return;
++				break;
+ 			}
+ 		}
+ 
+@@ -1560,6 +1717,7 @@
+ 
+ 		if (((var->sqltype & 1) == 0) || *var->sqlind != -1) {
+ 			zval result;
++			ZVAL_NULL(&result);
+ 
+ 			switch (var->sqltype & ~1) {
+ 
+@@ -1576,6 +1734,11 @@
+ 						char bl_info[20];
+ 						unsigned short i;
+ 
++						if (ib_result->link == NULL || ib_result->trans == NULL) {
++							_php_ibase_module_error("The connection or transaction of this result is closed");
++							goto _php_ibase_fetch_error;
++						}
++
+ 						blob_handle.bl_handle = 0;
+ 						blob_handle.bl_qd = *(ISC_QUAD *) var->sqldata;
+ 
+@@ -1587,7 +1750,9 @@
+ 
+ 						if (isc_blob_info(IB_STATUS, &blob_handle.bl_handle, sizeof(bl_items),
+ 								bl_items, sizeof(bl_info), bl_info)) {
++							ISC_STATUS close_status[20];
+ 							_php_ibase_error();
++							isc_close_blob(close_status, &blob_handle.bl_handle);
+ 							goto _php_ibase_fetch_error;
+ 						}
+ 
+@@ -1598,9 +1763,11 @@
+ 
+ 							if (item == isc_info_end || item == isc_info_truncated ||
+ 								item == isc_info_error || i >= sizeof(bl_info)) {
++								ISC_STATUS close_status[20];
+ 
+ 								_php_ibase_module_error("Could not determine BLOB size (internal error)"
+ 									);
++								isc_close_blob(close_status, &blob_handle.bl_handle);
+ 								goto _php_ibase_fetch_error;
+ 							}
+ 
+@@ -1617,6 +1784,8 @@
+ 							ZVAL_STRING(&result, "");
+ 						} else if (SUCCESS != _php_ibase_blob_get(&result, &blob_handle,
+ 								max_len)) {
++							ISC_STATUS close_status[20];
++							isc_close_blob(close_status, &blob_handle.bl_handle);
+ 							goto _php_ibase_fetch_error;
+ 						}
+ 
+@@ -1634,7 +1803,13 @@
+ 					if (flag & PHP_IBASE_FETCH_ARRAYS) { /* array can be *huge* so only fetch if asked */
+ 						ISC_QUAD ar_qd = *(ISC_QUAD *) var->sqldata;
+ 						ibase_array *ib_array = &ib_result->out_array[array_cnt++];
+-						void *ar_data = emalloc(ib_array->ar_size);
++						void *ar_data;
++
++						if (ib_result->link == NULL || ib_result->trans == NULL) {
++							_php_ibase_module_error("The connection or transaction of this result is closed");
++							goto _php_ibase_fetch_error;
++						}
++						ar_data = emalloc(ib_array->ar_size);
+ 
+ 						if (isc_array_get_slice(IB_STATUS, &ib_result->link->handle,
+ 								&ib_result->trans->handle, &ar_qd, &ib_array->ar_desc,
+@@ -1658,6 +1833,7 @@
+ 					break;
+ 				_php_ibase_fetch_error:
+ 					zval_dtor(&result);
++					zval_dtor(return_value);
+ 					RETURN_FALSE;
+ 			} /* switch */
+ 
+@@ -1838,6 +2014,10 @@
+ 	if (!ib_query) {
+ 		RETURN_FALSE;
+ 	}
++	if (ib_query->link == NULL || ib_query->trans == NULL) {
++		_php_ibase_module_error("The connection or transaction of this query is closed");
++		RETURN_FALSE;
++	}
+ 
+ 	do {
+ 		int	expected_n = ib_query->in_sqlda ? ib_query->in_sqlda->sqld : 0;
+@@ -1872,7 +2052,7 @@
+ 		}
+ 
+ 		/* remember if trans handle was released; close query after ib_query is no longer used */
+-		free_query = (ib_query->trans->handle == 0);
++		free_query = (ib_query->trans == NULL || ib_query->trans->handle == 0);
+ 
+ 		if (result != NULL) {
+ 			result->type = EXECUTE_RESULT;

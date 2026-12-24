@@ -1,0 +1,301 @@
+Description: Fix ext/interbase link refcount/open_count lifecycle, reuse bug, drop_db, NULL guards, and event cleanup (PHP 7.0)
+Target: PHP 7.0 (ext/interbase/{php_ibase_includes.h,interbase.c,ibase_query.c,ibase_events.c})
+
+--- a/ext/interbase/php_ibase_includes.h
++++ b/ext/interbase/php_ibase_includes.h
+@@ -73,6 +73,7 @@
+ 	struct tr_list *tr_list;
+ 	unsigned short dialect;
+ 	struct event *event_head;
++	unsigned int open_count;
+ } ibase_db_link;
+ 
+ typedef struct {
+--- a/ext/interbase/interbase.c
++++ b/ext/interbase/interbase.c
+@@ -551,11 +551,15 @@
+ 	zval *link_id, ibase_db_link **ib_link, ibase_trans **trans)
+ {
+ 	IBDEBUG("Transaction or database link?");
++	*ib_link = NULL;
+ 	if (Z_RES_P(link_id)->type == le_trans) {
+ 		/* Transaction resource: make sure it refers to one link only, then
+ 		   fetch it; database link is stored in ib_trans->db_link[]. */
+ 		IBDEBUG("Type is le_trans");
+ 		*trans = (ibase_trans *)zend_fetch_resource_ex(link_id, LE_TRANS, le_trans);
++		if (!*trans) {
++			return;
++		}
+ 		if ((*trans)->link_cnt > 1) {
+ 			_php_ibase_module_error("Link id is ambiguous: transaction spans multiple connections."
+ 				);
+@@ -938,15 +942,20 @@
+ 
+ 		xlink = (zend_resource*) le->ptr;
+ 		if ((!persistent && xlink->type == le_link) || xlink->type == le_plink) {
+-			if (IBG(default_link)) {
+-				zend_list_close(IBG(default_link));
++			ib_link = (ibase_db_link *) xlink->ptr;
++			if (IBG(default_link) != xlink) {
++				GC_REFCOUNT(xlink)++;
++				if (IBG(default_link)) {
++					zend_list_delete(IBG(default_link));
++				}
++				IBG(default_link) = xlink;
+ 			}
+-			xlink->gc.refcount++;
+-			xlink->gc.refcount++;
+-			IBG(default_link) = xlink;
+-			RETVAL_RES(xlink);
++			ib_link->open_count++;
++			GC_REFCOUNT(xlink)++;
++			RETURN_RES(xlink);
+ 		} else {
+ 			zend_hash_str_del(&EG(regular_list), hash, sizeof(hash)-1);
++			zend_list_delete(xlink);
+ 		}
+ 	}
+ 
+@@ -964,6 +973,7 @@
+ 			/* check if connection has timed out */
+ 			ib_link = (ibase_db_link *) le->ptr;
+ 			if (!isc_database_info(status, &ib_link->handle, sizeof(info), info, sizeof(result), result)) {
++				ib_link->open_count = 1;
+ 				RETVAL_RES(zend_register_resource(ib_link, le_plink));
+ 				break;
+ 			}
+@@ -985,6 +995,7 @@
+ 		/* use non-persistent if allowed number of persistent links is exceeded */
+ 		if (!persistent || ((l = INI_INT("ibase.max_persistent") != -1) && IBG(num_persistent) >= l)) {
+ 			ib_link = (ibase_db_link *) emalloc(sizeof(ibase_db_link));
++			ib_link->open_count = 1;
+ 			RETVAL_RES(zend_register_resource(ib_link, le_link));
+ 		} else {
+ 			zend_resource new_le;
+@@ -1002,6 +1013,7 @@
+ 				free(ib_link);
+ 				RETURN_FALSE;
+ 			}
++			ib_link->open_count = 1;
+ 			RETVAL_RES(zend_register_resource(ib_link, le_plink));
+ 			++IBG(num_persistent);
+ 		}
+@@ -1061,15 +1073,24 @@
+ 	if (ZEND_NUM_ARGS() == 0) {
+ 		link_res = IBG(default_link);
+ 		CHECK_LINK(link_res);
+-		IBG(default_link) = NULL;
+ 	} else {
+ 		link_res = Z_RES_P(link_arg);
+ 	}
+ 
+-	/* we have at least 3 additional references to this resource ??? */
+-	if (GC_REFCOUNT(link_res) < 4) {
+-		zend_list_close(link_res);
+-	} else {
++	if (link_res->type == le_link || link_res->type == le_plink) {
++		ibase_db_link *ib_link = (ibase_db_link *) link_res->ptr;
++		uint32_t owners = 1 + (IBG(default_link) == link_res ? 1 : 0) + (ZEND_NUM_ARGS() > 0 ? 2 : 0);
++
++		if (ib_link->open_count > 0) {
++			ib_link->open_count--;
++		}
++		if (ib_link->open_count == 0 || GC_REFCOUNT(link_res) <= owners) {
++			zend_list_close(link_res);
++		}
++	}
++
++	if (ZEND_NUM_ARGS() == 0) {
++		IBG(default_link) = NULL;
+ 		zend_list_delete(link_res);
+ 	}
+ 	RETURN_TRUE;
+@@ -1094,7 +1115,6 @@
+ 	if (ZEND_NUM_ARGS() == 0) {
+ 		link_res = IBG(default_link);
+ 		CHECK_LINK(link_res);
+-		IBG(default_link) = NULL;
+ 	} else {
+ 		link_res = Z_RES_P(link_arg);
+ 	}
+@@ -1115,7 +1135,11 @@
+ 		if (l->trans != NULL) l->trans->handle = 0;
+ 	}
+ 
+-	zend_list_delete(link_res);
++	zend_list_close(link_res);
++	if (ZEND_NUM_ARGS() == 0) {
++		IBG(default_link) = NULL;
++		zend_list_delete(link_res);
++	}
+ 
+ 	RETURN_TRUE;
+ }
+@@ -1326,6 +1350,9 @@
+ 
+ 	if (ZEND_NUM_ARGS() == 0) {
+ 		ib_link = (ibase_db_link *)zend_fetch_resource2(IBG(default_link), LE_LINK, le_link, le_plink);
++		if (!ib_link) {
++			RETURN_FALSE;
++		}
+ 		if (ib_link->tr_list == NULL || ib_link->tr_list->trans == NULL) {
+ 			/* this link doesn't have a default transaction */
+ 			_php_ibase_module_error("Default link has no default transaction");
+@@ -1336,9 +1363,15 @@
+ 		/* one id was passed, could be db or trans id */
+ 		if (Z_RES_P(arg)->type == le_trans) {
+ 			trans = (ibase_trans *)zend_fetch_resource_ex(arg, LE_TRANS, le_trans);
++			if (!trans) {
++				RETURN_FALSE;
++			}
+ 			res_id = Z_RES_P(arg)->handle;
+ 		} else {
+ 			ib_link = (ibase_db_link *)zend_fetch_resource2_ex(arg, LE_LINK, le_link, le_plink);
++			if (!ib_link) {
++				RETURN_FALSE;
++			}
+ 
+ 			if (ib_link->tr_list == NULL || ib_link->tr_list->trans == NULL) {
+ 				/* this link doesn't have a default transaction */
+--- a/ext/interbase/ibase_query.c
++++ b/ext/interbase/ibase_query.c
+@@ -1085,7 +1085,13 @@
+ 					&zlink, &ztrans, &query, &query_len)) {
+ 
+ 				ib_link = (ibase_db_link*)zend_fetch_resource2_ex(zlink, LE_LINK, le_link, le_plink);
++				if (!ib_link) {
++					RETURN_FALSE;
++				}
+ 				trans = (ibase_trans*)zend_fetch_resource_ex(ztrans, LE_TRANS,	le_trans);
++				if (!trans) {
++					RETURN_FALSE;
++				}
+ 
+ 				trans_res = Z_RES_P(ztrans);
+ 				bind_i = 3;
+@@ -1134,8 +1140,15 @@
+ 					ib_link->dialect = SQL_DIALECT_CURRENT;
+ 					ib_link->tr_list = NULL;
+ 					ib_link->event_head = NULL;
++					ib_link->open_count = 1;
+ 
+ 					RETVAL_RES(zend_register_resource(ib_link, le_link));
++					++IBG(num_links);
++					if (IBG(default_link)) {
++						zend_list_delete(IBG(default_link));
++					}
++					/* One ref is for default_link; the second stands for the hash ref of
++					 * normal links so owners in ibase_close (1 + default + 2) matches. */
+ 					Z_TRY_ADDREF_P(return_value);
+ 					Z_TRY_ADDREF_P(return_value);
+ 					IBG(default_link) = Z_RES_P(return_value);
+@@ -1203,7 +1216,7 @@
+ PHP_FUNCTION(ibase_affected_rows)
+ {
+ 	ibase_trans *trans = NULL;
+-	ibase_db_link *ib_link;
++	ibase_db_link *ib_link = NULL;
+ 	zval *arg = NULL;
+ 
+ 	RESET_ERRMSG;
+@@ -1214,6 +1227,9 @@
+ 
+ 	if (!arg) {
+ 		ib_link = (ibase_db_link *)zend_fetch_resource2(IBG(default_link), LE_LINK, le_link, le_plink);
++		if (!ib_link) {
++			RETURN_FALSE;
++		}
+ 		if (ib_link->tr_list == NULL || ib_link->tr_list->trans == NULL) {
+ 			RETURN_FALSE;
+ 		}
+@@ -1223,6 +1239,9 @@
+ 		_php_ibase_get_link_trans(INTERNAL_FUNCTION_PARAM_PASSTHRU, arg, &ib_link, &trans);
+ 		if (trans == NULL) {
+ 			ib_link = (ibase_db_link *)zend_fetch_resource2_ex(arg, LE_LINK, le_link, le_plink);
++			if (!ib_link) {
++				RETURN_FALSE;
++			}
+ 
+ 			if (ib_link->tr_list == NULL || ib_link->tr_list->trans == NULL) {
+ 				RETURN_FALSE;
+@@ -1731,7 +1750,7 @@
+ PHP_FUNCTION(ibase_prepare)
+ {
+ 	zval *link_arg, *trans_arg;
+-	ibase_db_link *ib_link;
++	ibase_db_link *ib_link = NULL;
+ 	ibase_trans *trans = NULL;
+ 	size_t query_len;
+ 	zend_resource *trans_res = NULL;
+@@ -1745,6 +1764,9 @@
+ 			return;
+ 		}
+ 		ib_link = (ibase_db_link *)zend_fetch_resource2(IBG(default_link), LE_LINK, le_link, le_plink);
++		if (!ib_link) {
++			RETURN_FALSE;
++		}
+ 	} else if (ZEND_NUM_ARGS() == 2) {
+ 		if (zend_parse_parameters(ZEND_NUM_ARGS(), "rs", &link_arg, &query, &query_len) == FAILURE) {
+ 			return;
+@@ -1759,7 +1781,13 @@
+ 			return;
+ 		}
+ 		ib_link = (ibase_db_link *)zend_fetch_resource2_ex(link_arg, LE_LINK, le_link, le_plink);
++		if (!ib_link) {
++			RETURN_FALSE;
++		}
+ 		trans = (ibase_trans *)zend_fetch_resource_ex(trans_arg, LE_TRANS, le_trans);
++		if (!trans) {
++			RETURN_FALSE;
++		}
+ 		trans_res = Z_RES_P(trans_arg);
+ 	}
+ 
+@@ -1791,7 +1819,7 @@
+ 
+ 	RETVAL_FALSE;
+ 
+-	if (FAILURE == zend_parse_parameters(ZEND_NUM_ARGS(), "|r*", &query, &args, &bind_n)) {
++	if (FAILURE == zend_parse_parameters(ZEND_NUM_ARGS(), "r*", &query, &args, &bind_n)) {
+ 		return;
+ 	}
+ 
+--- a/ext/interbase/ibase_events.c
++++ b/ext/interbase/ibase_events.c
+@@ -44,8 +44,8 @@
+ 
+ 	if (event->link != NULL) {
+ 		ibase_event **node;
++		zend_resource *link_res = event->link_res;
+ 
+-		zend_list_delete(event->link_res);
+ 		if (event->link->handle != 0 &&
+ 				isc_cancel_events(IB_STATUS, &event->link->handle, &event->event_id)) {
+ 			_php_ibase_error();
+@@ -54,6 +54,10 @@
+ 		/* delete this event from the link struct */
+ 		for (node = &event->link->event_head; *node != event; node = &(*node)->event_next);
+ 		*node = event->event_next;
++		event->link = NULL;
++		event->link_res = NULL;
++
++		zend_list_delete(link_res);
+ 	}
+ 
+ 	if (Z_TYPE(event->callback) != IS_UNDEF) {
+@@ -355,6 +359,15 @@
+ 		event->event_buffer,(PHP_ISC_CALLBACK)_php_ibase_callback, (void *)event)) {
+ 
+ 		_php_ibase_error();
++		zend_list_delete(link_res);
++		zval_dtor(&event->callback);
++		_php_ibase_event_free(event->event_buffer, event->result_buffer);
++		for (i = 0; i < event->event_count; ++i) {
++			if (event->events[i]) {
++				efree(event->events[i]);
++			}
++		}
++		efree(event->events);
+ 		efree(event);
+ 		RETURN_FALSE;
+ 	}

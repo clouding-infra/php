@@ -1,6 +1,6 @@
 # PHP 7.4 for Ubuntu 24.04 LTS (Noble)
 
-Published version: `1:7.4.33-37+ubuntu24.04.1+deb.sury.org+1+cldn1`
+Published version: `1:7.4.33-37+ubuntu24.04.1+deb.sury.org+1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu noble php7.4 deps
@@ -13,10 +13,9 @@ Ondřej Surý's source package `php7.4 7.4.33-37+ubuntu24.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.4/`](../../../sources/apt/php7.4/)):
 
 ```
-1316855b76ce975d6edd4ab6ef10e3e7ba8b0b80f4a9aa31f3188ef01f268a5c  php7.4_7.4.33-37+ubuntu24.04.1+deb.sury.org+1+cldn1.dsc
+afb6b7ec1522a6e585c20e80490c970ebd7e0cbb175d0ca40139f679d9289f10  php7.4_7.4.33-37+ubuntu24.04.1+deb.sury.org+1+cldn2.dsc
 924846abf93bc613815c55dd3f5809377813ac62a9ec4eb3778675b82a27b927  php7.4_7.4.33.orig.tar.xz
-569a01c7c605a4571fdf7dfadfff4215cc4a63ea5d474c7ec92bd7b4fecfffcb  php7.4_7.4.33.orig.tar.xz.asc
-51d554aa3874a152bd3b1fd7b1f8e151f66248087a163e68eaee9a2cb2e1413b  php7.4_7.4.33-37+ubuntu24.04.1+deb.sury.org+1+cldn1.debian.tar.xz
+3f33fb2a1e03a96619e25d51437f948aa4c7bfbbb4097c51069de6fd49152f46  php7.4_7.4.33-37+ubuntu24.04.1+deb.sury.org+1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -26,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.4 (1:7.4.33-37+ubuntu24.04.1+deb.sury.org+1+cldn2) noble; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials with
+    unixODBC connection pooling).
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Tue, 22 Dec 2026 04:27:17 +0000
+
 php7.4 (1:7.4.33-37+ubuntu24.04.1+deb.sury.org+1+cldn1) noble; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -33,14 +39,13 @@ php7.4 (1:7.4.33-37+ubuntu24.04.1+deb.sury.org+1+cldn1) noble; urgency=medium
  -- Clouding PHP Packages <soporte@clouding.io>  Fri, 18 Dec 2026 13:38:03 +0000
 ```
 
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
-
 Patches we added to `debian/patches/series`:
 
 - [`0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
 - [`0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
 
 ## Shared libraries
 
