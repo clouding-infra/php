@@ -1,0 +1,201 @@
+php-psr (1.2.0-10+0~20260622.26+debian12~1.gbp3f32f5+cldn1) bookworm; urgency=medium
+
+  * Build missing php7.2-psr for bookworm so php7.2-phalcon4 has version-
+    matched psr dependency (N21 WO0e).
+
+ -- Clouding.io PHP Repo Builder <soporte@clouding.io>  Tue, 22 Dec 2026 10:05:20 +0000
+
+php-psr (1.2.0-10+ubuntu18.04.1+cldn1) bionic; urgency=medium
+
+  * Rebuild of Sury 1.2.0-10+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+    18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+    release. Also built for PHP 7.2 (Sury: 7.3 and later), for php7.2-
+    phalcon4, which needs it. Our patch: PHP < 7.3:
+    zend_register_class_alias_ex() without the persistent argument
+    (psr_private.h; built for PHP 7.2).
+
+ -- clouding.io build <soporte@clouding.io>  Sun, 01 Nov 2026 15:06:42 +0000
+
+php-psr (1.2.0-10+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
+
+  * No-change backport to jammy.
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 24 Nov 2025 06:25:27 +0100
+
+php-psr (1.2.0-10) unstable; urgency=medium
+
+  * Build-Depend on php-all-dev (>= 2:97~) for PHP 8.5
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 23 Nov 2025 14:08:34 +0100
+
+php-psr (1.2.0-9) unstable; urgency=medium
+
+  * Upload to unstable
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 27 Sep 2024 19:47:00 +0200
+
+php-psr (1.2.0-9~exp4) experimental; urgency=medium
+
+  * Rebuild with PHP 8.4.0RC1
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 27 Sep 2024 16:16:38 +0200
+
+php-psr (1.2.0-9~exp3) experimental; urgency=medium
+
+  * Fix Build-Depend on php-all-dev (>= 2:95~)
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 24 Sep 2024 14:49:42 +0200
+
+php-psr (1.2.0-9~exp2) experimental; urgency=medium
+
+  * Upload to experimental
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 23 Sep 2024 18:49:39 +0200
+
+php-psr (1.2.0-9~exp1) experimental; urgency=medium
+
+  * Upload to experimental
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 23 Sep 2024 18:49:36 +0200
+
+php-psr (1.2.0-9~) unstable; urgency=medium
+
+  * Bump Build-Depends to dh-php >= 5.5~
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 22 Sep 2024 08:12:47 +0200
+
+php-psr (1.2.0-8) unstable; urgency=medium
+
+  * Upload to experimental
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 21 Sep 2024 12:57:30 +0200
+
+php-psr (1.2.0-7) unstable; urgency=medium
+
+  * Don't fail on failed tests - the tests are still too fragile to cause hard fail
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 07 Jul 2024 09:29:13 +0200
+
+php-psr (1.2.0-6) unstable; urgency=medium
+
+  * Workaround the empty-binary-package lintian problem
+  * Workaround the empty-binary-package lintian problem
+  * Bump default version to PHP 8.4
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 06 Jul 2024 17:33:59 +0200
+
+php-psr (1.2.0-5) unstable; urgency=medium
+
+  * Regenerate d/control for PHP 8.2
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 09 Dec 2022 14:02:27 +0100
+
+php-psr (1.2.0-4) unstable; urgency=medium
+
+  * Fix the d/control for PHP 8.1
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 03 Jan 2022 15:01:31 +0100
+
+php-psr (1.2.0-3) unstable; urgency=medium
+
+  * Regenerate d/control for PHP 8.1
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 01 Jan 2022 13:09:56 +0100
+
+php-psr (1.2.0-1) unstable; urgency=medium
+
+  * New upstream version 1.2.0
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 31 Dec 2021 09:34:56 +0100
+
+php-psr (1.1.0-3) unstable; urgency=medium
+
+  * Recompile for PHP 7.4 until the transition is complete
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 26 Nov 2021 11:26:25 +0100
+
+php-psr (1.1.0-2) unstable; urgency=medium
+
+  * Update the packaging to dh-php >= 4~
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 10 Nov 2021 12:01:04 +0100
+
+php-psr (1.1.0-1) unstable; urgency=medium
+
+  * New upstream version 1.1.0
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 02 Aug 2021 09:26:45 +0200
+
+php-psr (1.0.1-6) unstable; urgency=medium
+
+  * Bump B-D to dh-php >= 3.1~
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 20 Feb 2021 18:07:49 +0100
+
+php-psr (1.0.1-5) unstable; urgency=medium
+
+  * Revert arch:all change, as it breaks shlibs:Depends
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 20 Feb 2021 13:21:44 +0100
+
+php-psr (1.0.1-4) unstable; urgency=medium
+
+  * The main dummy package is arch:all
+  * Bump dh-php Build-Depends to >= 3.0~
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 20 Feb 2021 07:51:17 +0100
+
+php-psr (1.0.1-3) unstable; urgency=medium
+
+  * Sync the changelog with Debian bullseye
+  * Update d/gbp.conf for debian/main branch
+  * Update standards version to 4.5.1 (no change)
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 16 Feb 2021 12:11:01 +0100
+
+php-psr (1.0.1-2) unstable; urgency=medium
+
+  * Update d/watch to use https://pecl.php.net
+  * Lower the dh-php dependency to Debian sid version
+  * Update d/gbp.conf for Debian bullseye
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 14 Feb 2021 16:40:55 +0100
+
+php-psr (1.0.1-1) unstable; urgency=medium
+
+  * New upstream version 1.0.1
+   + Adds native (unpatched) PHP 8.0 support
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 07 Dec 2020 12:49:07 +0100
+
+php-psr (1.0.0-3) unstable; urgency=medium
+
+  * Update for dh-php >= 2.0 support
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 11 Oct 2020 14:39:21 +0200
+
+php-psr (1.0.0-2) unstable; urgency=medium
+
+  * Finish conversion to debhelper compat level 10
+  * Build with dh-php >= 1.0
+  * Add patches for PHP 8.0 support (Courtesy of Remi Collet)
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 10 Oct 2020 22:16:10 +0200
+
+php-psr (1.0.0-1) unstable; urgency=medium
+
+  * New upstream version 1.0.0
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 02 Mar 2020 08:37:26 +0100
+
+php-psr (0.7.0-2) unstable; urgency=medium
+
+  * Remove max version from package.xml
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 20 Jan 2020 17:30:30 +0100
+
+php-psr (0.7.0-1) unstable; urgency=medium
+
+  * Initial release.
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 29 Oct 2019 10:51:38 +0100

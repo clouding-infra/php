@@ -1,0 +1,15 @@
+Source: php-phalcon5-php80
+Section: php
+Priority: optional
+Maintainer: clouding.io <soporte@clouding.io>
+Build-Depends: debhelper-compat (= 13), php8.0-dev, autoconf, pkg-config, libtool
+Standards-Version: 4.5.1
+Homepage: https://phalconphp.com/
+Rules-Requires-Root: no
+
+Package: php8.0-phalcon5
+Architecture: any
+Depends: php8.0-common, phpapi-20200930, php8.0-psr, ${shlibs:Depends}, ${misc:Depends}
+Description: Phalcon 5.9.3 framework C extension for PHP 8.0
+ Phalcon is an open-source PHP web framework implemented as a C extension.
+ This package installs the Phalcon 5.9.3 extension for PHP 8.0.

@@ -1,0 +1,5 @@
+Version: 5
+
+Source: https://www.php.net/downloads.php?source=Y
+Matching-Pattern: /distributions/php-(8\.1\..*)\.tar\.xz
+Pgp-Sig-Url-Mangle: s/$/.asc/

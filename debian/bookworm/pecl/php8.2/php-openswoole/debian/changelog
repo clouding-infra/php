@@ -1,0 +1,61 @@
+php-openswoole (25.2.0-6+0~20260622.5+debian12~1.gbpe27800+cldn1) bookworm; urgency=medium
+
+  * Add Conflicts: phpX.Y-swoole to versioned phpX.Y-openswoole packages
+    and preserve meta package dependency closure.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 06:12:52 +0000
+
+php-openswoole (25.2.0-6+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
+
+  * No-change backport to jammy.
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 09:50:50 +0100
+
+php-openswoole (25.2.0-6) unstable; urgency=medium
+
+  * More adjustments for OpenSSL 1.1.x
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 09:09:28 +0100
+
+php-openswoole (25.2.0-5) unstable; urgency=medium
+
+  * Use C++ static_cast for Ubuntu Bionic
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 08:50:04 +0100
+
+php-openswoole (25.2.0-4) unstable; urgency=medium
+
+  * Limit the build to 64-bit architectures
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 08:11:31 +0100
+
+php-openswoole (25.2.0-3) unstable; urgency=medium
+
+  * Limit the maximum version to PHP 8.4
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 07:51:47 +0100
+
+php-openswoole (25.2.0-2) unstable; urgency=medium
+
+  * Build-Depend on php-all-dev (>= 2:97~) for PHP 8.5
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 23 Nov 2025 14:08:29 +0100
+
+php-openswoole (25.2.0-1) unstable; urgency=medium
+
+  * Update Build-Depends to php-all-dev (>= 2:95~)
+  * New upstream version 25.2.0
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 09 Feb 2025 19:44:56 +0100
+
+php-openswoole (22.1.2-2) unstable; urgency=medium
+
+  * Bump default version to PHP 8.4
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 06 Jul 2024 17:33:55 +0200
+
+php-openswoole (22.1.2-1) unstable; urgency=medium
+
+  * Initial release.
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 13 May 2024 17:06:56 +0200

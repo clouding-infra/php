@@ -1,0 +1,12 @@
+# The extensions directory must exist, even if empty
+@sapi@: package-contains-empty-directory @extdir@/
+# Not a spelling mistake, just a compilation curiosity
+@sapi@: spelling-error-in-binary * ment meant
+# Not a spelling mistake, tz code for Tahiti
+@sapi@: spelling-error-in-binary * taht that
+@sapi@: missing-dependency-on-phpapi
+libapache2-mod-php@PHP_VERSION@: apache2-module-does-not-ship-load-file libphp@PHP_VERSION@ [usr/lib/apache2/modules/libphp@PHP_VERSION@.so]
+libapache2-mod-php@PHP_VERSION@: non-standard-apache2-module-package-name libapache2-mod-php@PHP_VERSION@ != libapache2-libphp@PHP_VERSION@ [usr/lib/apache2/modules/libphp@PHP_VERSION@.so]
+libphp@PHP_VERSION@-embed: package-name-doesnt-match-sonames libphp@PHP_MAJOR@
+libphp@PHP_VERSION@-embed: lacks-versioned-link-to-shared-library usr/lib/libphp@PHP_MAJOR@.so [usr/lib/libphp@PHP_VERSION@.so]
+libphp@PHP_VERSION@-embed: shared-library-lacks-version usr/lib/libphp@PHP_VERSION@.so libphp@PHP_MAJOR@.so

@@ -1,0 +1,9 @@
+debian/patches/0070-Fix-76452-Crash-while-parsing-blob-data-in-firebird_.patch
+debian/patches/0071-Fix-76450-SIGSEGV-in-firebird_stmt_execute.patch
+debian/patches/0072-Fix-76449-SIGSEGV-in-firebird_handle_doer.patch
+debian/patches/0073-Fix-76448-Stack-buffer-overflow-in-firebird_info_cb.patch
+debian/patches/0081-Fix-81420-ZipArchive-extractTo-extracts-outside-of-d.patch
+debian/patches/0093-Fix-81726-phar-wrapper-DOS-when-using-quine-gzip-fil.patch
+debian/patches/0156-Fix-GHSA-vc5h-9ppw-p5f3-phar-circular-symlink-crash.patch
+debian/patches/0224-Backport-the-bug47946-test-image-of-the-fixed-imagec.patch
+debian/patches/0301-Fix-GHSA-jh9v-8282-q3w8-truncate-Firebird-BLOBs-to-t.patch

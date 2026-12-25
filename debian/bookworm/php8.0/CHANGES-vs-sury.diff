@@ -1,0 +1,36 @@
+diff -ruN -x changelog sury/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch cldn/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch
+--- sury/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch	2026-12-22 07:27:48.000000000 +0100
+@@ -0,0 +1,24 @@
++From: php-repos.clouding.io (backport of php/php-src GH-20726 / PR #22512)
++Subject: Fix GH-20726: pdo_odbc crash with unixODBC connection pooling when credentials are NULL
++
++When a PDO_ODBC named DSN carries no username/password, dbh->username and
++dbh->password are NULL. Passing NULL with SQL_NTS to SQLConnect() causes
++unixODBC's pool_match()/sql_strcmp() to call strcmp(NULL, ...) and SIGSEGV
++once connection pooling (enabled by default in pdo_odbc MINIT) has a cached
++entry. Pass "" instead of NULL, matching upstream PHP 8.4/8.5.
++
++--- a/ext/pdo_odbc/odbc_driver.c
+++++ b/ext/pdo_odbc/odbc_driver.c
++@@ -570,7 +570,11 @@
++ 				dsnbuf, sizeof(dsnbuf)-1, &dsnbuflen, SQL_DRIVER_NOPROMPT);
++ 	}
++ 	if (!use_direct) {
++-		rc = SQLConnect(H->dbc, (SQLCHAR *) dbh->data_source, SQL_NTS, (SQLCHAR *) dbh->username, SQL_NTS, (SQLCHAR *) dbh->password, SQL_NTS);
+++		/* unixODBC pooling strcmp()s the credentials when matching a cached
+++		 * connection and crashes on a NULL username/password, so pass "". */
+++		rc = SQLConnect(H->dbc, (SQLCHAR *) dbh->data_source, SQL_NTS,
+++			(SQLCHAR *) (dbh->username ? dbh->username : ""), SQL_NTS,
+++			(SQLCHAR *) (dbh->password ? dbh->password : ""), SQL_NTS);
++ 	}
++ 
++ 	if (rc != SQL_SUCCESS && rc != SQL_SUCCESS_WITH_INFO) {
+diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
+--- sury/debian/patches/series	2026-12-15 19:32:41.000000000 +0100
++++ cldn/debian/patches/series	2026-12-22 07:27:48.000000000 +0100
+@@ -214,3 +214,4 @@
+ 0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch
+ 0215-Fix-GH-24319-Make-OPcache-hash-entry-publication-and.patch
+ 0216-NEWS-from-8.2.37.patch
++gh20726-pdo-odbc-null-creds-8.0-8.3.patch

@@ -1,0 +1,43 @@
+Description: Upstream 16ac5ede1f93 (0015-upstream-16ac5ede-PHP-8.5-zend_ce_exception.patch)
+Origin: upstream, https://github.com/krakjoe/uopz/commit/16ac5ede1f93
+Forwarded: not-needed
+
+From 16ac5ede1f9390be4b4d5e2421c72a55132d19e1 Mon Sep 17 00:00:00 2001
+From: Joe Watkins <krakjoe@php.net>
+Date: Mon, 15 Sep 2025 00:51:38 +0200
+Subject: [PATCH] fix master
+
+---
+ uopz.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/uopz-7.1.1/uopz.c b/uopz-7.1.1/uopz.c
+index 359fc2c..ed3b801 100644
+--- a/uopz-7.1.1/uopz.c
++++ b/uopz-7.1.1/uopz.c
+@@ -142,13 +142,23 @@ static PHP_RINIT_FUNCTION(uopz)
+ 	spl = zend_string_init(ZEND_STRL("RuntimeException"), 0);
+ 	spl_ce_RuntimeException =
+ 			(ce = zend_lookup_class(spl)) ?
+-				ce : zend_exception_get_default();
++				ce :
++#if PHP_VERSION_ID >= 80500
++				zend_ce_exception;
++#else
++				zend_exception_get_default();
++#endif
+ 	zend_string_release(spl);
+ 
+ 	spl = zend_string_init(ZEND_STRL("InvalidArgumentException"), 0);
+ 	spl_ce_InvalidArgumentException =
+ 			(ce = zend_lookup_class(spl)) ?
+-				ce : zend_exception_get_default();
++				ce :
++#if PHP_VERSION_ID >= 80500
++				zend_ce_exception;
++#else
++				zend_exception_get_default();
++#endif
+ 	zend_string_release(spl);
+ 
+ 	uopz_request_init();

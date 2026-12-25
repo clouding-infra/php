@@ -1,0 +1,29 @@
+#!/usr/bin/make -f
+include /usr/share/dh-php/pkg-pecl.mk
+
+export DEB_CPPFLAGS_MAINT_APPEND = -DPHALCON_RELEASE
+export DEB_CFLAGS_MAINT_APPEND = -Wno-error=incompatible-pointer-types
+
+DIR_TARGETS = $(addprefix build-,$(DH_PHP_VERSIONS))
+
+PECL_SOURCE=$(wildcard $(CURDIR)/build/php$(firstword $(subst ., ,$1))/$(DEB_HOST_ARCH_BITS)bits/*)
+
+$(foreach ver,$(DH_PHP_VERSIONS),$(eval PECL_SOURCE_$(ver) := $(call PECL_SOURCE,$(ver))))
+$(foreach ver,$(DH_PHP_VERSIONS),$(mkdir build-$(ver)))
+
+override_dh_testdir: $(DIR_TARGETS)
+	dh_testdir
+
+build-%:
+	mkdir -p build-$(*)
+
+override_dh_installdeb:
+	for v in $(DH_PHP_VERSIONS); do \
+	  echo "psr:Depends=php$$v-psr" >> debian/php$$v-$(PECL_NAME).substvars; \
+	  if [ "$$v" = "7.2" ] || [ "$$v" = "7.3" ]; then \
+	    echo "phalcon:Conflicts=php$$v-phalcon3" >> debian/php$$v-$(PECL_NAME).substvars; \
+	  elif [ "$$v" = "7.4" ]; then \
+	    echo "phalcon:Conflicts=php7.4-phalcon5" >> debian/php$$v-$(PECL_NAME).substvars; \
+	  fi; \
+	done
+	dh_installdeb

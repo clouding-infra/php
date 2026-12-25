@@ -1,0 +1,4 @@
+version=3
+
+http://libvirt.org/sources/php/ \
+  libvirt-php-([\d\.]*).tar.[gx]z debian uupdate

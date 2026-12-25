@@ -1,0 +1,53 @@
+Tests: cli
+Depends: php7.4-cli,
+         wget
+
+Tests: cgi
+Depends: apache2,
+         php7.4-cgi,
+         wget
+Restrictions: needs-root
+
+Tests: mod-php
+Depends: apache2,
+         libapache2-mod-php7.4,
+         wget
+Restrictions: needs-root
+
+Tests: fpm
+Depends: apache2,
+         php7.4-fpm,
+         wget
+Restrictions: needs-root
+
+Tests: upstream-tests
+Depends: locales-all | language-pack-de,
+         netbase,
+         openssl,
+         php7.4-bcmath,
+         php7.4-bz2,
+         php7.4-cgi,
+         php7.4-cli,
+         php7.4-common,
+         php7.4-curl,
+         php7.4-dba,
+         php7.4-enchant,
+         php7.4-gd,
+         php7.4-gmp,
+         php7.4-intl,
+         php7.4-json,
+         php7.4-mbstring,
+         php7.4-opcache,
+         php7.4-pspell,
+         php7.4-readline,
+         php7.4-soap,
+         php7.4-sqlite3,
+         php7.4-tidy,
+         php7.4-xml,
+         php7.4-xmlrpc,
+         php7.4-zip,
+# tzdata-legacy exists since trixie and noble, older tzdata has the legacy names
+         tzdata-legacy | base-files (<< 13~)
+Restrictions: allow-stderr,
+              flaky,
+              rw-build-tree
