@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+export REPORT_EXIT_STATUS:=0
+include /usr/share/dh-php/pkg-pecl.mk
+PECL_CONFIGURE_MAINT_APPEND = \
+	--enable-openswoole \
+	--enable-sockets \
+	--enable-cares \
+	--enable-openssl \
+	--enable-http2 \
+	--enable-mysqlnd \
+	--with-postgres \
+	--enable-hook-curl
+
+override_dh_gencontrol: $(DH_GENCONTROL_TARGETS)
+
+dh_gencontrol-%-stamp:
+	dh_gencontrol --package=php$(*)-$(PECL_NAME) -- \
+		"-Vpecl:Replaces=$(PECL_REPLACES)" \
+		"-Vpecl:Breaks=$(PECL_BREAKS)" \
+		"-Vpecl:Depends=$(PECL_DEPENDS_$(*))" \
+		"-Vpecl:Provides=$(PECL_PROVIDES)" \
+		"-Vpecl:Conflicts=php$(*)-swoole"

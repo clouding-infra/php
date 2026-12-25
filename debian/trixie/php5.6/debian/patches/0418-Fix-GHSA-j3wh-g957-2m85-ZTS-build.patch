@@ -1,0 +1,34 @@
+From: jamalofski <jamal@tantaoui.com>
+Date: Mon, 23 Nov 2026 21:59:50 +0100
+Subject: Fix GHSA-j3wh-g957-2m85: ZTS build
+
+The two new error paths of phar_parse_tarfile() call
+phar_destroy_phar_data() without TSRMLS_CC, which breaks every ZTS build.
+
+(cherry picked from commit 960c29f6ec51e742aa1645373cc40041afdd85a8)
+---
+ ext/phar/tar.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/ext/phar/tar.c b/ext/phar/tar.c
+index 77fe263..5f31d8b 100644
+--- a/ext/phar/tar.c
++++ b/ext/phar/tar.c
+@@ -317,7 +317,7 @@ int phar_parse_tarfile(php_stream* fp, char *fname, int fname_len, char *alias,
+ 				pefree(entry.filename, myphar->is_persistent);
+ 			}
+ 			php_stream_close(fp);
+-			phar_destroy_phar_data(myphar);
++			phar_destroy_phar_data(myphar TSRMLS_CC);
+ 			return FAILURE;
+ 		}
+ 		entry.uncompressed_filesize = entry.compressed_filesize = size;
+@@ -332,7 +332,7 @@ int phar_parse_tarfile(php_stream* fp, char *fname, int fname_len, char *alias,
+ 				pefree(entry.filename, myphar->is_persistent);
+ 			}
+ 			php_stream_close(fp);
+-			phar_destroy_phar_data(myphar);
++			phar_destroy_phar_data(myphar TSRMLS_CC);
+ 			return FAILURE;
+ 		}
+ 

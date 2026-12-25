@@ -1,0 +1,34 @@
+From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
+Date: Tue, 9 Dec 2025 08:49:54 +0100
+Subject: Use C++ static_cast for Ubuntu Bionic
+
+---
+ openswoole-26.2.0/src/protocol/dtls.cc | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/openswoole-26.2.0/src/protocol/dtls.cc b/openswoole-26.2.0/src/protocol/dtls.cc
+index 093ae04..5ccc0b7 100644
+--- a/openswoole-26.2.0/src/protocol/dtls.cc
++++ b/openswoole-26.2.0/src/protocol/dtls.cc
+@@ -115,6 +115,12 @@ int BIO_destroy(BIO *b) {
+ static BIO_METHOD *_bio_methods = nullptr;
+ static int dtls_session_index = 0;
+ 
++#if OPENSSL_VERSION_NUMBER < 0x30000000L
++    typedef long (*callback_ctrl_func)(BIO *, int, bio_info_cb *);
++#else
++    typedef long (*callback_ctrl_func)(BIO *, int, BIO_info_cb *);
++#endif
++
+ BIO_METHOD *BIO_get_methods(void) {
+     if (_bio_methods) {
+         return _bio_methods;
+@@ -128,7 +134,7 @@ BIO_METHOD *BIO_get_methods(void) {
+     BIO_meth_set_ctrl(_bio_methods, BIO_ctrl);
+     BIO_meth_set_create(_bio_methods, BIO_create);
+     BIO_meth_set_destroy(_bio_methods, BIO_destroy);
+-    BIO_meth_set_callback_ctrl(_bio_methods, (long (*)(BIO *, int, BIO_info_cb *)) BIO_callback_ctrl);
++    BIO_meth_set_callback_ctrl(_bio_methods, (callback_ctrl_func)BIO_callback_ctrl);
+ 
+     return _bio_methods;
+ }

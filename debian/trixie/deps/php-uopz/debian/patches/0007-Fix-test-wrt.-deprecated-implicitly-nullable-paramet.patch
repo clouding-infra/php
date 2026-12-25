@@ -1,0 +1,22 @@
+From: "Christoph M. Becker" <cmbecker69@gmx.de>
+Date: Sat, 3 Aug 2024 11:48:42 +0200
+Subject: Fix test wrt. deprecated implicitly nullable parameter types
+
+See <https://wiki.php.net/rfc/deprecate-implicitly-nullable-types>.
+---
+ uopz-7.1.1/tests/012.phpt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/uopz-7.1.1/tests/012.phpt b/uopz-7.1.1/tests/012.phpt
+index 6dd1b6d..246122d 100644
+--- a/uopz-7.1.1/tests/012.phpt
++++ b/uopz-7.1.1/tests/012.phpt
+@@ -11,7 +11,7 @@ class Foo {
+ 	public function exists() {}
+ }
+ 
+-uopz_add_function(Foo::class, "METHOD", /** doc **/ function(Type $type = null, $with = null, $args = null, ... $vars) : bool {
++uopz_add_function(Foo::class, "METHOD", /** doc **/ function(Type|null $type = null, $with = null, $args = null, ... $vars) : bool {
+ 	return $this->priv(true);
+ });
+ 

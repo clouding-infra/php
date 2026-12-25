@@ -1,0 +1,36 @@
+diff -ruN -x changelog sury/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch cldn/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch
+--- sury/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch	2026-12-22 08:38:47.000000000 +0100
+@@ -0,0 +1,24 @@
++From: php-repos.clouding.io (backport of php/php-src GH-20726 / PR #22512)
++Subject: Fix GH-20726: pdo_odbc crash with unixODBC connection pooling when credentials are NULL
++
++When a PDO_ODBC named DSN carries no username/password, dbh->username and
++dbh->password are NULL. Passing NULL with SQL_NTS to SQLConnect() causes
++unixODBC's pool_match()/sql_strcmp() to call strcmp(NULL, ...) and SIGSEGV
++once connection pooling (enabled by default in pdo_odbc MINIT) has a cached
++entry. Pass "" instead of NULL, matching upstream PHP 8.4/8.5.
++
++--- a/ext/pdo_odbc/odbc_driver.c
+++++ b/ext/pdo_odbc/odbc_driver.c
++@@ -457,7 +457,11 @@
++ 				dsnbuf, sizeof(dsnbuf)-1, &dsnbuflen, SQL_DRIVER_NOPROMPT);
++ 	}
++ 	if (!use_direct) {
++-		rc = SQLConnect(H->dbc, (char*)dbh->data_source, SQL_NTS, dbh->username, SQL_NTS, dbh->password, SQL_NTS);
+++		/* unixODBC pooling strcmp()s the credentials when matching a cached
+++		 * connection and crashes on a NULL username/password, so pass "". */
+++		rc = SQLConnect(H->dbc, (char*)dbh->data_source, SQL_NTS,
+++			(char*)(dbh->username ? dbh->username : ""), SQL_NTS,
+++			(char*)(dbh->password ? dbh->password : ""), SQL_NTS);
++ 	}
++ 
++ 	if (rc != SQL_SUCCESS && rc != SQL_SUCCESS_WITH_INFO) {
+diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
+--- sury/debian/patches/series	2026-12-15 19:15:13.000000000 +0100
++++ cldn/debian/patches/series	2026-12-22 08:38:47.000000000 +0100
+@@ -467,3 +467,4 @@
+ 0467-fix-Apache-tests-for-7.2-and-older-array_push-needs-.patch
+ 0468-fix-Apache-test-for-7.4-and-older-the-json-extension.patch
+ 0469-Add-NEWS-entries-from-8.2.37.patch
++gh20726-pdo-odbc-null-creds-5.6-7.4.patch

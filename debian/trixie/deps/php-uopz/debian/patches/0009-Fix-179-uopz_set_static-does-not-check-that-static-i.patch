@@ -1,0 +1,65 @@
+From: "Christoph M. Becker" <cmbecker69@gmx.de>
+Date: Sat, 3 Aug 2024 18:48:01 +0200
+Subject: Fix #179: uopz_set_static() does not check that $static is an array
+
+Instead of using the very generic `z` type specifier, we use the `a`
+specifier of ZPP to avoid accepting anything but an array.  We also add
+an assertion to make it clear to readers that `statics` is actually an
+array at this point.
+---
+ uopz-7.1.1/src/function.c        |  1 +
+ uopz-7.1.1/tests/bugs/gh179.phpt | 17 +++++++++++++++++
+ uopz-7.1.1/uopz.c                |  4 ++--
+ 3 files changed, 20 insertions(+), 2 deletions(-)
+ create mode 100644 uopz-7.1.1/tests/bugs/gh179.phpt
+
+diff --git a/uopz-7.1.1/src/function.c b/uopz-7.1.1/src/function.c
+index 671ae8c..bde335d 100644
+--- a/uopz-7.1.1/src/function.c
++++ b/uopz-7.1.1/src/function.c
+@@ -323,6 +323,7 @@ zend_bool uopz_set_static(zend_class_entry *clazz, zend_string *function, zval *
+ 			zval_ptr_dtor(v);
+ 		}
+ 
++		ZEND_ASSERT(Z_TYPE_P(statics) == IS_ARRAY);
+ 		if (!(y = zend_hash_find(Z_ARRVAL_P(statics), k))) {
+ 			ZVAL_NULL(v);
+ 			
+diff --git a/uopz-7.1.1/tests/bugs/gh179.phpt b/uopz-7.1.1/tests/bugs/gh179.phpt
+new file mode 100644
+index 0000000..9fa1adb
+--- /dev/null
++++ b/uopz-7.1.1/tests/bugs/gh179.phpt
+@@ -0,0 +1,17 @@
++--TEST--
++uopz_set_static() does not check that $static is an array
++--EXTENSIONS--
++uopz
++--INI--
++uopz.disable=0
++--FILE--
++<?php
++function foo() {
++    static $a = "a";
++}
++
++uopz_set_static("foo", 42);
++?>
++--EXPECTF--
++Fatal error: Uncaught InvalidArgumentException: unexpected parameter combination, expected (class, function, statics) or (function, statics) in %s:%d
++%A
+diff --git a/uopz-7.1.1/uopz.c b/uopz-7.1.1/uopz.c
+index 2862125..9c05307 100644
+--- a/uopz-7.1.1/uopz.c
++++ b/uopz-7.1.1/uopz.c
+@@ -334,8 +334,8 @@ static PHP_FUNCTION(uopz_set_static)
+ 
+ 	uopz_disabled_guard();
+ 
+-	if (uopz_parse_parameters("CSz", &clazz, &function, &statics) != SUCCESS &&
+-		uopz_parse_parameters("Sz", &function, &statics) != SUCCESS) {
++	if (uopz_parse_parameters("CSa", &clazz, &function, &statics) != SUCCESS &&
++		uopz_parse_parameters("Sa", &function, &statics) != SUCCESS) {
+ 		uopz_refuse_parameters(
+ 				"unexpected parameter combination, expected (class, function, statics) or (function, statics)");
+ 		return;

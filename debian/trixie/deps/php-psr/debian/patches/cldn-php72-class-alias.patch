@@ -1,0 +1,13 @@
+Description: PHP < 7.3: zend_register_class_alias_ex() without the persistent argument (psr_private.h; built for PHP 7.2) (php-repos.clouding.io)
+Author: clouding.io <soporte@clouding.io>
+---
+--- a/psr-1.2.0/psr_private.h	2026-11-01 15:06:41.990283586 +0000
++++ b/psr-1.2.0/psr_private.h	2026-11-01 15:06:42.011283906 +0000
+@@ -1,3 +1,7 @@
++#if PHP_VERSION_ID < 70300
++/* (php-repos.clouding.io) PHP 7.2: zend_register_class_alias_ex(name, len, ce) has no persistent argument */
++# define zend_register_class_alias_ex(name, len, ce, persistent) zend_register_class_alias_ex(name, len, ce)
++#endif
+ 
+ #define PHP_PSR_ABSTRACT_ME(p, c, f) PHP_ABSTRACT_ME(p ## c, f, PHP_PSR_ARGINFO(p, c, f))
+ #define PHP_PSR_ABSTRACT_ME_WITH_FLAGS(p, c, f, fl) ZEND_FENTRY(f, NULL, PHP_PSR_ARGINFO(p, c, f), fl)

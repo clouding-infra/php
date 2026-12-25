@@ -53,7 +53,8 @@ tools/      the generators that wrote the per-version READMEs from the published
 | [Debian 9 Stretch](debian/stretch/) | 5.6 – 8.5 | ours: same packages as Ubuntu 16.04 xenial (own curl) |
 | [Debian 10 Buster](debian/buster/) | 5.6 – 8.5 | ours: same packages as Ubuntu 18.04 bionic |
 | [Debian 11 Bullseye](debian/bullseye/) | 5.6 – 8.5 | rebuilt from Sury sources |
-| [Debian 12 Bookworm](debian/bookworm/), [13 Trixie](debian/trixie/) | 5.6 – 8.5 | mirror (Sury) |
+| [Debian 12 Bookworm](debian/bookworm/) | 5.6 – 8.5 | mirror (Sury) |
+| [Debian 13 Trixie](debian/trixie/) | 5.6 – 8.5 | ours (5.6 – 8.3), mirror (Sury, 8.4 – 8.5) |
 | [EL6](el/el6/) | 5.6 – 8.5 | ours |
 | [EL7](el/el7/) | 5.6 – 8.5 | ours |
 | [EL8](el/el8/), [EL9](el/el9/), [EL10](el/el10/) | 5.6 – 8.5 | ours for 5.6 – 7.3, mirror (Remi) for 7.4 – 8.5 |

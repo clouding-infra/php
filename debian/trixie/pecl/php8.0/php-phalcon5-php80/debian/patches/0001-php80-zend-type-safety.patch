@@ -1,0 +1,150 @@
+Description: Parse Zephir 5.9.3 arguments through correctly typed PHP 8.0 Zend values
+ Correct the ORM global string lifetime and other compiler-reported type and
+ literal issues. Omit compiler timestamps from the module info for reproducibility.
+Forwarded: no
+
+--- a/phalcon.zep.c
++++ b/phalcon.zep.c
+@@ -50,6 +50,10 @@
+ 
+ #include "php_phalcon.h"
+ #include "phalcon.zep.h"
++
++#if PHP_VERSION_ID < 80100
++#include "php80-zend-params.h"
++#endif
+ 
+ #include <main/php_main.h>
+ #include <main/php_variables.h>
+@@ -3980,7 +3984,7 @@
+ 
+ static int zephir_function_exists_ex(const char *function_name, unsigned int function_len)
+ {
+-	if (zend_hash_str_exists(CG(function_table), function_name, function_len) != NULL) {
++	if (zend_hash_str_exists(CG(function_table), function_name, function_len)) {
+         return SUCCESS;
+     }
+ 
+@@ -75502,7 +75506,7 @@
+ 	zephir_check_call_status();
+ 	ZEPHIR_INIT_VAR(&results);
+ 	array_init(&results);
+-	if (ZEPHIR_IS_STRING_IDENTICAL(&adapterClass, "Phalcon\Cache\Adapter\Redis")) {
++	if (ZEPHIR_IS_STRING_IDENTICAL(&adapterClass, "Phalcon\\Cache\\Adapter\\Redis")) {
+ 		zephir_read_property(&_1$$3, this_ptr, ZEND_STRL("adapter"), PH_NOISY_CC | PH_READONLY);
+ 		ZEPHIR_CALL_METHOD(&_2$$3, &_1$$3, "getadapter", NULL, 0);
+ 		zephir_check_call_status();
+@@ -142016,7 +142020,11 @@
+ 	}
+ 	zephir_memory_observe(&prefetchRecords);
+ 	if (zephir_array_isset_string_fetch(&prefetchRecords, &options, SL("prefetchRecords"), 0)) {
+-		ZEPHIR_GLOBAL(orm).resultset_prefetch_records = ZSTR_VAL(zval_get_string(&prefetchRecords));
++		zend_string *records = zval_get_string(&prefetchRecords);
++		if (ZEPHIR_GLOBAL(orm).resultset_prefetch_records) {
++			zend_string_release(ZEPHIR_GLOBAL(orm).resultset_prefetch_records);
++		}
++		ZEPHIR_GLOBAL(orm).resultset_prefetch_records = records;
+ 	}
+ 	zephir_memory_observe(&lastInsertId);
+ 	if (zephir_array_isset_string_fetch(&lastInsertId, &options, SL("castLastInsertIdToInt"), 0)) {
+@@ -208332,7 +208340,7 @@
+ 
+ 
+ 	phalcon_globals->orm.parser_cache = NULL;
+-	phalcon_globals->orm.resultset_prefetch_records = ZSTR_VAL(zend_string_init(ZEND_STRL("0"), 0));
++	phalcon_globals->orm.resultset_prefetch_records = NULL;
+ 	phalcon_globals->orm.unique_cache_id = 3;
+ 
+ 
+@@ -208352,6 +208360,7 @@
+ 	phalcon_globals_ptr = ZEPHIR_VGLOBAL;
+ 
+ 	php_zephir_init_globals(phalcon_globals_ptr);
++	phalcon_globals_ptr->orm.resultset_prefetch_records = zend_string_init(ZEND_STRL("0"), 0);
+ 	zephir_initialize_memory(phalcon_globals_ptr);
+ 
+ 	
+@@ -208360,6 +208369,10 @@
+ 
+ static PHP_RSHUTDOWN_FUNCTION(phalcon)
+ {
++	if (ZEPHIR_GLOBAL(orm).resultset_prefetch_records) {
++	    zend_string_release(ZEPHIR_GLOBAL(orm).resultset_prefetch_records);
++	    ZEPHIR_GLOBAL(orm).resultset_prefetch_records = NULL;
++	}
+ 	phalcon_orm_destroy_cache();
+ 	zephir_deinitialize_memory();
+ 	return SUCCESS;
+@@ -208377,7 +208390,6 @@
+ 	php_info_print_table_header(2, PHP_PHALCON_NAME, "enabled");
+ 	php_info_print_table_row(2, "Author", PHP_PHALCON_AUTHOR);
+ 	php_info_print_table_row(2, "Version", PHP_PHALCON_VERSION);
+-	php_info_print_table_row(2, "Build Date", __DATE__ " " __TIME__ );
+ 	php_info_print_table_row(2, "Powered by Zephir", "Version " PHP_PHALCON_ZEPVERSION);
+ 	php_info_print_table_end();
+ 	
+--- /dev/null
++++ b/php80-zend-params.h
+@@ -0,0 +1,62 @@
++#ifndef PHALCON_PHP80_ZEND_PARAMS_H
++#define PHALCON_PHP80_ZEND_PARAMS_H
++
++/* Zend validates into its native pointer types. Zephir's generated
++ * zephir_fetch_params() then initializes its zval and double locals.
++ * Keep zval locals undefined until then so Zephir observes and owns them. */
++static zend_always_inline void phalcon_php80_string_ptr(zend_string **dest, zend_string *value)
++{
++    *dest = value;
++}
++
++static zend_always_inline void phalcon_php80_defer_string(zval *dest, zend_string *value)
++{
++    (void)dest;
++    (void)value;
++}
++
++static zend_always_inline void phalcon_php80_value_ptr(zval **dest, zval *value)
++{
++    *dest = value;
++}
++
++static zend_always_inline void phalcon_php80_defer_value(zval *dest, zval *value)
++{
++    (void)dest;
++    (void)value;
++}
++
++static zend_always_inline void phalcon_php80_defer_double(double *dest, zval *value)
++{
++    (void)dest;
++    (void)value;
++}
++
++/* A lexical block preserves the break in Zend's parse prologue when an
++ * optional argument is absent or argument validation fails. */
++#define PHALCON_PHP80_PARSE_STR(dest, nullable) { \
++    zend_string *parsed = NULL; \
++    Z_PARAM_STR_EX(parsed, nullable, 0) \
++    _Generic(&(dest), zval *: phalcon_php80_defer_string, \
++        zend_string **: phalcon_php80_string_ptr)(&(dest), parsed); \
++}
++
++#define PHALCON_PHP80_PARSE_VALUE(parser, dest, nullable) { \
++    zval *parsed = NULL; \
++    parser(parsed, nullable, 0) \
++    _Generic(&(dest), zval *: phalcon_php80_defer_value, double *: phalcon_php80_defer_double, \
++        zval **: phalcon_php80_value_ptr)(&(dest), parsed); \
++}
++
++#undef Z_PARAM_STR
++#define Z_PARAM_STR(dest) PHALCON_PHP80_PARSE_STR(dest, 0)
++#undef Z_PARAM_STR_OR_NULL
++#define Z_PARAM_STR_OR_NULL(dest) PHALCON_PHP80_PARSE_STR(dest, 1)
++#undef Z_PARAM_ARRAY
++#define Z_PARAM_ARRAY(dest) PHALCON_PHP80_PARSE_VALUE(Z_PARAM_ARRAY_EX, dest, 0)
++#undef Z_PARAM_ARRAY_OR_NULL
++#define Z_PARAM_ARRAY_OR_NULL(dest) PHALCON_PHP80_PARSE_VALUE(Z_PARAM_ARRAY_EX, dest, 1)
++#undef Z_PARAM_ZVAL
++#define Z_PARAM_ZVAL(dest) PHALCON_PHP80_PARSE_VALUE(Z_PARAM_ZVAL_EX, dest, 0)
++
++#endif
