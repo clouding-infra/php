@@ -1,6 +1,3 @@
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA512
-
 Format: 3.0 (quilt)
 Source: php8.1
 Binary: libapache2-mod-php8.1, libphp8.1-embed, php8.1, php8.1-cgi, php8.1-cli, php8.1-dev, php8.1-fpm, php8.1-litespeed, php8.1-phpdbg, php8.1-xsl, php8.1-bcmath, php8.1-bz2, php8.1-common, php8.1-curl, php8.1-dba, php8.1-enchant, php8.1-gd, php8.1-gmp, php8.1-imap, php8.1-interbase, php8.1-intl, php8.1-ldap, php8.1-mbstring, php8.1-mysql, php8.1-odbc, php8.1-opcache, php8.1-pgsql, php8.1-pspell, php8.1-readline, php8.1-snmp, php8.1-soap, php8.1-sqlite3, php8.1-sybase, php8.1-tidy, php8.1-xml, php8.1-zip
@@ -55,29 +52,10 @@ Package-List:
  php8.1-zip deb php optional arch=any
 Checksums-Sha1:
  919a57365b2e7393e29ca2183124f1e63d2bd895 11903896 php8.1_8.1.34.orig.tar.xz
- 51d4558d9b19f287eceaeded3f26d831bcf57358 186108 php8.1_8.1.34-14+debsuryorg12.1+php+1.debian.tar.xz
+ 3e54fd75630bd6cedde4d461c1f3eb12d50565da 186008 php8.1_8.1.34-14+debsuryorg12.1+php+1.debian.tar.xz
 Checksums-Sha256:
  ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251 11903896 php8.1_8.1.34.orig.tar.xz
- 8e6ae16c3b5edc588bb9865eee94c2847863b7c542ce2b19af40294cb47f6eec 186108 php8.1_8.1.34-14+debsuryorg12.1+php+1.debian.tar.xz
+ 82aa78b576d5997ac49f78913addb433e14ad63d38aa092227e417b61f7c9397 186008 php8.1_8.1.34-14+debsuryorg12.1+php+1.debian.tar.xz
 Files:
  73c7f2a56f76bbaa4510b413a8468d8e 11903896 php8.1_8.1.34.orig.tar.xz
- f460150e0e78107a753a7424d1ed476d 186108 php8.1_8.1.34-14+debsuryorg12.1+php+1.debian.tar.xz
-
------BEGIN PGP SIGNATURE-----
-
-iQKTBAEBCgB9FiEEahqteuW0AcbiWaeyVwZ7qhMUx/wFAmr9xsVfFIAAAAAALgAo
-aXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5maWZ0aGhvcnNlbWFuLm5ldDZB
-MUFBRDdBRTVCNDAxQzZFMjU5QTdCMjU3MDY3QkFBMTMxNEM3RkMACgkQVwZ7qhMU
-x/x6MxAAmkhTXwebCVnxi522TAvbPfoZz/O/wqY+xmvrZGUt9gSbAohC0JaBgnSz
-7s6T9YxSfr5EFZ8DRIk8sHheWptYWDOKmTfQzBLe5Ks1sKkn2MHpCZAJkP9RAAWS
-8y52qB8pH5BSqbrBBb1UTG3TvHQTmSj3rRHIvG3q6h/2yvKmAs4IRtnihrAKcdrs
-I9Uufat6G8Ig8BygNQ9tbiMO532eYEJriMRHHRSUn19tQkwXUDPoDF0/L02ZwPkP
-cJ6wXMkzrRy7MRGJIQTf8/+5gq+MfhbRIt+jgjTAVVlVbJKD6OutTT2VuN8zRozs
-jxUnyaW0qgwXipgWVCO3v+Mg/cK3XN8O7qUtFAfPKB990Fm2rQxsjBKJNgILxWnU
-K+xuPXKBPXRDWv4qBTjUMvwHLPZQUx7KnPrE2DkqoGSOvIzY7l/Ax6sJVnw7jMW4
-y2w/66jsyQ/xxD6Bkg0MrZrDOr5eKgsrX1OAPEn8fRP97Tas5quX2oJkr14Mkb4j
-qqb3wSuY6b3M2OL2fv44DTd85oRb0i/nPg6qr4N+jMpIgAPt/TjglnxEIZ1k7oby
-UqktXFIirFUTcim3+49aYFB/4GVjUnKK/tOSjmFiA5H7Mg34SmWmVnHjoc5tXNtQ
-MsB15zhK40AYGSxfD1pEpVeu9c6h08tLnvE3UHgtTFHBVUNayUg=
-=kgLL
------END PGP SIGNATURE-----
+ 12a552ca99eee73a4354563b3c8d9a8e 186008 php8.1_8.1.34-14+debsuryorg12.1+php+1.debian.tar.xz

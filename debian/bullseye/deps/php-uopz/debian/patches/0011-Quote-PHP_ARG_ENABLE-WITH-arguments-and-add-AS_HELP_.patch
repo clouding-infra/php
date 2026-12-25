@@ -1,0 +1,43 @@
+From: Peter Kokot <peterkokot@gmail.com>
+Date: Tue, 6 Aug 2024 10:47:35 +0200
+Subject: Quote PHP_ARG_ENABLE/WITH arguments and add AS_HELP_STRING (#181)
+
+When running ./configure --help this outputs and formats the help
+output properly. Quoting arguments in Autoconf macros ensures
+consistency and special characters handling.
+---
+ uopz-7.1.1/config.m4 | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/uopz-7.1.1/config.m4 b/uopz-7.1.1/config.m4
+index f07377e..cd62abf 100644
+--- a/uopz-7.1.1/config.m4
++++ b/uopz-7.1.1/config.m4
+@@ -1,11 +1,21 @@
+-PHP_ARG_ENABLE(uopz, whether to enable uopz support,
+-[  --enable-uopz   Enable uopz support])
++PHP_ARG_ENABLE([uopz],
++  [whether to enable uopz support],
++  [AS_HELP_STRING([--enable-uopz],
++    [Enable uopz support])])
+ 
+-PHP_ARG_ENABLE(uopz-coverage,      whether to enable uopz coverage support,
+-[  --enable-uopz-coverage          Enable uopz coverage support], no, no)
++PHP_ARG_ENABLE([uopz-coverage],
++  [whether to enable uopz coverage support],
++  [AS_HELP_STRING([--enable-uopz-coverage],
++    [Enable uopz coverage support])],
++  [no],
++  [no])
+ 
+-PHP_ARG_WITH(uopz-sanitize, whether to enable AddressSanitizer for uopz,
+-[  --with-uopz-sanitize Build uopz with AddressSanitizer support], no, no)
++PHP_ARG_WITH([uopz-sanitize],
++  [whether to enable AddressSanitizer for uopz],
++  [AS_HELP_STRING([--with-uopz-sanitize],
++    [Build uopz with AddressSanitizer support])],
++  [no],
++  [no])
+ 
+ if test "$PHP_UOPZ" != "no"; then
+   if test "$PHP_UOPZ_SANITIZE" != "no"; then

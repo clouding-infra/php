@@ -1,0 +1,47 @@
+Description: Address the allocated Zend string tail in Zephir long concatenation
+ GCC 10 fortification diagnoses the legacy val[1] struct member despite
+ the dynamic string allocation above. Keep the existing size arithmetic
+ and use the offset from the whole zend_string object for its buffer.
+Forwarded: no
+
+--- a/phalcon.zep.c
++++ b/phalcon.zep.c
+@@ -11030,6 +11030,7 @@
+ 	zval result_copy, op2_copy, op4_copy, op7_copy, op9_copy;
+ 	int use_copy = 0, use_copy2 = 0, use_copy4 = 0, use_copy7 = 0, use_copy9 = 0;
+ 	size_t offset = 0, length;
++	char *output;
+ 
+ 	if (Z_TYPE_P(op2) != IS_STRING) {
+ 	   use_copy2 = zend_make_printable_zval(op2, &op2_copy);
+@@ -11077,17 +11078,19 @@
+ 		ZVAL_STR(result, zend_string_alloc(length, 0));
+ 	}
+ 
+-	memcpy(Z_STRVAL_P(result) + offset, op1, op1_len);
+-	memcpy(Z_STRVAL_P(result) + offset + op1_len, Z_STRVAL_P(op2), Z_STRLEN_P(op2));
+-	memcpy(Z_STRVAL_P(result) + offset + op1_len + Z_STRLEN_P(op2), op3, op3_len);
+-	memcpy(Z_STRVAL_P(result) + offset + op1_len + Z_STRLEN_P(op2) + op3_len, Z_STRVAL_P(op4), Z_STRLEN_P(op4));
+-	memcpy(Z_STRVAL_P(result) + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4), op5, op5_len);
+-	memcpy(Z_STRVAL_P(result) + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len, op6, op6_len);
+-	memcpy(Z_STRVAL_P(result) + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len + op6_len, Z_STRVAL_P(op7), Z_STRLEN_P(op7));
+-	memcpy(Z_STRVAL_P(result) + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len + op6_len + Z_STRLEN_P(op7), op8, op8_len);
+-	memcpy(Z_STRVAL_P(result) + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len + op6_len + Z_STRLEN_P(op7) + op8_len, Z_STRVAL_P(op9), Z_STRLEN_P(op9));
+-	memcpy(Z_STRVAL_P(result) + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len + op6_len + Z_STRLEN_P(op7) + op8_len + Z_STRLEN_P(op9), op10, op10_len);
+-	Z_STRVAL_P(result)[length] = 0;
++	/* Address the Zend string tail through its full allocation. */
++	output = (char *) Z_STR_P(result) + XtOffsetOf(zend_string, val);
++	memcpy(output + offset, op1, op1_len);
++	memcpy(output + offset + op1_len, Z_STRVAL_P(op2), Z_STRLEN_P(op2));
++	memcpy(output + offset + op1_len + Z_STRLEN_P(op2), op3, op3_len);
++	memcpy(output + offset + op1_len + Z_STRLEN_P(op2) + op3_len, Z_STRVAL_P(op4), Z_STRLEN_P(op4));
++	memcpy(output + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4), op5, op5_len);
++	memcpy(output + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len, op6, op6_len);
++	memcpy(output + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len + op6_len, Z_STRVAL_P(op7), Z_STRLEN_P(op7));
++	memcpy(output + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len + op6_len + Z_STRLEN_P(op7), op8, op8_len);
++	memcpy(output + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len + op6_len + Z_STRLEN_P(op7) + op8_len, Z_STRVAL_P(op9), Z_STRLEN_P(op9));
++	memcpy(output + offset + op1_len + Z_STRLEN_P(op2) + op3_len + Z_STRLEN_P(op4) + op5_len + op6_len + Z_STRLEN_P(op7) + op8_len + Z_STRLEN_P(op9), op10, op10_len);
++	output[length] = 0;
+ 	zend_string_forget_hash_val(Z_STR_P(result));
+ 	if (use_copy2) {
+ 	   zval_dtor(op2);

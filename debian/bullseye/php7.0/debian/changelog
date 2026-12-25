@@ -1,3 +1,10 @@
+php7.0 (7.0.33-97+debsuryorg12.1+php+1+bullseye1+cldn3) bullseye; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 13:41:02 +0000
+
 php7.0 (7.0.33-97+debsuryorg12.1+php+1+bullseye1+cldn2) bullseye; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026

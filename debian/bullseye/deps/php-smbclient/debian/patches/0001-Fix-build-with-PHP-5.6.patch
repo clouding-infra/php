@@ -1,0 +1,36 @@
+From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
+Date: Tue, 26 Nov 2024 09:08:30 +0100
+Subject: Fix build with PHP 5.6
+
+---
+ smbclient-1.1.2/smb_streams.c | 4 ++++
+ smbclient-1.1.2/smbclient.c   | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/smbclient-1.1.2/smb_streams.c b/smbclient-1.1.2/smb_streams.c
+index 51a0a32..8864d16 100644
+--- a/smbclient-1.1.2/smb_streams.c
++++ b/smbclient-1.1.2/smb_streams.c
+@@ -51,6 +51,10 @@
+ 
+ #include <libsmbclient.h>
+ 
++#if PHP_MAJOR_VERSION < 7
++#define zend_off_t off_t
++#endif
++
+ #define STREAM_DATA_FROM_STREAM() \
+ 	php_smb_stream_data *self = (php_smb_stream_data *) stream->abstract;
+ 
+diff --git a/smbclient-1.1.2/smbclient.c b/smbclient-1.1.2/smbclient.c
+index cfeea87..324e640 100644
+--- a/smbclient-1.1.2/smbclient.c
++++ b/smbclient-1.1.2/smbclient.c
+@@ -61,6 +61,7 @@ typedef size_t strsize_t;
+ #else
+ typedef int strsize_t;
+ typedef long zend_long;
++#define ZEND_LONG_FMT "%ld"
+ #endif
+ 
+ enum {

@@ -1,0 +1,6 @@
+php-phalcon5-php80 (5.20.3-1+0~20260828.8+debian11~1.gbp407559+cldn1) bullseye; urgency=medium
+
+  * Build Phalcon 5.9.3 for PHP 8.0 with type-safe Zend C argument
+    handling and preserve the upgrade path from the transition package.
+
+ -- clouding.io <soporte@clouding.io>  Thu, 24 Dec 2026 09:46:04 +0000

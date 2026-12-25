@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+export REPORT_EXIT_STATUS:=0
+include /usr/share/dh-php/pkg-pecl.mk
+PECL_CONFIGURE_MAINT_APPEND = \
+	--enable-openswoole \
+	--enable-sockets \
+	--enable-cares \
+	--enable-openssl \
+	--enable-http2 \
+	--enable-mysqlnd \
+	--with-postgres \
+	--enable-hook-curl
+
+override_dh_gencontrol: $(DH_GENCONTROL_TARGETS)
+	dh_gencontrol --package=php-$(PECL_NAME)-all-dev -- \
+		"-Vpecl:Depends=php8.5-openswoole (>= 26.2.0-1~), php8.4-openswoole (>= 26.2.0-1~), php8.3-openswoole (>= 26.2.0-1~), php-all-dev, php-curl, php-mysql" \
+		"-Vpecl:Conflicts="
+	dh_gencontrol --package=php-$(PECL_NAME) -- \
+		"-Vpecl:Depends=php8.5-openswoole | php8.4-openswoole | php8.3-openswoole, php-curl, php-mysqlnd" \
+		"-Vpecl:Conflicts="
+
+dh_gencontrol-%-stamp:
+	dh_gencontrol --package=php$(*)-$(PECL_NAME) -- \
+		"-Vpecl:Replaces=$(PECL_REPLACES)" \
+		"-Vpecl:Breaks=$(PECL_BREAKS)" \
+		"-Vpecl:Depends=$(PECL_DEPENDS_$(*))" \
+		"-Vpecl:Provides=$(PECL_PROVIDES)" \
+		"-Vpecl:Conflicts=php$(*)-swoole"

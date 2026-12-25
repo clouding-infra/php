@@ -1,0 +1,16 @@
+#!/usr/bin/make -f
+
+export DEB_CFLAGS_MAINT_APPEND = -Werror=incompatible-pointer-types
+include /usr/share/dpkg/default.mk
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	phpize8.0
+	CFLAGS="$(CFLAGS)" CPPFLAGS="$(CPPFLAGS)" LDFLAGS="$(LDFLAGS)" \
+	./configure --with-php-config=/usr/bin/php-config8.0 --enable-phalcon
+
+override_dh_auto_install:
+	install -D -m 644 modules/phalcon.so debian/php8.0-phalcon5/usr/lib/php/20200930/phalcon.so
+	install -D -m 644 debian/phalcon.ini debian/php8.0-phalcon5/etc/php/8.0/mods-available/phalcon.ini

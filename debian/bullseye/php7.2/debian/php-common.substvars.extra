@@ -1,1 +1,2 @@
-php-common:Breaks=php7.2-sodium
+php-common:Breaks=php7.2-sodium (<< 7.2.34-70+debsuryorg12.1+php+1+bullseye1+cldn3~)
+php-common:Replaces=php7.2-sodium (<< 7.2.34-70+debsuryorg12.1+php+1+bullseye1+cldn3~)

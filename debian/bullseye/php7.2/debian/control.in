@@ -319,3 +319,14 @@ Depends: php@PHP_VERSION@-common,
 Description: XSL module for PHP (dummy)
  This package is a transitional dummy package and can be safely
  removed.
+
+Package: php@PHP_VERSION@-sodium
+Architecture: all
+Section: oldlibs
+Priority: optional
+Depends: php@PHP_VERSION@-common (>= ${source:Version}), ${misc:Depends}
+Description: Transitional package for PHP 7.2 sodium extension
+ PHP 7.2 core ships sodium.so inside php7.2-common.
+ This empty transitional package satisfies dependencies on php7.2-sodium
+ at the PHP 7.2 core version so it co-installs cleanly with php7.2-common
+ and php7.3..8.5-common (Breaks: php7.2-sodium (<< 7.2.12~)).

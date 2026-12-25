@@ -1,3 +1,10 @@
+php8.1 (8.1.34-14+debsuryorg12.1+php+1+bullseye1+cldn3) bullseye; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 16:11:34 +0000
+
 php8.1 (8.1.34-14+debsuryorg12.1+php+1+bullseye1+cldn2) bullseye; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026

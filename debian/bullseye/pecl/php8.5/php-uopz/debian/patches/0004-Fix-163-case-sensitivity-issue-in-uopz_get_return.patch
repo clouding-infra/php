@@ -1,0 +1,75 @@
+From: Darren Edale <darren@equituk.net>
+Date: Tue, 30 Aug 2022 17:04:32 +0200
+Subject: Fix #163: case-sensitivity issue in uopz_get_return()
+
+- uopz_get_return() [return.c] now uses the lower-case of the function name as the hash key
+- updated 002.phpt to cover case of method with upper-case chars in name
+
+Closes GH-164.
+---
+ uopz-7.1.1/src/return.c   |  5 ++++-
+ uopz-7.1.1/tests/002.phpt | 17 +++++++++++++++++
+ 2 files changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/uopz-7.1.1/src/return.c b/uopz-7.1.1/src/return.c
+index 5566df8..e92610b 100644
+--- a/uopz-7.1.1/src/return.c
++++ b/uopz-7.1.1/src/return.c
+@@ -101,6 +101,7 @@ zend_bool uopz_unset_return(zend_class_entry *clazz, zend_string *function) { /*
+ } /* }}} */
+ 
+ void uopz_get_return(zend_class_entry *clazz, zend_string *function, zval *return_value) { /* {{{ */
++	zend_string *key;
+ 	HashTable *returns;
+ 	uopz_return_t *ureturn;
+ 
+@@ -112,7 +113,9 @@ void uopz_get_return(zend_class_entry *clazz, zend_string *function, zval *retur
+ 		return;
+ 	}
+ 
+-	ureturn = zend_hash_find_ptr(returns, function);
++	key = zend_string_tolower(function);
++	ureturn = zend_hash_find_ptr(returns, key);
++	zend_string_release(key);
+ 
+ 	if (!ureturn) {
+ 		return;
+diff --git a/uopz-7.1.1/tests/002.phpt b/uopz-7.1.1/tests/002.phpt
+index 02716da..fceaf26 100644
+--- a/uopz-7.1.1/tests/002.phpt
++++ b/uopz-7.1.1/tests/002.phpt
+@@ -10,6 +10,10 @@ class Foo {
+ 	public function bar() {
+ 		return false;	
+ 	}
++
++	public function bazQuux() {
++		return false;
++	}
+ }
+ 
+ var_dump(uopz_set_return(Foo::class, "bar", true));
+@@ -21,6 +25,14 @@ var_dump(uopz_set_return(Foo::class, "bar", function(){}));
+ var_dump(uopz_get_return(Foo::class, "bar"));
+ 
+ var_dump(uopz_get_return(Foo::class, "nope"));
++
++var_dump(uopz_set_return(Foo::class, "bazQuux", true));
++
++var_dump(uopz_get_return(Foo::class, "bazQuux"));
++
++var_dump(uopz_set_return(Foo::class, "bazQuux", function(){}));
++
++var_dump(uopz_get_return(Foo::class, "bazQuux"));
+ ?>
+ --EXPECT--
+ bool(true)
+@@ -29,3 +41,8 @@ bool(true)
+ object(Closure)#1 (0) {
+ }
+ NULL
++bool(true)
++bool(true)
++bool(true)
++object(Closure)#2 (0) {
++}

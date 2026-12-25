@@ -1,0 +1,316 @@
+Description: Upstream b6d609553622 (0014-upstream-b6d60955-Support-exit-in-PHP-8.4.patch)
+Origin: upstream, https://github.com/krakjoe/uopz/commit/b6d609553622
+Forwarded: not-needed
+
+From b6d609553622ab378a6b8bdb4d8dcc575c8edc29 Mon Sep 17 00:00:00 2001
+From: USAMI Kenta <tadsan@zonu.me>
+Date: Mon, 15 Sep 2025 07:48:51 +0900
+Subject: [PATCH] Support `exit()` function in PHP 8.4 (#185)
+
+Co-authored-by: Christoph M. Becker <cmbecker69@gmx.de>
+---
+ src/function.h       |  2 ++
+ src/handlers.c       | 14 ++++++++++-
+ src/util.c           | 56 ++++++++++++++++++++++++++++++++++++++++++++
+ src/util.h           |  3 +++
+ tests/002.phpt       |  4 ++--
+ tests/003.phpt       |  2 +-
+ tests/005.phpt       |  4 ++--
+ tests/009.phpt       |  2 +-
+ tests/010.phpt       |  4 ++--
+ tests/bugs/gh99.phpt |  2 +-
+ uopz.c               |  5 ++--
+ 11 files changed, 86 insertions(+), 12 deletions(-)
+
+diff --git a/uopz-7.1.1/src/function.h b/uopz-7.1.1/src/function.h
+index 477d03a..8771056 100644
+--- a/uopz-7.1.1/src/function.h
++++ b/uopz-7.1.1/src/function.h
+@@ -21,6 +21,8 @@
+ 
+ #define ZEND_ACC_UOPZ (1<<30)
+ 
++#include "zend.h"
++
+ zend_bool uopz_add_function(zend_class_entry *clazz, zend_string *name, zval *closure, zend_long flags, zend_bool all);
+ zend_bool uopz_del_function(zend_class_entry *clazz, zend_string *name, zend_bool all);
+ 
+diff --git a/uopz-7.1.1/src/handlers.c b/uopz-7.1.1/src/handlers.c
+index b5ffade..26e3156 100644
+--- a/uopz-7.1.1/src/handlers.c
++++ b/uopz-7.1.1/src/handlers.c
+@@ -29,7 +29,11 @@
+ 
+ ZEND_EXTERN_MODULE_GLOBALS(uopz);
+ 
+-#define UOPZ_HANDLERS_COUNT 12
++#ifdef ZEND_EXIT
++# define UOPZ_HANDLERS_COUNT 12
++#else
++# define UOPZ_HANDLERS_COUNT 11
++#endif
+ 
+ #ifdef ZEND_VM_FP_GLOBAL_REG
+ #	define UOPZ_OPCODE_HANDLER_ARGS
+@@ -111,7 +115,9 @@ zend_vm_handler_t zend_vm_init_ns_fcall_by_name;
+ zend_vm_handler_t zend_vm_init_method_call;
+ zend_vm_handler_t zend_vm_init_static_method_call;
+ 
++#ifdef ZEND_EXIT
+ int uopz_vm_exit(UOPZ_OPCODE_HANDLER_ARGS);
++#endif
+ int uopz_vm_new(UOPZ_OPCODE_HANDLER_ARGS);
+ int uopz_vm_fetch_constant(UOPZ_OPCODE_HANDLER_ARGS);
+ int uopz_vm_do_fcall(UOPZ_OPCODE_HANDLER_ARGS);
+@@ -124,7 +130,9 @@ int uopz_vm_init_method_call(UOPZ_OPCODE_HANDLER_ARGS);
+ int uopz_vm_init_static_method_call(UOPZ_OPCODE_HANDLER_ARGS);
+ 
+ UOPZ_HANDLERS_DECL_BEGIN()
++#ifdef ZEND_EXIT
+ 	UOPZ_HANDLER_DECL(ZEND_EXIT,					exit)
++#endif
+ 	UOPZ_HANDLER_DECL(ZEND_NEW,					 	new)
+ 	UOPZ_HANDLER_DECL(ZEND_FETCH_CONSTANT,		  	fetch_constant)
+ 	UOPZ_HANDLER_DECL(ZEND_FETCH_CLASS_CONSTANT,	fetch_class_constant)
+@@ -169,9 +177,11 @@ static zend_always_inline int _uopz_vm_dispatch(UOPZ_OPCODE_HANDLER_ARGS) {
+ 	zend_vm_handler_t zend = NULL;
+ 
+ 	switch (EX(opline)->opcode) {
++#ifdef ZEND_EXIT
+ 		case ZEND_EXIT:
+ 			zend = zend_vm_exit;
+ 		break;
++#endif
+ 
+ 		case ZEND_NEW:
+ 			zend = zend_vm_new;
+@@ -221,6 +231,7 @@ static zend_always_inline int _uopz_vm_dispatch(UOPZ_OPCODE_HANDLER_ARGS) {
+ 	return ZEND_USER_OPCODE_DISPATCH;
+ }
+ 
++#ifdef ZEND_EXIT
+ int uopz_vm_exit(UOPZ_OPCODE_HANDLER_ARGS) { /* {{{ */
+ 	UOPZ_USE_OPLINE;
+ 	zval *estatus;
+@@ -266,6 +277,7 @@ int uopz_vm_exit(UOPZ_OPCODE_HANDLER_ARGS) { /* {{{ */
+ 		UOPZ_VM_RETURN();
+ 	}
+ } /* }}} */
++#endif
+ 
+ int uopz_vm_new(UOPZ_OPCODE_HANDLER_ARGS) { /* {{{ */
+ 	UOPZ_USE_OPLINE;
+diff --git a/uopz-7.1.1/src/util.c b/uopz-7.1.1/src/util.c
+index e592a8e..5bbb919 100644
+--- a/uopz-7.1.1/src/util.c
++++ b/uopz-7.1.1/src/util.c
+@@ -36,6 +36,10 @@ static zend_internal_function *zend_call_user_func_ptr;
+ static zend_internal_function *zend_call_user_func_array_ptr;
+ static zend_internal_function *uopz_call_user_func_ptr;
+ static zend_internal_function *uopz_call_user_func_array_ptr;
++#ifndef ZEND_EXIT
++static zend_internal_function *zend_exit_func_ptr;
++static zend_internal_function *uopz_exit_func_ptr;
++#endif
+ 
+ static inline void uopz_table_dtor(zval *zv) { /* {{{ */
+ 	zend_hash_destroy(Z_PTR_P(zv));
+@@ -177,11 +181,26 @@ static void uopz_callers_init(void) { /* {{{ */
+ 
+ 	uopz_caller_switch(&zend_call_user_func_ptr->handler, &uopz_call_user_func_ptr->handler);
+ 	uopz_caller_switch(&zend_call_user_func_array_ptr->handler, &uopz_call_user_func_array_ptr->handler);
++
++#ifndef ZEND_EXIT
++	uopz_exit_func_ptr = zend_hash_str_find_ptr(
++			CG(function_table), "uopz_exit", sizeof("uopz_exit")-1);
++	zend_exit_func_ptr = zend_hash_str_find_ptr(
++			CG(function_table), "exit", sizeof("exit")-1);
++
++	uopz_caller_switch(&zend_exit_func_ptr->handler, &uopz_exit_func_ptr->handler);
++	zend_exit_func_ptr->fn_flags &= ~ZEND_ACC_HAS_RETURN_TYPE;
++#endif
+ } /* }}} */
+ 
+ static void uopz_callers_shutdown(void) { /* {{{ */
+ 	uopz_caller_switch(&uopz_call_user_func_ptr->handler, &zend_call_user_func_ptr->handler);
+ 	uopz_caller_switch(&uopz_call_user_func_array_ptr->handler, &zend_call_user_func_array_ptr->handler);
++
++#ifndef ZEND_EXIT
++	uopz_caller_switch(&uopz_exit_func_ptr->handler, &zend_exit_func_ptr->handler);
++	zend_exit_func_ptr->fn_flags |= ZEND_ACC_HAS_RETURN_TYPE;
++#endif
+ } /* }}} */
+ 
+ #define UOPZ_CALL_HOOKS(variadic) do { \
+@@ -263,6 +282,43 @@ PHP_FUNCTION(uopz_call_user_func_array) {
+ 	}
+ } /* }}} */
+ 
++#ifndef ZEND_EXIT
++PHP_FUNCTION(uopz_exit) {
++	zend_string *str = NULL;
++	zend_long status = 0;
++
++	ZEND_PARSE_PARAMETERS_START(0, 1)
++		Z_PARAM_OPTIONAL
++		Z_PARAM_STR_OR_LONG(str, status)
++	ZEND_PARSE_PARAMETERS_END();
++
++	if (!UOPZ(exit)) {
++		if (str != NULL) {
++			ZVAL_STR(&UOPZ(estatus), str);
++		} else {
++			ZVAL_LONG(&UOPZ(estatus), status);
++		}
++		EG(exit_status) = status;
++	} else {
++		if (str) {
++			size_t len = ZSTR_LEN(str);
++			if (len != 0) {
++				/* An exception might be emitted by an output handler */
++				zend_write(ZSTR_VAL(str), len);
++				if (EG(exception)) {
++					RETURN_THROWS();
++				}
++			}
++		} else {
++			EG(exit_status) = status;
++		}
++
++		ZEND_ASSERT(!EG(exception));
++		zend_throw_unwind_exit();
++	}
++}
++#endif
++
+ void uopz_request_init(void) { /* {{{ */
+ 	UOPZ(copts) = CG(compiler_options);
+ 
+diff --git a/uopz-7.1.1/src/util.h b/uopz-7.1.1/src/util.h
+index 833d5fb..474f7cc 100644
+--- a/uopz-7.1.1/src/util.h
++++ b/uopz-7.1.1/src/util.h
+@@ -21,6 +21,9 @@
+ 
+ extern PHP_FUNCTION(uopz_call_user_func);
+ extern PHP_FUNCTION(uopz_call_user_func_array);
++#ifndef ZEND_EXIT
++extern PHP_FUNCTION(uopz_exit);
++#endif
+ 
+ void uopz_handle_magic(zend_class_entry *clazz, zend_string *name, zend_function *function);
+ zend_function *uopz_find_function(HashTable *table, zend_string *name);
+diff --git a/uopz-7.1.1/tests/002.phpt b/uopz-7.1.1/tests/002.phpt
+index 29235fc..af00667 100644
+--- a/uopz-7.1.1/tests/002.phpt
++++ b/uopz-7.1.1/tests/002.phpt
+@@ -38,11 +38,11 @@ var_dump(uopz_get_return(Foo::class, "bazQuux"));
+ bool(true)
+ bool(true)
+ bool(true)
+-object(Closure)#1 (%d) {%A
++object(Closure)#%d (%d) {%A
+ }
+ NULL
+ bool(true)
+ bool(true)
+ bool(true)
+-object(Closure)#2 (%d) {%A
++object(Closure)#%d (%d) {%A
+ }
+diff --git a/uopz-7.1.1/tests/003.phpt b/uopz-7.1.1/tests/003.phpt
+index 59bc90d..9ab2179 100644
+--- a/uopz-7.1.1/tests/003.phpt
++++ b/uopz-7.1.1/tests/003.phpt
+@@ -46,7 +46,7 @@ bool(true)
+ bool(false)
+ bool(false)
+ bool(true)
+-object(Closure)#2 (%d) {
++object(Closure)#%d (%d) {
+ %A}
+ bool(true)
+ bool(true)
+diff --git a/uopz-7.1.1/tests/005.phpt b/uopz-7.1.1/tests/005.phpt
+index f6d9523..131ad61 100644
+--- a/uopz-7.1.1/tests/005.phpt
++++ b/uopz-7.1.1/tests/005.phpt
+@@ -16,7 +16,7 @@ uopz_set_mock(Foo::class, new Bar);
+ 
+ var_dump(uopz_get_mock(Foo::class));
+ ?>
+---EXPECT--
++--EXPECTF--
+ string(3) "Bar"
+-object(Bar)#1 (0) {
++object(Bar)#%d (0) {
+ }
+diff --git a/uopz-7.1.1/tests/009.phpt b/uopz-7.1.1/tests/009.phpt
+index cc6a34e..e23d7e5 100644
+--- a/uopz-7.1.1/tests/009.phpt
++++ b/uopz-7.1.1/tests/009.phpt
+@@ -62,7 +62,7 @@ try {
+ --EXPECTF--
+ bool(true)
+ bool(true)
+-object(Foo)#2 (0) {
++object(Foo)#%d (0) {
+ }
+ string(%d) "failed to set hook for %s::%s, the method is defined in %s"
+ string(%d) "failed to set hook for %s::%s, the method does not exist"
+diff --git a/uopz-7.1.1/tests/010.phpt b/uopz-7.1.1/tests/010.phpt
+index abb7764..93b2180 100644
+--- a/uopz-7.1.1/tests/010.phpt
++++ b/uopz-7.1.1/tests/010.phpt
+@@ -31,14 +31,14 @@ var_dump(uopz_get_hook(DateTime::class, "__construct"));
+ ?>
+ --EXPECTF--
+ bool(true)
+-object(Closure)#1 (%d) {%A
++object(Closure)#%d (%d) {%A
+   ["parameter"]=>
+   array(1) {
+     ["$arg"]=>
+     string(10) "<required>"
+   }
+ }
+-object(Closure)#2 (%d) {%A
++object(Closure)#%d (%d) {%A
+ }
+ NULL
+ NULL
+diff --git a/uopz-7.1.1/tests/bugs/gh99.phpt b/uopz-7.1.1/tests/bugs/gh99.phpt
+index ab20280..778a02a 100644
+--- a/uopz-7.1.1/tests/bugs/gh99.phpt
++++ b/uopz-7.1.1/tests/bugs/gh99.phpt
+@@ -26,6 +26,6 @@ var_dump($a);
+ --EXPECTF--
+ string(11) "hook called"
+ int(123)
+-object(Closure)#1 (%d) {%A
++object(Closure)#%d (%d) {%A
+ }
+ 
+diff --git a/uopz-7.1.1/uopz.c b/uopz-7.1.1/uopz.c
+index 936f759..359fc2c 100644
+--- a/uopz-7.1.1/uopz.c
++++ b/uopz-7.1.1/uopz.c
+@@ -98,8 +98,6 @@ static PHP_MSHUTDOWN_FUNCTION(uopz)
+ 	return SUCCESS;
+ } /* }}} */
+ 
+-/* {{{ PHP_RINIT_FUNCTION
+- */
+ static PHP_RINIT_FUNCTION(uopz)
+ {
+ 	zend_class_entry *ce = NULL;
+@@ -652,6 +650,9 @@ static const zend_function_entry uopz_functions[] = {
+ 
+ 	UOPZ_FE(uopz_call_user_func)
+ 	UOPZ_FE(uopz_call_user_func_array)
++#ifndef ZEND_EXIT
++	UOPZ_FE(uopz_exit)
++#endif
+ 	ZEND_FE_END
+ };
+ #undef UOPZ_FE

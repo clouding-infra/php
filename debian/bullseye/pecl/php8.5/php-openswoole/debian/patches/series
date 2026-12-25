@@ -1,0 +1,2 @@
+0001-Add-curl-and-mysqlnd-as-optional-dependencies-to-pac.patch
+0002-Use-C-static_cast-for-Ubuntu-Bionic.patch

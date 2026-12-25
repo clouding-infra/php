@@ -67,3 +67,4 @@
 0067-Ensure-that-type-widening-converges.patch
 0068-Fix-the-SSLv3-guards-for-OpenSSL-4.0.patch
 0069-Adjust-the-openssl-tests-to-OpenSSL-4.0.patch
+gh20726-pdo-odbc-null-creds-8.0-8.3.patch

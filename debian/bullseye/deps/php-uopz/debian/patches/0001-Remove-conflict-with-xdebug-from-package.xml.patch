@@ -1,0 +1,24 @@
+From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
+Date: Tue, 16 Feb 2021 12:16:25 +0100
+Subject: Remove conflict with xdebug from package.xml
+
+---
+ package.xml | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/package.xml b/package.xml
+index 613066a..56cf14b 100644
+--- a/package.xml
++++ b/package.xml
+@@ -123,11 +123,6 @@ It supports the following activities:
+    <pearinstaller>
+     <min>1.10</min>
+    </pearinstaller>
+-   <extension>
+-    <name>xdebug</name>
+-    <max>2.9.3</max>
+-    <conflicts />
+-   </extension>
+   </required>
+  </dependencies>
+  <providesextension>uopz</providesextension>

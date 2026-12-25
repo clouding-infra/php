@@ -1,0 +1,15 @@
+0001-Remove-conflict-with-xdebug-from-package.xml.patch
+0002-Fix-condition.patch
+0003-fix-test-with-8.2-using-AllowDynamicProperties.patch
+0004-Fix-163-case-sensitivity-issue-in-uopz_get_return.patch
+0005-Fix-007.phpt-for-PHP-8.3.patch
+0006-Fix-test-expectations-with-regard-to-pretty-names-of.patch
+0007-Fix-test-wrt.-deprecated-implicitly-nullable-paramet.patch
+0008-xfail-constant-redefinition-tests.patch
+0009-Fix-179-uopz_set_static-does-not-check-that-static-i.patch
+0010-Fix-167-uopz_set_return-overload-confusion.patch
+0011-Quote-PHP_ARG_ENABLE-WITH-arguments-and-add-AS_HELP_.patch
+0012-Normalize-Autoconf-code-182.patch
+0013-Add-missing-ZEND_ENABLE_STATIC_TSRMLS_CACHE-on-Windo.patch
+0014-upstream-b6d60955-Support-exit-in-PHP-8.4.patch
+0015-upstream-16ac5ede-PHP-8.5-zend_ce_exception.patch
