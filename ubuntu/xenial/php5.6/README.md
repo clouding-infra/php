@@ -1,6 +1,6 @@
 # PHP 5.6 for Ubuntu 16.04 LTS (Xenial)
 
-Published version: `5.6.40-109+ubuntu16.04.1+cldn2`
+Published version: `5.6.40-109+ubuntu16.04.1+cldn3`
 
 ```
 deb http://php-repos.clouding.io/ubuntu xenial php5.6 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php5.6 5.6.40-109+ubuntu22.04.1+deb.sury.org+1` 
 Our source package, as published (all its files are in [`sources/apt/php5.6/`](../../../sources/apt/php5.6/)):
 
 ```
-1442d3e1a0b6a76f3cbf9b91cbd12662f0273fbe91e1aa6b973c472841921294  php5.6_5.6.40-109+ubuntu16.04.1+cldn2.dsc
+063f728ee75dfaa0c8d01ad80add2ae01e9ac3bf33e01be6cc3dc420699353e1  php5.6_5.6.40-109+ubuntu16.04.1+cldn3.dsc
 1369a51eee3995d7fbd1c5342e5cc917760e276d561595b6052b21ace2656d1c  php5.6_5.6.40.orig.tar.xz
-b2af82a5870cb40897fa9daad95b379dbd2dfd6d53b1fe991440039dcf70c0b8  php5.6_5.6.40-109+ubuntu16.04.1+cldn2.debian.tar.xz
+d3e085a659434623ca9a2970bf257353f11a04245449d27ac6be14e4b21cf776  php5.6_5.6.40-109+ubuntu16.04.1+cldn3.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php5.6 (5.6.40-109+ubuntu16.04.1+cldn3) xenial; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 19:20:19 +0000
+
 php5.6 (5.6.40-109+ubuntu16.04.1+cldn2) xenial; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -54,6 +61,7 @@ Patches we added to `debian/patches/series`:
 - [`0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

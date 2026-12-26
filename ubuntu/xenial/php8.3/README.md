@@ -1,6 +1,6 @@
 # PHP 8.3 for Ubuntu 16.04 LTS (Xenial)
 
-Published version: `8.3.38-1+ubuntu16.04.1+cldn1`
+Published version: `8.3.38-1+ubuntu16.04.1+cldn2`
 
 ```
 deb http://php-repos.clouding.io/ubuntu xenial php8.3 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.3 8.3.38-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.3/`](../../../sources/apt/php8.3/)):
 
 ```
-e089c2cf0bcbc4194c0a3e88554a71ed4512ff005eadee069331a2683f0f9ecd  php8.3_8.3.38-1+ubuntu16.04.1+cldn1.dsc
+ab5818587216e64928a00769f188a8c21886109a30c161c25a15b436c2f21999  php8.3_8.3.38-1+ubuntu16.04.1+cldn2.dsc
 c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415  php8.3_8.3.38.orig.tar.xz
-5c593edbfe2a4be7979101bc336a2e6c998fcbd7022652e4e13b09e7d080022b  php8.3_8.3.38-1+ubuntu16.04.1+cldn1.debian.tar.xz
+5037063a04df1837fcaddddc100f03578ca2d371f925436885cf4eeab47ed927  php8.3_8.3.38-1+ubuntu16.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,12 +27,23 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.3 (8.3.38-1+ubuntu16.04.1+cldn2) xenial; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 18:15:53 +0000
+
 php8.3 (8.3.38-1+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026.
 
  -- clouding.io build <soporte@clouding.io>  Sat, 19 Dec 2026 03:26:40 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

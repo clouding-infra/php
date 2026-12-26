@@ -1,0 +1,2 @@
+0001-Fix-build-with-PHP-5.6.patch
+php-smbclient-1.1.2-stream-pool-cleanup.patch

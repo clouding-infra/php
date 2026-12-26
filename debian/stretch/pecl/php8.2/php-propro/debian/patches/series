@@ -1,0 +1,3 @@
+0001-Add-workaround-to-compile-with-PHP-8.0.patch
+0002-Port-object-handlers-and-type-conversion-to-PHP-8.patch
+0003-Adapt-tests-001-003-for-PHP-8-removed-set-handler.patch

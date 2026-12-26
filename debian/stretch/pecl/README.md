@@ -55,10 +55,10 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 | php-pecl-http-2 | 2.6.0-1+ubuntu16.04.1+cldn1 | 5.6 | php-cldn-idn2 |
 | php-phalcon | 5.9.3-1+ubuntu16.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4 | - |
 | php-phalcon3 | 3.4.5-8+ubuntu16.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3 | - |
-| php-phalcon4 | 4.1.3-2+ubuntu16.04.1+cldn1 | 7.2, 7.3, 7.4 | - |
-| php-phalcon5 | 5.1.2-1+ubuntu16.04.1+cldn1<br>5.20.3-1+ubuntu16.04.1+cldn1 | 7.4, 8.0, 8.1, 8.2, 8.3 | - |
+| php-phalcon4 | 4.1.3-2+ubuntu16.04.1+cldn2 | 7.2, 7.3, 7.4 | - |
+| php-phalcon5 | 5.1.2-1+ubuntu16.04.1+cldn2<br>5.20.3-1+ubuntu16.04.1+cldn1 | 7.4, 8.0, 8.1, 8.2, 8.3 | - |
 | php-pinba | 1.1.2-16+ubuntu16.04.1+cldn1<br>1.1.2-21~exp3+ubuntu16.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3 | - |
-| php-propro | 2.1.0++-1+ubuntu16.04.1+cldn1<br>2.1.0++-3+ubuntu16.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2 | - |
+| php-propro | 2.1.0++-3+ubuntu16.04.1+cldn1<br>2.1.0++-1+ubuntu16.04.1+cldn2 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2 | - |
 | php-propro-1 | 1.0.2-1+ubuntu16.04.1+cldn1 | 5.6 | - |
 | php-protobuf | 3.23.2-1+ubuntu16.04.1+cldn1<br>4.33.2-1+ubuntu16.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-protobuf-5 | 3.12.4-1+ubuntu16.04.1+cldn1 | 5.6 | - |
@@ -73,7 +73,7 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 | php-redis-4 | 4.3.0-2+ubuntu16.04.1+cldn1 | 5.6 | php-cldn-lz4, php-cldn-zstd |
 | php-redis-5 | 5.3.7-2+ubuntu16.04.1+cldn1 | 7.0, 7.1 | php-cldn-lz4, php-cldn-zstd |
 | php-redis-6 | 6.0.2-3+ubuntu16.04.1+cldn1 | 7.2, 7.3 | php-cldn-lz4, php-cldn-zstd |
-| php-smbclient | 1.1.2-4+ubuntu16.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
+| php-smbclient | 1.1.2-4+ubuntu16.04.1+cldn2 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-sodium | 2.0.23-11+ubuntu16.04.1+cldn1 | 7.0, 7.1 | - |
 | php-sqlsrv | 5.12.0-3+ubuntu16.04.1+cldn1 | 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-ssh2 | 1.4.1-5+ubuntu16.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-libssh2 |
@@ -99,7 +99,7 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 | php-zmq | 1.1.3-32+ubuntu16.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-zstd | 0.11.0-2+ubuntu16.04.1+cldn1<br>0.15.2-2+ubuntu16.04.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-zstd |
 | tideways | 5.0.4-16+ubuntu16.04.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2 | - |
-| xcache | 3.2.0-11+ubuntu16.04.1+cldn1 | 5.6 | - |
+| xcache | 3.2.0-11+ubuntu16.04.1+cldn2 | 5.6 | - |
 | xdebug | 3.5.3-1+ubuntu16.04.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | xdebug-2-5 | 2.5.5-1+ubuntu16.04.1+cldn1 | 5.6 | - |
 | xdebug-2-8 | 2.8.1-1+ubuntu16.04.1+cldn1 | 7.0 | - |
@@ -767,3 +767,28 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 - release.
 
 Tests: every package installed alone and loaded with tests/modtest.php, and all together under CLI, CGI, FastCGI, FPM and mod_php (tests/sapitest-deb.sh), in fresh containers of this release.
+
+## N21 packaging
+
+| Component | Source package | Published version |
+| --- | --- | --- |
+| `php5.6` | [`php-smbclient`](php5.6/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php5.6` | [`xcache`](php5.6/xcache/) | `3.2.0-11+ubuntu16.04.1+cldn2` |
+| `php7.0` | [`php-smbclient`](php7.0/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php7.1` | [`php-smbclient`](php7.1/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php7.2` | [`php-phalcon4`](php7.2/php-phalcon4/) | `4.1.3-2+ubuntu16.04.1+cldn2` |
+| `php7.2` | [`php-smbclient`](php7.2/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php7.3` | [`php-phalcon4`](php7.3/php-phalcon4/) | `4.1.3-2+ubuntu16.04.1+cldn2` |
+| `php7.3` | [`php-smbclient`](php7.3/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php7.4` | [`php-phalcon4`](php7.4/php-phalcon4/) | `4.1.3-2+ubuntu16.04.1+cldn2` |
+| `php7.4` | [`php-phalcon5`](php7.4/php-phalcon5/) | `5.1.2-1+ubuntu16.04.1+cldn2` |
+| `php7.4` | [`php-smbclient`](php7.4/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php8.0` | [`php-propro`](php8.0/php-propro/) | `2.1.0++-1+ubuntu16.04.1+cldn2` |
+| `php8.0` | [`php-smbclient`](php8.0/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php8.1` | [`php-propro`](php8.1/php-propro/) | `2.1.0++-1+ubuntu16.04.1+cldn2` |
+| `php8.1` | [`php-smbclient`](php8.1/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php8.2` | [`php-propro`](php8.2/php-propro/) | `2.1.0++-1+ubuntu16.04.1+cldn2` |
+| `php8.2` | [`php-smbclient`](php8.2/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php8.3` | [`php-smbclient`](php8.3/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php8.4` | [`php-smbclient`](php8.4/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |
+| `php8.5` | [`php-smbclient`](php8.5/php-smbclient/) | `1.1.2-4+ubuntu16.04.1+cldn2` |

@@ -1,6 +1,6 @@
 # PHP 8.2 for Ubuntu 16.04 LTS (Xenial)
 
-Published version: `8.2.37-1+ubuntu16.04.1+cldn1`
+Published version: `8.2.37-1+ubuntu16.04.1+cldn2`
 
 ```
 deb http://php-repos.clouding.io/ubuntu xenial php8.2 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.2 8.2.37-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.2/`](../../../sources/apt/php8.2/)):
 
 ```
-97352d5a15b501b72b38abc345e5863f31fdad9b0e52264a43844375e3dce6ee  php8.2_8.2.37-1+ubuntu16.04.1+cldn1.dsc
+43227bdcaf198565f89053123fe49611bf644422e12f7ee5c35f0a3fc6db901b  php8.2_8.2.37-1+ubuntu16.04.1+cldn2.dsc
 aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263  php8.2_8.2.37.orig.tar.xz
-182b6ac86ab9e6acf5a82fa03ef50a0e187a642bb2933c5d16ca6100930b70bf  php8.2_8.2.37-1+ubuntu16.04.1+cldn1.debian.tar.xz
+f3f34798c0246d7bace683dd98fa6fc2d7c0e79fb3f8d9038993e8d1e47939a6  php8.2_8.2.37-1+ubuntu16.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,12 +27,23 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.2 (8.2.37-1+ubuntu16.04.1+cldn2) xenial; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 17:04:16 +0000
+
 php8.2 (8.2.37-1+ubuntu16.04.1+cldn1) xenial; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026.
 
  -- clouding.io build <soporte@clouding.io>  Sat, 19 Dec 2026 03:26:38 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

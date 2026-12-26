@@ -1,0 +1,96 @@
+Source: php-propro
+X-PHP-Versions: 8.0 8.1 8.2
+Section: php
+Priority: optional
+Maintainer: Debian PHP PECL Maintainers <team+php-pecl@tracker.debian.org>
+Uploaders: Facundo Guerrero <guerremdq@gmail.com>,
+           Ondřej Surý <ondrej@debian.org>
+Build-Depends: debhelper (>= 10~),
+               dh-php (>= 4~),
+               php-all-dev,
+               po-debconf,
+               xsltproc
+Standards-Version: 4.5.1
+Homepage: http://pecl.php.net/package/propro
+Vcs-Git: https://salsa.debian.org/php-team/pecl/php-propro.git
+Vcs-Browser: https://salsa.debian.org/php-team/pecl/php-propro
+
+Package: php-propro
+Architecture: all
+Pre-Depends: php-common (>= 2:69~)
+Depends: ${misc:Depends},
+         ${pecl:Depends},
+         ${php:Depends},
+         ${shlibs:Depends}
+Provides: ${pecl:Provides},
+          ${php:Provides}
+Breaks: ${pecl:Breaks}
+Replaces: ${pecl:Replaces}
+Suggests: ${pecl:Suggests}
+Description: propro module for PHP
+ A reusable split-off of pecl_http's property proxy API.
+ .
+ This is empty package that depends on default PHP version.
+
+Package: php-propro-all-dev
+Architecture: all
+Pre-Depends: php-common (>= 2:69~)
+Depends: ${misc:Depends},
+         ${pecl:Depends},
+         ${php:Depends},
+         ${shlibs:Depends}
+Provides: ${pecl:Provides},
+          ${php:Provides}
+Breaks: ${pecl:Breaks}
+Replaces: ${pecl:Replaces}
+Suggests: ${pecl:Suggests}
+Description: propro module for PHP
+ A reusable split-off of pecl_http's property proxy API.
+ .
+ This is empty package that depends on all PHP versions.
+
+Package: php8.2-propro
+Architecture: any
+Pre-Depends: php-common (>= 2:69~)
+Depends: ${misc:Depends},
+         ${pecl:Depends},
+         ${php:Depends},
+         ${shlibs:Depends}
+Provides: ${pecl:Provides},
+          ${php:Provides}
+Breaks: ${pecl:Breaks}
+Replaces: ${pecl:Replaces}
+Suggests: ${pecl:Suggests}
+Description: propro module for PHP
+ A reusable split-off of pecl_http's property proxy API.
+
+Package: php8.1-propro
+Architecture: any
+Pre-Depends: php-common (>= 2:69~)
+Depends: ${misc:Depends},
+         ${pecl:Depends},
+         ${php:Depends},
+         ${shlibs:Depends}
+Provides: ${pecl:Provides},
+          ${php:Provides}
+Breaks: ${pecl:Breaks}
+Replaces: ${pecl:Replaces}
+Suggests: ${pecl:Suggests}
+Description: propro module for PHP
+ A reusable split-off of pecl_http's property proxy API.
+
+Package: php8.0-propro
+Architecture: any
+Pre-Depends: php-common (>= 2:69~)
+Depends: ${misc:Depends},
+         ${pecl:Depends},
+         ${php:Depends},
+         ${shlibs:Depends}
+Provides: ${pecl:Provides},
+          ${php:Provides}
+Breaks: ${pecl:Breaks}
+Replaces: ${pecl:Replaces}
+Suggests: ${pecl:Suggests}
+Description: propro module for PHP
+ A reusable split-off of pecl_http's property proxy API.
+

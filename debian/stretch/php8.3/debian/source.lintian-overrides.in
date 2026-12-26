@@ -1,0 +1,1 @@
+php@PHP_VERSION@ source: source-is-missing [ext/standard/tests/image/*]

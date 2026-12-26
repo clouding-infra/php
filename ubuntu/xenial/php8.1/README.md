@@ -1,6 +1,6 @@
 # PHP 8.1 for Ubuntu 16.04 LTS (Xenial)
 
-Published version: `8.1.34-14+ubuntu16.04.1+cldn2`
+Published version: `8.1.34-14+ubuntu16.04.1+cldn4`
 
 ```
 deb http://php-repos.clouding.io/ubuntu xenial php8.1 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.1 8.1.34-14+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php8.1/`](../../../sources/apt/php8.1/)):
 
 ```
-24d5e84ba6bc35789fd161644786afbfbc1b68cdd48fc29b3693c6564a7d65e8  php8.1_8.1.34-14+ubuntu16.04.1+cldn2.dsc
+e822e03070d6cbac7902aa33d5f6497caa74b8ad89f350796dda97926e789caf  php8.1_8.1.34-14+ubuntu16.04.1+cldn4.dsc
 ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251  php8.1_8.1.34.orig.tar.xz
-a0d7660ce09e96f992354f65dd6edbb790bc12bad316c89a7d5697f4309cd238  php8.1_8.1.34-14+ubuntu16.04.1+cldn2.debian.tar.xz
+03cf2cf6231e9dd9b9787245f70050350362f3aa4cc14552d25762fa5e9ba572  php8.1_8.1.34-14+ubuntu16.04.1+cldn4.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,20 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.1 (8.1.34-14+ubuntu16.04.1+cldn4) xenial; urgency=medium
+
+  * Keep the PDO Firebird client loaded during shutdown and break
+    reentrant Zend signal handler cycles.
+
+ -- clouding.io <soporte@clouding.io>  Sat, 26 Dec 2026 11:43:04 +0000
+
+php8.1 (8.1.34-14+ubuntu16.04.1+cldn3) xenial; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 15:51:47 +0000
+
 php8.1 (8.1.34-14+ubuntu16.04.1+cldn2) xenial; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -56,6 +70,8 @@ Patches we added to `debian/patches/series`:
 - [`0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](debian/patches/0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
 - [`0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](debian/patches/0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
 - [`0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
+- [`cldn-firebird-shutdown-signal-cycle-and-nodelete.patch`](debian/patches/cldn-firebird-shutdown-signal-cycle-and-nodelete.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 
