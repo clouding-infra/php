@@ -1,3 +1,10 @@
+php5.6 (5.6.40-109+ubuntu26.04.1+cldn3) resolute; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 19:06:16 +0000
+
 php5.6 (5.6.40-109+ubuntu26.04.1+cldn2) resolute; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026

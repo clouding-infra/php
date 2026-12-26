@@ -1,6 +1,6 @@
 # PHP 8.3 for Ubuntu 20.04 LTS (Focal)
 
-Published version: `8.3.38-1+ubuntu20.04.1+cldn1`
+Published version: `8.3.38-1+ubuntu20.04.1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu focal php8.3 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php8.3 8.3.38-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.3/`](../../../sources/apt/php8.3/)):
 
 ```
-910d44cbc4fba7e91273099dcf8ad64ce5dfc30f0d38b8a978a1c545ec7b3f3a  php8.3_8.3.38-1+ubuntu20.04.1+cldn1.dsc
+975aff918248204cc98532cc2539fc662c7633c71c393bc1ba776c5d546415ae  php8.3_8.3.38-1+ubuntu20.04.1+cldn2.dsc
 c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415  php8.3_8.3.38.orig.tar.xz
-0858dc34b0c4a58db5fa213382990db01fe0f0a0ff177e3296c0ba0272ab7aea  php8.3_8.3.38-1+ubuntu20.04.1+cldn1.debian.tar.xz
+a7ce368fea7c73970e8f73d68646d73b1ef28382f1f004687e9942530c4c64a4  php8.3_8.3.38-1+ubuntu20.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,12 +25,23 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.3 (8.3.38-1+ubuntu20.04.1+cldn2) focal; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Tue, 22 Dec 2026 12:24:55 +0000
+
 php8.3 (8.3.38-1+ubuntu20.04.1+cldn1) focal; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
 
  -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 17:04:24 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

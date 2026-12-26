@@ -1,3 +1,10 @@
+php7.1 (7.1.33-85+ubuntu26.04.1+cldn3) resolute; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 20:44:35 +0000
+
 php7.1 (7.1.33-85+ubuntu26.04.1+cldn2) resolute; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026

@@ -1,6 +1,6 @@
 # PHP 7.0 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `7.0.33-97+ubuntu26.04.1+cldn2`
+Published version: `7.0.33-97+ubuntu26.04.1+cldn3`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php7.0 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php7.0 7.0.33-97+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.0/`](../../../sources/apt/php7.0/)):
 
 ```
-df60beaf82ec6f479a7ca32e1f24c18f9e1ec2cddcdef3bab7f56cf07eb65eda  php7.0_7.0.33-97+ubuntu26.04.1+cldn2.dsc
+59626bb445edc165b35892465dfca4d0461287166f2fdea8a1968e1339e1adb0  php7.0_7.0.33-97+ubuntu26.04.1+cldn3.dsc
 ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php7.0_7.0.33.orig.tar.xz
-5fc241ee8c17a95238f53eb6f6f23ee47325e7b5197965d3c8703a1bf0b5a736  php7.0_7.0.33-97+ubuntu26.04.1+cldn2.debian.tar.xz
+e5b6a7cdd0b17d0638898897f9d2f0d032f32b0b6eb6314a413edafea05037a2  php7.0_7.0.33-97+ubuntu26.04.1+cldn3.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.0 (7.0.33-97+ubuntu26.04.1+cldn3) resolute; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 20:27:14 +0000
+
 php7.0 (7.0.33-97+ubuntu26.04.1+cldn2) resolute; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -52,6 +59,11 @@ Patches we added to `debian/patches/series`:
 - [`0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
+- [`01-interbase-7.0-refcount.patch`](debian/patches/01-interbase-7.0-refcount.patch)
+- [`02-interbase-7.0-links.patch`](debian/patches/02-interbase-7.0-links.patch)
+- [`03-interbase-7.0-lifetime.patch`](debian/patches/03-interbase-7.0-lifetime.patch)
+- [`04-interbase-7.0-array-decimal-v2.patch`](debian/patches/04-interbase-7.0-array-decimal-v2.patch)
 
 ## Shared libraries
 

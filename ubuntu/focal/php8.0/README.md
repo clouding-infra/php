@@ -1,6 +1,6 @@
 # PHP 8.0 for Ubuntu 20.04 LTS (Focal)
 
-Published version: `1:8.0.30-31+ubuntu20.04.1+cldn2`
+Published version: `1:8.0.30-31+ubuntu20.04.1+cldn3`
 
 ```
 deb https://php-repos.clouding.io/ubuntu focal php8.0 deps
@@ -13,10 +13,9 @@ Ondřej Surý's source package `php8.0 8.0.30-31+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php8.0/`](../../../sources/apt/php8.0/)):
 
 ```
-47a19531a19e20e2a8d1b5e27b39a632a8af73c1a0fa576f7deb2062c9b87b9d  php8.0_8.0.30-31+ubuntu20.04.1+cldn2.dsc
+db458a0e7760523fd0c67e57da922250311f201d82851e91b98b1d205c00952d  php8.0_8.0.30-31+ubuntu20.04.1+cldn3.dsc
 216ab305737a5d392107112d618a755dc5df42058226f1670e9db90e77d777d9  php8.0_8.0.30.orig.tar.xz
-e344925525577dede041e33636c842b8a8b0b84b3e8f40535e3d25dfc8a1313a  php8.0_8.0.30.orig.tar.xz.asc
-dbdbd4c51f429e4600eed6f485c295ba409aaf1d4c7aa0649d054303ae086636  php8.0_8.0.30-31+ubuntu20.04.1+cldn2.debian.tar.xz
+0973dc1181aeac7a34b510f8fcb7db4b0ca94d6727d1df2ba52e697379e2293a  php8.0_8.0.30-31+ubuntu20.04.1+cldn3.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -26,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.0 (1:8.0.30-31+ubuntu20.04.1+cldn3) focal; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Tue, 22 Dec 2026 11:52:56 +0000
+
 php8.0 (1:8.0.30-31+ubuntu20.04.1+cldn2) focal; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -55,6 +61,7 @@ Patches we added to `debian/patches/series`:
 - [`0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
 - [`0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](debian/patches/0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
 - [`0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](debian/patches/0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

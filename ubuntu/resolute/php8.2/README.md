@@ -1,6 +1,6 @@
 # PHP 8.2 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `8.2.37-1+ubuntu26.04.1+cldn1`
+Published version: `8.2.37-1+ubuntu26.04.1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php8.2 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php8.2 8.2.37-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.2/`](../../../sources/apt/php8.2/)):
 
 ```
-6a1629e4e99e60874c7f0c5557641635376414440cb75588ff8697b60d0143ab  php8.2_8.2.37-1+ubuntu26.04.1+cldn1.dsc
+8ef3054ea972f1bcf20ac7c7b91912f82d157c74b232df064e4179f59581c119  php8.2_8.2.37-1+ubuntu26.04.1+cldn2.dsc
 aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263  php8.2_8.2.37.orig.tar.xz
-d71b1eea77df28052bbb7b6b89d60aa1c034acaa53e7532fa2676642f92a1d9f  php8.2_8.2.37-1+ubuntu26.04.1+cldn1.debian.tar.xz
+ccf5f1dc2095584813b591e67a8da395c30c4ba8029a1e7d2c2ac18fd8b66327  php8.2_8.2.37-1+ubuntu26.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,12 +25,23 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.2 (8.2.37-1+ubuntu26.04.1+cldn2) resolute; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 16:40:25 +0000
+
 php8.2 (8.2.37-1+ubuntu26.04.1+cldn1) resolute; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
 
  -- clouding.io build <soporte@clouding.io>  Sat, 19 Dec 2026 08:09:16 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 ## Shared libraries
 

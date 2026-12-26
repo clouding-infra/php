@@ -1,6 +1,6 @@
 # PHP 8.1 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `8.1.34-14+ubuntu26.04.1+cldn2`
+Published version: `8.1.34-14+ubuntu26.04.1+cldn3`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php8.1 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php8.1 8.1.34-14+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php8.1/`](../../../sources/apt/php8.1/)):
 
 ```
-fa032af76d9caf34217ee0cf8581abd87ddf76c0612ec7cb52d009e280530a73  php8.1_8.1.34-14+ubuntu26.04.1+cldn2.dsc
+5bce7b137207a5705ecab03d1cc8d091f2770a5f52a2ddb873ec6546b68a1f4f  php8.1_8.1.34-14+ubuntu26.04.1+cldn3.dsc
 ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251  php8.1_8.1.34.orig.tar.xz
-9e3e0547b9041d314662b0e6c4b4ca1e9a0d3fee87890eba85c54f64f33788f6  php8.1_8.1.34-14+ubuntu26.04.1+cldn2.debian.tar.xz
+f4507f96471c7c8dafa279f5964410b5e74ba65e085c6db21a9bfdca79142d10  php8.1_8.1.34-14+ubuntu26.04.1+cldn3.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.1 (8.1.34-14+ubuntu26.04.1+cldn3) resolute; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 15:29:19 +0000
+
 php8.1 (8.1.34-14+ubuntu26.04.1+cldn2) resolute; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -54,6 +61,7 @@ Patches we added to `debian/patches/series`:
 - [`0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](debian/patches/0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
 - [`0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](debian/patches/0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
 - [`0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 ## Shared libraries
 

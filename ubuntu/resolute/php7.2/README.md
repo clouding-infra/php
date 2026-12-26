@@ -1,6 +1,6 @@
 # PHP 7.2 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `7.2.34-70+ubuntu26.04.1+cldn2`
+Published version: `7.2.34-70+ubuntu26.04.1+cldn4`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php7.2 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php7.2 7.2.34-70+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.2/`](../../../sources/apt/php7.2/)):
 
 ```
-2b2129b9b524496611907d4027d9f2d05c3df1a1da122a5c4bcc4720cef6ee82  php7.2_7.2.34-70+ubuntu26.04.1+cldn2.dsc
+b25a6c85e842b617b70d3e1af0911ad1dcb028cb49567d96515a87782a1a701e  php7.2_7.2.34-70+ubuntu26.04.1+cldn4.dsc
 409e11bc6a2c18707dfc44bc61c820ddfd81e17481470f3405ee7822d8379903  php7.2_7.2.34.orig.tar.xz
-985085f70c675bd908873974dc96d09f4d334bd8148ec0e7abb60f20a5c1ee95  php7.2_7.2.34-70+ubuntu26.04.1+cldn2.debian.tar.xz
+e87dbdfbe73abf000c2972930f72875bc09664968109deb86696f1acd531d93e  php7.2_7.2.34-70+ubuntu26.04.1+cldn4.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,22 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.2 (7.2.34-70+ubuntu26.04.1+cldn4) resolute; urgency=medium
+
+  * Fix Apache child SIGSEGV on shutdown with pdo_firebird/libfbclient:
+    link pdo_firebird.so with -Wl,-z,nodelete to prevent dlclose
+    unmapping libfbclient while shutdownThread is running, and break re-
+    entrant zend_signal_handler_defer signal-chaining cycles.
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Fri, 25 Dec 2026 13:45:15 +0000
+
+php7.2 (7.2.34-70+ubuntu26.04.1+cldn3) resolute; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 20:46:14 +0000
+
 php7.2 (7.2.34-70+ubuntu26.04.1+cldn2) resolute; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -52,6 +68,12 @@ Patches we added to `debian/patches/series`:
 - [`0307-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0307-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0308-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0308-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0311-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0311-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
+- [`01-interbase-7.2-refcount.patch`](debian/patches/01-interbase-7.2-refcount.patch)
+- [`02-interbase-7.2-links.patch`](debian/patches/02-interbase-7.2-links.patch)
+- [`03-interbase-7.2-lifetime.patch`](debian/patches/03-interbase-7.2-lifetime.patch)
+- [`04-interbase-7.2-array-decimal-v2.patch`](debian/patches/04-interbase-7.2-array-decimal-v2.patch)
+- [`cldn-firebird-shutdown-signal-cycle-and-nodelete-7.2.patch`](debian/patches/cldn-firebird-shutdown-signal-cycle-and-nodelete-7.2.patch)
 
 ## Shared libraries
 

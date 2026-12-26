@@ -1,3 +1,19 @@
+php7.2 (7.2.34-70+ubuntu26.04.1+cldn4) resolute; urgency=medium
+
+  * Fix Apache child SIGSEGV on shutdown with pdo_firebird/libfbclient:
+    link pdo_firebird.so with -Wl,-z,nodelete to prevent dlclose
+    unmapping libfbclient while shutdownThread is running, and break re-
+    entrant zend_signal_handler_defer signal-chaining cycles.
+
+ -- Clouding PHP Packages <soporte@clouding.io>  Fri, 25 Dec 2026 13:45:15 +0000
+
+php7.2 (7.2.34-70+ubuntu26.04.1+cldn3) resolute; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 20:46:14 +0000
+
 php7.2 (7.2.34-70+ubuntu26.04.1+cldn2) resolute; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026

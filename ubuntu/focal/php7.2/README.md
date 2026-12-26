@@ -1,6 +1,6 @@
 # PHP 7.2 for Ubuntu 20.04 LTS (Focal)
 
-Published version: `7.2.34-70+ubuntu20.04.1+cldn2`
+Published version: `7.2.34-70+ubuntu20.04.1+cldn3`
 
 ```
 deb https://php-repos.clouding.io/ubuntu focal php7.2 deps
@@ -13,9 +13,9 @@ Ondřej Surý's source package `php7.2 7.2.34-70+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.2/`](../../../sources/apt/php7.2/)):
 
 ```
-90998fbc45b2645d2d60c48509f029dd161346880289b27fb31105a5bd0a5e3d  php7.2_7.2.34-70+ubuntu20.04.1+cldn2.dsc
+5955d7a6a194dd3b4ef677ea7a8592687592c2e1e4e1e55e4f6eebc226f56fbb  php7.2_7.2.34-70+ubuntu20.04.1+cldn3.dsc
 409e11bc6a2c18707dfc44bc61c820ddfd81e17481470f3405ee7822d8379903  php7.2_7.2.34.orig.tar.xz
-4445a2e59ab7e2e0d2d69723c540eaff863599f28de1870fa8298bb33115937e  php7.2_7.2.34-70+ubuntu20.04.1+cldn2.debian.tar.xz
+c4758b35cd6c63fe8ae1cef76b0709b9b95133d2b1515b0c5a096ac5786cc546  php7.2_7.2.34-70+ubuntu20.04.1+cldn3.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -25,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.2 (7.2.34-70+ubuntu20.04.1+cldn3) focal; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 15:21:17 +0000
+
 php7.2 (7.2.34-70+ubuntu20.04.1+cldn2) focal; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -52,6 +59,11 @@ Patches we added to `debian/patches/series`:
 - [`0307-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0307-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0308-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0308-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0311-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0311-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
+- [`01-interbase-7.2-refcount.patch`](debian/patches/01-interbase-7.2-refcount.patch)
+- [`02-interbase-7.2-links.patch`](debian/patches/02-interbase-7.2-links.patch)
+- [`03-interbase-7.2-lifetime.patch`](debian/patches/03-interbase-7.2-lifetime.patch)
+- [`04-interbase-7.2-array-decimal-v2.patch`](debian/patches/04-interbase-7.2-array-decimal-v2.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

@@ -1,6 +1,6 @@
 # PHP 7.3 for Ubuntu 26.04 LTS (Resolute)
 
-Published version: `7.3.33-41+ubuntu26.04.1+cldn2`
+Published version: `7.3.33-41+ubuntu26.04.1+cldn3`
 
 ```
 deb https://php-repos.clouding.io/ubuntu resolute php7.3 deps
@@ -13,10 +13,9 @@ Ondřej Surý's source package `php7.3 7.3.33-41+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.3/`](../../../sources/apt/php7.3/)):
 
 ```
-3711f098257d842c10f3c78481bc360b93de04eaeb6586ad743c7d7c308dd6ab  php7.3_7.3.33-41+ubuntu26.04.1+cldn2.dsc
+8542bc173a167deeeb16d8d7f7077ffa36f0e52cf4a963ebf513220c7aaac60e  php7.3_7.3.33-41+ubuntu26.04.1+cldn3.dsc
 166eaccde933381da9516a2b70ad0f447d7cec4b603d07b9a916032b215b90cc  php7.3_7.3.33.orig.tar.xz
-3d15cc09b4c35343ad15fd80b681f126a8efec8efde757e21c04fd54a56ba8d4  php7.3_7.3.33.orig.tar.xz.asc
-86523d1a893fa3754eaf5d94beefce22af8be7104eeb5305e2a8e6b4c76752b8  php7.3_7.3.33-41+ubuntu26.04.1+cldn2.debian.tar.xz
+dc506124ab6f71be387118cbcd08fc6e540246f01822e0f7ba168b80077b6621  php7.3_7.3.33-41+ubuntu26.04.1+cldn3.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -26,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.3 (7.3.33-41+ubuntu26.04.1+cldn3) resolute; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 21:02:14 +0000
+
 php7.3 (7.3.33-41+ubuntu26.04.1+cldn2) resolute; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -53,6 +59,11 @@ Patches we added to `debian/patches/series`:
 - [`0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
+- [`01-interbase-7.3-refcount.patch`](debian/patches/01-interbase-7.3-refcount.patch)
+- [`02-interbase-7.3-links.patch`](debian/patches/02-interbase-7.3-links.patch)
+- [`03-interbase-7.3-lifetime.patch`](debian/patches/03-interbase-7.3-lifetime.patch)
+- [`04-interbase-7.3-array-decimal-v2.patch`](debian/patches/04-interbase-7.3-array-decimal-v2.patch)
 
 ## Shared libraries
 
