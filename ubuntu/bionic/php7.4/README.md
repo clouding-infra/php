@@ -1,6 +1,6 @@
 # PHP 7.4 for Ubuntu 18.04 LTS (Bionic)
 
-Published version: `1:7.4.33-37+ubuntu18.04.1+cldn2`
+Published version: `1:7.4.33-37+ubuntu18.04.1+cldn3`
 
 ```
 deb https://php-repos.clouding.io/ubuntu bionic php7.4 deps
@@ -15,10 +15,9 @@ Ondřej Surý's source package `php7.4 7.4.33-37+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.4/`](../../../sources/apt/php7.4/)):
 
 ```
-0daaab95189895e813a4f8699486f5077213057a4f765fcd3b5c284a301681f6  php7.4_7.4.33-37+ubuntu18.04.1+cldn2.dsc
+ecc39dba85a9b3220447377b429026fed284dd6f74b7217a313403dfa4f8f3fa  php7.4_7.4.33-37+ubuntu18.04.1+cldn3.dsc
 924846abf93bc613815c55dd3f5809377813ac62a9ec4eb3778675b82a27b927  php7.4_7.4.33.orig.tar.xz
-569a01c7c605a4571fdf7dfadfff4215cc4a63ea5d474c7ec92bd7b4fecfffcb  php7.4_7.4.33.orig.tar.xz.asc
-d6ea1e37554b40f0780bd1b31adf6926f7ddb149ddf3c3d5c822457bea368808  php7.4_7.4.33-37+ubuntu18.04.1+cldn2.debian.tar.xz
+a9199a34af937d93eda143d9abc749d82056a9da6f82d8d9e688cc29483e854a  php7.4_7.4.33-37+ubuntu18.04.1+cldn3.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -28,6 +27,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.4 (1:7.4.33-37+ubuntu18.04.1+cldn3) bionic; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 13:34:58 +0000
+
 php7.4 (1:7.4.33-37+ubuntu18.04.1+cldn2) bionic; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -55,6 +61,7 @@ Patches we added to `debian/patches/series`:
 - [`0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

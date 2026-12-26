@@ -1,0 +1,46 @@
+From: php-repos.clouding.io
+Subject: Fix use-after-free / heap corruption in ps_delete() under PHP 7/8
+
+In PHP 7/8, PHP_FUNCTION(ps_delete) called zend_list_delete(Z_RES_P(zps))
+without validating the resource via PSDOC_FROM_ZVAL(). zend_list_delete()
+decrements the zend_resource refcount owned by the caller's zval and frees
+the zend_resource while the caller variable still references it; when the
+variable later leaves scope, zval_ptr_dtor() decrements/frees the freed
+zend_resource, corrupting Zend MM / glibc heap (abort 134 / SIGSEGV 139).
+
+Validate the resource with PSDOC_FROM_ZVAL(), call zend_list_close() so
+the destructor runs once and marks rsrc->type = -1 without prematurely
+freeing the zend_resource, and null-guard _free_ps_doc().
+
+--- a/ps-1.4.4/ps.c
++++ b/ps-1.4.4/ps.c
+@@ -572,7 +572,10 @@
+ static void _free_ps_doc(zend_resource *rsrc)
+ {
+ 	PSDoc *psdoc = (PSDoc *)rsrc->ptr;
+-	PS_delete(psdoc);
++	if (psdoc != NULL) {
++		PS_delete(psdoc);
++		rsrc->ptr = NULL;
++	}
+ }
+ /* }}} */
+ 
+@@ -2047,14 +2050,15 @@
+    Deletes the PS object */
+ PHP_FUNCTION(ps_delete) {
+ 	zval *zps;
++	PSDoc *ps;
+ 
+ 	if (FAILURE == zend_parse_parameters(ZEND_NUM_ARGS(), "r", &zps)) {
+ 		return;
+ 	}
+ 
++	PSDOC_FROM_ZVAL(ps, zps);
+ 
+-//	zend_list_delete(Z_LVAL_P(zps));
+-	zend_list_delete(Z_RES_P(zps));
++	zend_list_close(Z_RES_P(zps));
+ 
+ 	RETURN_TRUE;
+ }

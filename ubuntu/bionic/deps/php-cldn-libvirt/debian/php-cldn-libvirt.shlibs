@@ -1,4 +1,4 @@
-libvirt 0 php-cldn-libvirt (>= 6.0.0-7+ubuntu18.04.1+cldn1)
-libvirt-qemu 0 php-cldn-libvirt (>= 6.0.0-7+ubuntu18.04.1+cldn1)
-libvirt-lxc 0 php-cldn-libvirt (>= 6.0.0-7+ubuntu18.04.1+cldn1)
-libvirt-admin 0 php-cldn-libvirt (>= 6.0.0-7+ubuntu18.04.1+cldn1)
+libvirt 0 php-cldn-libvirt (>= 6.0.0-7+ubuntu18.04.1+cldn2)
+libvirt-qemu 0 php-cldn-libvirt (>= 6.0.0-7+ubuntu18.04.1+cldn2)
+libvirt-lxc 0 php-cldn-libvirt (>= 6.0.0-7+ubuntu18.04.1+cldn2)
+libvirt-admin 0 php-cldn-libvirt (>= 6.0.0-7+ubuntu18.04.1+cldn2)

@@ -1,0 +1,3 @@
+0001-Add-curl-and-mysqlnd-as-optional-dependencies-to-pac.patch
+0002-Limit-the-maximum-version-to-PHP-8.4.patch
+0003-Use-C-static_cast-for-Ubuntu-Bionic.patch

@@ -1,6 +1,6 @@
 # PHP 8.3 for Ubuntu 18.04 LTS (Bionic)
 
-Published version: `8.3.38-1+ubuntu18.04.1+cldn1`
+Published version: `8.3.38-1+ubuntu18.04.1+cldn2`
 
 ```
 deb https://php-repos.clouding.io/ubuntu bionic php8.3 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.3 8.3.38-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.3/`](../../../sources/apt/php8.3/)):
 
 ```
-57b585ec5dd45e45a7b0d6d5df832c270af5b615c52d64245c36eb494ed89ff0  php8.3_8.3.38-1+ubuntu18.04.1+cldn1.dsc
+c644f3e4d78eaf49732c70e3ddd882cb46285ef8d781a6f41d166d2287c8d4da  php8.3_8.3.38-1+ubuntu18.04.1+cldn2.dsc
 c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415  php8.3_8.3.38.orig.tar.xz
-5f95e99c988bf35470d60566bf4eefdf38aa2269169d3acce720c25142faa28d  php8.3_8.3.38-1+ubuntu18.04.1+cldn1.debian.tar.xz
+f65c42814236abd96c96c92636050d0726446dea287ef217a21e7e117c3d14e7  php8.3_8.3.38-1+ubuntu18.04.1+cldn2.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,12 +27,23 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.3 (8.3.38-1+ubuntu18.04.1+cldn2) bionic; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 17:55:59 +0000
+
 php8.3 (8.3.38-1+ubuntu18.04.1+cldn1) bionic; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
 
  -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 18:44:18 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 

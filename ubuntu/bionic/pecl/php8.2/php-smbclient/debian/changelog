@@ -1,0 +1,225 @@
+php-smbclient (1.1.2-4+ubuntu18.04.1+cldn2) bionic; urgency=medium
+
+  * Fix use-after-free in php_smb_pool_cleanup() when closing multiple
+    smb stream pools.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 06:56:11 +0000
+
+php-smbclient (1.1.2-4+ubuntu18.04.1+cldn1) bionic; urgency=medium
+
+  * Rebuild of Sury 1.1.2-4+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+    18.04 bionic (php-repos.clouding.io), for the PHP versions of this
+    release.
+
+ -- clouding.io build <soporte@clouding.io>  Tue, 27 Oct 2026 19:51:10 +0000
+
+php-smbclient (1.1.2-4+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
+
+  * No-change backport to jammy.
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 24 Nov 2025 06:27:01 +0100
+
+php-smbclient (1.1.2-4) unstable; urgency=medium
+
+  * Build-Depend on php-all-dev (>= 2:97~) for PHP 8.5
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 23 Nov 2025 14:08:37 +0100
+
+php-smbclient (1.1.2-3) unstable; urgency=medium
+
+  * No change source-only upload to allow migration.
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 04 Dec 2024 09:41:58 +0100
+
+php-smbclient (1.1.2-2) unstable; urgency=medium
+
+  * Fix build with PHP 5.6
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 26 Nov 2024 09:08:40 +0100
+
+php-smbclient (1.1.2-1) unstable; urgency=medium
+
+  * Update Build-Depends to php-all-dev (>= 2:95~)
+  * New upstream version 1.1.2
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 26 Nov 2024 06:41:09 +0100
+
+php-smbclient (1.1.1-2) unstable; urgency=medium
+
+  * Bump default version to PHP 8.4
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 06 Jul 2024 17:34:02 +0200
+
+php-smbclient (1.1.1-1) unstable; urgency=medium
+
+  * New upstream version 1.1.1
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 12 Jun 2023 08:28:05 +0200
+
+php-smbclient (1.0.6-8) unstable; urgency=medium
+
+  * No-change source-only update
+
+ -- Ondřej Surý <ondrej@debian.org>  Thu, 12 Jan 2023 08:36:17 +0100
+
+php-smbclient (1.0.6-7) unstable; urgency=medium
+
+  * Regenerate d/control for PHP 8.2
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 09 Dec 2022 14:06:02 +0100
+
+php-smbclient (1.0.6-6) unstable; urgency=medium
+
+  * Fix the d/control for PHP 8.1
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 03 Jan 2022 15:01:34 +0100
+
+php-smbclient (1.0.6-5) unstable; urgency=medium
+
+  * Regenerate d/control for PHP 8.1
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 01 Jan 2022 13:09:58 +0100
+
+php-smbclient (1.0.6-3) unstable; urgency=medium
+
+  * Recompile for PHP 7.4 until the transition is complete
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 26 Nov 2021 11:26:03 +0100
+
+php-smbclient (1.0.6-2) unstable; urgency=medium
+
+  * Update the packaging to dh-php >= 4~
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 10 Nov 2021 12:01:06 +0100
+
+php-smbclient (1.0.6-1) unstable; urgency=medium
+
+  * New upstream version 1.0.6
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 01 Mar 2021 10:42:22 +0100
+
+php-smbclient (1.0.5-5) unstable; urgency=medium
+
+  * Bump B-D to dh-php >= 3.1~
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 20 Feb 2021 18:08:00 +0100
+
+php-smbclient (1.0.5-4) unstable; urgency=medium
+
+  * Revert arch:all change, as it breaks shlibs:Depends
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 20 Feb 2021 13:21:47 +0100
+
+php-smbclient (1.0.5-3) unstable; urgency=medium
+
+  * The main dummy package is arch:all
+  * Bump dh-php Build-Depends to >= 3.0~
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 20 Feb 2021 07:51:24 +0100
+
+php-smbclient (1.0.5-2) unstable; urgency=medium
+
+  * Update standards version to 4.5.1 (no change)
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 16 Feb 2021 12:11:05 +0100
+
+php-smbclient (1.0.5-1) unstable; urgency=medium
+
+  * Update d/gbp.conf for debian/main
+  * New upstream version 1.0.5
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 16 Feb 2021 11:11:32 +0100
+
+php-smbclient (1.0.1-1) unstable; urgency=medium
+
+  * Update d/watch to use https://pecl.php.net
+  * New upstream version 1.0.1
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 01 Jan 2021 13:53:41 +0100
+
+php-smbclient (1.0.0-3) unstable; urgency=medium
+
+  * Update for dh-php >= 2.0 support
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 12 Oct 2020 12:17:49 +0200
+
+php-smbclient (1.0.0-2) unstable; urgency=medium
+
+  * Add patches to fix PHP 7.4 and PHP 8.0 builds
+    (Courtesy of Remi Collet)
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 12 Oct 2020 12:12:01 +0200
+
+php-smbclient (1.0.0-1) unstable; urgency=medium
+
+  * Add Pre-Depends on php-common >= 0.69~
+  * New upstream version 1.0.0
+  * Remove PHP 7.3 compatibility patches
+
+ -- Ondřej Surý <ondrej@sury.org>  Thu, 08 Aug 2019 08:59:24 +0200
+
+php-smbclient (0.9.0-4) unstable; urgency=medium
+
+  * Bump the required dh-php version to >= 0.33~
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 16 Oct 2018 12:05:59 +0000
+
+php-smbclient (0.9.0-3) unstable; urgency=medium
+
+  * Add patch for PHP 7.3 (Courtesy of Remi Collet)
+
+ -- Ondřej Surý <ondrej@debian.org>  Wed, 03 Oct 2018 07:49:36 +0000
+
+php-smbclient (0.9.0-2) unstable; urgency=medium
+
+  * Update maintainer email to team+php-pecl@tracker.debian.org
+    (Closes: #899812)
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 19 Aug 2018 13:19:54 +0000
+
+php-smbclient (0.9.0-1) unstable; urgency=medium
+
+  * New upstream version 0.9.0 (Closes: #892925)
+  * Update Vcs-* to samba.d.o.
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 23 Mar 2018 07:55:06 +0000
+
+php-smbclient (0.8.0-3) unstable; urgency=medium
+
+  * Move the default makefile snippet to dh-php and use a simple d/rules
+    with dh-php >= 0.12~
+
+ -- Ondřej Surý <ondrej@debian.org>  Fri, 29 Apr 2016 11:19:58 +0200
+
+php-smbclient (0.8.0-2) unstable; urgency=medium
+
+  * Add Vcs-* links
+  * Improve d/rules so it can be used with both single or multiple PECL
+    upstream versions, controlled by looking for package-MAJOR.MINOR.xml,
+    package-MAJOR.xml and package.xml in this order
+
+ -- Ondřej Surý <ondrej@debian.org>  Thu, 28 Apr 2016 16:31:52 +0200
+
+php-smbclient (0.8.0-1) unstable; urgency=medium
+
+  * Imported Upstream version 0.8.0
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 07 Mar 2016 13:05:16 +0100
+
+php-smbclient (0.8.0~rc1-3) unstable; urgency=medium
+
+  * Force rebuild with dh_php >= 0.7
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 29 Feb 2016 22:31:29 +0100
+
+php-smbclient (0.8.0~rc1-2) unstable; urgency=medium
+
+  * Enable smbclient extension by default (Closes: #814383)
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 15 Feb 2016 12:22:40 +0100
+
+php-smbclient (0.8.0~rc1-1) unstable; urgency=medium
+
+  * Initial release
+
+ -- Ondřej Surý <ondrej@debian.org>  Thu, 28 Jan 2016 10:20:12 +0100

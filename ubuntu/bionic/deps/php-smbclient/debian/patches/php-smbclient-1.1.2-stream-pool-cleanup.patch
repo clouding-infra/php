@@ -1,0 +1,21 @@
+--- a/smbclient-1.1.2/smb_streams.c	2026-12-22 18:44:26.998201097 +0100
++++ b/smbclient-1.1.2/smb_streams.c	2026-12-22 18:44:27.019201749 +0100
+@@ -159,15 +159,16 @@
+ }
+ 
+ void php_smb_pool_cleanup(TSRMLS_D) {
+-	struct _php_smb_pool *pool;
++	struct _php_smb_pool *pool, *next;
+ 
+ 	pool = SMBCLIENT_G(pool_first);
+ 	while (pool) {
++		next = pool->next;
+ 		if (!pool->nb) { /* Keep it when still used */
+ 			php_smbclient_state_free(pool->state TSRMLS_CC);
+ 		}
+-		pool = pool->next;
+ 		efree(pool);
++		pool = next;
+ 	}
+ 	SMBCLIENT_G(pool_first) = NULL;
+ }

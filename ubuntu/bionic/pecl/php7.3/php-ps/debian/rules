@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+include /usr/share/dh-php/pkg-pecl.mk
+
+# Keep the original generic dependency on unversioned helper packages.
+override_dh_php:
+	for version in $(DH_PHP_VERSIONS); do \
+		printf 'ps:GD=php%s-gd\n' "$$version" >> debian/php$$version-ps.substvars; \
+	done
+	printf 'ps:GD=php-gd\n' >> debian/php-ps.substvars
+	printf 'ps:GD=php-gd\n' >> debian/php-ps-all-dev.substvars

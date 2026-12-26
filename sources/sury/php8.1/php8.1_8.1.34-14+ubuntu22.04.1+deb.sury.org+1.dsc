@@ -1,6 +1,3 @@
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA512
-
 Format: 3.0 (quilt)
 Source: php8.1
 Binary: libapache2-mod-php8.1, libphp8.1-embed, php8.1, php8.1-cgi, php8.1-cli, php8.1-dev, php8.1-fpm, php8.1-litespeed, php8.1-phpdbg, php8.1-xsl, php8.1-bcmath, php8.1-bz2, php8.1-common, php8.1-curl, php8.1-dba, php8.1-enchant, php8.1-gd, php8.1-gmp, php8.1-imap, php8.1-interbase, php8.1-intl, php8.1-ldap, php8.1-mbstring, php8.1-mysql, php8.1-odbc, php8.1-opcache, php8.1-pgsql, php8.1-pspell, php8.1-readline, php8.1-snmp, php8.1-soap, php8.1-sqlite3, php8.1-sybase, php8.1-tidy, php8.1-xml, php8.1-zip
@@ -55,29 +52,10 @@ Package-List:
  php8.1-zip deb php optional arch=any
 Checksums-Sha1:
  919a57365b2e7393e29ca2183124f1e63d2bd895 11903896 php8.1_8.1.34.orig.tar.xz
- 7a9484941dd719ea9983fc1fd44dab86967571fd 186284 php8.1_8.1.34-14+ubuntu22.04.1+deb.sury.org+1.debian.tar.xz
+ 957a4510a010729b55407dfd07c0fc82bb8318cf 186100 php8.1_8.1.34-14+ubuntu22.04.1+deb.sury.org+1.debian.tar.xz
 Checksums-Sha256:
  ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251 11903896 php8.1_8.1.34.orig.tar.xz
- 6092dd03ff5b001a269b65c772a1e5991a2817eec5e31f4605f87de9bc7dc755 186284 php8.1_8.1.34-14+ubuntu22.04.1+deb.sury.org+1.debian.tar.xz
+ d8e22a96ff94642888cc41d4ecb9b56241eea37e503acc120e0507e7cb40ff43 186100 php8.1_8.1.34-14+ubuntu22.04.1+deb.sury.org+1.debian.tar.xz
 Files:
  73c7f2a56f76bbaa4510b413a8468d8e 11903896 php8.1_8.1.34.orig.tar.xz
- 6ddc74dada0937a9e5c31f8080be86f9 186284 php8.1_8.1.34-14+ubuntu22.04.1+deb.sury.org+1.debian.tar.xz
-
------BEGIN PGP SIGNATURE-----
-
-iQKTBAEBCgB9FiEEahqteuW0AcbiWaeyVwZ7qhMUx/wFAmr/VYxfFIAAAAAALgAo
-aXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5maWZ0aGhvcnNlbWFuLm5ldDZB
-MUFBRDdBRTVCNDAxQzZFMjU5QTdCMjU3MDY3QkFBMTMxNEM3RkMACgkQVwZ7qhMU
-x/yiAQ//V6SAtDz/vxnv94Ebo7FjVds7qEPIv4jZNpjTVdNAYCQ0fM2me196Pno+
-ODzTyXdeYziZQj341C06HbL8mvjBy+kxJZV2N2lyWLy2IgXrJlMQju1Tcl9vhnai
-19E5cVBV1HvUYrOKD7QwQrv//zNGPWGLRT1hE5zxRwyidyn9c6aw/xEYgvdrp/GY
-/RUEixYGiMYRhTL0l0qkOFPN+tBo+oTds3Vm8Sr2W00dyQktLGKRMHv9zUiqAOoH
-ANmzeEQ/n56TygDkE2YHnsSy8ZQ61zS/avYt9VWxUE1+iUhW2dTZjgvI7bo36oMT
-5k4eZnnJUVcE79yMDCA2GAc9LE9Wav6BRCnhvEVl8jhwuOvhyVF+gZmmBTdJXmd0
-QQVPi75Q6di2lEluFlC9AnZlBnSnDv35AxmQXW42t+hiUlM7KNzvaFv7q2mO1ZoR
-ZUcsYMKU76g1uHW+2TzNwfVvbKYGs+3IG8OvdH8sjzEvXSS3rNLuqo55NZtl6D/K
-6F7f4E/wDouCpsytY2ex5tr+1A0j4xjsAc6TClqxSjvlC2gwfbkFIBLgQQWraaxF
-wM3LF6qnHTXeF5NAH7/F6bxZPuT2r7uBnisr62EruNlHFoAjf4KnKt0eaBF/8QA6
-+NOOoKE2P1xeiEW8F+S4gmbBUX3S7KsX9Z7RS/5WYHOGbTeAW9A=
-=K4ar
------END PGP SIGNATURE-----
+ 3941ac9246428691bd367233f3ef749f 186100 php8.1_8.1.34-14+ubuntu22.04.1+deb.sury.org+1.debian.tar.xz

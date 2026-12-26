@@ -1,6 +1,6 @@
 # PHP 7.0 for Ubuntu 18.04 LTS (Bionic)
 
-Published version: `7.0.33-97+ubuntu18.04.1+cldn2`
+Published version: `7.0.33-97+ubuntu18.04.1+cldn3`
 
 ```
 deb https://php-repos.clouding.io/ubuntu bionic php7.0 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php7.0 7.0.33-97+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.0/`](../../../sources/apt/php7.0/)):
 
 ```
-8c1e7a0904dcd68dfdbb06182455e2bc77c705e8262648f69002da8947e0ebf0  php7.0_7.0.33-97+ubuntu18.04.1+cldn2.dsc
+11f40568c260e037439e83d750de63bb1507d318b9804644c96af7d304978700  php7.0_7.0.33-97+ubuntu18.04.1+cldn3.dsc
 ab8c5be6e32b1f8d032909dedaaaa4bbb1a209e519abb01a52ce3914f9a13d96  php7.0_7.0.33.orig.tar.xz
-8a9952eb7c29c55c44aa0fa0b367714c60d03de7ca7e58ba1ae2d3ba21b0b800  php7.0_7.0.33-97+ubuntu18.04.1+cldn2.debian.tar.xz
+0f45668a190d72f4c24caa30b6c1609dc42665852d5e99f873cb016b9b84d5d9  php7.0_7.0.33-97+ubuntu18.04.1+cldn3.debian.tar.xz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.0 (7.0.33-97+ubuntu18.04.1+cldn3) bionic; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 12:04:12 +0000
+
 php7.0 (7.0.33-97+ubuntu18.04.1+cldn2) bionic; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026
@@ -54,6 +61,11 @@ Patches we added to `debian/patches/series`:
 - [`0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
+- [`01-interbase-7.0-refcount.patch`](debian/patches/01-interbase-7.0-refcount.patch)
+- [`02-interbase-7.0-links.patch`](debian/patches/02-interbase-7.0-links.patch)
+- [`03-interbase-7.0-lifetime.patch`](debian/patches/03-interbase-7.0-lifetime.patch)
+- [`04-interbase-7.0-array-decimal-v2.patch`](debian/patches/04-interbase-7.0-array-decimal-v2.patch)
 
 Build tools taken from the release's official `-backports` pocket during the build:
 
