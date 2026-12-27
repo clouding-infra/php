@@ -1,0 +1,290 @@
+
+ ps
+ pecl.php.net
+ An extension to create PostScript files
+ ps is an extension similar to the pdf extension but for creating PostScript files. Its api is modelled after the pdf extension.
+ 
+  Uwe Steinmann
+  steinm
+  steinm@php.net
+  yes
+ 
+ 2012-11-30
+ 14:35:38
+ 
+  1.3.7
+  1.3.7
+ 
+ 
+  stable
+  stable
+ 
+ PHP License
+ 
+no more crashes on 64 bit
+ 
+ 
+  
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+  
+ 
+ 
+  
+   
+    4.3.10
+   
+   
+    1.4.0b1
+   
+  
+ 
+ ps
+ 
+  
+ 
+ 
+  
+   2007-11-26
+   20:21:14
+   
+    1.3.6
+    1.3.6
+   
+   
+    stable
+    stable
+   
+   PHP License
+   
+fixed various build problems on win32
+   
+  
+  
+   
+    1.3.5
+    1.3.5
+   
+   
+    stable
+    stable
+   
+   2007-09-27
+   PHP License
+   
+Reenablee reading of gd images. Added configuration file for win32. New example to list all glyphs in a font. New examples for creating Type3 fonts and postscript files in memory. Tests for more image types in example/image.php. Added new functions to create Type3 fonts and to modify kerning and ligatures of an existing font. Added new function ps_glyph_name() and ps_glyph_show(). New function ps_include_file().
+   
+  
+  
+   
+    1.3.4
+    1.3.4
+   
+   
+    stable
+    stable
+   
+   2006-04-21
+   PHP License
+   
+Made ps_arcn() available. ps_set_border_dash() checks now for 3 parameters instead of 4. Fixed segm fault if the optional parameter of ps_show_boxed() is not passed. Added some more examples.
+   
+  
+  
+   
+    1.3.3
+    1.3.3
+   
+   
+    stable
+    stable
+   
+   2005-12-06
+   PHP License
+   
+fixed stupid compile warning.
+   
+  
+  
+   
+    1.3.2
+    1.3.2
+   
+   
+    stable
+    stable
+   
+   2005-12-06
+   PHP License
+   
+ps_begin_template() and ps_begin_pattern() now return the id.
+   
+  
+  
+   
+    1.3.1
+    1.3.1
+   
+   
+    stable
+    stable
+   
+   2005-02-08
+   PHP License
+   
+Fixed varios compile errors related to php 4.3.10
+   
+  
+  
+   
+    1.3.0
+    1.3.0
+   
+   
+    stable
+    stable
+   
+   2004-07-27
+   PHP License
+   
+Added function ps_shfill(), ps_shading(), ps_shading_pattern(), ps_get_buffer(). New example files shading.php and image.php. Renamed undocumented function ps_setoverprint() to ps_setoverprintmode().
+   
+  
+  
+   
+    1.2.2
+    1.2.2
+   
+   
+    stable
+    stable
+   
+   2004-06-02
+   PHP License
+   
+Added function ps_makespotcolor().
+   
+  
+  
+   
+    1.2.1
+    1.2.1
+   
+   
+    stable
+    stable
+   
+   2004-06-02
+   PHP License
+   
+ps_hyphenate() did not return an array but true. Added more tests
+       and examples. Many internal changes.
+   
+  
+  
+   
+    1.2.0
+    1.2.0
+   
+   
+    stable
+    stable
+   
+   2004-04-26
+   PHP License
+   
+Added new function ps_string_geometry(), ps_set_text_pos(),
+ ps_symbol(), ps_symbol_name(), ps_symbol_width(), ps_begin_pattern(),
+ ps_end_pattern(), ps_begin_template(), ps_end_template().
+   
+  
+  
+   
+    1.1.1
+    1.1.1
+   
+   
+    stable
+    stable
+   
+   2004-04-21
+   PHP License
+   
+Added new function ps_hyphenate().
+   
+  
+  
+   
+    1.1.0
+    1.1.0
+   
+   
+    stable
+    stable
+   
+   2004-03-34
+   PHP License
+   
+Complete rework. Many old function has been removed. Font and image
+  handling is now working without memory leaks.
+   
+  
+  
+   
+    1.0
+    1.0
+   
+   
+    stable
+    stable
+   
+   2003-02-15
+   PHP License
+   
+Initial Release in PECL
+   
+  
+ 

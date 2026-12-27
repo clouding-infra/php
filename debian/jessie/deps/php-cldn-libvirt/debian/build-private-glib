@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+inputs=$1
+work=$2
+version=2.50.3-2+deb9u3+ubuntu14.04.1+cldn1
+mkdir "$work"
+prefix=$work/install
+cd "$work"
+dpkg-source -x "$inputs/php-cldn-glib_$version.dsc" src
+cd src
+CFLAGS="-O2 -g -fPIC" ./configure --prefix="$prefix" --libdir="$prefix/lib" \
+    --enable-static --disable-shared --disable-maintainer-mode --disable-always-build-tests --with-pcre=internal --disable-libmount \
+    --disable-selinux --disable-fam --disable-gtk-doc --disable-man \
+    --disable-dtrace --disable-systemtap --disable-libelf --disable-xattr --with-python=/usr/bin/python
+make -j8 V=1
+make install
+cd "$prefix/lib"
+rm -f -- ./*.la
+sha256sum libgio-2.0.a libgobject-2.0.a libgmodule-2.0.a libgthread-2.0.a libglib-2.0.a > "$work/archives.sha256"
+test -z "$(find . -type f -name '*.so*' -print)"

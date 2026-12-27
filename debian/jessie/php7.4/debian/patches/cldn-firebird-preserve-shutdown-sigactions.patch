@@ -1,0 +1,55 @@
+Description: Preserve the process SIGTERM and SIGINT handlers during Firebird attach
+Author: clouding.io <soporte@clouding.io>
+
+--- a/ext/pdo_firebird/firebird_driver.c
++++ b/ext/pdo_firebird/firebird_driver.c
+@@ -29,6 +29,11 @@
+ #include "pdo/php_pdo_driver.h"
+ #include "php_pdo_firebird.h"
+ #include "php_pdo_firebird_int.h"
++
++#ifndef PHP_WIN32
++#include <errno.h>
++#include <signal.h>
++#endif
+ 
+ static int firebird_alloc_prepare_stmt(pdo_dbh_t*, const char*, size_t, XSQLDA*, isc_stmt_handle*,
+ 	HashTable*);
+@@ -644,6 +649,11 @@
+ 	};
+ 	int i, ret = 0;
+ 	short buf_len = 256, dpb_len;
++	ISC_STATUS attach_status;
++#ifndef PHP_WIN32
++	struct sigaction old_term, old_int;
++	int saved_term, saved_int, attach_errno;
++#endif
+ 
+ 	pdo_firebird_db_handle *H = dbh->driver_data = pecalloc(1,sizeof(*H),dbh->is_persistent);
+ 
+@@ -681,7 +691,24 @@
+ 		}
+ 
+ 		/* fire it up baby! */
+-		if (isc_attach_database(H->isc_status, 0, vars[0].optval, &H->db,(short)(dpb-dpb_buffer), dpb_buffer)) {
++#ifndef PHP_WIN32
++		/* The Firebird client can replace the host process signal handlers. */
++		saved_term = sigaction(SIGTERM, NULL, &old_term) == 0;
++		saved_int = sigaction(SIGINT, NULL, &old_int) == 0;
++#endif
++		attach_status = isc_attach_database(H->isc_status, 0, vars[0].optval, &H->db,
++			(short)(dpb - dpb_buffer), dpb_buffer);
++#ifndef PHP_WIN32
++		attach_errno = errno;
++		if (saved_term) {
++			sigaction(SIGTERM, &old_term, NULL);
++		}
++		if (saved_int) {
++			sigaction(SIGINT, &old_int, NULL);
++		}
++		errno = attach_errno;
++#endif
++		if (attach_status) {
+ 			break;
+ 		}
+ 

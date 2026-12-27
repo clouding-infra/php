@@ -1,0 +1,90 @@
+diff -ruN -x changelog sury/debian/compat cldn/debian/compat
+--- sury/debian/compat	2026-12-15 21:48:15.000000000 +0100
++++ cldn/debian/compat	2026-12-21 02:11:25.000000000 +0100
+@@ -1 +1 @@
+-10
++9
+diff -ruN -x changelog sury/debian/control cldn/debian/control
+--- sury/debian/control	2026-12-15 21:48:15.000000000 +0100
++++ cldn/debian/control	1970-01-01 01:00:00.000000000 +0100
+@@ -4,7 +4,7 @@
+ Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
+ Uploaders: Ondřej Surý <ondrej@debian.org>,
+            Lior Kaplan <kaplan@debian.org>
+-Build-Depends: debhelper (>= 10~),
++Build-Depends: debhelper (>= 9),
+                dh-apache2,
+                dpkg-dev (>= 1.16.1~),
+                apache2-bin (>= 2.4),
+@@ -46,7 +46,6 @@
+                libsodium-dev,
+                libsqlite3-dev,
+                libssl-dev,
+-               libsystemd-dev [linux-any],
+                libtidy-dev (>= 1:5.2.0),
+                libtool (>= 2.2),
+                libwebp-dev,
+@@ -224,7 +223,6 @@
+          php8.2-common (= ${binary:Version}),
+          php8.2-opcache,
+          procps,
+-         systemd | systemd-tmpfiles,
+          tzdata,
+          ucf,
+          ${misc:Depends},
+@@ -252,7 +250,6 @@
+          php8.2-cli,
+          php8.2-common (= ${binary:Version}),
+          procps,
+-         systemd | systemd-tmpfiles,
+          tzdata,
+          ucf,
+          ${misc:Depends},
+diff -ruN -x changelog sury/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch cldn/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch
+--- sury/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch	2026-12-23 18:05:14.000000000 +0100
+@@ -0,0 +1,24 @@
++From: php-repos.clouding.io (backport of php/php-src GH-20726 / PR #22512)
++Subject: Fix GH-20726: pdo_odbc crash with unixODBC connection pooling when credentials are NULL
++
++When a PDO_ODBC named DSN carries no username/password, dbh->username and
++dbh->password are NULL. Passing NULL with SQL_NTS to SQLConnect() causes
++unixODBC's pool_match()/sql_strcmp() to call strcmp(NULL, ...) and SIGSEGV
++once connection pooling (enabled by default in pdo_odbc MINIT) has a cached
++entry. Pass "" instead of NULL, matching upstream PHP 8.4/8.5.
++
++--- a/ext/pdo_odbc/odbc_driver.c
+++++ b/ext/pdo_odbc/odbc_driver.c
++@@ -570,7 +570,11 @@
++ 				dsnbuf, sizeof(dsnbuf)-1, &dsnbuflen, SQL_DRIVER_NOPROMPT);
++ 	}
++ 	if (!use_direct) {
++-		rc = SQLConnect(H->dbc, (SQLCHAR *) dbh->data_source, SQL_NTS, (SQLCHAR *) dbh->username, SQL_NTS, (SQLCHAR *) dbh->password, SQL_NTS);
+++		/* unixODBC pooling strcmp()s the credentials when matching a cached
+++		 * connection and crashes on a NULL username/password, so pass "". */
+++		rc = SQLConnect(H->dbc, (SQLCHAR *) dbh->data_source, SQL_NTS,
+++			(SQLCHAR *) (dbh->username ? dbh->username : ""), SQL_NTS,
+++			(SQLCHAR *) (dbh->password ? dbh->password : ""), SQL_NTS);
++ 	}
++ 
++ 	if (rc != SQL_SUCCESS && rc != SQL_SUCCESS_WITH_INFO) {
+diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
+--- sury/debian/patches/series	2026-12-15 21:48:15.000000000 +0100
++++ cldn/debian/patches/series	2026-12-23 18:05:14.000000000 +0100
+@@ -67,3 +67,4 @@
+ 0067-Ensure-that-type-widening-converges.patch
+ 0068-Fix-the-SSLv3-guards-for-OpenSSL-4.0.patch
+ 0069-Adjust-the-openssl-tests-to-OpenSSL-4.0.patch
++gh20726-pdo-odbc-null-creds-8.0-8.3.patch
+diff -ruN -x changelog sury/debian/rules cldn/debian/rules
+--- sury/debian/rules	2026-12-15 21:48:15.000000000 +0100
++++ cldn/debian/rules	1970-01-01 01:00:00.000000000 +0100
+@@ -113,7 +113,7 @@
+ endif
+ 
+ ifeq ($(DEB_HOST_ARCH_OS),linux)
+-  CONFIGURE_SYSTEMD := --with-fpm-systemd
++  CONFIGURE_SYSTEMD :=
+   CONFIGURE_APPARMOR := --with-fpm-apparmor
+ endif
+ 

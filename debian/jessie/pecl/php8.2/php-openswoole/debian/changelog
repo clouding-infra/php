@@ -1,0 +1,82 @@
+php-openswoole (25.2.0-6+ubuntu14.04.1+cldn2) trusty; urgency=medium
+
+  * Add Conflicts: phpX.Y-swoole to versioned phpX.Y-openswoole packages
+    and preserve meta package dependency closure.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 11:02:50 +0000
+
+php-openswoole (25.2.0-6+ubuntu14.04.1+cldn1) trusty; urgency=medium
+
+  * Rebuild of Sury 25.2.0-6+ubuntu22.04.1+deb.sury.org+1 for Ubuntu
+    14.04 trusty (php-repos.clouding.io), for the PHP versions of this
+    release. Build-env: curl from the private php-cldn-curl for PHP 8.4
+    (as their PHP), from the system for PHP 8.2 8.3 (as theirs). Build-
+    env: libpq from the private php-cldn-libpq for PHP 8.4 (as their
+    PHP), from the system for PHP 8.2 8.3 (as theirs). Build-env:
+    configured with --with-postgres=/usr/lib/php-cldn/libpq (private
+    php-cldn-libpq). Build-env: compiled with GCC 9 (Ubuntu Toolchain
+    test builds PPA, or on Debian 7 our build-only GCC; build container
+    only; the release's GCC is too old for this code), C++ runtime
+    linked statically and not exported. Build-env: C compiled with -
+    std=gnu99 (GCC 4.7/4.8 default to gnu89; PHP 8.4's headers and this
+    code are C99). Build-env: built against the private php-cldn-cares
+    (instead of libc-ares-dev), linked statically with its symbols
+    hidden (the system library is not used or replaced). Build-env:
+    debhelper compat 9 (the newest debhelper of this release).
+
+ -- clouding.io build <soporte@clouding.io>  Sat, 31 Oct 2026 15:18:47 +0000
+
+php-openswoole (25.2.0-6+ubuntu22.04.1+deb.sury.org+1) jammy; urgency=medium
+
+  * No-change backport to jammy.
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 09:50:50 +0100
+
+php-openswoole (25.2.0-6) unstable; urgency=medium
+
+  * More adjustments for OpenSSL 1.1.x
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 09:09:28 +0100
+
+php-openswoole (25.2.0-5) unstable; urgency=medium
+
+  * Use C++ static_cast for Ubuntu Bionic
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 08:50:04 +0100
+
+php-openswoole (25.2.0-4) unstable; urgency=medium
+
+  * Limit the build to 64-bit architectures
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 08:11:31 +0100
+
+php-openswoole (25.2.0-3) unstable; urgency=medium
+
+  * Limit the maximum version to PHP 8.4
+
+ -- Ondřej Surý <ondrej@debian.org>  Tue, 09 Dec 2025 07:51:47 +0100
+
+php-openswoole (25.2.0-2) unstable; urgency=medium
+
+  * Build-Depend on php-all-dev (>= 2:97~) for PHP 8.5
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 23 Nov 2025 14:08:29 +0100
+
+php-openswoole (25.2.0-1) unstable; urgency=medium
+
+  * Update Build-Depends to php-all-dev (>= 2:95~)
+  * New upstream version 25.2.0
+
+ -- Ondřej Surý <ondrej@debian.org>  Sun, 09 Feb 2025 19:44:56 +0100
+
+php-openswoole (22.1.2-2) unstable; urgency=medium
+
+  * Bump default version to PHP 8.4
+
+ -- Ondřej Surý <ondrej@debian.org>  Sat, 06 Jul 2024 17:33:55 +0200
+
+php-openswoole (22.1.2-1) unstable; urgency=medium
+
+  * Initial release.
+
+ -- Ondřej Surý <ondrej@debian.org>  Mon, 13 May 2024 17:06:56 +0200
