@@ -1,10 +1,24 @@
-# php-cldn-libvirt 6.0.0-7+ubuntu14.04.1+cldn1 for Ubuntu 14.04 LTS (Trusty)
+# php-cldn-libvirt 6.0.0-7+ubuntu14.04.1+cldn3 for Ubuntu 14.04 LTS (Trusty)
 
 Rebuilt by us, published in the `deps` component of trusty. Binary packages: `php-cldn-libvirt`, `php-cldn-libvirt-dev`.
 
 ## What we changed, exactly
 
 ```
+php-cldn-libvirt (6.0.0-7+ubuntu14.04.1+cldn3) trusty; urgency=medium
+
+  * Link private PIC GLib 2.50.3 archives into libvirt and hide their
+    symbols to avoid collisions with system GLib in PHP processes.
+
+ -- clouding.io <soporte@clouding.io>  Sat, 26 Dec 2026 15:22:43 +0000
+
+php-cldn-libvirt (6.0.0-7+ubuntu14.04.1+cldn2) trusty; urgency=medium
+
+  * Enable built-in libvirt test driver (--with-test) so in-process
+    test:///default connections work without libvirtd.
+
+ -- clouding.io <soporte@clouding.io>  Fri, 25 Dec 2026 10:56:43 +0000
+
 php-cldn-libvirt (6.0.0-7+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
   * Private libvirt for the PHP extension packages of php-
@@ -20,3 +34,5 @@ php-cldn-libvirt (6.0.0-7+ubuntu14.04.1+cldn1) trusty; urgency=medium
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/).
+
+[Source descriptor](../../../../sources/apt/php-cldn-libvirt/php-cldn-libvirt_6.0.0-7+ubuntu14.04.1+cldn3.dsc)

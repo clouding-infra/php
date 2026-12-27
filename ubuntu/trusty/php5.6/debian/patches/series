@@ -411,3 +411,4 @@
 0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
 0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
 0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
+gh20726-pdo-odbc-null-creds-5.6-7.4.patch

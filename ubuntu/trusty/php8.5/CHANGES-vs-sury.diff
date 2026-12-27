@@ -155,7 +155,7 @@ diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
 +cldn-gcc48-no-sha-ni.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
 --- sury/debian/rules	2026-12-16 06:50:05.000000000 +0100
-+++ cldn/debian/rules	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/rules	2026-12-26 18:14:10.000000000 +0100
 @@ -113,7 +113,7 @@
  endif
  
@@ -165,6 +165,14 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
    CONFIGURE_APPARMOR := --with-fpm-apparmor
  endif
  
+@@ -170,6 +170,7 @@
+ PHPIZE_BUILDDIR := /usr/lib/php/$(PHP_ZEND_VERSION)/build/
+ 
+ COMMON_CONFIG := \
++		--disable-opcache-jit \
+ 		--build=$(DEB_BUILD_GNU_TYPE) \
+ 		--host=$(DEB_HOST_GNU_TYPE) \
+ 		--config-cache --cache-file=$(CURDIR)/config.cache \
 diff -ruN -x changelog sury/debian/rules.d/ext-interbase.mk cldn/debian/rules.d/ext-interbase.mk
 --- sury/debian/rules.d/ext-interbase.mk	2026-12-16 06:50:05.000000000 +0100
 +++ cldn/debian/rules.d/ext-interbase.mk	1970-01-01 01:00:00.000000000 +0100

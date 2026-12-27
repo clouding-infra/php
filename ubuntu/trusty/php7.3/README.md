@@ -1,12 +1,10 @@
 # PHP 7.3 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `7.3.33-41+ubuntu14.04.1+cldn2`
+Published version: `7.3.33-41+ubuntu14.04.1+cldn3`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php7.3 deps
 ```
-
-The same source and binary packages are also published, unchanged, for [Debian 8 (Jessie)](../../../debian/jessie/php7.3/).
 
 ## Source
 
@@ -15,9 +13,9 @@ Ondřej Surý's source package `php7.3 7.3.33-41+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.3/`](../../../sources/apt/php7.3/)):
 
 ```
-ee56424c93a550036cac8936d218631c91c0c9e3cebba1f1c3a1b8a501fec084  php7.3_7.3.33-41+ubuntu14.04.1+cldn2.dsc
+e2f61befe754f7cde4b82f0f94e46fb3af813c60f66b36ee7d68c737f187a0ed  php7.3_7.3.33-41+ubuntu14.04.1+cldn3.dsc
 166eaccde933381da9516a2b70ad0f447d7cec4b603d07b9a916032b215b90cc  php7.3_7.3.33.orig.tar.xz
-ebd041db002e827dd28cc0c9130f65331f9cc36943a3c270a66c525bb4628cb0  php7.3_7.3.33-41+ubuntu14.04.1+cldn2.debian.tar.gz
+9c724f7f3dfb517768fae9605332858ee5af40f1f54ab9ca6b9f6a3ad52d2afa  php7.3_7.3.33-41+ubuntu14.04.1+cldn3.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.3 (7.3.33-41+ubuntu14.04.1+cldn3) trusty; urgency=medium
+
+  * Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-
+    patch v2 series.
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 10:03:48 +0000
+
 php7.3 (7.3.33-41+ubuntu14.04.1+cldn2) trusty; urgency=medium
 
   * Apply the cumulative PHP security fixes of 17 December 2026.
@@ -48,14 +53,17 @@ php7.3 (7.3.33-41+ubuntu14.04.1+cldn1) trusty; urgency=medium
  -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 00:30:33 +0000
 ```
 
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
-
 Patches we added to `debian/patches/series`:
 
 - [`0267-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0267-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
 - [`0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0274-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0275-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0278-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
+- [`01-interbase-7.3-refcount.patch`](debian/patches/01-interbase-7.3-refcount.patch)
+- [`02-interbase-7.3-links.patch`](debian/patches/02-interbase-7.3-links.patch)
+- [`03-interbase-7.3-lifetime.patch`](debian/patches/03-interbase-7.3-lifetime.patch)
+- [`04-interbase-7.3-array-decimal-v2.patch`](debian/patches/04-interbase-7.3-array-decimal-v2.patch)
 
 ## Shared libraries
 
@@ -123,5 +131,5 @@ To fix a new issue: put the new patch in `work/src/php7.3/` as described in [`bu
 
 ## How it was tested
 
-- in a fresh `ubuntu:14.04` container and in the containers of debian/eol:jessie: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
+- in a fresh `ubuntu:14.04` container: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
 - the website upgrade script for this release and version, in a fresh container: nothing installed, upgrade, second run "already up to date", installed version from php-repos.clouding.io, refusal on another release ([`tests/`](../../../tests/)).

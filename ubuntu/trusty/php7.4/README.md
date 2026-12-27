@@ -1,12 +1,10 @@
 # PHP 7.4 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `1:7.4.33-37+ubuntu14.04.1+cldn2`
+Published version: `1:7.4.33-37+ubuntu14.04.1+cldn4`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php7.4 deps
 ```
-
-The same source and binary packages are also published, unchanged, for [Debian 8 (Jessie)](../../../debian/jessie/php7.4/).
 
 ## Source
 
@@ -15,9 +13,9 @@ Ondřej Surý's source package `php7.4 7.4.33-37+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php7.4/`](../../../sources/apt/php7.4/)):
 
 ```
-c51fd9bed4521e18ccd131509a847c65cbe419f43d74b155041c4fc950b3ee55  php7.4_7.4.33-37+ubuntu14.04.1+cldn2.dsc
+080668469a9a29927407c63f8cdb09076b8df8769727be490e9c6af07cb8539f  php7.4_7.4.33-37+ubuntu14.04.1+cldn4.dsc
 924846abf93bc613815c55dd3f5809377813ac62a9ec4eb3778675b82a27b927  php7.4_7.4.33.orig.tar.xz
-9e1cabddce0cbfe0f422a03153b87aa76ff3584b6977f602f749721f9cbd942f  php7.4_7.4.33-37+ubuntu14.04.1+cldn2.debian.tar.gz
+02b78af014a6e0f75e573c47b78c77b546342a4f3dbfd967891bb8ad2ccf3469  php7.4_7.4.33-37+ubuntu14.04.1+cldn4.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +25,21 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php7.4 (1:7.4.33-37+ubuntu14.04.1+cldn4) trusty; urgency=medium
+
+  * Keep PDO Firebird loaded at shutdown, break Zend signal handler
+    cycles, and restore the process signal handlers after Firebird
+    attach.
+
+ -- clouding.io <soporte@clouding.io>  Sat, 26 Dec 2026 17:14:10 +0000
+
+php7.4 (1:7.4.33-37+ubuntu14.04.1+cldn3) trusty; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 13:55:14 +0000
+
 php7.4 (1:7.4.33-37+ubuntu14.04.1+cldn2) trusty; urgency=medium
 
   * Apply the cumulative PHP security fixes of 17 December 2026.
@@ -48,14 +61,15 @@ php7.4 (1:7.4.33-37+ubuntu14.04.1+cldn1) trusty; urgency=medium
  -- clouding.io build <soporte@clouding.io>  Fri, 20 Nov 2026 23:46:16 +0000
 ```
 
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
-
 Patches we added to `debian/patches/series`:
 
 - [`0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
 - [`0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
+- [`cldn-firebird-shutdown-signal-cycle-and-nodelete.patch`](debian/patches/cldn-firebird-shutdown-signal-cycle-and-nodelete.patch)
+- [`cldn-firebird-preserve-shutdown-sigactions.patch`](debian/patches/cldn-firebird-preserve-shutdown-sigactions.patch)
 
 ## Shared libraries
 
@@ -122,5 +136,5 @@ To fix a new issue: put the new patch in `work/src/php7.4/` as described in [`bu
 
 ## How it was tested
 
-- in a fresh `ubuntu:14.04` container and in the containers of debian/eol:jessie: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
+- in a fresh `ubuntu:14.04` container: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
 - the website upgrade script for this release and version, in a fresh container: nothing installed, upgrade, second run "already up to date", installed version from php-repos.clouding.io, refusal on another release ([`tests/`](../../../tests/)).

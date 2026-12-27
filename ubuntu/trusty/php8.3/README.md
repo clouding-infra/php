@@ -1,12 +1,10 @@
 # PHP 8.3 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `8.3.38-1+ubuntu14.04.1+cldn1`
+Published version: `8.3.38-1+ubuntu14.04.1+cldn2`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php8.3 deps
 ```
-
-The same source and binary packages are also published, unchanged, for [Debian 8 (Jessie)](../../../debian/jessie/php8.3/).
 
 ## Source
 
@@ -15,9 +13,9 @@ Ondřej Surý's source package `php8.3 8.3.38-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.3/`](../../../sources/apt/php8.3/)):
 
 ```
-b3c6faa1a0603f419df993d5c4aaeb5cc5cd982b196a806e65a3d4683864e946  php8.3_8.3.38-1+ubuntu14.04.1+cldn1.dsc
+7548cf070906b4a4a2810bf3515a808402cdcbf65176a9d00eb72880d76f62aa  php8.3_8.3.38-1+ubuntu14.04.1+cldn2.dsc
 c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415  php8.3_8.3.38.orig.tar.xz
-8a74907b36a240167dfd17774103dffba88652d367ad9de9277f078674e7cfeb  php8.3_8.3.38-1+ubuntu14.04.1+cldn1.debian.tar.gz
+72a813293cc8377e9e8859b691c352b87120e957494eb3740b59db777904f3c9  php8.3_8.3.38-1+ubuntu14.04.1+cldn2.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,12 +25,23 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.3 (8.3.38-1+ubuntu14.04.1+cldn2) trusty; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 18:17:14 +0000
+
 php8.3 (8.3.38-1+ubuntu14.04.1+cldn1) trusty; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026.
 
  -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 15:00:57 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 ## Shared libraries
 
@@ -97,5 +106,5 @@ To fix a new issue: put the new patch in `work/src/php8.3/` as described in [`bu
 
 ## How it was tested
 
-- in a fresh `ubuntu:14.04` container and in the containers of debian/eol:jessie: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
+- in a fresh `ubuntu:14.04` container: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
 - the website upgrade script for this release and version, in a fresh container: nothing installed, upgrade, second run "already up to date", installed version from php-repos.clouding.io, refusal on another release ([`tests/`](../../../tests/)).

@@ -1,12 +1,10 @@
 # PHP 5.6 for Ubuntu 14.04 LTS (Trusty)
 
-Published version: `5.6.40-109+ubuntu14.04.1+cldn2`
+Published version: `5.6.40-109+ubuntu14.04.1+cldn3`
 
 ```
 deb http://php-repos.clouding.io/ubuntu trusty php5.6 deps
 ```
-
-The same source and binary packages are also published, unchanged, for [Debian 8 (Jessie)](../../../debian/jessie/php5.6/).
 
 ## Source
 
@@ -15,9 +13,9 @@ Ondřej Surý's source package `php5.6 5.6.40-109+ubuntu22.04.1+deb.sury.org+1` 
 Our source package, as published (all its files are in [`sources/apt/php5.6/`](../../../sources/apt/php5.6/)):
 
 ```
-5444d1c69a35a03f50084e82c8852df0865c67313c90d159b7703c6c81c3aafe  php5.6_5.6.40-109+ubuntu14.04.1+cldn2.dsc
+644d598bf11a43b66d5f2c0180009b3c01c255fa6f9fa188702eb36d7ab074fd  php5.6_5.6.40-109+ubuntu14.04.1+cldn3.dsc
 1369a51eee3995d7fbd1c5342e5cc917760e276d561595b6052b21ace2656d1c  php5.6_5.6.40.orig.tar.xz
-96b90b03d524ecaa3fafdfdb2a0a7853cf467c3fd2b210d7f09fe7368e3d6c89  php5.6_5.6.40-109+ubuntu14.04.1+cldn2.debian.tar.gz
+407f4287f0bd6994fd25051ebcd4888b9863a7bd29c41bab9717a953211703c1  php5.6_5.6.40-109+ubuntu14.04.1+cldn3.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +25,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php5.6 (5.6.40-109+ubuntu14.04.1+cldn3) trusty; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 13:19:00 +0000
+
 php5.6 (5.6.40-109+ubuntu14.04.1+cldn2) trusty; urgency=medium
 
   * Apply the cumulative PHP security fixes of 17 December 2026.
@@ -48,14 +53,13 @@ php5.6 (5.6.40-109+ubuntu14.04.1+cldn1) trusty; urgency=medium
  -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 01:00:29 +0000
 ```
 
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
-
 Patches we added to `debian/patches/series`:
 
 - [`0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
 - [`0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
 
 ## Shared libraries
 
@@ -124,5 +128,5 @@ To fix a new issue: put the new patch in `work/src/php5.6/` as described in [`bu
 
 ## How it was tested
 
-- in a fresh `ubuntu:14.04` container and in the containers of debian/eol:jessie: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
+- in a fresh `ubuntu:14.04` container: every binary package installed, then [`tests/modtest.php`](../../../tests/modtest.php) run under CLI, CGI, FastCGI (`php-cgi -b`), PHP-FPM and mod_php (Apache); every extension is loaded and used;
 - the website upgrade script for this release and version, in a fresh container: nothing installed, upgrade, second run "already up to date", installed version from php-repos.clouding.io, refusal on another release ([`tests/`](../../../tests/)).
