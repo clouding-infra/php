@@ -137,7 +137,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
-Release: 7.1%{?dist}.cldn2
+Release: 7.1%{?dist}.cldn3
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -236,6 +236,7 @@ Patch305: n20-0145-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
 Patch306: n20-0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch
 Patch307: n20-0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch
 Patch308: n20-0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
+Patch309: gh20726-pdo-odbc-null-creds-8.0-8.3.patch
 
 # WIP
 
@@ -1032,6 +1033,7 @@ sed -e 's/php-devel/%{?scl_prefix}php-devel/' -i scripts/phpize.in
 %patch -P306 -p1
 %patch -P307 -p1
 %patch -P308 -p1
+%patch309 -p1 -b .gh20726
 
 # WIP patch
 
@@ -1915,6 +1917,9 @@ EOF
 
 
 %changelog
+* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 8.1.34-7.1.el6.cldn3
+- Backport GH-20726 (pdo_odbc NULL credentials unixODBC pooling crash)
+
 * Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
 - Cumulative PHP critical security fixes of 17 December 2026
 

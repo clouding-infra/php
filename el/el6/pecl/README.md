@@ -49,7 +49,7 @@ Install: `yum`/`dnf install phpXY-php-pecl-<extension>` from the php-repos.cloud
 | php-pecl-propro | 1.0.2-2.1.el6.cldn1<br>2.1.0-5.1.el6.cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4 |
 | php-pecl-protobuf | 3.12.3-1.1.el6.cldn1<br>3.24.3-1.1.el6.cldn1<br>3.25.9-1.1.el6.cldn1<br>4.33.6-2.1.el6.cldn1<br>5.36.2-1.1.el6.cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 |
 | php-pecl-protobuf4 | 4.0.0~RC2-1.1.el6.cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4 |
-| php-pecl-ps | 1.4.4-3.1.el6.cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 |
+| php-pecl-ps | 1.4.4-3.1.el6.cldn2 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 |
 | php-pecl-pspell | 1.0.1-4.1.el6.cldn1 | 8.4, 8.5 |
 | php-pecl-psr | 0.6.1-1.1.el6.cldn1<br>1.1.0-2.1.el6.cldn1<br>1.2.0-3.1.el6.cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3 |
 | php-pecl-radius | 1.3.0-1.1.el6.cldn1<br>1.4.0-0.7.b1.1.el6.cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4 |
@@ -633,6 +633,7 @@ Install: `yum`/`dnf install phpXY-php-pecl-<extension>` from the php-repos.cloud
 - rebuild for this release (php-repos.clouding.io)
 - EL6 build-env: license files listed with %doc (rpm 4.8 has no PHP-3.01)
 - EL6 build-env (rpm 4.8.0): weak dependencies removed, libpq as postgresql-devel; forge macros of redhat-rpm-config
+- Fix ps_delete() use-after-free on PHP 7/8 (pecl-ps-1.4.4-fix-delete-uaf.patch)
 - EL6 build-env: curl/libxml2/libpq/sqlite from php74-cldn-libs (as the PHP packages of the collection)
 - EL6 build-env: curl/libxml2/libpq/sqlite from php80-cldn-libs (as the PHP packages of the collection)
 - EL6 build-env: curl/libxml2/libpq/sqlite from php81-cldn-libs (as the PHP packages of the collection)
@@ -640,6 +641,20 @@ Install: `yum`/`dnf install phpXY-php-pecl-<extension>` from the php-repos.cloud
 - EL6 build-env: curl/libxml2/libpq/sqlite from php83-cldn-libs (as the PHP packages of the collection)
 - EL6 build-env: curl/libxml2/libpq/sqlite from php84-cldn-libs (as the PHP packages of the collection)
 - EL6 build-env: curl/libxml2/libpq/sqlite from php85-cldn-libs (as the PHP packages of the collection)
+
+Published source packaging:
+
+- [PHP 7.0](php-pecl-ps/php7.0/)
+- [PHP 7.1](php-pecl-ps/php7.1/)
+- [PHP 7.2](php-pecl-ps/php7.2/)
+- [PHP 7.3](php-pecl-ps/php7.3/)
+- [PHP 7.4](php-pecl-ps/php7.4/)
+- [PHP 8.0](php-pecl-ps/php8.0/)
+- [PHP 8.1](php-pecl-ps/php8.1/)
+- [PHP 8.2](php-pecl-ps/php8.2/)
+- [PHP 8.3](php-pecl-ps/php8.3/)
+- [PHP 8.4](php-pecl-ps/php8.4/)
+- [PHP 8.5](php-pecl-ps/php8.5/)
 
 ### php-pecl-pspell
 

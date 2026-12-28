@@ -1,18 +1,9 @@
---- remi/php.spec	2026-07-02 02:00:00.000000000 +0200
-+++ cldn/php.spec	2026-12-21 06:54:26.000000000 +0100
-@@ -135,7 +135,7 @@
- Summary: PHP scripting language for creating dynamic web sites
- Name: %{?scl_prefix}php
- Version: %{upver}%{?rcver:~%{rcver}}
+--- remi/php.spec
++++ cldn/php.spec
+@@ -138 +138 @@
 -Release: 34%{?dist}
-+Release: 34.1%{?dist}.cldn3
- # All files licensed under PHP version 3.01, except
- # Zend is licensed under Zend
- # TSRM is licensed under BSD
-@@ -266,6 +266,16 @@
- Patch301: php-7.0.0-oldpcre.patch
- # Renew openssl certs
- Patch302: php-openssl-cert.patch
++Release: 34.1%{?dist}.cldn4
+@@ -268,0 +269,15 @@
 +# clouding.io: Sury backport, php2shell CVE-2026-109618/109619 (Avoid state corruption via bailout)
 +Patch303: php-cldn-php2shell-bailout.patch
 +Patch304: n19-CVE-2026-129289.patch
@@ -23,21 +14,14 @@
 +Patch309: n20-0349-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
 +Patch310: n20-0350-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
 +Patch311: n20-0353-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
- 
- # WIP
- 
-@@ -315,7 +325,6 @@
- %endif
- %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
- # httpd have threaded MPM by default
++Patch312: 00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch
++Patch313: 01-interbase-7.1-refcount.patch
++Patch314: 02-interbase-7.1-links.patch
++Patch315: 03-interbase-7.1-lifetime.patch
++Patch316: 04-interbase-7.1-array-decimal-v2.patch
+@@ -318 +332,0 @@
 -Recommends: %{?scl_prefix}php-fpm%{?_isa} = %{version}-%{release}
- %endif
- 
- 
-@@ -1062,7 +1071,16 @@
- %endif
- # New openssl certs
- %patch -P302 -p1 -b .renewcert
+@@ -1065 +1079,15 @@
 -rm ext/openssl/tests/bug65538_003.phpt
 +%patch -P303 -p1 -b .cldnbailout
 +%patch -P304 -p1 -b .cldnn19
@@ -48,40 +32,36 @@
 +%patch -P309 -p1
 +%patch -P310 -p1
 +%patch -P311 -p1
++%patch312 -p1 -b .gh20726
++%patch313 -p1 -b .ibref
++%patch314 -p1 -b .iblinks
++%patch315 -p1 -b .iblife
++%patch316 -p1 -b .ibdecv2
 +rm -f ext/openssl/tests/bug65538_003.phpt
- 
- # WIP patch
- 
-@@ -1091,17 +1109,17 @@
- 
- # ----- Manage known as failed test -------
- # affected by systzdata patch
+@@ -1094,3 +1122,3 @@
 -rm ext/date/tests/timezone_location_get.phpt
 -rm ext/date/tests/timezone_version_get.phpt
 -rm ext/date/tests/timezone_version_get_basic1.phpt
 +rm -f ext/date/tests/timezone_location_get.phpt
 +rm -f ext/date/tests/timezone_version_get.phpt
 +rm -f ext/date/tests/timezone_version_get_basic1.phpt
- # related to tzdata
+@@ -1098,3 +1126,3 @@
 -rm ext/date/tests/bug33414-1.phpt
 -rm ext/date/tests/bug33415-2.phpt
 -rm ext/date/tests/date_modify-1.phpt
 +rm -f ext/date/tests/bug33414-1.phpt
 +rm -f ext/date/tests/bug33415-2.phpt
 +rm -f ext/date/tests/date_modify-1.phpt
- # fails sometime
+@@ -1102 +1130 @@
 -rm ext/sockets/tests/mcast_ipv?_recv.phpt
 +rm -f ext/sockets/tests/mcast_ipv?_recv.phpt
- # Should be skipped but fails sometime
+@@ -1104 +1132 @@
 -rm ext/standard/tests/file/file_get_contents_error001.phpt
 +rm -f ext/standard/tests/file/file_get_contents_error001.phpt
- # cause stack exhausion
- rm Zend/tests/bug54268.phpt
- rm Zend/tests/bug68412.phpt
-@@ -2014,6 +2032,16 @@
- 
- 
- %changelog
+@@ -2016,0 +2045,13 @@
++* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 7.1.33-34.1.el6.cldn4
++- Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-patch v2 series
++
 +* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
 +- Cumulative PHP critical security fixes of 17 December 2026
 +
@@ -92,5 +72,3 @@
 +- php2shell CVE-2026-109618/109619: Avoid state corruption via bailout
 +  (backport from Ondrej Sury, php-repos.clouding.io)
 +
- * Thu Jul  2 2026 Remi Collet <remi@remirepo.net> - 7.1.33-34
- - Fix Memory corruption in openssl_encrypt with AES-WRAP-PAD

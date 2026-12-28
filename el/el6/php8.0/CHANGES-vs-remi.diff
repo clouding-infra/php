@@ -1,5 +1,5 @@
---- remi/php.spec	2026-10-21 02:00:00.000000000 +0200
-+++ cldn/php.spec	2026-12-21 07:29:34.000000000 +0100
+--- remi/php.spec
++++ cldn/php.spec
 @@ -40,10 +40,10 @@
  %global _httpd_confdir     %{_root_sysconfdir}/httpd/conf.d
  %global _httpd_moddir      %{_libdir}/httpd/modules
@@ -12,9 +12,9 @@
 +%global _httpd_apxs        %{_root_sbindir}/apxs
 +%global _httpd_modconfdir  %{_root_sysconfdir}/httpd/conf.d
 +%global _httpd_contentdir  /var/www
- 
+
  %global macrosdir %(d=%{_rpmconfigdir}/macros.d; [ -d $d ] || d=%{_root_sysconfdir}/rpm; echo $d)
- 
+
 @@ -70,6 +70,10 @@
  %bcond_with           zip
  # Optional extensions; to disable: pass "--without xxx" etc to rpmbuild/mock.
@@ -31,7 +31,7 @@
  Name:    %{?scl_prefix}php
  Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
 -Release: 21%{?dist}
-+Release: 22.1%{?dist}.cldn2
++Release: 22.1%{?dist}.cldn3
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
@@ -43,7 +43,7 @@
  Source12: php-fpm.wants
  # Configuration files for some extensions
  Source50: 10-opcache.ini
-@@ -247,30 +252,37 @@
+@@ -247,30 +252,38 @@
  Patch236: php-gh22643.patch
  # One cumulative patch per version
  Patch237: php-from-8.2.34-to-8.0.patch
@@ -51,7 +51,7 @@
 -Patch238: php-8.0-cve-2026-109618.patch
 +Patch238: php-from-8.2.35-to-8.0.patch
 +Patch239: php-from-8.2.36-to-8.0.patch
- 
+
  # Fixes for tests (300+)
  # Factory is droped from system tzdata
  Patch300: php-7.4.0-datetests.patch
@@ -63,9 +63,10 @@
 +Patch306: n20-0211-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
 +Patch307: n20-0213-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch
 +Patch308: n20-0214-JIT-Reset-func-infos-left-by-a-killed-compile.patch
- 
++Patch309: gh20726-pdo-odbc-null-creds-8.0-8.3.patch
+
  # WIP
- 
+
 +BuildRequires: %{?scl_prefix}cldn-libs-devel
  BuildRequires: gnupg2
  BuildRequires: bzip2-devel
@@ -86,7 +87,7 @@
  BuildRequires: pkgconfig(sqlite3) >= 3.7.4
  BuildRequires: pkgconfig(zlib) >= 1.2.0.4
  BuildRequires: smtpdaemon
-@@ -310,22 +322,15 @@
+@@ -310,22 +323,15 @@
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
  # To ensure correct /var/lib/php/session ownership:
  %if %{with_httpd2410}
@@ -95,7 +96,7 @@
  %else
  Requires(pre): httpd
  %endif
- 
+
  %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
  # For backwards-compatibility, pull the "php" command
 -Recommends: %{?scl_prefix}php-cli%{?_isa}      = %{version}-%{release}
@@ -110,15 +111,15 @@
  %else
  # For backwards-compatibility, require php-cli for the time being:
  Requires:   %{?scl_prefix}php-cli%{?_isa}      = %{version}-%{release}
-@@ -337,6 +342,7 @@
+@@ -337,6 +343,7 @@
  # Don't provides extensions, or shared libraries (embedded)
  %{?filter_from_requires: %filter_from_requires /libphp.*so/d}
  %{?filter_provides_in: %filter_provides_in %{_libdir}/.*\.so$}
 +%filter_from_requires /^lib\(xml2\|xslt\|exslt\|curl\|pq\)\.so\./d
  %{?filter_setup}
- 
- 
-@@ -377,19 +383,16 @@
+
+
+@@ -377,19 +384,16 @@
  %package fpm
  Summary: PHP FastCGI Process Manager
  BuildRequires: libacl-devel
@@ -143,23 +144,23 @@
  %else
  Requires(pre): %{_root_sbindir}/useradd
  %endif
-@@ -423,6 +426,7 @@
- 
- 
+@@ -423,6 +427,7 @@
+
+
  %package common
 +Requires: %{?scl_prefix}cldn-libs%{?_isa}
  Summary: Common files for PHP
  # All files licensed under PHP version 3.01, except
  # fileinfo is licensed under PHP version 3.0
-@@ -495,7 +499,6 @@
+@@ -495,7 +500,6 @@
  %endif
  Requires: zlib-devel%{?_isa}
  %if 0%{?fedora} || 0%{?rhel} >= 8
 -Recommends: php-nikic-php-parser4 >= 4.13.0
  %endif
- 
+
  %description devel
-@@ -525,9 +528,9 @@
+@@ -525,9 +529,9 @@
  # All files licensed under PHP version 3.01
  License: PHP
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
@@ -170,9 +171,9 @@
 +BuildRequires: krb5-devel
 +BuildRequires: openssl-devel
  BuildRequires: libc-client-devel
- 
+
  %description imap
-@@ -541,9 +544,9 @@
+@@ -541,9 +545,9 @@
  # All files licensed under PHP version 3.01
  License: PHP
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
@@ -181,19 +182,19 @@
  BuildRequires: openldap-devel
 -BuildRequires: openssl-devel >= 1.0.1
 +BuildRequires: openssl-devel
- 
+
  %description ldap
  The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
-@@ -597,7 +600,7 @@
+@@ -597,7 +601,7 @@
  Provides: %{?scl_prefix}php_database
  Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
  BuildRequires: krb5-devel
 -BuildRequires: openssl-devel >= 1.0.1
 +BuildRequires: openssl-devel
  BuildRequires: postgresql-devel
- 
+
  %description pgsql
-@@ -774,7 +777,7 @@
+@@ -774,7 +778,7 @@
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
  %if %{with libgd}
  %if 0%{?rhel}
@@ -202,7 +203,7 @@
  %else
  BuildRequires: pkgconfig(gdlib) >= 2.3.3
  %endif
-@@ -820,7 +823,7 @@
+@@ -820,7 +824,7 @@
  Summary: A database abstraction layer module for PHP applications
  # All files licensed under PHP version 3.01
  License: PHP
@@ -211,7 +212,7 @@
  BuildRequires: tokyocabinet-devel
  BuildRequires: lmdb-devel
  %if %{with qdbm}
-@@ -876,9 +879,9 @@
+@@ -876,9 +880,9 @@
  # All files licensed under PHP version 3.01
  License: PHP
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
@@ -221,17 +222,17 @@
 +BuildRequires: pkgconfig(icu-i18n) >= 69
 +BuildRequires: pkgconfig(icu-io)   >= 69
 +BuildRequires: pkgconfig(icu-uc)   >= 69
- 
+
  %description intl
  The %{?scl_prefix}php-intl package contains a dynamic shared object that will add
-@@ -1071,12 +1074,19 @@
+@@ -1071,12 +1075,20 @@
  %patch -P235 -p1 -b .cve7260
  %patch -P236 -p1 -b .gh22643
  %patch -P237 -p1 -b .8234
 -%patch -P238 -p1 -b .cve109618
 +%patch -P238 -p1 -b .8235
 +%patch -P239 -p1 -b .8236
- 
+
  # Fixes for tests
  %patch -P300 -p1 -b .datetests
  %patch -P301 -p1 -b .zlibng
@@ -242,11 +243,12 @@
 +%patch -P306 -p1
 +%patch -P307 -p1
 +%patch -P308 -p1
- 
++%patch309 -p1 -b .gh20726
+
  # WIP patch
- 
-@@ -1098,38 +1108,38 @@
- 
+
+@@ -1098,38 +1110,38 @@
+
  # ----- Manage known as failed test -------
  # affected by systzdata patch
 -rm ext/date/tests/timezone_location_get.phpt
@@ -297,10 +299,10 @@
 +rm -f ext/pcre/tests/pcre_extra.phpt
 +rm -f ext/pcre/tests/split.phpt
 +rm -f ext/pcre/tests/grep2.phpt
- 
+
  # Safety check for API version change.
  pver=$(sed -n '/#define PHP_VERSION /{s/.* "//;s/".*$//;p}' main/php_version.h)
-@@ -1336,7 +1346,7 @@
+@@ -1336,7 +1348,7 @@
        --with-xpm \
        --with-freetype \
  %endif
@@ -309,7 +311,7 @@
        --enable-calendar=shared \
        --enable-bcmath=shared \
        --with-bz2=shared \
-@@ -1376,7 +1386,7 @@
+@@ -1376,7 +1388,7 @@
        --enable-pdo=shared \
        --with-pdo-odbc=shared,unixODBC,%{_root_prefix} \
        --with-pdo-mysql=shared,mysqlnd \
@@ -318,7 +320,7 @@
        --with-pdo-sqlite=shared \
  %if %{with sqlite3}
        --with-sqlite3=shared \
-@@ -1439,7 +1449,6 @@
+@@ -1439,7 +1451,6 @@
  # Build php-fpm
  pushd build-fpm
  build --enable-fpm \
@@ -326,10 +328,10 @@
        --with-fpm-acl \
        --libdir=%{_libdir}/php \
        --without-mysqli \
-@@ -1523,12 +1532,9 @@
+@@ -1523,12 +1534,9 @@
  cp %{SOURCE9} modconf
  %endif
- 
+
 -# Dual config file with httpd >= 2.4 (RHEL >= 7)
 -install -D -m 644 modconf    $RPM_BUILD_ROOT%{_httpd_modconfdir}/20-%{name}.conf
 -install -D -m 644 %{SOURCE1} $RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
@@ -339,10 +341,10 @@
 +# Single config file with httpd < 2.4 (RHEL <= 6), as in the PHP 7.3 spec
 +install -D -m 644 modconf $RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
 +cat %{SOURCE1} >>$RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
- 
+
  sed -e 's:/var/lib:%{_localstatedir}/lib:' \
      -i $RPM_BUILD_ROOT%{_httpd_confdir}/%{name}.conf
-@@ -1568,20 +1574,17 @@
+@@ -1568,20 +1576,17 @@
  # tmpfiles.d
  # install -m 755 -d $RPM_BUILD_ROOT%{_prefix}/lib/tmpfiles.d
  # install -m 644 php-fpm.tmpfiles $RPM_BUILD_ROOT%{_prefix}/lib/tmpfiles.d/php-fpm.conf
@@ -370,27 +372,27 @@
 -# this folder requires systemd >= 204
 -install -m 755 -d $RPM_BUILD_ROOT%{_root_sysconfdir}/systemd/system/%{?scl_prefix}php-fpm.service.d
 +    -i $RPM_BUILD_ROOT%{_root_initddir}/%{?scl_prefix}php-fpm
- 
+
  %if %{with_httpd2410}
  # Switch to UDS
-@@ -1631,6 +1634,7 @@
+@@ -1631,6 +1636,7 @@
  done
- 
+
  TESTCMD="$TESTCMD --define extension_dir=$RPM_BUILD_ROOT%{_libdir}/php/modules"
 +for cldnm in $RPM_BUILD_ROOT%{_libdir}/php/modules/*.so; do $TESTCMD --define extension=$(basename $cldnm) -m 2>&1 | grep -iE "warning|error|undefined" | sed "s|^|  cldn module check $(basename $cldnm): |" || :; done
- 
+
  # Generate files lists and stub .ini files for each subpackage
  for mod in pgsql odbc ldap snmp \
-@@ -1766,14 +1770,23 @@
+@@ -1766,14 +1772,23 @@
  %endif
- 
+
  %post fpm
 -%systemd_post %{?scl:%{scl}-}php-fpm.service
 +if [ $1 = 1 ]; then
 +    # Initial installation
 +    /sbin/chkconfig --add %{?scl_prefix}php-fpm
 +fi
- 
+
  %preun fpm
 -%systemd_preun %{?scl:%{scl}-}php-fpm.service
 +if [ $1 = 0 ]; then
@@ -398,7 +400,7 @@
 +    /sbin/service %{?scl_prefix}php-fpm stop >/dev/null 2>&1
 +    /sbin/chkconfig --del %{?scl_prefix}php-fpm
 +fi
- 
+
  %if 0%{?fedora} < 27 && 0%{?rhel} < 8
  %postun fpm
 -%systemd_postun_with_restart %{?scl:%{scl}-}php-fpm.service
@@ -406,12 +408,12 @@
 +    /sbin/service %{?scl_prefix}php-fpm condrestart >/dev/null 2>&1 || :
 +fi
  %endif
- 
+
  %if 0%{?fedora} >= 27 || 0%{?rhel} >= 8
-@@ -1782,20 +1795,6 @@
+@@ -1782,20 +1797,6 @@
  systemctl try-restart %{?scl:%{scl}-}php-fpm.service >/dev/null 2>&1 || :
  %endif
- 
+
 -# Handle upgrading from SysV initscript to native systemd unit.
 -# We can tell if a SysV version of php-fpm was previously installed by
 -# checking to see if the initscript is present.
@@ -426,18 +428,18 @@
 -    /sbin/chkconfig --del %{?scl_prefix}php-fpm >/dev/null 2>&1 || :
 -    /bin/systemctl try-restart %{?scl_prefix}php-fpm.service >/dev/null 2>&1 || :
 -fi
- 
- 
+
+
  %if 0%{?fedora} < 28 && 0%{?rhel} < 8
-@@ -1830,7 +1829,6 @@
+@@ -1830,7 +1831,6 @@
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/wsdlcache
  %attr(0770,root,apache) %dir %{_localstatedir}/lib/php/opcache
  %config(noreplace) %{_httpd_confdir}/%{name}.conf
 -%config(noreplace) %{_httpd_modconfdir}/20-%{name}.conf
- 
+
  %files common -f files.common
  %doc EXTENSIONS NEWS UPGRADING* README.REDIST.BINS *md docs
-@@ -1893,11 +1891,8 @@
+@@ -1893,11 +1893,8 @@
  %config(noreplace) %{_sysconfdir}/sysconfig/php-fpm
  %endif
  # {_prefix}/lib/tmpfiles.d/php-fpm.conf
@@ -450,10 +452,13 @@
  %endif
  %{_sbindir}/php-fpm
  %dir %{_sysconfdir}/php-fpm.d
-@@ -1974,6 +1969,51 @@
- 
- 
+@@ -1974,6 +1971,54 @@
+
+
  %changelog
++* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 8.0.30-22.1.el6.cldn3
++- Backport GH-20726 (pdo_odbc NULL credentials unixODBC pooling crash)
++
 +* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
 +- Cumulative PHP critical security fixes of 17 December 2026
 +

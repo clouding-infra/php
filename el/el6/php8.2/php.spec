@@ -140,7 +140,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name:    %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 1.1%{?dist}.cldn1
+Release: 1.1%{?dist}.cldn2
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -210,6 +210,7 @@ Patch300: php-7.4.0-datetests.patch
 Patch301: php-8.2.28-pcretests.patch
 # for zlib-ng
 Patch302: php-8.2.28-zlibtests.patch
+Patch303: gh20726-pdo-odbc-null-creds-8.0-8.3.patch
 
 # WIP
 
@@ -988,6 +989,7 @@ sed -e 's/php-devel/%{?scl_prefix}php-devel/' -i scripts/phpize.in
 %patch -P300 -p1 -b .datetests
 %patch -P301 -p1 -b .pcretests
 %patch -P302 -p1 -b .zlibtests
+%patch303 -p1 -b .gh20726
 
 # WIP patch
 
@@ -1845,6 +1847,9 @@ systemctl try-restart %{?scl:%{scl}-}php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 8.2.37-1.1.el6.cldn2
+- Backport GH-20726 (pdo_odbc NULL credentials unixODBC pooling crash)
+
 * Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
 - Cumulative PHP critical security fixes of 17 December 2026
 
