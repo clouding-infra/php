@@ -39,3 +39,14 @@ Every non-PHP source package we rebuilt for this release (component `deps`).
 | [`php-cldn-zeromq`](php-cldn-zeromq/) | `4.3.4-6+debian7.1+cldn1` |
 | [`php-cldn-zstd`](php-cldn-zstd/) | `1.5.4+dfsg2-5+debian7.1+cldn1` |
 | [`php-defaults`](php-defaults/) | `108~+debian7.1+cldn1` |
+
+## N21 extension sources
+
+| Source package | Published version |
+| --- | --- |
+| [`php-openswoole`](php-openswoole/) | `25.2.0-6+debian7.1+cldn2` |
+| [`php-phalcon4`](php-phalcon4/) | `4.1.3-2+debian7.1+cldn2` |
+| [`php-propro`](php-propro/) | `2.1.0++-1+debian7.1+cldn2` |
+| [`php-ps`](php-ps/) | `1.4.4++-5+debian7.1+cldn3` |
+| [`php-vips`](php-vips/) | `1.0.13-4+debian7.1+cldn2` |
+| [`xcache`](xcache/) | `3.2.0-11+debian7.1+cldn2` |

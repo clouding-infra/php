@@ -1,0 +1,15 @@
+php-propro on PHP >= 8.0
+========================
+
+PHP 8.0 permanently removed the Zend Engine zend_object_handlers.set() and
+get() object handlers (php-src commits 31a516cf967e7558f0e06c2390fa9521309ed8b4
+and 45a0656e9589eff0908067aba5a18026eec51231; PHP-8.0 UPGRADING.INTERNALS
+section 1.d; upstream ext-propro commit 921871c048332818704008ce7b67f8f2e32d3cf4).
+
+Consequently, on PHP >= 8.0:
+- Direct whole-variable "=" assignment onto a php\PropertyProxy object
+  (e.g., "$a = $c->anon; $a = 123;") overwrites the local variable and does
+  NOT write through to the backing container property.
+- Dimension writes ($proxy['k'] = $v, $proxy[] = $v, nested proxy chains
+  $proxy['a']['b'] = $v, unset($proxy['k']), and scalar-to-array promotion via
+  $proxy[] = $v) continue to write through to the backing container property.

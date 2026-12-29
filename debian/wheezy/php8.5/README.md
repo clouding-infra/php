@@ -1,6 +1,6 @@
 # PHP 8.5 for Debian 7 (Wheezy)
 
-Published version: `8.5.14-1+debian7.1+cldn1`
+Published version: `8.5.14-1+debian7.1+cldn2`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php8.5 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.5 8.5.14-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.5/`](../../../sources/apt/php8.5/)):
 
 ```
-00c096dde331f79eb5b0e52ac0c48cbe0c055781e111341fbaa9f41b7e812426  php8.5_8.5.14-1+debian7.1+cldn1.dsc
+72d3b5fd543d98580223f5bf8d8d01d07d21746b08d1a9ffab9093b5d1bf34a2  php8.5_8.5.14-1+debian7.1+cldn2.dsc
 1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e  php8.5_8.5.14.orig.tar.xz
-e56086ff236cbc7f926ebd593c99f5128f396dc972c8b6c738d9dcafdd4c6279  php8.5_8.5.14-1+debian7.1+cldn1.debian.tar.gz
+b81974b9415514a1334ddeddac8e571543d4a2d13e0993f039a3916b30ecbafc  php8.5_8.5.14-1+debian7.1+cldn2.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.5 (8.5.14-1+debian7.1+cldn2) wheezy; urgency=medium
+
+  * Disable the OPcache IR JIT on the Debian 7 toolchain, matching the
+    signed Trusty recipe.
+
+ -- clouding.io <soporte@clouding.io>  Mon, 28 Dec 2026 02:27:31 +0000
+
 php8.5 (8.5.14-1+debian7.1+cldn1) wheezy; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026.

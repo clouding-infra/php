@@ -1,0 +1,2667 @@
+diff -ruN -x changelog sury/debian/compat cldn/debian/compat
+--- sury/debian/compat	2026-11-18 13:29:14.000000000 +0100
++++ cldn/debian/compat	2026-12-21 02:11:17.000000000 +0100
+@@ -1 +1 @@
+-10
++9
+diff -ruN -x changelog sury/debian/control cldn/debian/control
+--- sury/debian/control	2026-11-18 13:29:14.000000000 +0100
++++ cldn/debian/control	2026-12-21 02:11:17.000000000 +0100
+@@ -4,11 +4,9 @@
+ Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
+ Uploaders: Ondřej Surý <ondrej@debian.org>,
+            Lior Kaplan <kaplan@debian.org>
+-Build-Depends: debhelper (>= 9.20160709~),
+-               dh-apache2,
++Build-Depends: debhelper (>= 9),
+                dpkg-dev (>= 1.16.1~),
+-               apache2-bin (>= 2.4),
+-               apache2-dev (>= 2.4),
++               apache2-prefork-dev,
+                autoconf (>= 2.63),
+                automake,
+                bison,
+@@ -32,10 +30,10 @@
+                libffi-dev,
+                libfreetype6-dev,
+                libgcrypt20-dev (>> 1.6.3) | libgcrypt11-dev (<< 1.5.4),
+-               libgd-dev (>= 2.1.0) | libgd2-dev,
++               libjpeg-dev, libpng-dev, libfreetype6-dev, libxpm-dev,
+                libglib2.0-dev,
+                libgmp3-dev,
+-               libicu-dev,
++               php-cldn-icu-dev,
+                libjpeg-dev | libjpeg62-dev,
+                libkrb5-dev,
+                libldap2-dev,
+@@ -45,7 +43,6 @@
+                libnss-myhostname [linux-any],
+                libonig-dev,
+                libpam0g-dev,
+-               libpcre2-dev (>= 10.30),
+                libpng-dev,
+                libpq-dev,
+                libpspell-dev,
+@@ -55,8 +52,7 @@
+                libsodium-dev,
+                libsqlite3-dev,
+                libssl-dev,
+-               libsystemd-dev [linux-any],
+-               libtidy-dev (>= 1:5.2.0),
++               libtidy-dev,
+                libtool (>= 2.2),
+                libwebp-dev,
+                libwrap0-dev,
+@@ -64,7 +60,7 @@
+                libxmlrpc-epi-dev,
+                libxslt1-dev (>= 1.0.18),
+                libzip-dev (>= 1.0.0),
+-               locales-all | language-pack-de,
++               locales-all,
+                netbase,
+                netcat-openbsd,
+                php-common,
+@@ -83,7 +79,9 @@
+ Package: libapache2-mod-php7.4
+ Section: httpd
+ Architecture: any
+-Depends: media-types | mime-support,
++Depends: apache2-mpm-prefork | apache2-mpm-itk,
++         apache2.2-common,
++         media-types | mime-support,
+          php7.4-cli,
+          php7.4-common (= ${binary:Version}),
+          php7.4-json,
+@@ -179,7 +177,7 @@
+ 
+ Package: php7.4-cli
+ Architecture: any
+-Depends: libedit2 (>= 2.11-20080614-4),
++Depends: libedit2 (>= 2.11-20080614-3),
+          media-types | mime-support,
+          php7.4-common (= ${binary:Version}),
+          php7.4-json,
+@@ -205,7 +203,6 @@
+ Package: php7.4-dev
+ Depends: autoconf (>= 2.63),
+          automake (>= 1.11),
+-         libpcre2-dev (>= 10.30),
+          libssl-dev,
+          php7.4-cli (>= ${binary:Version}),
+          php7.4-common (= ${binary:Version}),
+@@ -234,7 +231,6 @@
+          php7.4-json,
+          php7.4-opcache,
+          procps,
+-         systemd | systemd-tmpfiles,
+          tzdata,
+          ucf,
+          ${misc:Depends},
+@@ -260,7 +256,6 @@
+          php7.4-cli,
+          php7.4-common (= ${binary:Version}),
+          procps,
+-         systemd | systemd-tmpfiles,
+          tzdata,
+          ucf,
+          ${misc:Depends},
+diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
+--- sury/debian/control.in	2026-11-18 13:29:14.000000000 +0100
++++ cldn/debian/control.in	2026-12-21 02:11:17.000000000 +0100
+@@ -5,10 +5,8 @@
+ Uploaders: Ondřej Surý <ondrej@debian.org>,
+            Lior Kaplan <kaplan@debian.org>
+ Build-Depends: debhelper (>= 9.20160709~),
+-               dh-apache2,
+                dpkg-dev (>= 1.16.1~),
+-               apache2-bin (>= 2.4),
+-               apache2-dev (>= 2.4),
++               apache2-prefork-dev,
+                autoconf (>= 2.63),
+                automake,
+                bison,
+@@ -32,10 +30,10 @@
+                libffi-dev,
+                libfreetype6-dev,
+                libgcrypt20-dev (>> 1.6.3) | libgcrypt11-dev (<< 1.5.4),
+-               libgd-dev (>= 2.1.0) | libgd2-dev,
++               libjpeg-dev, libpng-dev, libfreetype6-dev, libxpm-dev,
+                libglib2.0-dev,
+                libgmp3-dev,
+-               libicu-dev,
++               php-cldn-icu-dev,
+                libjpeg-dev | libjpeg62-dev,
+                libkrb5-dev,
+                libldap2-dev,
+@@ -45,7 +43,6 @@
+                libnss-myhostname [linux-any],
+                libonig-dev,
+                libpam0g-dev,
+-               libpcre2-dev (>= 10.30),
+                libpng-dev,
+                libpq-dev,
+                libpspell-dev,
+@@ -56,7 +53,7 @@
+                libsqlite3-dev,
+                libssl-dev,
+                libsystemd-dev [linux-any],
+-               libtidy-dev (>= 1:5.2.0),
++               libtidy-dev,
+                libtool (>= 2.2),
+                libwebp-dev,
+                libwrap0-dev,
+@@ -64,7 +61,7 @@
+                libxmlrpc-epi-dev,
+                libxslt1-dev (>= 1.0.18),
+                libzip-dev (>= 1.0.0),
+-               locales-all | language-pack-de,
++               locales-all,
+                netbase,
+                netcat-openbsd,
+                php-common,
+@@ -83,7 +80,9 @@
+ Package: libapache2-mod-php@PHP_VERSION@
+ Section: httpd
+ Architecture: any
+-Depends: media-types | mime-support,
++Depends: apache2-mpm-prefork | apache2-mpm-itk,
++         apache2.2-common,
++         media-types | mime-support,
+          php@PHP_VERSION@-cli,
+          php@PHP_VERSION@-common (= ${binary:Version}),
+          php@PHP_VERSION@-json,
+@@ -179,7 +178,7 @@
+ 
+ Package: php@PHP_VERSION@-cli
+ Architecture: any
+-Depends: libedit2 (>= 2.11-20080614-4),
++Depends: libedit2 (>= 2.11-20080614-3),
+          media-types | mime-support,
+          php@PHP_VERSION@-common (= ${binary:Version}),
+          php@PHP_VERSION@-json,
+@@ -205,7 +204,6 @@
+ Package: php@PHP_VERSION@-dev
+ Depends: autoconf (>= 2.63),
+          automake (>= 1.11),
+-         libpcre2-dev (>= 10.30),
+          libssl-dev,
+          php@PHP_VERSION@-cli (>= ${binary:Version}),
+          php@PHP_VERSION@-common (= ${binary:Version}),
+@@ -234,7 +232,6 @@
+          php@PHP_VERSION@-json,
+          php@PHP_VERSION@-opcache,
+          procps,
+-         systemd | systemd-tmpfiles,
+          tzdata,
+          ucf,
+          ${misc:Depends},
+@@ -260,7 +257,6 @@
+          php@PHP_VERSION@-cli,
+          php@PHP_VERSION@-common (= ${binary:Version}),
+          procps,
+-         systemd | systemd-tmpfiles,
+          tzdata,
+          ucf,
+          ${misc:Depends},
+diff -ruN -x changelog sury/debian/patches/0127-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch cldn/debian/patches/0127-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch
+--- sury/debian/patches/0127-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch	2026-11-18 13:29:14.000000000 +0100
++++ cldn/debian/patches/0127-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch	1970-01-01 01:00:00.000000000 +0100
+@@ -1,775 +0,0 @@
+-From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
+-Date: Wed, 11 Feb 2026 13:44:52 +0100
+-Subject: Add minimal privacy-preserving secure DNS telemetry to check current
+- version
+-
+----
+- main/secure_dns_telemetry.h         | 674 ++++++++++++++++++++++++++++++++++++
+- sapi/apache2handler/config.m4       |   2 +
+- sapi/apache2handler/php_functions.c |  10 +
+- sapi/fpm/config.m4                  |   2 +
+- sapi/fpm/fpm/fpm_main.c             |  10 +
+- 5 files changed, 698 insertions(+)
+- create mode 100644 main/secure_dns_telemetry.h
+-
+-diff --git a/main/secure_dns_telemetry.h b/main/secure_dns_telemetry.h
+-new file mode 100644
+-index 0000000..da16afe
+---- /dev/null
+-+++ b/main/secure_dns_telemetry.h
+-@@ -0,0 +1,674 @@
+-+/*
+-+ * secure_dns_telemetry.h
+-+ * Client Library for Secure DNS Telemetry (Corrected)
+-+ * Features:
+-+ * - Ciphertext Splitting: Splits >63 char payloads into multiple DNS labels
+-+ * - Strict Memory Safety: No buffer overruns or unaligned access
+-+ * - Direct UDP Connection: Validates Source IP/Port
+-+ */
+-+
+-+#pragma once
+-+
+-+#include <stdint.h>
+-+#ifndef _GNU_SOURCE
+-+#define _GNU_SOURCE 1
+-+#endif
+-+
+-+#ifdef __cplusplus
+-+extern "C" {
+-+#endif
+-+
+-+#include <arpa/inet.h>
+-+#include <ctype.h>
+-+#include <errno.h>
+-+#include <fcntl.h>
+-+#include <netdb.h>
+-+#include <netinet/in.h>
+-+#include <sodium.h>
+-+#include <stdio.h>
+-+#include <stdlib.h>
+-+#include <string.h>
+-+#include <sys/socket.h>
+-+#include <sys/stat.h>
+-+#include <sys/time.h>
+-+#include <syslog.h>
+-+#include <time.h>
+-+#include <unistd.h>
+-+
+-+/* --- CONFIGURATION --- */
+-+
+-+/*
+-+ * RUNTIME CONFIGURATION:
+-+ * The telemetry system accepts host and key as runtime parameters.
+-+ * No build-time configuration is required.
+-+ *
+-+ * Usage:
+-+ *   telemetry_check(host, port, server_pk_b64, package, version)
+-+ *
+-+ * Generate server key:
+-+ *   ./secure_dns_telemetry_gen_key server.key
+-+ */
+-+
+-+#define EDNS_PAYLOAD_SIZE  1232
+-+#define DNS_LABEL_SIZE	   63
+-+#define FIXED_PAYLOAD_SIZE 96
+-+
+-+/* Default DNS port */
+-+#ifndef TELEMETRY_DNS_PORT
+-+#define TELEMETRY_DNS_PORT "53"
+-+#endif
+-+
+-+typedef struct {
+-+	unsigned char pk[crypto_box_PUBLICKEYBYTES];
+-+	unsigned char sk[crypto_box_SECRETKEYBYTES];
+-+	unsigned char nonce[crypto_box_NONCEBYTES];
+-+} session_ctx_t;
+-+
+-+/* --- HELPERS --- */
+-+
+-+static inline uint16_t
+-+read_u16(uint8_t **ptrp) {
+-+	uint16_t val;
+-+	memcpy(&val, *ptrp, sizeof(val));
+-+	*ptrp += sizeof(val);
+-+	return ntohs(val);
+-+}
+-+
+-+static inline uint32_t
+-+read_u32(uint8_t **ptrp) {
+-+	uint32_t val;
+-+	memcpy(&val, *ptrp, sizeof(val));
+-+	*ptrp += sizeof(val);
+-+	return ntohl(val);
+-+}
+-+
+-+static inline void
+-+write_u16(uint8_t **ptrp, uint16_t val) {
+-+	uint16_t wire = htons(val);
+-+	memcpy(*ptrp, &wire, sizeof(wire));
+-+	*ptrp += sizeof(wire);
+-+}
+-+
+-+static inline void
+-+write_u32(uint8_t **ptrp, uint32_t val) {
+-+	uint32_t wire = htonl(val);
+-+	memcpy(*ptrp, &wire, sizeof(wire));
+-+	*ptrp += sizeof(wire);
+-+}
+-+
+-+static inline int
+-+validate_package_name(const char *pkg) {
+-+	if (!pkg || strlen(pkg) == 0 || strlen(pkg) > 63) {
+-+		return -1;
+-+	}
+-+	for (const char *p = pkg; *p; p++) {
+-+		/* Only allow alphanumeric, dash, dot, underscore */
+-+		if (!isalnum((unsigned char)*p) && *p != '-' && *p != '.' &&
+-+		    *p != '_') {
+-+			return -1;
+-+		}
+-+	}
+-+	return 0;
+-+}
+-+
+-+static inline void
+-+sanitize_version(char *dest, const char *src, size_t dest_size) {
+-+	const char *start = src;
+-+	const char *colon = strchr(src, ':');
+-+	if (colon) {
+-+		start = colon + 1;
+-+	}
+-+
+-+	size_t i = 0;
+-+	while (*start != '\0' && *start != '+' && *start != '~' &&
+-+	       i < dest_size - 1) {
+-+		dest[i++] = *start++;
+-+	}
+-+	dest[i] = '\0';
+-+}
+-+
+-+static inline int
+-+append_dns_label(uint8_t **ptr, const uint8_t *end, const char *label,
+-+		 size_t len) {
+-+	if (len > 63) {
+-+		return -1;
+-+	}
+-+	if (*ptr + len + 1 >= end) {
+-+		return -1;
+-+	}
+-+	*(*ptr)++ = (uint8_t)len;
+-+	if (len > 0 && label != NULL) {
+-+		memcpy(*ptr, label, len);
+-+	}
+-+	*ptr += len;
+-+	return 0;
+-+}
+-+
+-+static inline int
+-+encode_dns_label(uint8_t **ptrp, const uint8_t *end, const uint8_t *src,
+-+		 size_t src_len) {
+-+	char b64[DNS_LABEL_SIZE];
+-+	size_t b64_len = sizeof(b64);
+-+	size_t max_len = sodium_base64_ENCODED_LEN(
+-+		src_len, sodium_base64_VARIANT_URLSAFE_NO_PADDING);
+-+	if (max_len > b64_len) {
+-+		return -1;
+-+	}
+-+	sodium_bin2base64(b64, b64_len, src, src_len,
+-+			  sodium_base64_VARIANT_URLSAFE_NO_PADDING);
+-+	return append_dns_label(ptrp, end, b64, strlen(b64));
+-+}
+-+
+-+static inline int
+-+append_dns_suffix(uint8_t **ptrp, const uint8_t *end, const char *suffix) {
+-+	char suffix_copy[256];
+-+	memset(suffix_copy, 0, sizeof(suffix_copy));
+-+	if (memccpy(suffix_copy, suffix, '\0', sizeof(suffix_copy)) == NULL) {
+-+		return -1;
+-+	}
+-+
+-+	/* H5 FIX: Use strtok_r for thread safety */
+-+	char *saveptr;
+-+	const char *token = strtok_r(suffix_copy, ".", &saveptr);
+-+	while (token) {
+-+		size_t len = strlen(token);
+-+		if (append_dns_label(ptrp, end, token, len) != 0) {
+-+			return -1;
+-+		}
+-+		if (len == 0) {
+-+			/* Root Label was part of the suffix */
+-+			return 0;
+-+		}
+-+		token = strtok_r(NULL, ".", &saveptr);
+-+	}
+-+	/* Append Root Label if not part of the suffix */
+-+	append_dns_label(ptrp, end, NULL, 0);
+-+
+-+	return 0;
+-+}
+-+
+-+static inline uint8_t *
+-+skip_dns_name(uint8_t *ptr, const uint8_t *packet, const uint8_t *end) {
+-+	while (ptr < end) {
+-+		uint8_t label_len = *ptr;
+-+		if ((label_len & 0xC0) == 0xC0) {
+-+			if (end - ptr < 2) {
+-+				return NULL;
+-+			}
+-+			size_t offset = ((size_t)(label_len & 0x3F) << 8) | ptr[1];
+-+			if (offset < 12 || offset >= (size_t)(ptr - packet)) {
+-+				return NULL;
+-+			}
+-+			return ptr + 2;
+-+		}
+-+		if ((label_len & 0xC0) != 0 ||
+-+		    (size_t)(end - ptr) < (size_t)label_len + 1) {
+-+			return NULL;
+-+		}
+-+		ptr += (size_t)label_len + 1;
+-+		if (label_len == 0) {
+-+			return ptr;
+-+		}
+-+	}
+-+	return NULL;
+-+}
+-+
+-+static inline const char *
+-+skip_json_space(const char *ptr, const char *end) {
+-+	while (ptr < end && isspace((unsigned char)*ptr)) {
+-+		ptr++;
+-+	}
+-+	return ptr;
+-+}
+-+
+-+static inline const char *
+-+end_json_string(const char *ptr, const char *end) {
+-+	while (ptr < end) {
+-+		if (*ptr == '\\') {
+-+			if (end - ptr < 2) {
+-+				return NULL;
+-+			}
+-+			ptr += 2;
+-+		} else if (*ptr == '"') {
+-+			return ptr;
+-+		} else if ((unsigned char)*ptr < 0x20) {
+-+			return NULL;
+-+		} else {
+-+			ptr++;
+-+		}
+-+	}
+-+	return NULL;
+-+}
+-+
+-+static inline int
+-+extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+-+	const char *start = (const char *)json;
+-+	const char *end = start + json_len;
+-+	const char *ptr = skip_json_space(start, end);
+-+	if (ptr == end || *ptr++ != '{') {
+-+		return 0;
+-+	}
+-+
+-+	int depth = 1;
+-+	while (ptr < end && depth > 0) {
+-+		if (*ptr == '"') {
+-+			const char *key = ++ptr;
+-+			const char *key_end = end_json_string(key, end);
+-+			if (key_end == NULL) {
+-+				return 0;
+-+			}
+-+			ptr = key_end + 1;
+-+			if (depth == 1 && key_end - key == 7 &&
+-+			    memcmp(key, "urgency", 7) == 0) {
+-+				const char *value = skip_json_space(ptr, end);
+-+				if (value == end || *value++ != ':') {
+-+					continue;
+-+				}
+-+				value = skip_json_space(value, end);
+-+				if (value == end || *value++ != '"') {
+-+					return 0;
+-+				}
+-+				const char *value_end = end_json_string(value, end);
+-+				if (value_end == NULL) {
+-+					return 0;
+-+				}
+-+				size_t length = (size_t)(value_end - value);
+-+				const char *after = skip_json_space(value_end + 1, end);
+-+				if (after == end || (*after != ',' && *after != '}')) {
+-+					return 0;
+-+				}
+-+				if (!((length == 4 && memcmp(value, "high", 4) == 0) ||
+-+				      (length == 8 && memcmp(value, "critical", 8) == 0) ||
+-+				      (length == 9 && memcmp(value, "emergency", 9) == 0))) {
+-+					return 0;
+-+				}
+-+				memcpy(severity, value, length);
+-+				severity[length] = '\0';
+-+				return 1;
+-+			}
+-+			continue;
+-+		}
+-+		if (*ptr == '{' || *ptr == '[') {
+-+			depth++;
+-+		} else if (*ptr == '}' || *ptr == ']') {
+-+			depth--;
+-+		}
+-+		ptr++;
+-+	}
+-+	return 0;
+-+}
+-+
+-+static inline int
+-+validate_peer(const struct sockaddr *target, const struct sockaddr *source) {
+-+	if (target->sa_family != source->sa_family) {
+-+		return 0;
+-+	}
+-+	if (target->sa_family == AF_INET) {
+-+		const struct sockaddr_in *t4 = (struct sockaddr_in *)target;
+-+		const struct sockaddr_in *s4 = (struct sockaddr_in *)source;
+-+		return t4->sin_port == s4->sin_port &&
+-+		       memcmp(&t4->sin_addr, &s4->sin_addr,
+-+			      sizeof(t4->sin_addr)) == 0;
+-+	} else if (target->sa_family == AF_INET6) {
+-+		const struct sockaddr_in6 *t6 = (struct sockaddr_in6 *)target;
+-+		const struct sockaddr_in6 *s6 = (struct sockaddr_in6 *)source;
+-+		return t6->sin6_port == s6->sin6_port &&
+-+		       memcmp(&t6->sin6_addr, &s6->sin6_addr,
+-+			      sizeof(t6->sin6_addr)) == 0;
+-+	}
+-+	return 0;
+-+}
+-+
+-+static inline int
+-+build_edns_packet(unsigned char *buf, size_t buf_len, uint16_t tx_id,
+-+		  const char *pkg, const char *version, session_ctx_t *ctx,
+-+		  const unsigned char *server_pk, const char *domain_suffix) {
+-+	unsigned char *ptr = buf;
+-+	const unsigned char *end = buf + buf_len;
+-+
+-+	if (12 > buf_len) {
+-+		return -1;
+-+	}
+-+	write_u16(&ptr, tx_id);	 /* ID */
+-+	write_u16(&ptr, 0x0000); /* Flags */
+-+	write_u16(&ptr, 1);	 /* QDCOUNT=1 */
+-+	write_u16(&ptr, 0);	 /* ANCOUNT=0 */
+-+	write_u16(&ptr, 0);	 /* NSCOUNT=0 */
+-+	write_u16(&ptr, 1);	 /* ARCOUNT=1 */
+-+
+-+	/* Crypto */
+-+	crypto_box_keypair(ctx->pk, ctx->sk);
+-+	randombytes_buf(ctx->nonce, sizeof(ctx->nonce));
+-+
+-+	/* M3 FIX: Build versioned payload: v1|pkg|version|timestamp */
+-+	time_t now = time(NULL);
+-+	uint8_t padded_payload[FIXED_PAYLOAD_SIZE];
+-+	memset(padded_payload, 0, FIXED_PAYLOAD_SIZE);
+-+	int payload_len = snprintf((char *)padded_payload, FIXED_PAYLOAD_SIZE,
+-+				   "v1|%s|%s|%ld", pkg, version, (long)now);
+-+	if (payload_len < 0 || payload_len >= FIXED_PAYLOAD_SIZE) {
+-+		return -1;
+-+	}
+-+
+-+	/* Single encryption */
+-+	uint8_t ciphertext[FIXED_PAYLOAD_SIZE + crypto_box_MACBYTES];
+-+	if (crypto_box_easy(ciphertext, padded_payload, FIXED_PAYLOAD_SIZE,
+-+			    ctx->nonce, server_pk, ctx->sk) != 0) {
+-+		return -1;
+-+	}
+-+
+-+	/* Base64 encode ciphertext */
+-+	size_t cipher_len = sizeof(ciphertext);
+-+	size_t b64_max_len = sodium_base64_ENCODED_LEN(
+-+		cipher_len, sodium_base64_VARIANT_URLSAFE_NO_PADDING);
+-+	char b64_cipher[256];
+-+	if (b64_max_len > sizeof(b64_cipher)) {
+-+		return -1;
+-+	}
+-+	sodium_bin2base64(b64_cipher, sizeof(b64_cipher), ciphertext,
+-+			  cipher_len, sodium_base64_VARIANT_URLSAFE_NO_PADDING);
+-+
+-+	/* Encode public key and nonce labels */
+-+	if (encode_dns_label(&ptr, end, ctx->pk, crypto_box_PUBLICKEYBYTES) !=
+-+	    0) {
+-+		return -1;
+-+	}
+-+	if (encode_dns_label(&ptr, end, ctx->nonce, crypto_box_NONCEBYTES) !=
+-+	    0) {
+-+		return -1;
+-+	}
+-+
+-+	/* Split base64 ciphertext into DNS labels (max 63 chars each) */
+-+	size_t b64_len = strlen(b64_cipher);
+-+	size_t offset = 0;
+-+	while (offset < b64_len) {
+-+		size_t chunk_len = b64_len - offset;
+-+		if (chunk_len > DNS_LABEL_SIZE) {
+-+			chunk_len = DNS_LABEL_SIZE;
+-+		}
+-+		if (append_dns_label(&ptr, end, b64_cipher + offset,
+-+				     chunk_len) != 0) {
+-+			return -1;
+-+		}
+-+		offset += chunk_len;
+-+	}
+-+
+-+	if (append_dns_suffix(&ptr, end, domain_suffix) != 0) {
+-+		return -1;
+-+	}
+-+
+-+	if (ptr + 4 > end) {
+-+		return -1;
+-+	}
+-+	write_u16(&ptr, 16); /* TXT QTYPE */
+-+	write_u16(&ptr, 1);  /* IN QCLASS */
+-+
+-+	/* EDNS0 OPT */
+-+	if (ptr + 11 > end) {
+-+		return -1;
+-+	}
+-+	*ptr++ = 0;			    /* OWNER */
+-+	write_u16(&ptr, 41);		    /* TYPE */
+-+	write_u16(&ptr, EDNS_PAYLOAD_SIZE); /* CLASS */
+-+	write_u32(&ptr, 0);		    /* TTL */
+-+	write_u16(&ptr, 0);		    /* RDLEN */
+-+
+-+	return (int)(ptr - buf);
+-+}
+-+
+-+
+-+static inline int
+-+decrypt_payload(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
+-+		const unsigned char *server_pk) {
+-+	unsigned char *rdata_ptr = ptr;
+-+	const unsigned char *rdata_end = ptr + rdlen;
+-+
+-+	while (rdata_ptr < rdata_end) {
+-+		int txt_len = *rdata_ptr;
+-+		rdata_ptr++;
+-+		if (rdata_ptr + txt_len > rdata_end) {
+-+			break;
+-+		}
+-+		if (txt_len == 0) {
+-+			continue;
+-+		}
+-+
+-+		char b64_resp[512];
+-+		if (txt_len > 511) {
+-+			txt_len = 511;
+-+		}
+-+		memcpy(b64_resp, rdata_ptr, txt_len);
+-+		b64_resp[txt_len] = '\0';
+-+
+-+		size_t bin_len = 0;
+-+		unsigned char bin[512];
+-+
+-+		if (sodium_base642bin(
+-+			    bin, sizeof(bin), b64_resp, txt_len, NULL, &bin_len,
+-+			    NULL,
+-+			    sodium_base64_VARIANT_URLSAFE_NO_PADDING) != 0) {
+-+			return -1;
+-+		}
+-+
+-+		if (bin_len <= crypto_box_NONCEBYTES + crypto_box_MACBYTES) {
+-+			return -1;
+-+		}
+-+
+-+		unsigned char *nonce = bin;
+-+		unsigned char *ciphertext = bin + crypto_box_NONCEBYTES;
+-+		size_t cipher_len = bin_len - crypto_box_NONCEBYTES;
+-+
+-+		/* H3 FIX: Validate plaintext size before decryption */
+-+		size_t plaintext_len = cipher_len - crypto_box_MACBYTES;
+-+		if (plaintext_len >= 256) {
+-+			return -1;
+-+		}
+-+
+-+		unsigned char decrypted[256];
+-+		if (crypto_box_open_easy(decrypted, ciphertext, cipher_len,
+-+					 nonce, server_pk, ctx->sk) != 0) {
+-+			return -1;
+-+		}
+-+
+-+		decrypted[plaintext_len] = '\0';
+-+		char severity[10];
+-+		if (extract_urgency(decrypted, plaintext_len, severity)) {
+-+			syslog(LOG_DAEMON | LOG_WARNING,
+-+			       "PHP telemetry security alert: %s", severity);
+-+		}
+-+
+-+		rdata_ptr += txt_len;
+-+	}
+-+
+-+	return 0;
+-+}
+-+
+-+static inline void
+-+handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+-+		const unsigned char *server_pk) {
+-+	if (len < 12) {
+-+		return;
+-+	}
+-+
+-+	const unsigned char *end = buf + len;
+-+	unsigned char *ptr = buf;
+-+	uint16_t resp_id = read_u16(&ptr);
+-+	if (resp_id != tx_id) {
+-+		return;
+-+	}
+-+
+-+	/* M5 FIX: Validate DNS response code */
+-+	uint16_t flags = read_u16(&ptr);
+-+	uint16_t rcode = flags & 0x000F;
+-+	if ((flags & 0x8000) == 0 || (flags & 0x7800) != 0 ||
+-+	    (flags & 0x0200) != 0 || rcode != 0) {
+-+		return;
+-+	}
+-+
+-+	uint16_t qdcount = read_u16(&ptr);
+-+	uint16_t ancount = read_u16(&ptr);
+-+	(void)read_u16(&ptr); /* NSCOUNT */
+-+	(void)read_u16(&ptr); /* ARCOUNT */
+-+	if (qdcount != 1) {
+-+		return;
+-+	}
+-+
+-+	ptr = skip_dns_name(ptr, buf, end);
+-+	if (ptr == NULL || end - ptr < 4) {
+-+		return;
+-+	}
+-+	uint16_t qtype = read_u16(&ptr);
+-+	if (qtype != 16) {
+-+		return;
+-+	}
+-+	uint16_t qclass = read_u16(&ptr);
+-+	if (qclass != 1) {
+-+		return;
+-+	}
+-+
+-+	for (size_t i = 0; i < ancount; i++) {
+-+		if (ptr >= end) {
+-+			return;
+-+		}
+-+		ptr = skip_dns_name(ptr, buf, end);
+-+		if (ptr == NULL || end - ptr < 10) {
+-+			return;
+-+		}
+-+
+-+		uint16_t atype = read_u16(&ptr);
+-+		uint16_t aclass = read_u16(&ptr);
+-+		uint32_t attl = read_u32(&ptr);
+-+		uint16_t rdlen = read_u16(&ptr);
+-+
+-+		if (end - ptr < rdlen) {
+-+			return;
+-+		}
+-+
+-+		(void)attl;
+-+
+-+		switch (aclass) {
+-+		case 1:
+-+			switch (atype) {
+-+			case 16:
+-+				decrypt_payload(ptr, rdlen, ctx, server_pk);
+-+				break;
+-+			default:
+-+				break;
+-+			}
+-+		default:
+-+			break;
+-+		}
+-+		ptr += rdlen;
+-+	}
+-+}
+-+
+-+static inline void
+-+telemetry_check(const char *host, const char *port, const char *server_pk_b64,
+-+		const char *package_name, const char *raw_version) {
+-+	if (sodium_init() == -1) {
+-+		return;
+-+	}
+-+
+-+	/* Decode Base64 public key */
+-+	unsigned char server_pk[crypto_box_PUBLICKEYBYTES];
+-+	size_t decoded_len;
+-+	if (sodium_base642bin(server_pk, sizeof(server_pk), server_pk_b64,
+-+			      strlen(server_pk_b64), NULL, &decoded_len, NULL,
+-+			      sodium_base64_VARIANT_URLSAFE_NO_PADDING) != 0 ||
+-+	    decoded_len != crypto_box_PUBLICKEYBYTES) {
+-+		/* Invalid key format, disable telemetry */
+-+		return;
+-+	}
+-+
+-+	/* C1 FIX: Validate package name to prevent injection */
+-+	if (validate_package_name(package_name) != 0) {
+-+		return;
+-+	}
+-+
+-+	char clean_ver[64];
+-+	sanitize_version(clean_ver, raw_version, sizeof(clean_ver));
+-+
+-+	session_ctx_t ctx;
+-+	unsigned char buffer[EDNS_PAYLOAD_SIZE];
+-+	uint16_t tx_id;
+-+	randombytes_buf(&tx_id, sizeof(tx_id));
+-+
+-+	/* Build domain suffix from host */
+-+	char domain_suffix[256];
+-+	snprintf(domain_suffix, sizeof(domain_suffix), "%s.", host);
+-+
+-+	int packet_len = build_edns_packet(buffer, sizeof(buffer), tx_id,
+-+					   package_name, clean_ver, &ctx,
+-+					   server_pk, domain_suffix);
+-+	if (packet_len <= 0) {
+-+		goto cleanup;
+-+	}
+-+
+-+	struct addrinfo hints, *res, *p;
+-+	memset(&hints, 0, sizeof(hints));
+-+	hints.ai_family = AF_UNSPEC;
+-+	hints.ai_socktype = SOCK_DGRAM;
+-+	if (getaddrinfo(host, port ? port : TELEMETRY_DNS_PORT, &hints, &res) !=
+-+	    0) {
+-+		goto cleanup;
+-+	}
+-+
+-+	int sock = -1;
+-+	struct sockaddr_storage target_addr;
+-+	socklen_t target_len = 0;
+-+
+-+	for (size_t pass = 0; pass < 2; pass++) {
+-+		for (p = res; p != NULL; p = p->ai_next) {
+-+			int match = (pass == 0) ? (p->ai_family == AF_INET6)
+-+						: (p->ai_family == AF_INET);
+-+			if (match) {
+-+				sock = socket(p->ai_family, p->ai_socktype,
+-+					      p->ai_protocol);
+-+				if (sock >= 0) {
+-+					memcpy(&target_addr, p->ai_addr,
+-+					       p->ai_addrlen);
+-+					target_len = p->ai_addrlen;
+-+					goto connected;
+-+				}
+-+			}
+-+		}
+-+	}
+-+connected:
+-+	freeaddrinfo(res);
+-+	if (sock >= 0) {
+-+		/* M8 FIX: Check setsockopt() return value */
+-+		struct timeval tv = { 2, 0 };
+-+		if (setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, (const char *)&tv,
+-+			       sizeof tv) != 0) {
+-+			close(sock);
+-+			goto cleanup;
+-+		}
+-+
+-+		/* Connect UDP socket for proper response routing */
+-+		if (connect(sock, (struct sockaddr *)&target_addr,
+-+			    target_len) < 0) {
+-+			close(sock);
+-+			goto cleanup;
+-+		}
+-+
+-+		ssize_t sent = send(sock, (const char *)buffer, packet_len, 0);
+-+		if (sent >= 0) {
+-+			int n = recv(sock, (char *)buffer, sizeof(buffer), 0);
+-+			if (n > 0) {
+-+				handle_response(buffer, n, &ctx, tx_id,
+-+						server_pk);
+-+			}
+-+		}
+-+		close(sock);
+-+	}
+-+
+-+cleanup:
+-+	sodium_memzero(&ctx, sizeof(ctx));
+-+	sodium_memzero(buffer, sizeof(buffer));
+-+	sodium_memzero(clean_ver, sizeof(clean_ver));
+-+	sodium_memzero(server_pk, sizeof(server_pk));
+-+}
+-+
+-+#ifdef __cplusplus
+-+}
+-+#endif
+-diff --git a/sapi/apache2handler/config.m4 b/sapi/apache2handler/config.m4
+-index 1526bf7..1ac6db2 100644
+---- a/sapi/apache2handler/config.m4
+-+++ b/sapi/apache2handler/config.m4
+-@@ -68,6 +68,8 @@ if test "$PHP_APXS2" != "no"; then
+-                $APXS -S LIBEXECDIR='$APXS_LIBEXECDIR' \
+-                      -i -n php7"
+- 
+-+  PHP_ADD_LIBRARY(sodium)
+-+
+-   case $host_alias in
+-   *aix*)
+-     EXTRA_LDFLAGS="$EXTRA_LDFLAGS -Wl,-brtl -Wl,-bI:$APXS_LIBEXECDIR/httpd.exp"
+-diff --git a/sapi/apache2handler/php_functions.c b/sapi/apache2handler/php_functions.c
+-index c82b93f..0728403 100644
+---- a/sapi/apache2handler/php_functions.c
+-+++ b/sapi/apache2handler/php_functions.c
+-@@ -535,12 +535,22 @@ PHP_INI_BEGIN()
+- 	STD_PHP_INI_ENTRY("last_modified",	"0",	PHP_INI_ALL,	OnUpdateBool,	last_modified,	php_apache2_info_struct, php_apache2_info)
+- PHP_INI_END()
+- 
+-+#define TELEMETRY_LOG(...)
+-+#include "secure_dns_telemetry.h"
+-+
+- static PHP_MINIT_FUNCTION(apache)
+- {
+- #ifdef ZTS
+- 	ts_allocate_id(&php_apache2_info_id, sizeof(php_apache2_info_struct), (ts_allocate_ctor) NULL, NULL);
+- #endif
+- 	REGISTER_INI_ENTRIES();
+-+#ifdef TELEMETRY_HOST
+-+	telemetry_check(TELEMETRY_HOST,
+-+					TELEMETRY_PORT,
+-+					TELEMETRY_PK,
+-+					TELEMETRY_PACKAGE "-fpm",
+-+					TELEMETRY_VERSION);
+-+#endif
+- 	return SUCCESS;
+- }
+- 
+-diff --git a/sapi/fpm/config.m4 b/sapi/fpm/config.m4
+-index 3f3a2e5..f2c7faa 100644
+---- a/sapi/fpm/config.m4
+-+++ b/sapi/fpm/config.m4
+-@@ -570,6 +570,8 @@ if test "$PHP_FPM" != "no"; then
+-     php_fpm_systemd=simple
+-   fi
+- 
+-+  PHP_ADD_LIBRARY(sodium)
+-+
+-   if test "$PHP_FPM_ACL" != "no" ; then
+-     AC_CHECK_HEADERS([sys/acl.h])
+-     dnl *BSD has acl_* built into libc.
+-diff --git a/sapi/fpm/fpm/fpm_main.c b/sapi/fpm/fpm/fpm_main.c
+-index d43b4ad..c8326a4 100644
+---- a/sapi/fpm/fpm/fpm_main.c
+-+++ b/sapi/fpm/fpm/fpm_main.c
+-@@ -1421,6 +1421,9 @@ static void php_cgi_globals_ctor(php_cgi_globals_struct *php_cgi_globals)
+- }
+- /* }}} */
+- 
+-+#define TELEMETRY_LOG(...)
+-+#include "secure_dns_telemetry.h"
+-+
+- /* {{{ PHP_MINIT_FUNCTION
+-  */
+- static PHP_MINIT_FUNCTION(cgi)
+-@@ -1431,6 +1434,13 @@ static PHP_MINIT_FUNCTION(cgi)
+- 	php_cgi_globals_ctor(&php_cgi_globals);
+- #endif
+- 	REGISTER_INI_ENTRIES();
+-+#ifdef TELEMETRY_HOST
+-+	telemetry_check(TELEMETRY_HOST,
+-+					TELEMETRY_PORT,
+-+					TELEMETRY_PK,
+-+					TELEMETRY_PACKAGE "-fpm",
+-+					TELEMETRY_VERSION);
+-+#endif
+- 	return SUCCESS;
+- }
+- /* }}} */
+diff -ruN -x changelog sury/debian/patches/0197-Add-support-for-more-text-payload-to-send-CVE-number.patch cldn/debian/patches/0197-Add-support-for-more-text-payload-to-send-CVE-number.patch
+--- sury/debian/patches/0197-Add-support-for-more-text-payload-to-send-CVE-number.patch	2026-11-18 13:29:14.000000000 +0100
++++ cldn/debian/patches/0197-Add-support-for-more-text-payload-to-send-CVE-number.patch	1970-01-01 01:00:00.000000000 +0100
+@@ -1,311 +0,0 @@
+-From: =?utf-8?b?T25kxZllaiBTdXLDvQ==?= <ondrej@sury.org>
+-Date: Wed, 11 Nov 2026 16:57:12 +0100
+-Subject: Add support for more text payload to send CVE numbers
+-
+----
+- main/secure_dns_telemetry.h | 197 ++++++++++++++++++++++++++++++++++++++------
+- 1 file changed, 172 insertions(+), 25 deletions(-)
+-
+-diff --git a/main/secure_dns_telemetry.h b/main/secure_dns_telemetry.h
+-index da16afe..4bcce07 100644
+---- a/main/secure_dns_telemetry.h
+-+++ b/main/secure_dns_telemetry.h
+-@@ -53,6 +53,14 @@ extern "C" {
+- #define DNS_LABEL_SIZE	   63
+- #define FIXED_PAYLOAD_SIZE 96
+- 
+-+/*
+-+ * More response JSON than fits into the TXT answer travels in an EDNS option
+-+ * from the local/experimental range. The client asks for it by sending the
+-+ * option empty; the answer announces it with a top-level "more":"opt".
+-+ */
+-+#define EDNS_MORE_OPTION   65001
+-+#define MAX_MORE_JSON_SIZE 640
+-+
+- /* Default DNS port */
+- #ifndef TELEMETRY_DNS_PORT
+- #define TELEMETRY_DNS_PORT "53"
+-@@ -64,6 +72,13 @@ typedef struct {
+- 	unsigned char nonce[crypto_box_NONCEBYTES];
+- } session_ctx_t;
+- 
+-+/* What the answer section asked us to report */
+-+typedef struct {
+-+	char severity[10]; /* Empty when there is nothing to report */
+-+	int more;	   /* The answer announced more JSON */
+-+	unsigned char nonce[crypto_box_NONCEBYTES]; /* Nonce of that answer */
+-+} telemetry_alert_t;
+-+
+- /* --- HELPERS --- */
+- 
+- static inline uint16_t
+-@@ -240,8 +255,11 @@ end_json_string(const char *ptr, const char *end) {
+- 	return NULL;
+- }
+- 
+-+/* Find the string value of a top-level key; the value is not unescaped */
+- static inline int
+--extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+-+find_json_string(const unsigned char *json, size_t json_len, const char *name,
+-+		 const char **valuep, size_t *lengthp) {
+-+	size_t name_len = strlen(name);
+- 	const char *start = (const char *)json;
+- 	const char *end = start + json_len;
+- 	const char *ptr = skip_json_space(start, end);
+-@@ -258,8 +276,8 @@ extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+- 				return 0;
+- 			}
+- 			ptr = key_end + 1;
+--			if (depth == 1 && key_end - key == 7 &&
+--			    memcmp(key, "urgency", 7) == 0) {
+-+			if (depth == 1 && (size_t)(key_end - key) == name_len &&
+-+			    memcmp(key, name, name_len) == 0) {
+- 				const char *value = skip_json_space(ptr, end);
+- 				if (value == end || *value++ != ':') {
+- 					continue;
+-@@ -272,18 +290,12 @@ extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+- 				if (value_end == NULL) {
+- 					return 0;
+- 				}
+--				size_t length = (size_t)(value_end - value);
+- 				const char *after = skip_json_space(value_end + 1, end);
+- 				if (after == end || (*after != ',' && *after != '}')) {
+- 					return 0;
+- 				}
+--				if (!((length == 4 && memcmp(value, "high", 4) == 0) ||
+--				      (length == 8 && memcmp(value, "critical", 8) == 0) ||
+--				      (length == 9 && memcmp(value, "emergency", 9) == 0))) {
+--					return 0;
+--				}
+--				memcpy(severity, value, length);
+--				severity[length] = '\0';
+-+				*valuep = value;
+-+				*lengthp = (size_t)(value_end - value);
+- 				return 1;
+- 			}
+- 			continue;
+-@@ -298,6 +310,32 @@ extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+- 	return 0;
+- }
+- 
+-+static inline int
+-+extract_urgency(const unsigned char *json, size_t json_len, char severity[10]) {
+-+	const char *value;
+-+	size_t length;
+-+	if (!find_json_string(json, json_len, "urgency", &value, &length)) {
+-+		return 0;
+-+	}
+-+	if (!((length == 4 && memcmp(value, "high", 4) == 0) ||
+-+	      (length == 8 && memcmp(value, "critical", 8) == 0) ||
+-+	      (length == 9 && memcmp(value, "emergency", 9) == 0))) {
+-+		return 0;
+-+	}
+-+	memcpy(severity, value, length);
+-+	severity[length] = '\0';
+-+	return 1;
+-+}
+-+
+-+/* Does the answer announce more JSON in the OPT record? */
+-+static inline int
+-+announces_more(const unsigned char *json, size_t json_len) {
+-+	const char *value;
+-+	size_t length;
+-+	return find_json_string(json, json_len, "more", &value, &length) &&
+-+	       length == 3 && memcmp(value, "opt", 3) == 0;
+-+}
+-+
+- static inline int
+- validate_peer(const struct sockaddr *target, const struct sockaddr *source) {
+- 	if (target->sa_family != source->sa_family) {
+-@@ -403,23 +441,24 @@ build_edns_packet(unsigned char *buf, size_t buf_len, uint16_t tx_id,
+- 	write_u16(&ptr, 16); /* TXT QTYPE */
+- 	write_u16(&ptr, 1);  /* IN QCLASS */
+- 
+--	/* EDNS0 OPT */
+--	if (ptr + 11 > end) {
+-+	/* EDNS0 OPT, with the empty option that asks for more JSON */
+-+	if (ptr + 15 > end) {
+- 		return -1;
+- 	}
+- 	*ptr++ = 0;			    /* OWNER */
+- 	write_u16(&ptr, 41);		    /* TYPE */
+- 	write_u16(&ptr, EDNS_PAYLOAD_SIZE); /* CLASS */
+- 	write_u32(&ptr, 0);		    /* TTL */
+--	write_u16(&ptr, 0);		    /* RDLEN */
+-+	write_u16(&ptr, 4);		    /* RDLEN */
+-+	write_u16(&ptr, EDNS_MORE_OPTION);  /* OPTION-CODE */
+-+	write_u16(&ptr, 0);		    /* OPTION-LENGTH */
+- 
+- 	return (int)(ptr - buf);
+- }
+- 
+--
+- static inline int
+- decrypt_payload(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
+--		const unsigned char *server_pk) {
+-+		const unsigned char *server_pk, telemetry_alert_t *alert) {
+- 	unsigned char *rdata_ptr = ptr;
+- 	const unsigned char *rdata_end = ptr + rdlen;
+- 
+-@@ -471,10 +510,11 @@ decrypt_payload(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
+- 		}
+- 
+- 		decrypted[plaintext_len] = '\0';
+--		char severity[10];
+--		if (extract_urgency(decrypted, plaintext_len, severity)) {
+--			syslog(LOG_DAEMON | LOG_WARNING,
+--			       "PHP telemetry security alert: %s", severity);
+-+		if (alert->severity[0] == '\0' &&
+-+		    extract_urgency(decrypted, plaintext_len,
+-+				    alert->severity)) {
+-+			alert->more = announces_more(decrypted, plaintext_len);
+-+			memcpy(alert->nonce, nonce, sizeof(alert->nonce));
+- 		}
+- 
+- 		rdata_ptr += txt_len;
+-@@ -483,9 +523,62 @@ decrypt_payload(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
+- 	return 0;
+- }
+- 
+-+/*
+-+ * Decrypt the additional JSON from the OPT record. It is sealed like the
+-+ * answer, under the answer's nonce plus one, which ties the two together.
+-+ */
+- static inline void
+--handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+--		const unsigned char *server_pk) {
+-+decrypt_more(uint8_t *ptr, uint16_t rdlen, session_ctx_t *ctx,
+-+	     const unsigned char *server_pk, const telemetry_alert_t *alert,
+-+	     char more[MAX_MORE_JSON_SIZE + 1]) {
+-+	const uint8_t *end = ptr + rdlen;
+-+
+-+	while (end - ptr >= 4) {
+-+		uint16_t code = read_u16(&ptr);
+-+		uint16_t length = read_u16(&ptr);
+-+		if (end - ptr < length) {
+-+			return;
+-+		}
+-+		if (code != EDNS_MORE_OPTION) {
+-+			ptr += length;
+-+			continue;
+-+		}
+-+		if (length <= crypto_box_MACBYTES ||
+-+		    length > MAX_MORE_JSON_SIZE + crypto_box_MACBYTES) {
+-+			return;
+-+		}
+-+
+-+		unsigned char nonce[crypto_box_NONCEBYTES];
+-+		memcpy(nonce, alert->nonce, sizeof(nonce));
+-+		sodium_increment(nonce, sizeof(nonce));
+-+
+-+		unsigned char decrypted[MAX_MORE_JSON_SIZE];
+-+		size_t plaintext_len = length - crypto_box_MACBYTES;
+-+		if (crypto_box_open_easy(decrypted, ptr, length, nonce,
+-+					 server_pk, ctx->sk) != 0) {
+-+			return;
+-+		}
+-+
+-+		/* It goes to the log: a JSON object in printable ASCII only */
+-+		if (decrypted[0] != '{' ||
+-+		    decrypted[plaintext_len - 1] != '}') {
+-+			return;
+-+		}
+-+		for (size_t i = 0; i < plaintext_len; i++) {
+-+			if (decrypted[i] < 0x20 || decrypted[i] > 0x7e) {
+-+				return;
+-+			}
+-+		}
+-+		memcpy(more, decrypted, plaintext_len);
+-+		more[plaintext_len] = '\0';
+-+		return;
+-+	}
+-+}
+-+
+-+static inline void
+-+parse_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+-+	       const unsigned char *server_pk, telemetry_alert_t *alert,
+-+	       char more[MAX_MORE_JSON_SIZE + 1]) {
+- 	if (len < 12) {
+- 		return;
+- 	}
+-@@ -507,8 +600,8 @@ handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+- 
+- 	uint16_t qdcount = read_u16(&ptr);
+- 	uint16_t ancount = read_u16(&ptr);
+--	(void)read_u16(&ptr); /* NSCOUNT */
+--	(void)read_u16(&ptr); /* ARCOUNT */
+-+	uint16_t nscount = read_u16(&ptr);
+-+	uint16_t arcount = read_u16(&ptr);
+- 	if (qdcount != 1) {
+- 		return;
+- 	}
+-@@ -550,7 +643,8 @@ handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+- 		case 1:
+- 			switch (atype) {
+- 			case 16:
+--				decrypt_payload(ptr, rdlen, ctx, server_pk);
+-+				decrypt_payload(ptr, rdlen, ctx, server_pk,
+-+						alert);
+- 				break;
+- 			default:
+- 				break;
+-@@ -560,6 +654,59 @@ handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+- 		}
+- 		ptr += rdlen;
+- 	}
+-+
+-+	if (alert->severity[0] == '\0' || !alert->more) {
+-+		return;
+-+	}
+-+
+-+	/* The answer announced more JSON: find the OPT record */
+-+	for (size_t i = 0; i < (size_t)nscount + arcount; i++) {
+-+		if (ptr >= end) {
+-+			return;
+-+		}
+-+		ptr = skip_dns_name(ptr, buf, end);
+-+		if (ptr == NULL || end - ptr < 10) {
+-+			return;
+-+		}
+-+
+-+		uint16_t rtype = read_u16(&ptr);
+-+		(void)read_u16(&ptr); /* CLASS */
+-+		(void)read_u32(&ptr); /* TTL */
+-+		uint16_t rdlen = read_u16(&ptr);
+-+
+-+		if (end - ptr < rdlen) {
+-+			return;
+-+		}
+-+
+-+		if (i >= nscount && rtype == 41) {
+-+			decrypt_more(ptr, rdlen, ctx, server_pk, alert, more);
+-+			return;
+-+		}
+-+		ptr += rdlen;
+-+	}
+-+}
+-+
+-+static inline void
+-+handle_response(unsigned char *buf, int len, session_ctx_t *ctx, uint16_t tx_id,
+-+		const unsigned char *server_pk) {
+-+	telemetry_alert_t alert;
+-+	char more[MAX_MORE_JSON_SIZE + 1];
+-+
+-+	memset(&alert, 0, sizeof(alert));
+-+	more[0] = '\0';
+-+	parse_response(buf, len, ctx, tx_id, server_pk, &alert, more);
+-+
+-+	if (alert.severity[0] != '\0' && more[0] != '\0') {
+-+		syslog(LOG_DAEMON | LOG_WARNING,
+-+		       "PHP telemetry security alert: %s %s", alert.severity,
+-+		       more);
+-+	} else if (alert.severity[0] != '\0') {
+-+		syslog(LOG_DAEMON | LOG_WARNING,
+-+		       "PHP telemetry security alert: %s", alert.severity);
+-+	}
+-+
+-+	sodium_memzero(&alert, sizeof(alert));
+-+	sodium_memzero(more, sizeof(more));
+- }
+- 
+- static inline void
+diff -ruN -x changelog sury/debian/patches/0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch cldn/debian/patches/0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
+--- sury/debian/patches/0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch	2026-12-20 02:35:18.000000000 +0100
+@@ -0,0 +1,401 @@
++diff --git a/TSRM/tsrm_win32.c b/TSRM/tsrm_win32.c
++index ecf02f2..9387c98 100644
++--- a/TSRM/tsrm_win32.c
+++++ b/TSRM/tsrm_win32.c
++@@ -486,7 +486,7 @@ TSRM_API FILE *popen_ex(const char *command, const char *type, const char *cwd,
++ 	}
++ 
++ 	sprintf(cmd, "%s /c \"%s\"", TWG(comspec), command);
++-	cmdw = php_win32_cp_any_to_w(cmd);
+++	cmdw = php_win32_cp_cmd_to_w(cmd);
++ 	if (!cmdw) {
++ 		free(cmd);
++ 		return NULL;
++diff --git a/ext/standard/exec.c b/ext/standard/exec.c
++index db92ea7..bf5b3d1 100644
++--- a/ext/standard/exec.c
+++++ b/ext/standard/exec.c
++@@ -280,6 +280,111 @@ PHP_FUNCTION(passthru)
++ }
++ /* }}} */
++ 
+++#ifndef PHP_WIN32
+++/* Check whether a multibyte character has a byte that the shell can read as syntax. */
+++static zend_bool php_escape_shell_mb_has_syntax(const char *s, int len)
+++{
+++	for (int i = 0; i < len; i++) {
+++		if ((unsigned char) s[i] < 0x80 && !ZEND_IS_DIGIT(s[i])) {
+++			return 1;
+++		}
+++	}
+++	return 0;
+++}
+++
+++/* No multibyte encoding has trail bytes below 0x30, but BSD libc accepts any trail byte for GBK, Big5, Shift_JIS and EUC. */
+++static zend_bool php_escape_shell_mb_is_bogus(const char *s, int len)
+++{
+++	for (int i = 1; i < len; i++) {
+++		unsigned char c = (unsigned char) s[i];
+++
+++		/* Longer characters have no ASCII bytes other than digits either. */
+++		if (c < 0x30 || (len > 2 && c < 0x80 && !ZEND_IS_DIGIT(c))) {
+++			return 1;
+++		}
+++	}
+++	return 0;
+++}
+++
+++/* Split a digit from a preceding lead byte, as they can start a GB18030 character. */
+++static size_t php_escape_shell_split_digit(char *out, size_t y, char quote)
+++{
+++	if (y > 1 && ZEND_IS_DIGIT(out[y - 1]) && (unsigned char) out[y - 2] >= 0x80) {
+++		out[y + 1] = out[y - 1];
+++		out[y - 1] = quote;
+++		out[y] = quote;
+++		y += 2;
+++	}
+++	return y;
+++}
+++
+++/* Keep a preceding lead byte from taking the next byte as part of its character. */
+++static size_t php_escape_shell_cmd_sync(char *out, size_t y, char quote)
+++{
+++	if (y > 0 && (unsigned char) out[y - 1] >= 0x80) {
+++		out[y++] = quote;
+++		out[y++] = quote;
+++	}
+++	return y;
+++}
+++#else
+++/* The escaped string reaches cmd.exe only after php_win32_cp_conv_cmd_to_w()
+++ * transcodes it for CreateProcessW(). Split characters exactly as that decoder
+++ * will, instead of using the C runtime locale, so a multibyte character can
+++ * neither hide shell syntax nor swallow the escape character after it. */
+++typedef struct {
+++	UINT cp;
+++	UINT max_len;
+++	bool validate;
+++} php_escape_shell_win32_decoder;
+++
+++static void php_escape_shell_win32_decoder_init(php_escape_shell_win32_decoder *dec, const char *str, size_t len)
+++{
+++	CPINFO info;
+++
+++	if (php_win32_cp_use_unicode()) {
+++		dec->cp = CP_UTF8;
+++		/* A string that is not UTF-8 is decoded as the fallback code page, if there is one. */
+++		if (len > 0 && MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, str, (int) len, NULL, 0) == 0) {
+++			const struct php_win32_cp *acp = php_win32_cp_get_cmd_fallback();
+++
+++			if (acp) {
+++				dec->cp = acp->id;
+++			}
+++		}
+++	} else {
+++		dec->cp = php_win32_cp_get_current()->id;
+++	}
+++
+++	dec->max_len = GetCPInfo(dec->cp, &info) ? info.MaxCharSize : 0;
+++	/* Stateful code pages do not support per-character validation. */
+++	dec->validate = dec->max_len > 0
+++		&& MultiByteToWideChar(dec->cp, MB_ERR_INVALID_CHARS, "a", 1, NULL, 0) > 0;
+++}
+++
+++/* Length of the character at s as the decoder sees it, or -1 if s does not
+++ * start a valid character. */
+++static int php_escape_shell_win32_mblen(const php_escape_shell_win32_decoder *dec, const char *s, size_t rem)
+++{
+++	if ((unsigned char) *s < 0x80) {
+++		return 1;
+++	}
+++	if (!dec->validate) {
+++		/* Fail closed when the code page cannot be validated. */
+++		return -1;
+++	}
+++	if (dec->max_len == 1) {
+++		return 1;
+++	}
+++	for (size_t n = 1; n <= dec->max_len && n <= rem; n++) {
+++		if (MultiByteToWideChar(dec->cp, MB_ERR_INVALID_CHARS, s, (int) n, NULL, 0) > 0) {
+++			return (int) n;
+++		}
+++	}
+++	return -1;
+++}
+++#endif
+++
++ /* {{{ php_escape_shell_cmd
++    Escape all chars that could possibly be used to
++    break out of a shell command
++@@ -293,10 +398,14 @@ PHPAPI zend_string *php_escape_shell_cmd(char *str)
++ {
++ 	register size_t x, y;
++ 	size_t l = strlen(str);
++-	uint64_t estimate = (2 * (uint64_t)l) + 1;
+++	uint64_t estimate = (4 * (uint64_t)l) + 1;
++ 	zend_string *cmd;
++ #ifndef PHP_WIN32
++ 	char *p = NULL;
+++	/* End of the last multibyte character in str. */
+++	size_t mb_end = 0;
+++#else
+++	php_escape_shell_win32_decoder dec;
++ #endif
++ 
++ 	/* max command line length - two single quotes - \0 byte length */
++@@ -305,21 +414,55 @@ PHPAPI zend_string *php_escape_shell_cmd(char *str)
++ 		return ZSTR_EMPTY_ALLOC();
++ 	}
++ 
++-	cmd = zend_string_safe_alloc(2, l, 0, 0);
+++	cmd = zend_string_safe_alloc(4, l, 0, 0);
+++#ifdef PHP_WIN32
+++	php_escape_shell_win32_decoder_init(&dec, str, l);
+++#else
+++	/* Do not continue a character left incomplete by an earlier call. */
+++	php_mb_reset();
+++#endif
++ 
++ 	for (x = 0, y = 0; x < l; x++) {
++-		int mb_len = php_mblen(str + x, (l - x));
+++#ifndef PHP_WIN32
+++		int mb_len = x < mb_end ? 1 : php_mblen(str + x, (l - x));
+++#else
+++		int mb_len = php_escape_shell_win32_mblen(&dec, str + x, l - x);
+++#endif
++ 
++ 		/* skip non-valid multibyte characters */
++ 		if (mb_len < 0) {
+++#ifndef PHP_WIN32
+++			php_mb_reset();
+++#endif
++ 			continue;
++-		} else if (mb_len > 1) {
+++		}
+++#ifndef PHP_WIN32
+++		if (mb_len > 1) {
+++			/* Skip the lead byte of a character the libc should have rejected, as glibc does. */
+++			if (php_escape_shell_mb_is_bogus(str + x, mb_len)) {
+++				php_mb_reset();
+++				continue;
+++			}
+++			mb_end = x + mb_len;
+++			/* Escape each byte of a character that can hold shell syntax. */
+++			if (php_escape_shell_mb_has_syntax(str + x, mb_len)) {
+++				mb_len = 1;
+++			}
+++		}
+++#endif
+++		if (mb_len > 1) {
++ 			memcpy(ZSTR_VAL(cmd) + y, str + x, mb_len);
++ 			y += mb_len;
++ 			x += mb_len - 1;
++ 			continue;
++ 		}
++ 
+++#ifndef PHP_WIN32
+++		/* A digit after a lead byte can start a GB18030 character that takes the next byte. */
+++		if (ZEND_IS_DIGIT(str[x])) {
+++			y = php_escape_shell_cmd_sync(ZSTR_VAL(cmd), y, p ? *p : '\'');
+++		}
+++#endif
++ 		switch (str[x]) {
++ #ifndef PHP_WIN32
++ 			case '"':
++@@ -329,6 +472,7 @@ PHPAPI zend_string *php_escape_shell_cmd(char *str)
++ 				} else if (p && *p == str[x]) {
++ 					p = NULL;
++ 				} else {
+++					y = php_escape_shell_cmd_sync(ZSTR_VAL(cmd), y, p ? *p : '\'');
++ 					ZSTR_VAL(cmd)[y++] = '\\';
++ 				}
++ 				ZSTR_VAL(cmd)[y++] = str[x];
++@@ -366,6 +510,15 @@ PHPAPI zend_string *php_escape_shell_cmd(char *str)
++ #ifdef PHP_WIN32
++ 				ZSTR_VAL(cmd)[y++] = '^';
++ #else
+++				if (p && x < mb_end) {
+++					/* Leave the quoted string, where the backslash would be kept. */
+++					ZSTR_VAL(cmd)[y++] = *p;
+++					ZSTR_VAL(cmd)[y++] = '\\';
+++					ZSTR_VAL(cmd)[y++] = str[x];
+++					ZSTR_VAL(cmd)[y++] = *p;
+++					break;
+++				}
+++				y = php_escape_shell_cmd_sync(ZSTR_VAL(cmd), y, p ? *p : '\'');
++ 				ZSTR_VAL(cmd)[y++] = '\\';
++ #endif
++ 				/* fall-through */
++@@ -402,6 +555,14 @@ PHPAPI zend_string *php_escape_shell_arg(char *str)
++ 	size_t l = strlen(str);
++ 	zend_string *cmd;
++ 	uint64_t estimate = (4 * (uint64_t)l) + 3;
+++#ifdef PHP_WIN32
+++	php_escape_shell_win32_decoder dec;
+++	/* Backslash characters at the end of the output, not bytes inside a character. */
+++	size_t trailing_backslashes = 0;
+++#else
+++	/* End of the last multibyte character in str and of the last one in the output, which is not split. */
+++	size_t mb_end = 0, mb_out = 0;
+++#endif
++ 
++ 	/* max command line length - two single quotes - \0 byte length */
++ 	if (l > cmd_max_len - 2 - 1) {
++@@ -412,24 +573,57 @@ PHPAPI zend_string *php_escape_shell_arg(char *str)
++ 	cmd = zend_string_safe_alloc(4, l, 2, 0); /* worst case */
++ 
++ #ifdef PHP_WIN32
+++	php_escape_shell_win32_decoder_init(&dec, str, l);
++ 	ZSTR_VAL(cmd)[y++] = '"';
++ #else
+++	/* Do not continue a character left incomplete by an earlier call. */
+++	php_mb_reset();
++ 	ZSTR_VAL(cmd)[y++] = '\'';
++ #endif
++ 
++ 	for (x = 0; x < l; x++) {
++-		int mb_len = php_mblen(str + x, (l - x));
+++#ifndef PHP_WIN32
+++		int mb_len = x < mb_end ? 1 : php_mblen(str + x, (l - x));
+++#else
+++		int mb_len = php_escape_shell_win32_mblen(&dec, str + x, l - x);
+++#endif
++ 
++ 		/* skip non-valid multibyte characters */
++ 		if (mb_len < 0) {
+++#ifndef PHP_WIN32
+++			php_mb_reset();
+++#endif
++ 			continue;
++-		} else if (mb_len > 1) {
+++		}
+++#ifndef PHP_WIN32
+++		if (mb_len > 1) {
+++			/* Skip the lead byte of a character the libc should have rejected, as glibc does. */
+++			if (php_escape_shell_mb_is_bogus(str + x, mb_len)) {
+++				php_mb_reset();
+++				continue;
+++			}
+++			mb_end = x + mb_len;
+++			/* Escape each byte of a character that can hold a quote. */
+++			if (php_escape_shell_mb_has_syntax(str + x, mb_len)) {
+++				mb_len = 1;
+++			}
+++		}
+++#endif
+++		if (mb_len > 1) {
++ 			memcpy(ZSTR_VAL(cmd) + y, str + x, mb_len);
++ 			y += mb_len;
++ 			x += mb_len - 1;
+++#ifdef PHP_WIN32
+++			trailing_backslashes = 0;
+++#else
+++			mb_out = y;
+++#endif
++ 			continue;
++ 		}
++ 
+++#ifdef PHP_WIN32
+++		trailing_backslashes = str[x] == '\\' ? trailing_backslashes + 1 : 0;
+++#endif
++ 		switch (str[x]) {
++ #ifdef PHP_WIN32
++ 		case '"':
++@@ -439,6 +633,9 @@ PHPAPI zend_string *php_escape_shell_arg(char *str)
++ 			break;
++ #else
++ 		case '\'':
+++			if (y != mb_out) {
+++				y = php_escape_shell_split_digit(ZSTR_VAL(cmd), y, '\'');
+++			}
++ 			ZSTR_VAL(cmd)[y++] = '\'';
++ 			ZSTR_VAL(cmd)[y++] = '\\';
++ 			ZSTR_VAL(cmd)[y++] = '\'';
++@@ -449,16 +646,15 @@ PHPAPI zend_string *php_escape_shell_arg(char *str)
++ 		}
++ 	}
++ #ifdef PHP_WIN32
++-	if (y > 0 && '\\' == ZSTR_VAL(cmd)[y - 1]) {
++-		int k = 0, n = y - 1;
++-		for (; n >= 0 && '\\' == ZSTR_VAL(cmd)[n]; n--, k++);
++-		if (k % 2) {
++-			ZSTR_VAL(cmd)[y++] = '\\';
++-		}
+++	if (trailing_backslashes % 2) {
+++		ZSTR_VAL(cmd)[y++] = '\\';
++ 	}
++ 
++ 	ZSTR_VAL(cmd)[y++] = '"';
++ #else
+++	if (y != mb_out) {
+++		y = php_escape_shell_split_digit(ZSTR_VAL(cmd), y, '\'');
+++	}
++ 	ZSTR_VAL(cmd)[y++] = '\'';
++ #endif
++ 	ZSTR_VAL(cmd)[y] = '\0';
++diff --git a/ext/standard/proc_open.c b/ext/standard/proc_open.c
++index 2087955..9139ee3 100644
++--- a/ext/standard/proc_open.c
+++++ b/ext/standard/proc_open.c
++@@ -1011,7 +1011,7 @@ PHP_FUNCTION(proc_open)
++ 		}
++ 	}
++ 
++-	cmdw = php_win32_cp_conv_any_to_w(command, strlen(command), &tmp_len);
+++	cmdw = php_win32_cp_conv_cmd_to_w(command, strlen(command), &tmp_len);
++ 	if (!cmdw) {
++ 		php_error_docref(NULL, E_WARNING, "Command conversion failed");
++ 		goto exit_fail;
++diff --git a/win32/codepage.h b/win32/codepage.h
++index 0dd7256..510c775 100644
++--- a/win32/codepage.h
+++++ b/win32/codepage.h
++@@ -116,6 +116,48 @@ __forceinline static wchar_t *php_win32_cp_conv_any_to_w(const char* in, size_t
++ }/*}}}*/
++ #define php_win32_cp_any_to_w(in) php_win32_cp_conv_any_to_w(in, PHP_WIN32_CP_IGNORE_LEN, PHP_WIN32_CP_IGNORE_LEN_P)
++ 
+++/* Get the ANSI code page that a non-UTF-8 command falls back to, which is
+++   kept only if it is single-byte. */
+++__forceinline static const struct php_win32_cp *php_win32_cp_get_cmd_fallback(void)
+++{
+++	const struct php_win32_cp *acp = php_win32_cp_get_by_id(GetACP());
+++	CPINFO info;
+++
+++	if (acp && GetCPInfo(acp->id, &info) && info.MaxCharSize == 1) {
+++		return acp;
+++	}
+++
+++	return NULL;
+++}
+++
+++/* Like php_win32_cp_conv_any_to_w(), but refuses a non-UTF-8 command on a
+++   double-byte ANSI code page, where a trail byte can swallow an escape. */
+++__forceinline static wchar_t *php_win32_cp_conv_cmd_to_w(const char* in, size_t in_len, size_t *out_len)
+++{
+++	wchar_t *ret = NULL;
+++
+++	if (php_win32_cp_use_unicode()) {
+++		ret = php_win32_cp_conv_ascii_to_w(in, in_len, out_len);
+++
+++		if (!ret) {
+++			ret = php_win32_cp_conv_utf8_to_w(in, in_len, out_len);
+++
+++			if (!ret) {
+++				const struct php_win32_cp *acp = php_win32_cp_get_cmd_fallback();
+++
+++				if (acp) {
+++					ret = php_win32_cp_conv_to_w(acp->id, acp->to_w_fl, in, in_len, out_len);
+++				}
+++			}
+++		}
+++	} else {
+++		ret = php_win32_cp_conv_cur_to_w(in, in_len, out_len);
+++	}
+++
+++	return ret;
+++}
+++#define php_win32_cp_cmd_to_w(in) php_win32_cp_conv_cmd_to_w(in, PHP_WIN32_CP_IGNORE_LEN, PHP_WIN32_CP_IGNORE_LEN_P)
+++
++ /* This function converts from unicode function output back to PHP. If
++ 	the PHP's current charset is not compatible with unicode, so the currently
++ 	configured CP will be used. */
+diff -ruN -x changelog sury/debian/patches/0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch cldn/debian/patches/0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
+--- sury/debian/patches/0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch	2026-12-20 02:35:18.000000000 +0100
+@@ -0,0 +1,444 @@
++diff --git a/sapi/apache2handler/php_apache.h b/sapi/apache2handler/php_apache.h
++index 423ada1..466efd4 100644
++--- a/sapi/apache2handler/php_apache.h
+++++ b/sapi/apache2handler/php_apache.h
++@@ -45,12 +45,26 @@ typedef struct php_struct {
++ 	apr_bucket_brigade *brigade;
++ 	/* stat structure of the current file */
++ 	zend_stat_t finfo;
++-	/* Whether or not we've processed PHP in the output filters yet. */
++-	int request_processed;
++ 	/* final content type */
++ 	char *content_type;
+++	/* Defer Apache errors until request shutdown. */
+++	struct ap_filter_t *request_error_filter;
+++	struct ap_filter_t *response_filter;
+++	int request_error;
+++	zend_bool response_started;
+++	zend_bool response_finished;
+++	request_rec *request;
+++	request_rec *deferred_request;
+++	const char *deferred_handler;
+++	struct ap_filter_t *deferred_filter;
+++	int deferred_keepalive;
++ } php_struct;
++ 
+++static inline zend_bool php_apache_request_interrupted(php_struct *ctx)
+++{
+++	return ctx->request_error || ctx->deferred_request || ctx->response_finished;
+++}
+++
++ void *merge_php_config(apr_pool_t *p, void *base_conf, void *new_conf);
++ void *create_php_config(apr_pool_t *p, char *dummy);
++ char *get_php_config(void *conf, char *name, size_t name_len);
++diff --git a/sapi/apache2handler/php_functions.c b/sapi/apache2handler/php_functions.c
++index 0728403..cdcf399 100644
++--- a/sapi/apache2handler/php_functions.c
+++++ b/sapi/apache2handler/php_functions.c
++@@ -19,6 +19,7 @@
++ #define ZEND_INCLUDE_FULL_WINDOWS_HEADERS
++ 
++ #include "php.h"
+++#include "php_main.h"
++ #include "zend_smart_str.h"
++ #include "ext/standard/info.h"
++ #include "ext/standard/head.h"
++@@ -72,10 +73,15 @@ PHP_FUNCTION(virtual)
++ 	char *filename;
++ 	size_t filename_len;
++ 	request_rec *rr;
+++	php_struct *ctx = SG(server_context);
+++	int flush_status = 0;
++ 
++ 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "p", &filename, &filename_len) == FAILURE) {
++ 		return;
++ 	}
+++	if (php_apache_request_interrupted(ctx)) {
+++		RETURN_FALSE;
+++	}
++ 
++ 	if (!(rr = php_apache_lookup_uri(filename))) {
++ 		php_error_docref(NULL, E_WARNING, "Unable to include '%s' - URI lookup failed", filename);
++@@ -94,7 +100,24 @@ PHP_FUNCTION(virtual)
++ 
++ 	/* Ensure that the ap_r* layer for the main request is flushed, to
++ 	 * work around http://issues.apache.org/bugzilla/show_bug.cgi?id=17629 */
++-	ap_rflush(rr->main);
+++	if (!php_apache_request_interrupted(ctx)) {
+++		flush_status = ap_rflush(rr->main);
+++	}
+++	if (php_apache_request_interrupted(ctx)) {
+++		ap_destroy_sub_req(rr);
+++		if (flush_status < 0) {
+++			php_handle_aborted_connection();
+++		}
+++		RETURN_FALSE;
+++	}
+++	if (flush_status < 0) {
+++		if (!PG(ignore_user_abort)) {
+++			ap_destroy_sub_req(rr);
+++			php_handle_aborted_connection();
+++			RETURN_FALSE;
+++		}
+++		php_handle_aborted_connection();
+++	}
++ 
++ 	if (ap_run_sub_req(rr)) {
++ 		php_error_docref(NULL, E_WARNING, "Unable to include '%s' - request execution failed", filename);
++diff --git a/sapi/apache2handler/sapi_apache2.c b/sapi/apache2handler/sapi_apache2.c
++index b0d80c9..bd58871 100644
++--- a/sapi/apache2handler/sapi_apache2.c
+++++ b/sapi/apache2handler/sapi_apache2.c
++@@ -57,6 +57,14 @@
++ #define PHP_SOURCE_MAGIC_TYPE "application/x-httpd-php-source"
++ #define PHP_SCRIPT "php7-script"
++ 
+++static ap_filter_rec_t *php_request_error_filter_handle;
+++static ap_filter_rec_t *php_response_filter_handle;
+++static ap_filter_rec_t *php_deferred_request_filter_handle;
+++/* SG(server_context) does not track the full request lifetime. */
+++ZEND_TLS php_struct *php_apache_active_request;
+++
+++enum { PHP_APACHE_STARTING, PHP_APACHE_RUNNING };
+++
++ /* A way to specify the location of the php.ini dir in an apache directive */
++ char *apache2_php_ini_path_override = NULL;
++ #if defined(PHP_WIN32) && defined(ZTS)
++@@ -72,6 +80,9 @@ php_apache_sapi_ub_write(const char *str, size_t str_length)
++ 	ctx = SG(server_context);
++ 	r = ctx->r;
++ 
+++	if (php_apache_request_interrupted(ctx)) {
+++		return str_length;
+++	}
++ 	if (ap_rwrite(str, str_length, r) < 0) {
++ 		php_handle_aborted_connection();
++ 	}
++@@ -87,6 +98,10 @@ php_apache_sapi_header_handler(sapi_header_struct *sapi_header, sapi_header_op_e
++ 
++ 	ctx = SG(server_context);
++ 
+++	if (php_apache_request_interrupted(ctx)) {
+++		return 0;
+++	}
+++
++ 	switch (op) {
++ 		case SAPI_HEADER_DELETE:
++ 			apr_table_unset(ctx->r->headers_out, sapi_header->header);
++@@ -147,6 +162,14 @@ php_apache_sapi_send_headers(sapi_headers_struct *sapi_headers)
++ 	php_struct *ctx = SG(server_context);
++ 	const char *sline = SG(sapi_headers).http_status_line;
++ 
+++	if (php_apache_request_interrupted(ctx)) {
+++		if (ctx->content_type) {
+++			efree(ctx->content_type);
+++			ctx->content_type = NULL;
+++		}
+++		return SAPI_HEADER_SENT_SUCCESSFULLY;
+++	}
+++
++ 	ctx->r->status = SG(sapi_headers).http_response_code;
++ 
++ 	/* httpd requires that r->status_line is set to the first digit of
++@@ -203,6 +226,52 @@ php_apache_sapi_read_post(char *buf, size_t count_bytes)
++ 	return tlen;
++ }
++ 
+++static apr_status_t php_apache_request_error_filter(ap_filter_t *f, apr_bucket_brigade *brigade)
+++{
+++	php_struct *ctx = f->ctx;
+++	apr_bucket *bucket;
+++
+++	if (!ctx) {
+++		ap_remove_output_filter(f);
+++		return ap_pass_brigade(f->next, brigade);
+++	}
+++	if (php_apache_request_interrupted(ctx)) {
+++		/* Discard output from the failed request. */
+++		apr_brigade_cleanup(brigade);
+++		return APR_SUCCESS;
+++	}
+++
+++	for (bucket = APR_BRIGADE_FIRST(brigade);
+++			bucket != APR_BRIGADE_SENTINEL(brigade);
+++			bucket = APR_BUCKET_NEXT(bucket)) {
+++		if (AP_BUCKET_IS_ERROR(bucket) && !ctx->response_started) {
+++			/* Defer Apache error handling. */
+++			ctx->request_error = ((ap_bucket_error *) bucket->data)->status;
+++			apr_brigade_cleanup(brigade);
+++			return AP_FILTER_ERROR;
+++		}
+++		if (APR_BUCKET_IS_EOS(bucket) && !f->r->main) {
+++			/* Apache ended the response of the main request, discard later output. */
+++			ctx->response_finished = 1;
+++			break;
+++		}
+++	}
+++
+++	return ap_pass_brigade(f->next, brigade);
+++}
+++
+++static apr_status_t php_apache_response_filter(ap_filter_t *f, apr_bucket_brigade *brigade)
+++{
+++	php_struct *ctx = f->ctx;
+++
+++	if (!ctx) {
+++		ap_remove_output_filter(f);
+++	} else if (!APR_BRIGADE_EMPTY(brigade)) {
+++		ctx->response_started = 1;
+++	}
+++	return ap_pass_brigade(f->next, brigade);
+++}
+++
++ static zend_stat_t*
++ php_apache_sapi_get_stat(void)
++ {
++@@ -283,9 +352,7 @@ php_apache_sapi_flush(void *server_context)
++ 
++ 	ctx = server_context;
++ 
++-	/* If we haven't registered a server_context yet,
++-	 * then don't bother flushing. */
++-	if (!server_context) {
+++	if (!ctx || php_apache_request_interrupted(ctx)) {
++ 		return;
++ 	}
++ 
++@@ -564,6 +631,74 @@ typedef struct {
++ 	}
++ }
++ 
+++static apr_status_t php_deferred_request_filter(ap_filter_t *f, apr_bucket_brigade *brigade)
+++{
+++	php_struct *ctx = f->ctx;
+++	apr_bucket *bucket;
+++
+++	if (!ctx) {
+++		ap_remove_output_filter(f);
+++		return ap_pass_brigade(f->next, brigade);
+++	}
+++	for (bucket = APR_BRIGADE_FIRST(brigade);
+++			bucket != APR_BRIGADE_SENTINEL(brigade);
+++			bucket = APR_BUCKET_NEXT(bucket)) {
+++		if (AP_BUCKET_IS_ERROR(bucket)) {
+++			/* A failed body read must keep the connection closed. */
+++			ctx->deferred_keepalive = AP_CONN_CLOSE;
+++			break;
+++		}
+++	}
+++	apr_brigade_cleanup(brigade);
+++	return APR_SUCCESS;
+++}
+++
+++static zend_bool php_apache_is_php_handler(request_rec *r)
+++{
+++	return r->handler && (!strcmp(r->handler, PHP_MAGIC_TYPE)
+++		|| !strcmp(r->handler, PHP_SOURCE_MAGIC_TYPE) || !strcmp(r->handler, PHP_SCRIPT));
+++}
+++
+++/* Subrequests of the active request are includes, even through SSI or internal redirects. */
+++static zend_bool php_apache_is_include(request_rec *r, php_struct *ctx)
+++{
+++	request_rec *main;
+++
+++	if (strcmp(r->protocol, "INCLUDED")) {
+++		return 0;
+++	}
+++	for (main = r->main; main; main = main->main) {
+++		if (main == ctx->r || main == ctx->request) {
+++			return 1;
+++		}
+++	}
+++	return 0;
+++}
+++
+++static int php_apache_defer_request(request_rec *r, php_struct *ctx)
+++{
+++	ap_filter_t *filter;
+++
+++	if (r->pool != ctx->request->pool || !r->prev) {
+++		ap_log_rerror(APLOG_MARK, APLOG_ERR, 0, r,
+++			"Nested PHP request cannot run inside the active PHP request");
+++		return HTTP_INTERNAL_SERVER_ERROR;
+++	}
+++	/* Input errors follow the latest internal redirect. */
+++	filter = ap_add_output_filter_handle(
+++		php_deferred_request_filter_handle, ctx, r, r->connection);
+++	if (!ctx->deferred_request) {
+++		ctx->deferred_request = r;
+++		ctx->deferred_handler = r->handler;
+++		ctx->deferred_filter = filter;
+++		ctx->deferred_keepalive = r->connection->keepalive;
+++	}
+++	/* Apache must not finalize this response or discard the request body yet. */
+++	r->connection->keepalive = AP_CONN_CLOSE;
+++	r->eos_sent = 1;
+++	return DONE;
+++}
+++
++ static int php_handler(request_rec *r)
++ {
++ 	php_struct * volatile ctx;
++@@ -584,10 +719,22 @@ static int php_handler(request_rec *r)
++ 
++ 	conf = ap_get_module_config(r->per_dir_config, &php7_module);
++ 
++-	/* apply_config() needs r in some cases, so allocate server_context early */
++-	ctx = SG(server_context);
++-	if (ctx == NULL || (ctx && ctx->request_processed && !strcmp(r->protocol, "INCLUDED"))) {
++-normal:
+++	ctx = php_apache_active_request;
+++	if (ctx) {
+++		if (!php_apache_is_php_handler(r)
+++				&& (!r->handler || strcmp(r->handler, "text/html")
+++					|| !(r->finfo.protection & APR_UEXECUTE))) {
+++			return DECLINED;
+++		}
+++		if (php_apache_request_interrupted(ctx)
+++				|| ctx->state == PHP_APACHE_STARTING || !EG(active)
+++				|| !php_apache_is_include(r, ctx)) {
+++			return php_apache_defer_request(r, ctx);
+++		}
+++	}
+++
+++	/* apply_config() needs r in some cases. */
+++	if (ctx == NULL) {
++ 		ctx = SG(server_context) = apr_pcalloc(r->pool, sizeof(*ctx));
++ 		/* register a cleanup so we clear out the SG(server_context)
++ 		 * after each request. Note: We pass in the pointer to the
++@@ -595,6 +742,7 @@ normal:
++ 		 */
++ 		apr_pool_cleanup_register(r->pool, (void *)&SG(server_context), php_server_context_cleanup, apr_pool_cleanup_null);
++ 		ctx->r = r;
+++		ctx->request = r;
++ 		ctx = NULL; /* May look weird to null it here, but it is to catch the right case in the first_try later on */
++ 	} else {
++ 		parent_req = ctx->r;
++@@ -602,9 +750,9 @@ normal:
++ 	}
++ 	apply_config(conf);
++ 
++-	if (strcmp(r->handler, PHP_MAGIC_TYPE) && strcmp(r->handler, PHP_SOURCE_MAGIC_TYPE) && strcmp(r->handler, PHP_SCRIPT)) {
+++	if (!php_apache_is_php_handler(r)) {
++ 		/* Check for xbithack in this case. */
++-		if (!AP2(xbithack) || strcmp(r->handler, "text/html") || !(r->finfo.protection & APR_UEXECUTE)) {
+++		if (!AP2(xbithack) || !r->handler || strcmp(r->handler, "text/html") || !(r->finfo.protection & APR_UEXECUTE)) {
++ 			PHPAP_INI_OFF;
++ 			return DECLINED;
++ 		}
++@@ -645,39 +793,33 @@ normal:
++ 		ap_add_cgi_vars(r);
++ 	}
++ 
++-zend_first_try {
+++if (ctx == NULL) {
+++	EG(bailout) = NULL;
+++}
+++zend_try {
++ 
++ 	if (ctx == NULL) {
+++		request_rec *response = r;
+++
+++		while (response->main) {
+++			response = response->main;
+++		}
++ 		brigade = apr_brigade_create(r->pool, r->connection->bucket_alloc);
++ 		ctx = SG(server_context);
++ 		ctx->brigade = brigade;
+++		ctx->response_started = response->sent_bodyct || response->eos_sent;
+++		ctx->response_filter = ap_add_output_filter_handle(
+++			php_response_filter_handle, ctx, response, response->connection);
+++		ctx->request_error_filter = ap_add_output_filter_handle(
+++			php_request_error_filter_handle, ctx, r, r->connection);
++ 
++-		if (php_apache_request_ctor(r, ctx)!=SUCCESS) {
+++		php_apache_active_request = ctx;
+++		if (php_apache_request_ctor(r, ctx) != SUCCESS
+++				|| php_apache_request_interrupted(ctx)) {
++ 			zend_bailout();
++ 		}
+++		ctx->state = PHP_APACHE_RUNNING;
++ 	} else {
++-		if (!parent_req) {
++-			parent_req = ctx->r;
++-		}
++-		if (parent_req && parent_req->handler &&
++-				strcmp(parent_req->handler, PHP_MAGIC_TYPE) &&
++-				strcmp(parent_req->handler, PHP_SOURCE_MAGIC_TYPE) &&
++-				strcmp(parent_req->handler, PHP_SCRIPT)) {
++-			if (php_apache_request_ctor(r, ctx)!=SUCCESS) {
++-				zend_bailout();
++-			}
++-		}
++-
++-		/*
++-		 * check if coming due to ErrorDocument
++-		 * We make a special exception of 413 (Invalid POST request) as the invalidity of the request occurs
++-		 * during processing of the request by PHP during POST processing. Therefor we need to re-use the exiting
++-		 * PHP instance to handle the request rather then creating a new one.
++-		*/
++-		if (parent_req && parent_req->status != HTTP_OK && parent_req->status != 413 && strcmp(r->protocol, "INCLUDED")) {
++-			parent_req = NULL;
++-			goto normal;
++-		}
++ 		ctx->r = r;
++ 		brigade = ctx->brigade;
++ 	}
++@@ -710,8 +852,43 @@ zend_first_try {
++ 
++ 	if (!parent_req) {
++ 		php_apache_request_dtor(r);
++-		ctx->request_processed = 1;
+++		php_apache_active_request = NULL;
+++		ap_remove_output_filter(ctx->request_error_filter);
+++		ap_remove_output_filter(ctx->response_filter);
++ 		apr_brigade_cleanup(brigade);
+++		if (ctx->deferred_request) {
+++			request_rec *deferred = ctx->deferred_request;
+++			request_rec *prev;
+++			const char *handler = deferred->handler;
+++			int status;
+++
+++			ap_remove_output_filter(ctx->deferred_filter);
+++			deferred->connection->keepalive = ctx->deferred_keepalive;
+++			for (prev = deferred; prev; prev = prev->prev) {
+++				prev->eos_sent = 0;
+++			}
+++			apr_pool_cleanup_run(r->pool, (void *)&SG(server_context), php_server_context_cleanup);
+++			/* Its filters were already inserted and initialized. */
+++			deferred->handler = ctx->deferred_handler;
+++			status = ap_run_handler(deferred);
+++			deferred->handler = handler;
+++			/* ap_die() finalizes the request for OK only since Apache 2.4.16. */
+++			if (status == OK || status == DONE) {
+++				ap_finalize_request_protocol(deferred);
+++			} else {
+++				ap_die(status == DECLINED ? HTTP_INTERNAL_SERVER_ERROR : status, deferred);
+++			}
+++			return DONE;
+++		}
+++		if (ctx->request_error) {
+++			/* Run Apache error handling after PHP shutdown. */
+++			apr_pool_cleanup_run(r->pool, (void *)&SG(server_context), php_server_context_cleanup);
+++			return ctx->request_error;
+++		}
+++		if (ctx->response_finished) {
+++			apr_pool_cleanup_run(r->pool, (void *)&SG(server_context), php_server_context_cleanup);
+++			return OK;
+++		}
++ 		bucket = apr_bucket_eos_create(r->connection->bucket_alloc);
++ 		APR_BRIGADE_INSERT_TAIL(brigade, bucket);
++ 
++@@ -744,6 +921,12 @@ static void php_apache_signal_init(apr_pool_t *pchild, server_rec *s)
++ 
++ void php_ap2_register_hook(apr_pool_t *p)
++ {
+++	php_response_filter_handle = ap_register_output_filter(
+++		"PHP_RESPONSE", php_apache_response_filter, NULL, AP_FTYPE_PROTOCOL + 1);
+++	php_deferred_request_filter_handle = ap_register_output_filter(
+++		"PHP_DEFERRED_REQUEST", php_deferred_request_filter, NULL, AP_FTYPE_RESOURCE - 1);
+++	php_request_error_filter_handle = ap_register_output_filter(
+++		"PHP_REQUEST_ERROR", php_apache_request_error_filter, NULL, AP_FTYPE_RESOURCE - 1);
++ 	ap_hook_pre_config(php_pre_config, NULL, NULL, APR_HOOK_MIDDLE);
++ 	ap_hook_post_config(php_apache_server_startup, NULL, NULL, APR_HOOK_MIDDLE);
++ 	ap_hook_handler(php_handler, NULL, NULL, APR_HOOK_MIDDLE);
+diff -ruN -x changelog sury/debian/patches/0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch cldn/debian/patches/0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
+--- sury/debian/patches/0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch	2026-12-20 02:35:18.000000000 +0100
+@@ -0,0 +1,168 @@
++diff --git a/sapi/apache2handler/php_apache.h b/sapi/apache2handler/php_apache.h
++index 466efd4..399ece7 100644
++--- a/sapi/apache2handler/php_apache.h
+++++ b/sapi/apache2handler/php_apache.h
++@@ -58,6 +58,8 @@ typedef struct php_struct {
++ 	const char *deferred_handler;
++ 	struct ap_filter_t *deferred_filter;
++ 	int deferred_keepalive;
+++	/* Defer the bailout of an include until Apache returns. */
+++	zend_bool bailout;
++ } php_struct;
++ 
++ static inline zend_bool php_apache_request_interrupted(php_struct *ctx)
++@@ -65,6 +67,14 @@ static inline zend_bool php_apache_request_interrupted(php_struct *ctx)
++ 	return ctx->request_error || ctx->deferred_request || ctx->response_finished;
++ }
++ 
+++static inline void php_apache_resume_bailout(php_struct *ctx)
+++{
+++	if (ctx->bailout) {
+++		ctx->bailout = 0;
+++		zend_bailout();
+++	}
+++}
+++
++ void *merge_php_config(apr_pool_t *p, void *base_conf, void *new_conf);
++ void *create_php_config(apr_pool_t *p, char *dummy);
++ char *get_php_config(void *conf, char *name, size_t name_len);
++diff --git a/sapi/apache2handler/php_functions.c b/sapi/apache2handler/php_functions.c
++index cdcf399..c1b1210 100644
++--- a/sapi/apache2handler/php_functions.c
+++++ b/sapi/apache2handler/php_functions.c
++@@ -74,12 +74,13 @@ PHP_FUNCTION(virtual)
++ 	size_t filename_len;
++ 	request_rec *rr;
++ 	php_struct *ctx = SG(server_context);
++-	int flush_status = 0;
+++	int flush_status = 0, status;
++ 
++ 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "p", &filename, &filename_len) == FAILURE) {
++ 		return;
++ 	}
++-	if (php_apache_request_interrupted(ctx)) {
+++	if (php_apache_request_interrupted(ctx) || ctx->bailout) {
+++		php_apache_resume_bailout(ctx);
++ 		RETURN_FALSE;
++ 	}
++ 
++@@ -103,8 +104,9 @@ PHP_FUNCTION(virtual)
++ 	if (!php_apache_request_interrupted(ctx)) {
++ 		flush_status = ap_rflush(rr->main);
++ 	}
++-	if (php_apache_request_interrupted(ctx)) {
+++	if (php_apache_request_interrupted(ctx) || ctx->bailout) {
++ 		ap_destroy_sub_req(rr);
+++		php_apache_resume_bailout(ctx);
++ 		if (flush_status < 0) {
++ 			php_handle_aborted_connection();
++ 		}
++@@ -119,12 +121,13 @@ PHP_FUNCTION(virtual)
++ 		php_handle_aborted_connection();
++ 	}
++ 
++-	if (ap_run_sub_req(rr)) {
+++	status = ap_run_sub_req(rr);
+++	ap_destroy_sub_req(rr);
+++	php_apache_resume_bailout(ctx);
+++	if (status) {
++ 		php_error_docref(NULL, E_WARNING, "Unable to include '%s' - request execution failed", filename);
++-		ap_destroy_sub_req(rr);
++ 		RETURN_FALSE;
++ 	}
++-	ap_destroy_sub_req(rr);
++ 	RETURN_TRUE;
++ }
++ /* }}} */
++diff --git a/sapi/apache2handler/sapi_apache2.c b/sapi/apache2handler/sapi_apache2.c
++index bd58871..df84107 100644
++--- a/sapi/apache2handler/sapi_apache2.c
+++++ b/sapi/apache2handler/sapi_apache2.c
++@@ -76,6 +76,7 @@ php_apache_sapi_ub_write(const char *str, size_t str_length)
++ {
++ 	request_rec *r;
++ 	php_struct *ctx;
+++	int status;
++ 
++ 	ctx = SG(server_context);
++ 	r = ctx->r;
++@@ -83,7 +84,9 @@ php_apache_sapi_ub_write(const char *str, size_t str_length)
++ 	if (php_apache_request_interrupted(ctx)) {
++ 		return str_length;
++ 	}
++-	if (ap_rwrite(str, str_length, r) < 0) {
+++	status = ap_rwrite(str, str_length, r);
+++	php_apache_resume_bailout(ctx);
+++	if (status < 0) {
++ 		php_handle_aborted_connection();
++ 	}
++ 
++@@ -222,6 +225,7 @@ php_apache_sapi_read_post(char *buf, size_t count_bytes)
++ 		buf += len;
++ 		len = count_bytes - tlen;
++ 	}
+++	php_apache_resume_bailout(ctx);
++ 
++ 	return tlen;
++ }
++@@ -349,6 +353,7 @@ php_apache_sapi_flush(void *server_context)
++ {
++ 	php_struct *ctx;
++ 	request_rec *r;
+++	int status;
++ 
++ 	ctx = server_context;
++ 
++@@ -363,7 +368,9 @@ php_apache_sapi_flush(void *server_context)
++ 	r->status = SG(sapi_headers).http_response_code;
++ 	SG(headers_sent) = 1;
++ 
++-	if (ap_rflush(r) < 0 || r->connection->aborted) {
+++	status = ap_rflush(r);
+++	php_apache_resume_bailout(ctx);
+++	if (status < 0 || r->connection->aborted) {
++ 		php_handle_aborted_connection();
++ 	}
++ }
++@@ -707,6 +714,8 @@ static int php_handler(request_rec *r)
++ 	apr_bucket *bucket;
++ 	apr_status_t rv;
++ 	request_rec * volatile parent_req = NULL;
+++	zval *vm_stack_top;
+++	zend_execute_data *current_execute_data;
++ #ifdef ZTS
++ 	/* initial resource fetch */
++ 	(void)ts_resource(0);
++@@ -726,7 +735,7 @@ static int php_handler(request_rec *r)
++ 					|| !(r->finfo.protection & APR_UEXECUTE))) {
++ 			return DECLINED;
++ 		}
++-		if (php_apache_request_interrupted(ctx)
+++		if (php_apache_request_interrupted(ctx) || ctx->bailout
++ 				|| ctx->state == PHP_APACHE_STARTING || !EG(active)
++ 				|| !php_apache_is_include(r, ctx)) {
++ 			return php_apache_defer_request(r, ctx);
++@@ -796,6 +805,8 @@ static int php_handler(request_rec *r)
++ if (ctx == NULL) {
++ 	EG(bailout) = NULL;
++ }
+++vm_stack_top = EG(vm_stack_top);
+++current_execute_data = EG(current_execute_data);
++ zend_try {
++ 
++ 	if (ctx == NULL) {
++@@ -848,6 +859,14 @@ zend_try {
++ 			apr_psprintf(ctx->r->pool, "%" APR_SIZE_T_FMT, zend_memory_peak_usage(1)));
++ 	}
++ 
+++} zend_catch {
+++	if (parent_req && EG(vm_stack_top) != vm_stack_top) {
+++		/* The request cannot continue after a bailout in a running include. */
+++		ctx->bailout = 1;
+++	} else if (parent_req) {
+++		/* The including script continues, so restore what the bailout has reset. */
+++		EG(current_execute_data) = current_execute_data;
+++	}
++ } zend_end_try();
++ 
++ 	if (!parent_req) {
+diff -ruN -x changelog sury/debian/patches/0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch cldn/debian/patches/0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
+--- sury/debian/patches/0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch	2026-12-20 02:35:18.000000000 +0100
+@@ -0,0 +1,27 @@
++diff --git a/ext/mysqlnd/mysqlnd_charset.c b/ext/mysqlnd/mysqlnd_charset.c
++index 729cdcd..386f65e 100644
++--- a/ext/mysqlnd/mysqlnd_charset.c
+++++ b/ext/mysqlnd/mysqlnd_charset.c
++@@ -439,20 +439,8 @@ static unsigned int mysqlnd_mbcharlen_utf32(const unsigned int utf32 __attribute
++ 
++ static unsigned int mysqlnd_mbcharlen_gb18030(const unsigned int c)
++ {
++-	if (c <= 0xFF) {
++-		return !is_gb18030_odd(c);
++-	}
++-	if (c > 0xFFFF || !is_gb18030_odd((c >> 8) & 0xFF)) {
++-		return 0;
++-	}
++-	if (is_gb18030_even_2((c & 0xFF))) {
++-	    return 2;
++-	}
++-	if (is_gb18030_even_4((c & 0xFF))) {
++-		return 4;
++-	}
++-
++-	return 0;
+++	/* A lead byte starts a 2 or 4 byte character. */
+++	return (is_gb18030_odd(c)) ? 2 : 1;
++ }
++ 
++ 
+diff -ruN -x changelog sury/debian/patches/cldn-firebird-preserve-shutdown-sigactions.patch cldn/debian/patches/cldn-firebird-preserve-shutdown-sigactions.patch
+--- sury/debian/patches/cldn-firebird-preserve-shutdown-sigactions.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/cldn-firebird-preserve-shutdown-sigactions.patch	2026-12-28 03:47:33.000000000 +0100
+@@ -0,0 +1,55 @@
++Description: Preserve the process SIGTERM and SIGINT handlers during Firebird attach
++Author: clouding.io <soporte@clouding.io>
++
++--- a/ext/pdo_firebird/firebird_driver.c
+++++ b/ext/pdo_firebird/firebird_driver.c
++@@ -29,6 +29,11 @@
++ #include "pdo/php_pdo_driver.h"
++ #include "php_pdo_firebird.h"
++ #include "php_pdo_firebird_int.h"
+++
+++#ifndef PHP_WIN32
+++#include <errno.h>
+++#include <signal.h>
+++#endif
++ 
++ static int firebird_alloc_prepare_stmt(pdo_dbh_t*, const char*, size_t, XSQLDA*, isc_stmt_handle*,
++ 	HashTable*);
++@@ -644,6 +649,11 @@
++ 	};
++ 	int i, ret = 0;
++ 	short buf_len = 256, dpb_len;
+++	ISC_STATUS attach_status;
+++#ifndef PHP_WIN32
+++	struct sigaction old_term, old_int;
+++	int saved_term, saved_int, attach_errno;
+++#endif
++ 
++ 	pdo_firebird_db_handle *H = dbh->driver_data = pecalloc(1,sizeof(*H),dbh->is_persistent);
++ 
++@@ -681,7 +691,24 @@
++ 		}
++ 
++ 		/* fire it up baby! */
++-		if (isc_attach_database(H->isc_status, 0, vars[0].optval, &H->db,(short)(dpb-dpb_buffer), dpb_buffer)) {
+++#ifndef PHP_WIN32
+++		/* The Firebird client can replace the host process signal handlers. */
+++		saved_term = sigaction(SIGTERM, NULL, &old_term) == 0;
+++		saved_int = sigaction(SIGINT, NULL, &old_int) == 0;
+++#endif
+++		attach_status = isc_attach_database(H->isc_status, 0, vars[0].optval, &H->db,
+++			(short)(dpb - dpb_buffer), dpb_buffer);
+++#ifndef PHP_WIN32
+++		attach_errno = errno;
+++		if (saved_term) {
+++			sigaction(SIGTERM, &old_term, NULL);
+++		}
+++		if (saved_int) {
+++			sigaction(SIGINT, &old_int, NULL);
+++		}
+++		errno = attach_errno;
+++#endif
+++		if (attach_status) {
++ 			break;
++ 		}
++ 
+diff -ruN -x changelog sury/debian/patches/cldn-firebird-shutdown-signal-cycle-and-nodelete.patch cldn/debian/patches/cldn-firebird-shutdown-signal-cycle-and-nodelete.patch
+--- sury/debian/patches/cldn-firebird-shutdown-signal-cycle-and-nodelete.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/cldn-firebird-shutdown-signal-cycle-and-nodelete.patch	2026-12-28 03:47:33.000000000 +0100
+@@ -0,0 +1,105 @@
++Index: php8.1-8.1.34/Zend/zend_signal.c
++===================================================================
++--- php8.1-8.1.34.orig/Zend/zend_signal.c
+++++ php8.1-8.1.34/Zend/zend_signal.c
++@@ -60,6 +60,7 @@ ZEND_API zend_signal_globals_t zend_sign
++ #endif
++ 
++ static void zend_signal_handler(int signo, siginfo_t *siginfo, void *context);
+++static void zend_signal_dispatch_entry(int signo, siginfo_t *siginfo, void *context, zend_signal_entry_t p_sig);
++ static int zend_signal_register(int signo, void (*handler)(int, siginfo_t*, void*));
++ 
++ #if defined(__CYGWIN__) || defined(__PASE__)
++@@ -75,6 +76,9 @@ static int zend_sigs[] = { TIMEOUT_SIG,
++ 
++ /* True globals, written only at process startup */
++ static zend_signal_entry_t global_orig_handlers[NSIG];
+++static zend_signal_entry_t first_orig_handlers[NSIG];
+++static uint8_t             first_orig_set[NSIG];
+++static pid_t               first_orig_pid = 0;
++ static sigset_t            global_sigmask;
++ 
++ /* {{{ zend_signal_handler_defer
++@@ -116,6 +120,10 @@ void zend_signal_handler_defer(int signo
++ 					queue = qtmp;
++ 				}
++ 				SIGG(running) = 0;
+++			} else if (SIGG(running) == 1 && signo > 0 && signo < NSIG && first_orig_set[signo-1]) {
+++				SIGG(running) = 2;
+++				zend_signal_dispatch_entry(signo, siginfo, context, first_orig_handlers[signo-1]);
+++				SIGG(running) = 1;
++ 			}
++ 		} else { /* delay signal handling */
++ 			SIGG(blocked) = 1; /* signal is blocked */
++@@ -142,7 +150,15 @@ void zend_signal_handler_defer(int signo
++ 		}
++ 	} else {
++ 		/* need to just run handler if we're inactive and getting a signal */
++-		zend_signal_handler(signo, siginfo, context);
+++		if (EXPECTED(SIGG(running) == 0)) {
+++			SIGG(running) = 1;
+++			zend_signal_handler(signo, siginfo, context);
+++			SIGG(running) = 0;
+++		} else if (SIGG(running) == 1 && signo > 0 && signo < NSIG && first_orig_set[signo-1]) {
+++			SIGG(running) = 2;
+++			zend_signal_dispatch_entry(signo, siginfo, context, first_orig_handlers[signo-1]);
+++			SIGG(running) = 1;
+++		}
++ 	}
++ 
++ 	errno = errno_save;
++@@ -175,9 +191,6 @@ ZEND_API void zend_signal_handler_unbloc
++  */
++ static void zend_signal_handler(int signo, siginfo_t *siginfo, void *context)
++ {
++-	int errno_save = errno;
++-	struct sigaction sa;
++-	sigset_t sigset;
++ 	zend_signal_entry_t p_sig;
++ #ifdef ZTS
++ 	if (tsrm_is_shutdown()) {
++@@ -186,6 +199,14 @@ static void zend_signal_handler(int sign
++ 	} else
++ #endif
++ 	p_sig = SIGG(handlers)[signo-1];
+++	zend_signal_dispatch_entry(signo, siginfo, context, p_sig);
+++}
+++
+++static void zend_signal_dispatch_entry(int signo, siginfo_t *siginfo, void *context, zend_signal_entry_t p_sig)
+++{
+++	int errno_save = errno;
+++	struct sigaction sa;
+++	sigset_t sigset;
++ 
++ 	if (p_sig.handler == SIG_DFL) { /* raise default handler */
++ 		if (sigaction(signo, NULL, &sa) == 0) {
++@@ -299,6 +320,17 @@ static zend_result zend_signal_register(
++ 		} else {
++ 			SIGG(handlers)[signo-1].handler = (void *)sa.sa_handler;
++ 		}
+++		{
+++			pid_t cur_pid = getpid();
+++			if (UNEXPECTED(cur_pid != first_orig_pid)) {
+++				memset(first_orig_set, 0, sizeof(first_orig_set));
+++				first_orig_pid = cur_pid;
+++			}
+++			if (signo > 0 && signo < NSIG && !first_orig_set[signo-1]) {
+++				first_orig_handlers[signo-1] = SIGG(handlers)[signo-1];
+++				first_orig_set[signo-1] = 1;
+++			}
+++		}
++ 
++ 		sa.sa_flags     = SA_SIGINFO; /* we'll use a siginfo handler */
++ 		sa.sa_sigaction = handler;
++Index: php8.1-8.1.34/ext/pdo_firebird/config.m4
++===================================================================
++--- php8.1-8.1.34.orig/ext/pdo_firebird/config.m4
+++++ php8.1-8.1.34/ext/pdo_firebird/config.m4
++@@ -62,6 +62,7 @@ if test "$PHP_PDO_FIREBIRD" != "no"; the
++ 
++   AC_DEFINE(HAVE_PDO_FIREBIRD,1,[ ])
++   PHP_NEW_EXTENSION(pdo_firebird, pdo_firebird.c firebird_driver.c firebird_statement.c, $ext_shared,,-I$pdo_cv_inc_path)
+++  PDO_FIREBIRD_SHARED_LIBADD="$PDO_FIREBIRD_SHARED_LIBADD -Wl,-z,nodelete"
++   PHP_SUBST(PDO_FIREBIRD_SHARED_LIBADD)
++   PHP_ADD_EXTENSION_DEP(pdo_firebird, pdo)
++ fi
+diff -ruN -x changelog sury/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch cldn/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch
+--- sury/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch	2026-12-23 15:14:17.000000000 +0100
+@@ -0,0 +1,24 @@
++From: php-repos.clouding.io (backport of php/php-src GH-20726 / PR #22512)
++Subject: Fix GH-20726: pdo_odbc crash with unixODBC connection pooling when credentials are NULL
++
++When a PDO_ODBC named DSN carries no username/password, dbh->username and
++dbh->password are NULL. Passing NULL with SQL_NTS to SQLConnect() causes
++unixODBC's pool_match()/sql_strcmp() to call strcmp(NULL, ...) and SIGSEGV
++once connection pooling (enabled by default in pdo_odbc MINIT) has a cached
++entry. Pass "" instead of NULL, matching upstream PHP 8.4/8.5.
++
++--- a/ext/pdo_odbc/odbc_driver.c
+++++ b/ext/pdo_odbc/odbc_driver.c
++@@ -457,7 +457,11 @@
++ 				dsnbuf, sizeof(dsnbuf)-1, &dsnbuflen, SQL_DRIVER_NOPROMPT);
++ 	}
++ 	if (!use_direct) {
++-		rc = SQLConnect(H->dbc, (char*)dbh->data_source, SQL_NTS, dbh->username, SQL_NTS, dbh->password, SQL_NTS);
+++		/* unixODBC pooling strcmp()s the credentials when matching a cached
+++		 * connection and crashes on a NULL username/password, so pass "". */
+++		rc = SQLConnect(H->dbc, (char*)dbh->data_source, SQL_NTS,
+++			(char*)(dbh->username ? dbh->username : ""), SQL_NTS,
+++			(char*)(dbh->password ? dbh->password : ""), SQL_NTS);
++ 	}
++ 
++ 	if (rc != SQL_SUCCESS && rc != SQL_SUCCESS_WITH_INFO) {
+diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
+--- sury/debian/patches/series	2026-11-18 13:29:14.000000000 +0100
++++ cldn/debian/patches/series	2026-12-28 03:47:33.000000000 +0100
+@@ -124,7 +124,6 @@
+ 0124-Fix-GHSA-www2-q4fc-65wf.patch
+ 0125-NEWS-from-8.1.34.patch
+ 0126-Fix-missing-include-in-litespeed-build.patch
+-0127-Add-minimal-privacy-preserving-secure-DNS-telemetry-.patch
+ 0128-GHSA-85c2-q967-79q5-soap-Fix-stale-SOAP_GLOBAL-ref_m.patch
+ 0129-GHSA-m33r-qmcv-p97q-soap-Fix-use-after-free-after-he.patch
+ 0130-GHSA-hmxp-6pc4-f3vv-soap-Fix-broken-Apache-map-value.patch
+@@ -194,7 +193,6 @@
+ 0194-Fix-openssl-memory-leaks.patch
+ 0195-ext-imap-config.m4-Werror-implicit-function-declarat.patch
+ 0196-Keep-enchant_dict_is_in_session-as-an-alias-of-encha.patch
+-0197-Add-support-for-more-text-payload-to-send-CVE-number.patch
+ 0198-Fix-bug-76109-Implement-fpm_scoreboard_copy.patch
+ 0199-Fix-GH-16432-PHP-FPM-8.2-SIGSEGV-in-fpm_get_status.patch
+ 0200-Fix-GH-18595-fpm_get_status-segfault.patch
+@@ -220,3 +218,10 @@
+ 0220-fix-GHSA-q23r-tests-for-7.4-and-older-no-constructor.patch
+ 0221-fix-GHSA-qc49-test-for-7.4-no-str_contains.patch
+ 0222-Add-NEWS-entries-from-8.2.36.patch
++0236-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
++0245-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
++0246-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
++0248-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
++gh20726-pdo-odbc-null-creds-5.6-7.4.patch
++cldn-firebird-shutdown-signal-cycle-and-nodelete.patch
++cldn-firebird-preserve-shutdown-sigactions.patch
+diff -ruN -x changelog sury/debian/rules cldn/debian/rules
+--- sury/debian/rules	2026-11-18 13:29:14.000000000 +0100
++++ cldn/debian/rules	2026-12-21 02:11:17.000000000 +0100
+@@ -19,7 +19,7 @@
+ PARALLEL=--parallel
+ 
+ # enable dpkg build flags
+-export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=-lto
++export DEB_BUILD_MAINT_OPTIONS = hardening=+all,-pie optimize=-lto
+ DPKG_EXPORT_BUILDFLAGS = 1
+ include /usr/share/dpkg/default.mk
+ 
+@@ -112,7 +112,7 @@
+ endif
+ 
+ ifeq ($(DEB_HOST_ARCH_OS),linux)
+-  CONFIGURE_SYSTEMD := --with-fpm-systemd
++  CONFIGURE_SYSTEMD :=
+   CONFIGURE_APPARMOR := --with-fpm-apparmor
+ endif
+ 
+@@ -122,7 +122,7 @@
+ export QUILT_DIFF_OPTS QUILT_NO_DIFF_TIMESTAMPS
+ 
+ export PROG_SENDMAIL := /usr/sbin/sendmail
+-DEB_CFLAGS_MAINT_APPEND += -std=gnu99 -Wno-error=incompatible-pointer-types -Wno-error=strict-prototypes -Wno-strict-prototypes -fpermissive -Wno-deprecated -Wno-deprecated-declarations -fsigned-char -fno-strict-aliasing
++DEB_CFLAGS_MAINT_APPEND += -std=gnu99 -Wno-error=strict-prototypes -Wno-strict-prototypes -fpermissive -Wno-deprecated -Wno-deprecated-declarations -fsigned-char -fno-strict-aliasing
+ DEB_CFLAGS_MAINT_APPEND += $(shell getconf LFS_CFLAGS)
+ DEB_CXXFLAGS_MAINT_APPEND += -fpermissive -Wno-error=narrowing -Wno-error=format-security -Wno-deprecated -Wno-deprecated-declarations -fsigned-char -fno-strict-aliasing
+ DEB_CXXFLAGS_MAINT_APPEND += $(shell getconf LFS_CFLAGS)
+@@ -183,7 +183,6 @@
+ 		--enable-filter \
+ 		--with-openssl \
+ 		--with-password-argon2=/usr \
+-		--with-external-pcre \
+ 		--enable-hash \
+ 		  --with-mhash=/usr \
+ 		--with-libxml \
+@@ -286,7 +285,7 @@
+ #$(info Enabled config $(ext_config))
+ 
+ %:
+-	dh $@ --with systemd --with apache2 --without=build-stamp --without autoreconf $(PARALLEL)
++	dh $@ --without=build-stamp --without autoreconf $(PARALLEL)
+ 
+ PREPARE_FILES := $(addprefix debian/,$(shell cat debian/prepare-files))
+ 
+@@ -501,7 +500,7 @@
+ 		debian/$(PHP_DEV)/usr/include/php/*/main/build-defs.h \
+ 		debian/$(PHP_DEV)/usr/bin/php-config$(PHP_NAME_VERSION)
+ 
+-override_dh_installinit:
++override_dh_installinit: override_dh_apache2
+ 	dh_installinit --restart-after-upgrade
+ 
+ override_dh_systemd_start:
+@@ -512,7 +511,7 @@
+ 	    $(SAPI_PACKAGE) \
+ 	    < debian/$${versionless}.apache2 $(SED_REPLACEMENT) > debian/$${package}.apache2; \
+ 	done
+-	dh_apache2 --conditional=php_enable
++	/work/wheezy/dh-apache22 $(PHP_APACHE2) $(PHP_NAME_VERSION)
+ 
+ override_dh_installdocs-indep:
+ 	dh_installdocs -i
+@@ -555,6 +554,7 @@
+ 	else \
+ 	    echo "libtool:Depends=libtool" >> debian/php$(PHP_NAME_VERSION)-dev.substvars; \
+ 	fi
++	/work/wheezy/precise-substvars
+ 	dh_gencontrol -a
+ 
+ debian/control: debian/control.in debian/rules debian/changelog debian/source.lintian-overrides debian/rules.d/* debian/php-module.control.in
+diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.mk
+--- sury/debian/rules.d/ext-gd.mk	2026-11-18 13:29:14.000000000 +0100
++++ cldn/debian/rules.d/ext-gd.mk	2026-12-21 02:11:17.000000000 +0100
+@@ -2,7 +2,7 @@
+ gd_DESCRIPTION := GD
+ gd_EXTENSIONS  := gd
+ gd_config      := \
+-	--enable-gd=shared,/usr \
+-	--with-external-gd
++	--enable-gd=shared \
++	--with-freetype --with-jpeg --with-xpm
+ export gd_EXTENSIONS
+ export gd_DESCRIPTION

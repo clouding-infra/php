@@ -1457,7 +1457,7 @@ diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
 +cldn-gcc48-no-sha-ni.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
 --- sury/debian/rules	2026-12-16 06:50:05.000000000 +0100
-+++ cldn/debian/rules	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/rules	2026-12-28 03:27:30.000000000 +0100
 @@ -19,7 +19,7 @@
  PARALLEL=--parallel
  
@@ -1476,7 +1476,15 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
    CONFIGURE_APPARMOR := --with-fpm-apparmor
  endif
  
-@@ -191,7 +191,6 @@
+@@ -170,6 +170,7 @@
+ PHPIZE_BUILDDIR := /usr/lib/php/$(PHP_ZEND_VERSION)/build/
+ 
+ COMMON_CONFIG := \
++		--disable-opcache-jit \
+ 		--build=$(DEB_BUILD_GNU_TYPE) \
+ 		--host=$(DEB_HOST_GNU_TYPE) \
+ 		--config-cache --cache-file=$(CURDIR)/config.cache \
+@@ -191,7 +192,6 @@
  		--enable-filter \
  		--with-openssl \
  		--with-password-argon2=/usr \
@@ -1484,7 +1492,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  		--with-mhash=/usr \
  		--with-libxml \
  		--enable-session \
-@@ -290,7 +289,7 @@
+@@ -290,7 +290,7 @@
  #$(info Enabled config $(ext_config))
  
  %:
@@ -1493,7 +1501,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  
  PREPARE_FILES := $(addprefix debian/,$(shell cat debian/prepare-files))
  
-@@ -508,7 +507,7 @@
+@@ -508,7 +508,7 @@
  		debian/$(PHP_DEV)/usr/include/php/*/main/build-defs.h \
  		debian/$(PHP_DEV)/usr/bin/php-config$(PHP_NAME_VERSION)
  
@@ -1502,7 +1510,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  	dh_installinit --restart-after-upgrade
  
  override_dh_systemd_start:
-@@ -519,7 +518,7 @@
+@@ -519,7 +519,7 @@
  	    $(SAPI_PACKAGE) \
  	    < debian/$${versionless}.apache2 $(SED_REPLACEMENT) > debian/$${package}.apache2; \
  	done
@@ -1511,7 +1519,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  
  override_dh_installdocs-indep:
  	dh_installdocs -i
-@@ -564,6 +563,7 @@
+@@ -564,6 +564,7 @@
  	    exit 1; \
  	fi; \
  	echo "pkgconf:Depends=$(PKG_M4_PACKAGE)" >> debian/php$(PHP_NAME_VERSION)-dev.substvars

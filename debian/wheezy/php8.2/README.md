@@ -1,6 +1,6 @@
 # PHP 8.2 for Debian 7 (Wheezy)
 
-Published version: `8.2.37-1+debian7.1+cldn1`
+Published version: `8.2.37-1+debian7.1+cldn2`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php8.2 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.2 8.2.37-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.2/`](../../../sources/apt/php8.2/)):
 
 ```
-7cdd5563f3001ca267ba96a4aefcb1a4481612fbd9a7f07c5732be281e7acf78  php8.2_8.2.37-1+debian7.1+cldn1.dsc
+e94ecb3b70d88088c8c2c4b2348517804b655d29065893fae52f3790f76b89ca  php8.2_8.2.37-1+debian7.1+cldn2.dsc
 aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263  php8.2_8.2.37.orig.tar.xz
-a1ecf688d93b09f36aab717b1a601a0675f04447fd6fe35d49eff3c6d8aaa8f6  php8.2_8.2.37-1+debian7.1+cldn1.debian.tar.gz
+1322c02c1617542939dfd767fcc033950494c9821ad779e24ad77a8e262591c3  php8.2_8.2.37-1+debian7.1+cldn2.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,12 +27,23 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.2 (8.2.37-1+debian7.1+cldn2) wheezy; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 17:33:51 +0000
+
 php8.2 (8.2.37-1+debian7.1+cldn1) wheezy; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026.
 
  -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 15:00:58 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 Patches of Sury's series we do not apply:
 

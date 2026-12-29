@@ -1,12 +1,12 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
 --- sury/debian/compat	2026-11-18 13:27:34.000000000 +0100
-+++ cldn/debian/compat	2026-11-21 03:55:18.000000000 +0100
++++ cldn/debian/compat	2026-12-21 02:11:17.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
 diff -ruN -x changelog sury/debian/control cldn/debian/control
 --- sury/debian/control	2026-11-18 13:27:34.000000000 +0100
-+++ cldn/debian/control	2026-11-21 03:55:18.000000000 +0100
++++ cldn/debian/control	2026-12-21 02:11:17.000000000 +0100
 @@ -4,11 +4,9 @@
  Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
  Uploaders: Ondřej Surý <ondrej@debian.org>,
@@ -145,7 +145,7 @@ diff -ruN -x changelog sury/debian/control cldn/debian/control
           php5.6-common (= ${binary:Version}),
 diff -ruN -x changelog sury/debian/control.in cldn/debian/control.in
 --- sury/debian/control.in	2026-11-18 13:27:34.000000000 +0100
-+++ cldn/debian/control.in	2026-11-21 03:55:18.000000000 +0100
++++ cldn/debian/control.in	2026-12-21 02:11:17.000000000 +0100
 @@ -5,10 +5,8 @@
  Uploaders: Ondřej Surý <ondrej@debian.org>,
             Lior Kaplan <kaplan@debian.org>
@@ -2348,9 +2348,37 @@ diff -ruN -x changelog sury/debian/patches/0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-inje
 + }
 + 
 + 
+diff -ruN -x changelog sury/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch cldn/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch
+--- sury/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch	2026-12-23 20:34:39.000000000 +0100
+@@ -0,0 +1,24 @@
++From: php-repos.clouding.io (backport of php/php-src GH-20726 / PR #22512)
++Subject: Fix GH-20726: pdo_odbc crash with unixODBC connection pooling when credentials are NULL
++
++When a PDO_ODBC named DSN carries no username/password, dbh->username and
++dbh->password are NULL. Passing NULL with SQL_NTS to SQLConnect() causes
++unixODBC's pool_match()/sql_strcmp() to call strcmp(NULL, ...) and SIGSEGV
++once connection pooling (enabled by default in pdo_odbc MINIT) has a cached
++entry. Pass "" instead of NULL, matching upstream PHP 8.4/8.5.
++
++--- a/ext/pdo_odbc/odbc_driver.c
+++++ b/ext/pdo_odbc/odbc_driver.c
++@@ -457,7 +457,11 @@
++ 				dsnbuf, sizeof(dsnbuf)-1, &dsnbuflen, SQL_DRIVER_NOPROMPT);
++ 	}
++ 	if (!use_direct) {
++-		rc = SQLConnect(H->dbc, (char*)dbh->data_source, SQL_NTS, dbh->username, SQL_NTS, dbh->password, SQL_NTS);
+++		/* unixODBC pooling strcmp()s the credentials when matching a cached
+++		 * connection and crashes on a NULL username/password, so pass "". */
+++		rc = SQLConnect(H->dbc, (char*)dbh->data_source, SQL_NTS,
+++			(char*)(dbh->username ? dbh->username : ""), SQL_NTS,
+++			(char*)(dbh->password ? dbh->password : ""), SQL_NTS);
++ 	}
++ 
++ 	if (rc != SQL_SUCCESS && rc != SQL_SUCCESS_WITH_INFO) {
 diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
 --- sury/debian/patches/series	2026-11-18 13:27:34.000000000 +0100
-+++ cldn/debian/patches/series	2026-12-20 02:35:19.000000000 +0100
++++ cldn/debian/patches/series	2026-12-23 20:34:39.000000000 +0100
 @@ -49,7 +49,6 @@
  0049-Don-t-put-INSTALL_ROOT-into-phar.phar-exec-stanza.patch
  0050-make-opcache-lockfile-path-configurable.patch
@@ -2375,7 +2403,7 @@ diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
  0390-Fix-GHSA-q23r-hr55-xmpg-out-of-bounds-read-on-empty-.patch
  0391-Fix-GHSA-68fq-fh7h-f8gr-refuse-keyless-phar-signatur.patch
  0392-Fix-GHSA-5j3f-64r7-f564-PATH_INFO-underflow-in-CGI-i.patch
-@@ -407,3 +404,7 @@
+@@ -407,3 +404,8 @@
  0407-add-GHSA-qc49-tests-for-5.6-rewritten-for-the-old-FP.patch
  0408-fix-GHSA-q23r-tests-for-5.6-use-SKIPIF-run-tests.php.patch
  0409-Add-NEWS-entries-from-8.2.36.patch
@@ -2383,9 +2411,10 @@ diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
 +0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
 +0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
 +0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
++gh20726-pdo-odbc-null-creds-5.6-7.4.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
 --- sury/debian/rules	2026-11-18 13:27:34.000000000 +0100
-+++ cldn/debian/rules	2026-11-21 03:56:02.000000000 +0100
++++ cldn/debian/rules	2026-12-21 02:11:17.000000000 +0100
 @@ -109,7 +109,7 @@
  LIBTOOL_VERSION := $(shell dpkg-query -f'$${Version}' -W libtool)
  
@@ -2450,7 +2479,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  debian/control: debian/control.in debian/rules debian/changelog debian/source.lintian-overrides debian/rules.d/* debian/php-module.control.in
 diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.mk
 --- sury/debian/rules.d/ext-gd.mk	2026-11-18 13:27:34.000000000 +0100
-+++ cldn/debian/rules.d/ext-gd.mk	2026-11-21 03:55:18.000000000 +0100
++++ cldn/debian/rules.d/ext-gd.mk	2026-12-21 02:11:17.000000000 +0100
 @@ -2,7 +2,7 @@
  gd_DESCRIPTION := GD
  gd_EXTENSIONS  := gd
@@ -2462,7 +2491,7 @@ diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.
  	--with-xpm-dir=/usr/X11R6 \
 diff -ruN -x changelog sury/debian/rules.d/ext-intl.mk cldn/debian/rules.d/ext-intl.mk
 --- sury/debian/rules.d/ext-intl.mk	2026-11-18 13:27:34.000000000 +0100
-+++ cldn/debian/rules.d/ext-intl.mk	2026-11-21 03:56:02.000000000 +0100
++++ cldn/debian/rules.d/ext-intl.mk	2026-12-21 02:11:17.000000000 +0100
 @@ -1,6 +1,6 @@
  ext_PACKAGES     += intl
  intl_DESCRIPTION := Internationalisation
@@ -2473,7 +2502,7 @@ diff -ruN -x changelog sury/debian/rules.d/ext-intl.mk cldn/debian/rules.d/ext-i
  export intl_DESCRIPTION
 diff -ruN -x changelog sury/debian/rules.d/ext-zip.mk cldn/debian/rules.d/ext-zip.mk
 --- sury/debian/rules.d/ext-zip.mk	2026-11-18 13:27:34.000000000 +0100
-+++ cldn/debian/rules.d/ext-zip.mk	2026-11-21 03:55:18.000000000 +0100
++++ cldn/debian/rules.d/ext-zip.mk	2026-12-21 02:11:17.000000000 +0100
 @@ -3,7 +3,6 @@
  zip_EXTENSIONS  := zip
  zip_config = \

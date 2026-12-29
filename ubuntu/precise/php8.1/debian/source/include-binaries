@@ -1,0 +1,2 @@
+debian/patches/use_updated_install-pear-nozlib.phar.patch
+debian/patches/0064-Fix-GHSA-vc5h-9ppw-p5f3-phar-circular-symlink-crash.patch

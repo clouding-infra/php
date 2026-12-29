@@ -1,6 +1,6 @@
 diff -ruN -x changelog sury/debian/compat cldn/debian/compat
 --- sury/debian/compat	2026-12-15 21:48:15.000000000 +0100
-+++ cldn/debian/compat	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/compat	2026-12-21 02:11:17.000000000 +0100
 @@ -1 +1 @@
 -10
 +9
@@ -1315,9 +1315,37 @@ diff -ruN -x changelog sury/debian/patches/0063-Add-support-for-more-text-payloa
 - }
 - 
 - static inline void
+diff -ruN -x changelog sury/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch cldn/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch
+--- sury/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch	2026-12-23 18:33:51.000000000 +0100
+@@ -0,0 +1,24 @@
++From: php-repos.clouding.io (backport of php/php-src GH-20726 / PR #22512)
++Subject: Fix GH-20726: pdo_odbc crash with unixODBC connection pooling when credentials are NULL
++
++When a PDO_ODBC named DSN carries no username/password, dbh->username and
++dbh->password are NULL. Passing NULL with SQL_NTS to SQLConnect() causes
++unixODBC's pool_match()/sql_strcmp() to call strcmp(NULL, ...) and SIGSEGV
++once connection pooling (enabled by default in pdo_odbc MINIT) has a cached
++entry. Pass "" instead of NULL, matching upstream PHP 8.4/8.5.
++
++--- a/ext/pdo_odbc/odbc_driver.c
+++++ b/ext/pdo_odbc/odbc_driver.c
++@@ -570,7 +570,11 @@
++ 				dsnbuf, sizeof(dsnbuf)-1, &dsnbuflen, SQL_DRIVER_NOPROMPT);
++ 	}
++ 	if (!use_direct) {
++-		rc = SQLConnect(H->dbc, (SQLCHAR *) dbh->data_source, SQL_NTS, (SQLCHAR *) dbh->username, SQL_NTS, (SQLCHAR *) dbh->password, SQL_NTS);
+++		/* unixODBC pooling strcmp()s the credentials when matching a cached
+++		 * connection and crashes on a NULL username/password, so pass "". */
+++		rc = SQLConnect(H->dbc, (SQLCHAR *) dbh->data_source, SQL_NTS,
+++			(SQLCHAR *) (dbh->username ? dbh->username : ""), SQL_NTS,
+++			(SQLCHAR *) (dbh->password ? dbh->password : ""), SQL_NTS);
++ 	}
++ 
++ 	if (rc != SQL_SUCCESS && rc != SQL_SUCCESS_WITH_INFO) {
 diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
 --- sury/debian/patches/series	2026-12-15 21:48:15.000000000 +0100
-+++ cldn/debian/patches/series	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/patches/series	2026-12-23 18:33:51.000000000 +0100
 @@ -44,7 +44,6 @@
  0044-Remove-timestamps-from-phar.patch
  0045-Disable-garbage-collection-routine.patch
@@ -1326,7 +1354,7 @@ diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
  0048-Quote-the-MAIL-sendmail_path-in-run-tests.php.patch
  0049-Load-the-shared-phar-extension-by-path-in-opcache-CL.patch
  0050-Load-the-shared-readline-extension-in-CLI-option-tes.patch
-@@ -60,7 +59,6 @@
+@@ -60,10 +59,10 @@
  0060-Skip-the-CGI-option-test-without-php-cgi.patch
  0061-Accept-the-PCRE2-10.46-message-in-the-bug75457-test.patch
  0062-Silence-the-pcntl_unshare-warning-in-the-unshare_03-.patch
@@ -1334,6 +1362,10 @@ diff -ruN -x changelog sury/debian/patches/series cldn/debian/patches/series
  0064-Fix-GH-18595-fpm_get_status-segfault.patch
  0065-Fix-GH-19974-fpm_status_export_to_zval-segfault-for.patch
  0066-fpm-fix-potential-null-dereference-in-fpm_status_exp.patch
+ 0067-Ensure-that-type-widening-converges.patch
+ 0068-Fix-the-SSLv3-guards-for-OpenSSL-4.0.patch
+ 0069-Adjust-the-openssl-tests-to-OpenSSL-4.0.patch
++gh20726-pdo-odbc-null-creds-8.0-8.3.patch
 diff -ruN -x changelog sury/debian/rules cldn/debian/rules
 --- sury/debian/rules	2026-12-15 21:48:15.000000000 +0100
 +++ cldn/debian/rules	1970-01-01 01:00:00.000000000 +0100
@@ -1400,7 +1432,7 @@ diff -ruN -x changelog sury/debian/rules cldn/debian/rules
  debian/control: debian/control.in debian/rules debian/changelog debian/source.lintian-overrides debian/rules.d/* debian/php-module.control.in
 diff -ruN -x changelog sury/debian/rules.d/ext-gd.mk cldn/debian/rules.d/ext-gd.mk
 --- sury/debian/rules.d/ext-gd.mk	2026-12-15 21:48:15.000000000 +0100
-+++ cldn/debian/rules.d/ext-gd.mk	1970-01-01 01:00:00.000000000 +0100
++++ cldn/debian/rules.d/ext-gd.mk	2026-12-21 02:11:17.000000000 +0100
 @@ -2,7 +2,7 @@
  gd_DESCRIPTION := GD
  gd_EXTENSIONS  := gd

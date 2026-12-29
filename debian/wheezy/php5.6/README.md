@@ -1,6 +1,6 @@
 # PHP 5.6 for Debian 7 (Wheezy)
 
-Published version: `5.6.40-109+debian7.1+cldn2`
+Published version: `5.6.40-109+debian7.1+cldn3`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php5.6 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php5.6 5.6.40-109+ubuntu22.04.1+deb.sury.org+1` 
 Our source package, as published (all its files are in [`sources/apt/php5.6/`](../../../sources/apt/php5.6/)):
 
 ```
-6d3135767ad9ddcfec8e9e34f47204dfd29afa1daf09683a4be5e778dfe22e21  php5.6_5.6.40-109+debian7.1+cldn2.dsc
+7bdcd6878352536f056dd0788ae700ac583768c0405985a7d8f9960ccd4b2fd0  php5.6_5.6.40-109+debian7.1+cldn3.dsc
 1369a51eee3995d7fbd1c5342e5cc917760e276d561595b6052b21ace2656d1c  php5.6_5.6.40.orig.tar.xz
-8cd2341c6bd5c9b4384883d89955ab34cf1bfb29bc6f7a8f53a26a73e20c04d7  php5.6_5.6.40-109+debian7.1+cldn2.debian.tar.gz
+4d97142715f2a6cf11d9854a4dbd6be357861b4ad8c87d6a13c1502e83d262fb  php5.6_5.6.40-109+debian7.1+cldn3.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,13 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php5.6 (5.6.40-109+debian7.1+cldn3) wheezy; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 19:34:40 +0000
+
 php5.6 (5.6.40-109+debian7.1+cldn2) wheezy; urgency=medium
 
   * Apply the cumulative PHP security fixes of 17 December 2026.
@@ -61,14 +68,13 @@ php5.6 (5.6.40-109+debian7.1+cldn1) wheezy; urgency=low
  -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 02:56:03 +0000
 ```
 
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
-
 Patches we added to `debian/patches/series`:
 
 - [`0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
 - [`0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch`](debian/patches/0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch)
 - [`0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch`](debian/patches/0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch)
 - [`0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-5.6-7.4.patch`](debian/patches/gh20726-pdo-odbc-null-creds-5.6-7.4.patch)
 
 Patches of Sury's series we do not apply:
 

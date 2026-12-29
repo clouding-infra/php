@@ -1,0 +1,53 @@
+WO0c (N21) LGPL Relinking & Complete From-Scratch Rebuild Procedure
+===================================================================
+
+php-vips (1.0.13-4+debian7.1+cldn2) on wheezy/precise links private libvips 8.10.5
+and GLib 2.50.3 statically inside debian/rules with -Wl,--exclude-libs,ALL
+-Wl,-Bsymbolic -Wl,--version-script=debian/vips-export.map (exporting only
+get_module) to prevent glibc RTLD_GLOBAL symbol interposition against system
+libglib-2.0.so.0 (2.32/2.33, loaded by php-enchant and other modules).
+
+The static .a archives are build-time inputs only and are NOT shipped in any
+binary package. The complete corresponding LGPL source packages
+php-cldn-glib (2.50.3-2+deb9u3+debian7.1+cldn1) and
+php-cldn-vips (8.10.5-2+deb11u1+debian7.1+cldn1) are published in the same
+repository (component deps).
+
+Exact commands to rebuild and relink vips.so from scratch on Debian 7 (wheezy):
+
+1. Install build prerequisites:
+   apt-get install build-essential debhelper devscripts fakeroot dpkg-dev quilt \
+     pkg-config libffi-dev zlib1g-dev gettext python libexpat1-dev \
+     libjpeg-dev libpng-dev libgif-dev dh-php php-all-dev \
+     php7.0-dev php7.1-dev php7.2-dev php7.3-dev php7.4-dev \
+     php8.0-dev php8.1-dev php8.2-dev php8.3-dev php8.4-dev php8.5-dev
+
+2. Build static PIC GLib 2.50.3 from php-cldn-glib source via its debian/rules:
+   dpkg-source -x php-cldn-glib_2.50.3-2+deb9u3+debian7.1+cldn1.dsc glib-src
+   cd glib-src
+   sed -i 's/--disable-static/--enable-static --with-pic/' debian/rules
+   debian/rules build-arch
+   dh_auto_install --buildsystem=autoconf --destdir=debian/tmp
+   mkdir -p /usr/lib/php-cldn
+   cp -a debian/tmp/usr/lib/php-cldn/glib /usr/lib/php-cldn/glib
+   cd ..
+
+3. Build static PIC libvips 8.10.5 from php-cldn-vips source via its debian/rules:
+   dpkg-source -x php-cldn-vips_8.10.5-2+deb11u1+debian7.1+cldn1.dsc vips-src
+   cd vips-src
+   sed -i 's/--disable-static/--enable-static --with-pic/' debian/rules
+   PKG_CONFIG_PATH=/usr/lib/php-cldn/glib/lib/pkgconfig \
+   DEB_CPPFLAGS_MAINT_APPEND="-I/usr/lib/php-cldn/glib/include -I/usr/lib/php-cldn/glib/include/glib-2.0 -I/usr/lib/php-cldn/glib/lib/glib-2.0/include" \
+   DEB_CFLAGS_MAINT_APPEND="-fPIC" DEB_CXXFLAGS_MAINT_APPEND="-fPIC" \
+   DEB_LDFLAGS_MAINT_APPEND="-L/usr/lib/php-cldn/glib/lib -Wl,-rpath,/usr/lib/php-cldn/glib/lib" \
+   LD_LIBRARY_PATH=/usr/lib/php-cldn/glib/lib \
+     debian/rules build-arch
+   dh_auto_install --buildsystem=autoconf --destdir=debian/tmp
+   cp -a debian/tmp/usr/lib/php-cldn/vips /usr/lib/php-cldn/vips
+   rm -f /usr/lib/php-cldn/glib/lib/*.so* /usr/lib/php-cldn/vips/lib/*.so*
+   cd ..
+
+4. Unpack and build php-vips directly from its source package (no wrappers, no extra env):
+   dpkg-source -x php-vips_1.0.13-4+debian7.1+cldn2.dsc php-vips-build
+   cd php-vips-build
+   DEB_BUILD_OPTIONS=nocheck dpkg-buildpackage -us -uc -b

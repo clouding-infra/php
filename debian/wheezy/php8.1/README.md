@@ -1,6 +1,6 @@
 # PHP 8.1 for Debian 7 (Wheezy)
 
-Published version: `8.1.34-14+debian7.1+cldn2`
+Published version: `8.1.34-14+debian7.1+cldn4`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php8.1 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.1 8.1.34-14+ubuntu22.04.1+deb.sury.org+1` i
 Our source package, as published (all its files are in [`sources/apt/php8.1/`](../../../sources/apt/php8.1/)):
 
 ```
-a2a56e04b3b3ac98fb7fdda47a39cb7c8427ec3022b8a179bb3302a08ad03e2e  php8.1_8.1.34-14+debian7.1+cldn2.dsc
+28ab06d34552c1b93a2865a6cb6badbf22d9dc5fbd532a722e812d24af6a9572  php8.1_8.1.34-14+debian7.1+cldn4.dsc
 ffa9e0982e82eeaea848f57687b425ed173aa278fe563001310ae2638db5c251  php8.1_8.1.34.orig.tar.xz
-9cdbde17e752a6a098a3b24f1cf581eaca1214067dbd084ecdc028facfab9e34  php8.1_8.1.34-14+debian7.1+cldn2.debian.tar.gz
+a932ed05835fcb2f73bcd7bee46b56928b4fb04ab9b41642182ddb97a9495c6c  php8.1_8.1.34-14+debian7.1+cldn4.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,6 +27,20 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.1 (8.1.34-14+debian7.1+cldn4) wheezy; urgency=medium
+
+  * Backport the signed Trusty Firebird shutdown cycle guard, NODELETE
+    and SIGTERM/SIGINT handler preservation.
+
+ -- clouding.io <soporte@clouding.io>  Mon, 28 Dec 2026 03:15:21 +0000
+
+php8.1 (8.1.34-14+debian7.1+cldn3) wheezy; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 16:22:08 +0000
+
 php8.1 (8.1.34-14+debian7.1+cldn2) wheezy; urgency=medium
 
   * Apply the cumulative PHP security fixes of 17 December 2026.
@@ -62,8 +76,6 @@ php8.1 (8.1.34-14+debian7.1+cldn1) wheezy; urgency=low
  -- clouding.io build <soporte@clouding.io>  Sat, 21 Nov 2026 02:25:58 +0000
 ```
 
-The checksums above describe the byte-exact originals on php-repos.clouding.io. The Git copies with edited metadata are listed in [`sources/EDITED-METADATA.tsv`](../../../sources/EDITED-METADATA.tsv).
-
 Patches we added to `debian/patches/series`:
 
 - [`0136-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch`](debian/patches/0136-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch)
@@ -72,6 +84,9 @@ Patches we added to `debian/patches/series`:
 - [`0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch`](debian/patches/0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch)
 - [`0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch`](debian/patches/0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch)
 - [`0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch`](debian/patches/0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch)
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
+- [`cldn-firebird-shutdown-signal-cycle-and-nodelete.patch`](debian/patches/cldn-firebird-shutdown-signal-cycle-and-nodelete.patch)
+- [`cldn-firebird-preserve-shutdown-sigactions.patch`](debian/patches/cldn-firebird-preserve-shutdown-sigactions.patch)
 
 Patches of Sury's series we do not apply:
 

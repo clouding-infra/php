@@ -1,0 +1,56 @@
+Description: Support static private libvips/GLib linking with hidden symbols
+ Uses pkg-config --static and autoconf AC_CHECK_LIB with explicit static
+ archive link flags from debian/rules when PHP_VIPS_STATIC_PRIVATE=yes so
+ vips.so embeds private libvips/GLib with no dynamic GLib SONAME dependency
+ or RTLD_GLOBAL clash.
+Author: Clouding Packaging <soporte@clouding.io>
+--- a/vips-1.0.13/config.m4
++++ b/vips-1.0.13/config.m4
+@@ -27,18 +27,36 @@
+ fi
+ 
+ if test x"$PHP_VIPS" != x"no"; then
+-  VIPS_CFLAGS=`pkg-config vips --cflags-only-other`
+-  VIPS_INCS=`pkg-config vips --cflags-only-I`
+-  VIPS_LIBS=`pkg-config vips --libs`
++  VIPS_PKGCFG_FLAGS=""
++  if test x"$PHP_VIPS_STATIC_PRIVATE" = x"yes"; then
++    VIPS_PKGCFG_FLAGS="--static"
++  fi
++  VIPS_CFLAGS=`pkg-config $VIPS_PKGCFG_FLAGS vips --cflags-only-other`
++  VIPS_INCS=`pkg-config $VIPS_PKGCFG_FLAGS vips --cflags-only-I`
++  VIPS_LIBS=`pkg-config $VIPS_PKGCFG_FLAGS vips --libs`
+ 
+-  PHP_CHECK_LIBRARY(vips, vips_init,
+-  [
+-    PHP_EVAL_INCLINE($VIPS_INCS)
+-    PHP_EVAL_LIBLINE($VIPS_LIBS, VIPS_SHARED_LIBADD)
+-  ],[
+-    AC_MSG_ERROR([libvips not found.  Check config.log for more information.])
+-  ],[$VIPS_LIBS]
+-  )
++  if test x"$PHP_VIPS_STATIC_PRIVATE" = x"yes"; then
++    save_LDFLAGS="$LDFLAGS"
++    save_LIBS="$LIBS"
++    LDFLAGS="$LDFLAGS -L`pkg-config --variable=libdir vips` -L`pkg-config --variable=libdir glib-2.0`"
++    AC_CHECK_LIB(vips, vips_init, [
++      PHP_EVAL_INCLINE($VIPS_INCS)
++      VIPS_SHARED_LIBADD="$VIPS_SHARED_LIBADD $PHP_VIPS_STATIC_LINK_LIBS"
++    ],[
++      AC_MSG_ERROR([libvips not found.  Check config.log for more information.])
++    ],[$PHP_VIPS_CHECK_LIBS])
++    LDFLAGS="$save_LDFLAGS"
++    LIBS="$save_LIBS"
++  else
++    PHP_CHECK_LIBRARY(vips, vips_init,
++    [
++      PHP_EVAL_INCLINE($VIPS_INCS)
++      PHP_EVAL_LIBLINE($VIPS_LIBS, VIPS_SHARED_LIBADD)
++    ],[
++      AC_MSG_ERROR([libvips not found.  Check config.log for more information.])
++    ],[$VIPS_LIBS]
++    )
++  fi
+ 
+   # Mark DSO non-deletable at runtime.
+   # See: https://github.com/libvips/php-vips-ext/issues/43

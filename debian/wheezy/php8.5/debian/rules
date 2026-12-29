@@ -170,6 +170,7 @@ export DEB_LDFLAGS_MAINT_APPEND
 PHPIZE_BUILDDIR := /usr/lib/php/$(PHP_ZEND_VERSION)/build/
 
 COMMON_CONFIG := \
+		--disable-opcache-jit \
 		--build=$(DEB_BUILD_GNU_TYPE) \
 		--host=$(DEB_HOST_GNU_TYPE) \
 		--config-cache --cache-file=$(CURDIR)/config.cache \

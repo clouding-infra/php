@@ -56,7 +56,7 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 | php-mysqlnd-ms | 1.6.0+svn333622-19+debian7.1+cldn1 | 5.6 | - |
 | php-oauth | 2.0.10-2+debian7.1+cldn1<br>2.0.9-1+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-oauth-1 | 1.2.3-1+debian7.1+cldn1 | 5.6 | - |
-| php-openswoole | 25.2.0-6+debian7.1+cldn1 | 8.4 | php-cldn-cares, php-cldn-curl, php-cldn-libpq |
+| php-openswoole | 25.2.0-6+debian7.1+cldn2 | 8.4 | php-cldn-cares, php-cldn-curl, php-cldn-libpq |
 | php-opentelemetry | 1.1.3-1+debian7.1+cldn1<br>1.2.1-2+debian7.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-pcov | 1.0.12-2+debian7.1+cldn1 | 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-pecl-http | 4.3.1-1+debian7.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-curl, php-cldn-icu |
@@ -64,16 +64,16 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 | php-pecl-http-3 | 3.2.4-1+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4 | php-cldn-icu, php-cldn-idn2 |
 | php-phalcon | 5.9.3-1+debian7.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4 | - |
 | php-phalcon3 | 3.4.5-8+debian7.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3 | - |
-| php-phalcon4 | 4.1.3-2+debian7.1+cldn1 | 7.2, 7.3, 7.4 | - |
-| php-phalcon5 | 5.1.2-1+debian7.1+cldn1<br>5.20.3-1+debian7.1+cldn1 | 7.4, 8.0, 8.1, 8.2, 8.3 | - |
+| php-phalcon4 | 4.1.3-2+debian7.1+cldn1<br>4.1.3-2+debian7.1+cldn2 | 7.2, 7.3, 7.4 | - |
+| php-phalcon5 | 5.1.2-1+debian7.1+cldn2<br>5.20.3-1+debian7.1+cldn1 | 7.4, 8.0, 8.1, 8.2, 8.3 | - |
 | php-pq | 2.2.3-7+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-libpq |
-| php-propro | 2.1.0++-1+debian7.1+cldn1<br>2.1.0++-3+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2 | - |
+| php-propro | 2.1.0++-1+debian7.1+cldn2<br>2.1.0++-3+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2 | - |
 | php-propro-1 | 1.0.2-1+debian7.1+cldn1 | 5.6 | - |
 | php-protobuf | 3.23.2-1+debian7.1+cldn1<br>4.33.2-1+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-protobuf-5 | 3.12.4-1+debian7.1+cldn1 | 5.6 | - |
 | php-protobuf-8 | 3.25.8-1+debian7.1+cldn1 | 8.0 | - |
-| php-ps | 1.4.4++-5+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-gd |
-| php-ps-1-3 | 1.3.7-1+debian7.1+cldn1 | 5.6 | php-cldn-gd |
+| php-ps | 1.4.4++-5+debian7.1+cldn3 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-gd |
+| php-ps-1-3 | 1.3.7-1+debian7.1+cldn2 | 5.6 | php-cldn-gd |
 | php-pspell | 1.0.1-4+debian7.1+cldn1 | 8.4, 8.5 | - |
 | php-psr | 1.2.0-10+debian7.1+cldn1 | 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-radius | 1.4.0~b1-25+debian7.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4 | - |
@@ -104,7 +104,7 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 | php-uploadprogress | 2.0.2++-5+debian7.1+cldn1 | 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-uploadprogress-1 | 1.1.4-2+debian7.1+cldn1 | 5.6, 7.0, 7.1 | - |
 | php-uuid | 1.3.0-2+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
-| php-vips | 1.0.13-4+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-glib, php-cldn-vips |
+| php-vips | 1.0.13-4+debian7.1+cldn2 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-xhprof | 2.3.10-2+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | php-xhprof-0 | 0.9.4-1+debian7.1+cldn1 | 5.6 | - |
 | php-xlswriter | 1.5.8-2+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
@@ -118,7 +118,7 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 | php-zmq | 1.1.3-32+debian7.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-zeromq |
 | php-zstd | 0.11.0-2+debian7.1+cldn1<br>0.15.2-2+debian7.1+cldn1 | 5.6, 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | php-cldn-zstd |
 | tideways | 5.0.4-16+debian7.1+cldn1 | 7.0, 7.1, 7.2, 7.3, 7.4, 8.0, 8.1, 8.2 | - |
-| xcache | 3.2.0-11+debian7.1+cldn1 | 5.6 | - |
+| xcache | 3.2.0-11+debian7.1+cldn1<br>3.2.0-11+debian7.1+cldn2 | 5.6 | - |
 | xdebug | 3.5.3-1+debian7.1+cldn1 | 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | - |
 | xdebug-2-5 | 2.5.5-1+debian7.1+cldn1 | 5.6 | - |
 | xdebug-2-8 | 2.8.1-1+debian7.1+cldn1 | 7.0 | - |
@@ -785,26 +785,8 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 
 ### php-openswoole
 
-- Rebuild of Sury 25.2.0-6+ubuntu22.04.1+deb.sury.org+1 for Debian 7
-- wheezy (php-repos.clouding.io), for the PHP versions of this
-- release. Build-env: curl from the private php-cldn-curl for PHP 8.2
-- 8.3 8.4 (as their PHP). Build-env: libpq from the private php-cldn-
-- libpq for PHP 8.4 (as their PHP). Not built for PHP  8.2 8.3 (their
-- PHP uses a system library older than this extension requires).
-- Build-env: configured with --with-postgres=/usr/lib/php-cldn/libpq
-- (private php-cldn-libpq). Build-env: compiled with GCC 9.5.0 (Ubuntu
-- Toolchain test builds PPA, or on Debian 7 our build-only GCC; build
-- container only; the release's GCC is too old for this code), C++
-- runtime linked statically and not exported. Build-env: C compiled
-- with -std=gnu99 (GCC 4.7/4.8 default to gnu89; PHP 8.4's headers and
-- this code are C99). Build-env: built against the private php-cldn-
-- cares (instead of libc-ares-dev), linked statically with its symbols
-- hidden (the system library is not used or replaced). Build-env:
-- debhelper compat 9 (the newest debhelper of this release). Build-env
-- (Debian 7 wheezy): Debian's patches applied with GNU patch 2.7.6
-- (Debian 10's patch_2.7.6-3+deb10u1, built in the build container
-- only) because wheezy's patch 2.6.1 cannot apply git-style copy
-- diffs; the patches themselves are unchanged.
+- Add Conflicts: phpX.Y-swoole to versioned phpX.Y-openswoole packages
+- and preserve meta package dependency closure.
 
 ### php-opentelemetry
 
@@ -910,20 +892,15 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 - GNU patch 2.7.6 (Debian 10's patch_2.7.6-3+deb10u1, built in the
 - build container only) because wheezy's patch 2.6.1 cannot apply git-
 - style copy diffs; the patches themselves are unchanged.
+- Declare PHP-version-matched PSR dependencies and Phalcon module
+- conflicts per N21 WO0e, F1 and F5.
 
 ### php-phalcon5
 
-- Rebuild of Sury 5.1.2-1+ubuntu22.04.1+deb.sury.org+2 for Debian 7
-- wheezy (php-repos.clouding.io), for the PHP versions of this
-- release. Build-env: build-depends on libtool instead of libtool-bin
-- (no libtool-bin in this release; the libtool program is in its
-- libtool package). Build-env: debhelper compat 9 (the newest
-- debhelper of this release). Build-env (Debian 7 wheezy): Debian's
-- patches applied with GNU patch 2.7.6 (Debian 10's patch_2.7.6-
-- 3+deb10u1, built in the build container only) because wheezy's patch
-- 2.6.1 cannot apply git-style copy diffs; the patches themselves are
-- unchanged.
+- Declare PHP-version-matched PSR dependencies and Phalcon module
+- conflicts per N21 WO0e, F1 and F5.
 - Rebuild of Sury 5.20.3-1+ubuntu22.04.1+deb.sury.org+1 for Debian 7
+- wheezy (php-repos.clouding.io), for the PHP versions of this
 - release. Build-env: debhelper compat 9 (the newest debhelper of this
 - release). Build-env (Debian 7 wheezy): Debian's patches applied with
 - GNU patch 2.7.6 (Debian 10's patch_2.7.6-3+deb10u1, built in the
@@ -946,18 +923,12 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 
 ### php-propro
 
-- Rebuild of Sury 2.1.0++-1+ubuntu22.04.1+deb.sury.org+1 for Debian 7
-- wheezy (php-repos.clouding.io), for the PHP versions of this
-- release. Our patch: PHP >= 8.1: convert_to_explicit_type_ex() as PHP
-- 8.0 had it (php_propro_api.c; the PHP 8.1/8.2 modules failed to
-- load). Build-env: C compiled with -std=gnu99 (GCC 4.7/4.8 default to
-- gnu89; PHP 8.4's headers and this code are C99). Build-env:
-- debhelper compat 9 (the newest debhelper of this release). Build-env
-- (Debian 7 wheezy): Debian's patches applied with GNU patch 2.7.6
-- (Debian 10's patch_2.7.6-3+deb10u1, built in the build container
-- only) because wheezy's patch 2.6.1 cannot apply git-style copy
-- diffs; the patches themselves are unchanged.
+- Port propro object handlers & type conversion to PHP 8.0/8.1/8.2
+- (0002); add version-conditional PHP 8 tests 001-php8/003-php8 (0003)
+- and README.Debian documenting PHP >= 8.0 set()/get() removal (php-
+- src 31a516cf, 45a0656e, UPGRADING.INTERNALS 1.d).
 - Rebuild of Sury 2.1.0++-3+ubuntu22.04.1+deb.sury.org+2 for Debian 7
+- wheezy (php-repos.clouding.io), for the PHP versions of this
 - release. Build-env: debhelper compat 9 (the newest debhelper of this
 - release). Build-env (Debian 7 wheezy): Debian's patches applied with
 - GNU patch 2.7.6 (Debian 10's patch_2.7.6-3+deb10u1, built in the
@@ -1017,33 +988,11 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 
 ### php-ps
 
-- Rebuild of Sury 1.4.4++-5+ubuntu22.04.1+deb.sury.org+1 for Debian 7
-- wheezy (php-repos.clouding.io), for the PHP versions of this
-- release. Build-env: C compiled with -std=gnu99 (GCC 4.7/4.8 default
-- to gnu89; PHP 8.4's headers and this code are C99). Build-env: built
-- against the private php-cldn-gd (instead of libgd-dev; under
-- /usr/lib/php-cldn/gd, used through the extension's RPATH; the system
-- library is not used or replaced). Build-env: debhelper compat 9 (the
-- newest debhelper of this release). Build-env (Debian 7 wheezy):
-- Debian's patches applied with GNU patch 2.7.6 (Debian 10's
-- patch_2.7.6-3+deb10u1, built in the build container only) because
-- wheezy's patch 2.6.1 cannot apply git-style copy diffs; the patches
-- themselves are unchanged.
+- Depend on the GD extension for the same PHP version.
 
 ### php-ps-1-3
 
-- Rebuild of Sury 1:1.3.7-1+ubuntu22.04.1+deb.sury.org+1 for Debian 7
-- wheezy (php-repos.clouding.io), for the PHP versions of this
-- release. Build-env: C compiled with -std=gnu99 (GCC 4.7/4.8 default
-- to gnu89; PHP 8.4's headers and this code are C99). Build-env: built
-- against the private php-cldn-gd (instead of libgd-dev; under
-- /usr/lib/php-cldn/gd, used through the extension's RPATH; the system
-- library is not used or replaced). Build-env: debhelper compat 9 (the
-- newest debhelper of this release). Build-env (Debian 7 wheezy):
-- Debian's patches applied with GNU patch 2.7.6 (Debian 10's
-- patch_2.7.6-3+deb10u1, built in the build container only) because
-- wheezy's patch 2.6.1 cannot apply git-style copy diffs; the patches
-- themselves are unchanged.
+- Depend on the GD extension for the same PHP version.
 
 ### php-pspell
 
@@ -1473,19 +1422,10 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 
 ### php-vips
 
-- Rebuild of Sury 1.0.13-4+ubuntu22.04.1+deb.sury.org+1 for Debian 7
-- wheezy (php-repos.clouding.io), for the PHP versions of this
-- release. Build-env: GLib from the private php-cldn-glib (as
-- libvips), through the extension's RPATH. Build-env: C compiled with
-- -std=gnu99 (GCC 4.7/4.8 default to gnu89; PHP 8.4's headers and this
-- code are C99). Build-env: built against the private php-cldn-vips
-- (instead of libvips-dev; under /usr/lib/php-cldn/vips, used through
-- the extension's RPATH; the system library is not used or replaced).
-- Build-env: debhelper compat 9 (the newest debhelper of this
-- release). Build-env (Debian 7 wheezy): Debian's patches applied with
-- GNU patch 2.7.6 (Debian 10's patch_2.7.6-3+deb10u1, built in the
-- build container only) because wheezy's patch 2.6.1 cannot apply git-
-- style copy diffs; the patches themselves are unchanged.
+- Link private libvips 8.10.5 and GLib 2.50.3 statically inside
+- debian/rules (zero-fuzz config.m4 patch + debian/vips-export.map
+- exporting only get_module); document exact LGPL relink steps in
+- debian/README.source.
 
 ### php-xhprof
 
@@ -1639,6 +1579,7 @@ Install: `apt-get install phpX.Y-<extension>` from the php-repos.clouding.io sui
 - GNU patch 2.7.6 (Debian 10's patch_2.7.6-3+deb10u1, built in the
 - build container only) because wheezy's patch 2.6.1 cannot apply git-
 - style copy diffs; the patches themselves are unchanged.
+- Disable the unconfigured XCache admin password check by default.
 
 ### xdebug
 

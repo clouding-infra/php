@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+export PKG_CONFIG_PATH := /usr/lib/php-cldn/vips/lib/pkgconfig:/usr/lib/php-cldn/glib/lib/pkgconfig
+export PHP_VIPS_STATIC_PRIVATE := yes
+
+VIPS_LIBDIR := /usr/lib/php-cldn/vips/lib
+GLIB_LIBDIR := /usr/lib/php-cldn/glib/lib
+VIPS_SYS_LIBS := $(shell PKG_CONFIG_PATH=$(PKG_CONFIG_PATH) pkg-config --static --libs-only-l vips | tr ' ' '\n' | grep -vE '^(|-l(vips|vips-cpp|gio-2\.0|gobject-2\.0|gmodule-2\.0|gthread-2\.0|glib-2\.0))$$' | tr '\n' ' ')
+
+export PHP_VIPS_CHECK_LIBS := -L$(VIPS_LIBDIR) -L$(GLIB_LIBDIR) -Wl,--start-group,$(VIPS_LIBDIR)/libvips.a,$(GLIB_LIBDIR)/libgio-2.0.a,$(GLIB_LIBDIR)/libgobject-2.0.a,$(GLIB_LIBDIR)/libgmodule-2.0.a,$(GLIB_LIBDIR)/libgthread-2.0.a,$(GLIB_LIBDIR)/libglib-2.0.a,--end-group $(VIPS_SYS_LIBS) -lgif -lstdc++ -lm -lpthread -lrt -ldl -lresolv
+export PHP_VIPS_STATIC_LINK_LIBS := -Wl,--whole-archive,$(VIPS_LIBDIR)/libvips.a,--no-whole-archive -Wl,--start-group,$(GLIB_LIBDIR)/libgio-2.0.a,$(GLIB_LIBDIR)/libgobject-2.0.a,$(GLIB_LIBDIR)/libgmodule-2.0.a,$(GLIB_LIBDIR)/libgthread-2.0.a,$(GLIB_LIBDIR)/libglib-2.0.a,--end-group -Wl,--exclude-libs,ALL -Wl,-Bsymbolic -Wl,--version-script=$(CURDIR)/debian/vips-export.map $(VIPS_SYS_LIBS) -lgif -lstdc++ -lm -lpthread -lrt -ldl -lresolv
+
+include /usr/share/dh-php/pkg-pecl.mk

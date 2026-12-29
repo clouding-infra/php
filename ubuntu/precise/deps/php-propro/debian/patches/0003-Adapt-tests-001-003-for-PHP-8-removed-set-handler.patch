@@ -1,0 +1,186 @@
+Description: Version-conditional tests 001/003 for PHP >= 8.0 removed set()/get() handlers
+ PHP 8.0 permanently removed the zend_object_handlers.set() and get() object
+ handlers, so direct whole-variable "=" assignment onto a PropertyProxy object
+ overwrites the variable's zval rather than writing through to the backing
+ container property. Dimension writes ($proxy[k] = v, $proxy[] = v, nested
+ proxies, unset) continue to write through on PHP >= 8.0.
+ .
+ Keep tests/001.phpt and tests/003.phpt byte-identical in behavior for PHP < 8.0
+ (skipping them on PHP >= 8.0) and add tests/001-php8.phpt and tests/003-php8.phpt
+ which explicitly assert the PHP >= 8.0 behavior on direct "=" assignment while
+ verifying all dimension, nested-proxy, and scalar-to-array write-through paths.
+Origin: vendor, Clouding.io N21
+Bug: https://github.com/php/php-src/commit/31a516cf967e7558f0e06c2390fa9521309ed8b4
+Bug: https://github.com/php/php-src/commit/45a0656e9589eff0908067aba5a18026eec51231
+Bug: https://github.com/m6w6/ext-propro/commit/921871c048332818704008ce7b67f8f2e32d3cf4
+Comment: PHP-8.0 UPGRADING.INTERNALS section 1.d (lines 63-68) documents removal
+ of get()/set() object handlers with no replacement for direct "=" assignment.
+Forwarded: not-needed
+
+
+--- a/propro-2.1.0/tests/001-php8.phpt	1970-01-01 01:00:00.000000000 +0100
++++ b/propro-2.1.0/tests/001-php8.phpt	2026-12-22 11:32:48.045597272 +0100
+@@ -0,0 +1,73 @@
++--TEST--
++property proxy (PHP >= 8.0)
++--SKIPIF--
++<?php
++if (!extension_loaded("propro")) print "skip";
++if (PHP_VERSION_ID < 80000) print "skip PHP >= 8.0 only";
++?>
++--FILE--
++<?php
++
++echo "Test\n";
++
++class c {
++	private $prop;
++	private $anon;
++	function __get($p) {
++		return new php\PropertyProxy($this, $p);
++	}
++}
++
++$c = new c;
++
++$p = $c->prop;
++$a = $c->anon;
++
++var_dump($c);
++
++echo "set\n";
++$a = 123; 
++echo "get\n";
++echo $a,"\n";
++
++//echo "foo\n";
++$p["foo"] = 123;
++//echo "bar.baz.a.b\n";
++$p["bar"]["baz"]["a"]["b"]=987;
++
++var_dump($c);
++
++?>
++DONE
++--EXPECTF--
++Test
++object(c)#%d (2) {
++  ["prop":"c":private]=>
++  NULL
++  ["anon":"c":private]=>
++  NULL
++}
++set
++get
++123
++object(c)#%d (2) {
++  ["prop":"c":private]=>
++  array(2) {
++    ["foo"]=>
++    int(123)
++    ["bar"]=>
++    array(1) {
++      ["baz"]=>
++      array(1) {
++        ["a"]=>
++        array(1) {
++          ["b"]=>
++          int(987)
++        }
++      }
++    }
++  }
++  ["anon":"c":private]=>
++  NULL
++}
++DONE
+
+--- a/propro-2.1.0/tests/001.phpt	2018-04-09 12:31:25.000000000 +0200
++++ b/propro-2.1.0/tests/001.phpt	2026-12-22 11:32:48.045597272 +0100
+@@ -1,7 +1,10 @@
+ --TEST--
+ property proxy
+ --SKIPIF--
+-<?php if (!extension_loaded("propro")) print "skip"; ?>
++<?php
++if (!extension_loaded("propro")) print "skip";
++if (PHP_VERSION_ID >= 80000) print "skip PHP < 8.0 set() object handler test (removed in PHP 8.0, php-src 31a516cf)";
++?>
+ --FILE--
+ <?php
+ 
+
+--- a/propro-2.1.0/tests/003-php8.phpt	1970-01-01 01:00:00.000000000 +0100
++++ b/propro-2.1.0/tests/003-php8.phpt	2026-12-22 11:32:48.045597272 +0100
+@@ -0,0 +1,60 @@
++--TEST--
++property proxy (PHP >= 8.0: direct = unchanged; scalar-to-array []= write-through)
++--SKIPIF--
++<?php
++extension_loaded("propro") || print "skip";
++if (PHP_VERSION_ID < 80000) print "skip PHP >= 8.0 only";
++?>
++--FILE--
++<?php
++echo "Test\n";
++
++class t {
++	private $ref;
++	function __get($v) {
++		return new php\PropertyProxy($this, $v);
++	}
++}
++
++$t = new t;
++$r = &$t->ref;
++$r = 1;
++var_dump($t);
++$t->ref[] = 2;
++var_dump($t);
++
++class t_init {
++	private $ref = 1;
++	function __get($v) {
++		return new php\PropertyProxy($this, $v);
++	}
++}
++
++$t2 = new t_init;
++$t2->ref[] = 2;
++var_dump($t2);
++?>
++===DONE===
++--EXPECTF--
++Test
++object(t)#%d (1) {
++  ["ref":"t":private]=>
++  NULL
++}
++object(t)#%d (1) {
++  ["ref":"t":private]=>
++  array(1) {
++    [0]=>
++    int(2)
++  }
++}
++object(t_init)#%d (1) {
++  ["ref":"t_init":private]=>
++  array(2) {
++    [0]=>
++    int(1)
++    [1]=>
++    int(2)
++  }
++}
++===DONE===
+
+--- a/propro-2.1.0/tests/003.phpt	2018-04-09 12:31:25.000000000 +0200
++++ b/propro-2.1.0/tests/003.phpt	2026-12-22 11:32:48.045597272 +0100
+@@ -3,6 +3,7 @@
+ --SKIPIF--
+ <?php 
+ extension_loaded("propro") || print "skip";
++if (PHP_VERSION_ID >= 80000) print "skip PHP < 8.0 set() object handler test (removed in PHP 8.0, php-src 31a516cf)";
+ ?>
+ --FILE--
+ <?php 

@@ -1,6 +1,6 @@
 # PHP 8.3 for Debian 7 (Wheezy)
 
-Published version: `8.3.38-1+debian7.1+cldn1`
+Published version: `8.3.38-1+debian7.1+cldn2`
 
 ```
 deb [arch=amd64] http://php-repos.clouding.io/debian wheezy php8.3 deps
@@ -15,9 +15,9 @@ Ondřej Surý's source package `php8.3 8.3.38-1+debsuryorg12.1+1` is the packagi
 Our source package, as published (all its files are in [`sources/apt/php8.3/`](../../../sources/apt/php8.3/)):
 
 ```
-b1bdaee819a22f9a53c263c314f6d29ac37e82c33972361789ea41b2855d8e91  php8.3_8.3.38-1+debian7.1+cldn1.dsc
+cf740b6484a756e10d60dc8e4acd3e7291d8d3234557a5dfd615410abbac47e4  php8.3_8.3.38-1+debian7.1+cldn2.dsc
 c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415  php8.3_8.3.38.orig.tar.xz
-fa5236995285fa4b78af12358e1dd09eccd76e78be6e93fc100215880886fc0d  php8.3_8.3.38-1+debian7.1+cldn1.debian.tar.gz
+06e97f3ffbc8c67a01e41a39b0ec49dcdf7a03154bcaa83df7eb0a6a591f7acc  php8.3_8.3.38-1+debian7.1+cldn2.debian.tar.gz
 ```
 
 Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied: `debian/patches/series` lists them in order).
@@ -27,12 +27,23 @@ Our complete `debian/` directory is in [`debian/`](debian/) (patches not applied
 Our changelog entries. Each one names every change and the reason for it:
 
 ```
+php8.3 (8.3.38-1+debian7.1+cldn2) wheezy; urgency=medium
+
+  * Backport upstream fix for GH-20726 (pdo_odbc NULL credentials under
+    unixODBC connection pooling).
+
+ -- clouding.io <soporte@clouding.io>  Wed, 23 Dec 2026 18:42:14 +0000
+
 php8.3 (8.3.38-1+debian7.1+cldn1) wheezy; urgency=medium
 
   * Cumulative PHP critical security fixes of 17 December 2026.
 
  -- clouding.io build <soporte@clouding.io>  Fri, 18 Dec 2026 15:00:58 +0000
 ```
+
+Patches we added to `debian/patches/series`:
+
+- [`gh20726-pdo-odbc-null-creds-8.0-8.3.patch`](debian/patches/gh20726-pdo-odbc-null-creds-8.0-8.3.patch)
 
 Patches of Sury's series we do not apply:
 

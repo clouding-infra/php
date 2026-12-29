@@ -1,0 +1,235 @@
+Description: Port propro object handlers and type conversion to PHP 8.0/8.1/8.2
+ In PHP 8.0, Zend changed object handler callbacks (get_gc, get_debug_info,
+ cast_object, read_dimension, has_dimension, write_dimension, unset_dimension)
+ and zend_read_property/zend_update_property to take zend_object* instead of
+ zval*, and removed the get/set object handlers. Without this port, PHP 8.0
+ segfaulted immediately on any PropertyProxy operation (treating zend_object*
+ as zval*). In PHP 8.1, convert_to_explicit_type_ex() was removed, causing
+ php8.1-propro and php8.2-propro to fail at module load time with undefined
+ symbol: convert_to_explicit_type_ex.
+ .
+ This single patch wraps the PHP 8.0+ zend_object* handler signatures, passes
+ Z_OBJ_P(container) to zend_read_property/zend_update_property on PHP >= 8.0,
+ implements explicit Zend type conversion via convert_to_*() in cast_obj() on
+ PHP >= 8.1, and guards unused get_obj/set_obj under PHP < 8.0.
+Author: Clouding.io PHP Repo Builder <soporte@clouding.io>
+Origin: vendor
+Forwarded: not-needed
+Last-Update: 2026-12-22
+---
+--- a/propro-2.1.0/src/php_propro_api.c	2026-12-22 10:04:51.564824695 +0100
++++ b/propro-2.1.0/src/php_propro_api.c	2026-12-22 10:04:51.590825498 +0100
+@@ -26,9 +26,15 @@
+ static inline zval *get_proxied_value(zval *object, zval *return_value);
+ static inline void set_proxied_value(zval *object, zval *value);
+ 
++#if PHP_VERSION_ID >= 80000
++static zval *read_dimension(zend_object *zobj, zval *offset, int type, zval *return_value);
++static ZEND_RESULT_CODE cast_obj(zend_object *zobj, zval *return_value, int type);
++static void write_dimension(zend_object *zobj, zval *offset, zval *input_value);
++#else
+ static zval *read_dimension(zval *object, zval *offset, int type, zval *return_value);
+ static ZEND_RESULT_CODE cast_obj(zval *object, zval *return_value, int type);
+ static void write_dimension(zval *object, zval *offset, zval *input_value);
++#endif
+ 
+ #if DEBUG_PROPRO
+ /* we do not really care about TS when debugging */
+@@ -259,8 +265,16 @@
+ 	return PHP_PROPRO_PTR(Z_OBJ_P(object));
+ }
+ 
++#if PHP_VERSION_ID >= 80000
++static HashTable *get_gc(zend_object *zobj, zval **table, int *n)
++{
++	zval zv;
++	ZVAL_OBJ(&zv, zobj);
++	zval *object = &zv;
++#else
+ static HashTable *get_gc(zval *object, zval **table, int *n)
+ {
++#endif
+ 	php_property_proxy_object_t *o = get_propro(object);
+ 
+ 	if (Z_ISUNDEF(o->parent)) {
+@@ -272,8 +286,16 @@
+ 	return NULL;
+ }
+ 
++#if PHP_VERSION_ID >= 80000
++static HashTable *get_debug_info(zend_object *zobj, int *is_temp)
++{
++	zval zv;
++	ZVAL_OBJ(&zv, zobj);
++	zval *object = &zv;
++#else
+ static HashTable *get_debug_info(zval *object, int *is_temp)
+ {
++#endif
+ 	HashTable *ht;
+ 	zval *zmember;
+ 	php_property_proxy_object_t *obj = get_propro(object);
+@@ -296,8 +318,16 @@
+ 	return ht;
+ }
+ 
++#if PHP_VERSION_ID >= 80000
++static ZEND_RESULT_CODE cast_obj(zend_object *zobj, zval *return_value, int type)
++{
++	zval zv;
++	ZVAL_OBJ(&zv, zobj);
++	zval *object = &zv;
++#else
+ static ZEND_RESULT_CODE cast_obj(zval *object, zval *return_value, int type)
+ {
++#endif
+ 	zval tmp;
+ 
+ 	ZVAL_UNDEF(&tmp);
+@@ -307,13 +337,42 @@
+ 
+ 	if (!Z_ISUNDEF_P(return_value)) {
+ 		ZVAL_DEREF(return_value);
++#if PHP_VERSION_ID >= 80100
++		switch (type) {
++		case IS_NULL:
++			convert_to_null(return_value);
++			break;
++		case _IS_BOOL:
++			convert_to_boolean(return_value);
++			break;
++		case IS_LONG:
++			convert_to_long(return_value);
++			break;
++		case IS_DOUBLE:
++			convert_to_double(return_value);
++			break;
++		case IS_STRING:
++			convert_to_string(return_value);
++			break;
++		case IS_ARRAY:
++			convert_to_array(return_value);
++			break;
++		case IS_OBJECT:
++			convert_to_object(return_value);
++			break;
++		default:
++			return FAILURE;
++		}
++#else
+ 		convert_to_explicit_type_ex(return_value, type);
++#endif
+ 		return SUCCESS;
+ 	}
+ 
+ 	return FAILURE;
+ }
+ 
++#if PHP_VERSION_ID < 80000
+ static zval *get_obj(zval *object, zval *return_value)
+ {
+ 	zval tmp;
+@@ -326,6 +385,7 @@
+ static void set_obj(zval *object, zval *value) {
+ 	set_proxied_value(object, value);
+ }
++#endif
+ 
+ static inline zval *get_container(zval *object, zval *tmp)
+ {
+@@ -365,8 +425,13 @@
+ 	switch (Z_TYPE_P(container)) {
+ 	case IS_OBJECT:
+ 		ZVAL_UNDEF(&prop_tmp);
++#if PHP_VERSION_ID >= 80000
++		found_value = zend_read_property(Z_OBJCE_P(container), Z_OBJ_P(container),
++				member->val, member->len, 0, &prop_tmp);
++#else
+ 		found_value = zend_read_property(Z_OBJCE_P(container), container,
+ 				member->val, member->len, 0, &prop_tmp);
++#endif
+ 		break;
+ 
+ 	case IS_ARRAY:
+@@ -418,8 +483,13 @@
+ 	ZVAL_DEREF(container);
+ 	switch (Z_TYPE_P(container)) {
+ 	case IS_OBJECT:
++#if PHP_VERSION_ID >= 80000
++		zend_update_property(Z_OBJCE_P(container), Z_OBJ_P(container),
++				member->val, member->len, value);
++#else
+ 		zend_update_property(Z_OBJCE_P(container), container,
+ 				member->val, member->len, value);
++#endif
+ 		break;
+ 
+ 	case IS_ARRAY:
+@@ -487,8 +557,16 @@
+ 	debug_propro(-1, "set", obj, NULL, NULL, value);
+ }
+ 
++#if PHP_VERSION_ID >= 80000
++static zval *read_dimension(zend_object *zobj, zval *offset, int type, zval *return_value)
++{
++	zval zv;
++	ZVAL_OBJ(&zv, zobj);
++	zval *object = &zv;
++#else
+ static zval *read_dimension(zval *object, zval *offset, int type, zval *return_value)
+ {
++#endif
+ 	zval *value, tmp;
+ 	zend_string *member = offset ? zval_get_string(offset) : NULL;
+ 
+@@ -542,8 +620,16 @@
+ 	return return_value;
+ }
+ 
++#if PHP_VERSION_ID >= 80000
++static int has_dimension(zend_object *zobj, zval *offset, int check_empty)
++{
++	zval zv;
++	ZVAL_OBJ(&zv, zobj);
++	zval *object = &zv;
++#else
+ static int has_dimension(zval *object, zval *offset, int check_empty)
+ {
++#endif
+ 	zval *value, tmp;
+ 	int exists = 0;
+ 
+@@ -576,8 +662,16 @@
+ 	return exists;
+ }
+ 
++#if PHP_VERSION_ID >= 80000
++static void write_dimension(zend_object *zobj, zval *offset, zval *input_value)
++{
++	zval zv;
++	ZVAL_OBJ(&zv, zobj);
++	zval *object = &zv;
++#else
+ static void write_dimension(zval *object, zval *offset, zval *input_value)
+ {
++#endif
+ 	zval *array, tmp;
+ 	zend_string *zs = NULL;
+ 	zend_bool separated;
+@@ -602,8 +696,16 @@
+ 	debug_propro(-1, "dim_w", get_propro(object), NULL, offset, input_value);
+ }
+ 
++#if PHP_VERSION_ID >= 80000
++static void unset_dimension(zend_object *zobj, zval *offset)
++{
++	zval zv;
++	ZVAL_OBJ(&zv, zobj);
++	zval *object = &zv;
++#else
+ static void unset_dimension(zval *object, zval *offset)
+ {
++#endif
+ 	zval *array, *value, tmp;
+ 
+ 	debug_propro(1, "dim_u", get_propro(object), NULL, offset, NULL);

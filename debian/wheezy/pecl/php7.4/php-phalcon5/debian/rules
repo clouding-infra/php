@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+include /usr/share/dh-php/pkg-pecl.mk
+
+export DEB_CPPFLAGS_MAINT_APPEND = -DPHALCON_RELEASE
+export DEB_CFLAGS_MAINT_APPEND = -Wall
+
+DIR_TARGETS = $(addprefix build-,$(DH_PHP_VERSIONS))
+
+PECL_SOURCE=$(wildcard $(CURDIR)/build/phalcon/*)
+
+$(foreach ver,$(DH_PHP_VERSIONS),$(eval PECL_SOURCE_$(ver) := $(call PECL_SOURCE,$(ver))))
+$(foreach ver,$(DH_PHP_VERSIONS),$(mkdir build-$(ver)))
+
+override_dh_testdir: $(DIR_TARGETS)
+	dh_testdir
+
+build-%:
+	mkdir -p build-$(*)
+
+override_dh_installdeb:
+	for v in $(DH_PHP_VERSIONS); do echo "psr:Depends=php$$v-psr" >> debian/php$$v-$(PECL_NAME).substvars; done
+	dh_installdeb
