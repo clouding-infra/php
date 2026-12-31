@@ -1,0 +1,7 @@
+--- upstream/php80-php-pecl-simple-kafka-client-0.1.4-6.fc43.remi+cldn1.src.rpm
++++ cldn-repack/php80-php-pecl-simple-kafka-client-0.1.4-6.fc43.remi+cldn1.x86_64.rpm
+@@ header metadata (byte-identical CPIO payload) @@
+-Release: 6.fc43.remi
++Release: 6.fc43.remi+cldn1
++Conflicts: php80-php-pecl(rdkafka)
++- Declare the incompatibility with rdkafka variants that register the same PHP constants.

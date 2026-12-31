@@ -1,15 +1,23 @@
---- remi/php.spec	2026-11-18 01:00:00.000000000 +0100
-+++ cldn/php.spec	2026-12-18 01:00:00.000000000 +0100
+--- remi/php81-php-8.1.34-9.remi.src.rpm:php.spec
++++ fc45/php81-php-8.1.34-7.1.fc45.cldn3.src.rpm:php.spec
 @@ -133,7 +133,7 @@
  Summary: PHP scripting language for creating dynamic web sites
  Name:    %{?scl_prefix}php
  Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
--Release: 7%{?dist}
-+Release: 7.1%{?dist}.cldn2
+-Release: 9%{?dist}
++Release: 7.1%{?dist}.cldn3
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
-@@ -225,6 +225,14 @@
+@@ -217,7 +217,6 @@
+ Patch213: php-from-8.2.34-to-8.1.patch
+ Patch214: php-from-8.2.35-to-8.1.patch
+ Patch215: php-from-8.2.36-to-8.1.patch
+-Patch216: php-from-8.2.37-to-8.1.patch
+ 
+ # Fixes for tests (300+)
+ # Factory is droped from system tzdata
+@@ -226,6 +225,15 @@
  Patch301: php-8.1.27-zlib-tests.patch
  # for pcre2 10.45
  Patch302: php-8.1.32-pcretests.patch
@@ -21,10 +29,11 @@
 +Patch307: n20-0147-Fix-GH-16393-Assertion-failure-in-ext-opcache-jit-ze.patch
 +Patch308: n20-0148-JIT-Reset-func-infos-left-by-a-killed-compile.patch
 +Patch309: n20-0149-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
++Patch310: gh20726-pdo-odbc-null-creds-8.0-8.3.patch
  
  # WIP
  
-@@ -240,7 +248,7 @@
+@@ -241,7 +249,7 @@
  %endif
  BuildRequires: %{?dtsprefix}libstdc++-devel
  # no pkgconfig to avoid compat-openssl10
@@ -33,7 +42,7 @@
  BuildRequires: pkgconfig(sqlite3) >= 3.7.4
  BuildRequires: pkgconfig(zlib) >= 1.2.0.4
  BuildRequires: smtpdaemon
-@@ -502,7 +510,7 @@
+@@ -503,7 +511,7 @@
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
  BuildRequires: pkgconfig(krb5)
  BuildRequires: pkgconfig(krb5-gssapi)
@@ -42,7 +51,7 @@
  BuildRequires: libc-client-devel
  
  %description imap
-@@ -518,7 +526,7 @@
+@@ -519,7 +527,7 @@
  Requires: %{?scl_prefix}php-common%{?_isa} = %{version}-%{release}
  BuildRequires: pkgconfig(libsasl2)
  BuildRequires: openldap-devel
@@ -51,16 +60,24 @@
  
  %description ldap
  The %{?scl_prefix}php-ldap package adds Lightweight Directory Access Protocol (LDAP)
-@@ -572,7 +580,7 @@
+@@ -573,8 +581,8 @@
  Provides: %{?scl_prefix}php_database
  Provides: %{?scl_prefix}php-pdo_pgsql, %{?scl_prefix}php-pdo_pgsql%{?_isa}
  BuildRequires: krb5-devel
 -BuildRequires: openssl-devel >= 1.0.2
+-BuildRequires: libpq-devel
 +BuildRequires: openssl3-devel
- BuildRequires: postgresql-devel
++BuildRequires: postgresql-devel
  
  %description pgsql
-@@ -1022,6 +1030,13 @@
+ The %{?scl_prefix}php-pgsql package add PostgreSQL database support to PHP.
+@@ -1018,12 +1026,19 @@
+ %patch -P213 -p1 -b .8234
+ %patch -P214 -p1 -b .8235
+ %patch -P215 -p1 -b .8236
+-%patch -P216 -p1 -b .8237
+ 
+ # Fixes for tests
  %patch -P300 -p1 -b .datetests
  %patch -P301 -p1 -b .zlibng
  %patch -P302 -p1 -b .pcretests
@@ -71,16 +88,62 @@
 +%patch -P307 -p1
 +%patch -P308 -p1
 +%patch -P309 -p1
++%patch -P310 -p1 -b .gh20726
  
  # WIP patch
  
-@@ -1918,6 +1933,9 @@
+@@ -1920,39 +1935,11 @@
  
  
  %changelog
+-* Tue Dec 15 2026 Remi Collet <remi@remirepo.net> - 8.1.34-9
+-- Fix PHP Apache module use-after-free during internal redirects
+-  CVE-2026-151113
+-- Fix PHP Apache module memory corruption after an included script is aborted
+-  CVE-2026-150630
+-- Fixed Temporary files left behind by aborted requests can fill the disk
+-  CVE-2024-8928
+-- Fix Unbounded loop in DateTimeZone::getTransitions() can lead to denial of service
+-  CVE-2026-150739
+-- Fix PHP-FPM sample status page XSS via status values inserted as HTML
+-  CVE-2026-150387
+-- Fixed MySQL string escaping bypass with the gb18030 charset can lead to SQL injection
+-  CVE-2026-151070
+-- Fix Mysqlnd over-reads in greeting and column definition packets
+-  CVE-2026-151083
+-- Fixed JIT memory corruption after a process is terminated during a compilation
+-  CVE-2026-150691
+-- Fix OPcache shared cache type confusion can crash PHP workers
+-  CVE-2026-150690
+-- Fix PDO Firebird BLOB fetch can return uninitialized memory
+-  CVE-2026-151112
+-- Fix Session files handler leaks path existence in strict mode
+-  CVE-2026-150728
+-- Fix SOAP crashes when importing the XMLDSIG schema
+-- Fix SOAP WSDL schema attribute that refers to itself can crash PHP
+-  CVE-2026-151055
+-- Fix SOAP WSDL schema group references resolved without a depth limit can crash PHP
+-  CVE-2026-151056
+-- Fix Shell escaping bypass with legacy charsets can lead to command injection
+-  CVE-2026-128988
+-
+-* Tue Nov 24 2026 Remi Collet <remi@remirepo.net> - 8.1.34-8
+-- EL-10: rebuild using libpq
++* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 8.1.34-7.1.fc45.cldn3
++- Backport GH-20726 (pdo_odbc NULL credentials unixODBC pooling crash)
++
 +* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
 +- Cumulative PHP critical security fixes of 17 December 2026
-+
+ 
  * Wed Nov 18 2026 Remi Collet <remi@remirepo.net> - 8.1.34-7
  - Fix PHP-CGI out-of-bounds read and write during PATH_INFO correction
-   CVE-2026-129538
+@@ -1980,7 +1967,8 @@
+   CVE-2026-128064
+ - Fix Denial of service through folded HTTP response headers
+   CVE-2026-127960
+-- use ICU 78.3
++- Fix Reference counting in php_request_shutdown causes Use-After-Free
++  CVE-2024-11235
+ 
+ * Wed Oct 21 2026 Remi Collet <remi@remirepo.net> - 8.1.34-6
+ - Mitigation fix Avoid state corruption via bailout

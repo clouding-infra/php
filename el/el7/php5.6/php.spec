@@ -65,10 +65,10 @@
 %global oraclelib 19.1
 %global oracledir 19.24
 %else
-%global oraclever 23.26.2
-%global oraclemax 24
-%global oraclelib 23.1
-%global oracledir 23
+%global oraclever 21
+%global oraclemax 22
+%global oraclelib 21.1
+%global oracledir 21
 %endif
 
 # Build for LiteSpeed Web Server (LSAPI)
@@ -141,7 +141,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: %{?scl_prefix}php
 Version: 5.6.40
-Release: 47.1%{?dist}.cldn4
+Release: 47.1%{?dist}.cldn6
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -294,8 +294,10 @@ Patch306: n19-CVE-2026-126714.patch
 Patch307: n19-CVE-2026-115560.patch
 Patch308: n20-0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
 Patch309: n20-0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
+Patch350: php-5.6.40-imap-nodelete.patch
 Patch310: n20-0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
 Patch311: n20-0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
+Patch312: gh20726-pdo-odbc-null-creds-5.6-7.4.patch
 
 # WIP
 
@@ -727,12 +729,13 @@ BuildRequires:  oracle-instantclient%{oraclever}-devel
 Requires:       libclntsh.so.%{oraclelib}
 AutoReq:        0
 %else
-BuildRequires: (oracle-instantclient-devel >= %{oraclever} with oracle-instantclient-devel < %{oraclemax})
+BuildRequires:  oracle-instantclient-devel >= 21
 %endif
 Requires:       %{?scl_prefix}php-pdo%{?_isa} = %{version}-%{release}
 Provides:       %{?scl_prefix}php_database
 Provides:       %{?scl_prefix}php-pdo_oci, %{?scl_prefix}php-pdo_oci%{?_isa}
 Obsoletes:      %{?scl_prefix}php-pecl-oci8 <  %{oci8ver}
+Provides:       php56-php-pecl-oci8 = %{oci8ver}
 Conflicts:      %{?scl_prefix}php-pecl-oci8 >= %{oci8ver}
 Provides:       %{?scl_prefix}php-pecl(oci8) = %{oci8ver}, %{?scl_prefix}php-pecl(oci8)%{?_isa} = %{oci8ver}
 
@@ -1116,8 +1119,10 @@ fi
 %patch -P307 -p1 -b .cldnn19
 %patch -P308 -p1
 %patch -P309 -p1
+%patch -P350 -p1
 %patch -P310 -p1
 %patch -P311 -p1
+%patch312 -p1 -b .gh20726
 rm -f ext/openssl/tests/bug65538_003.phpt
 
 # WIP patch
@@ -2057,6 +2062,9 @@ EOF
 
 
 %changelog
+* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 5.6.40-47.1.el7.cldn5
+- Backport GH-20726 (pdo_odbc NULL credentials unixODBC pooling crash)
+
 * Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
 - Cumulative PHP critical security fixes of 17 December 2026
 

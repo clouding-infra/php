@@ -1,0 +1,182 @@
+Description: Fix php74-php-pecl-interbase (1.0.0~DEV.20190523) statement/result refcount leaks and closed-resource NULL guards
+Target: pecl-database-interbase-05049db (ibase_query.c)
+
+--- a/ibase_query.c
++++ b/ibase_query.c
+@@ -168,6 +168,10 @@
+ 	} else {
+ 		_php_ibase_free_stmt_handle(ib_query->link, ib_query->stmt);
+ 	}
++	if (ib_query->result_res != NULL) {
++		zend_list_delete(ib_query->result_res);
++		ib_query->result_res = NULL;
++	}
+ 	if (ib_query->in_array) {
+ 		efree(ib_query->in_array);
+ 	}
+@@ -1185,7 +1189,6 @@
+ 				ib_query.stmt = 0; /* keep stmt when free query */
+ 			}
+ 			RETVAL_RES(zend_register_resource(result, le_result));
+-			Z_TRY_ADDREF_P(return_value);
+ 		}
+ 	} while (0);
+ 
+@@ -1467,6 +1470,9 @@
+ 	}
+ 
+ 	ib_result = (ibase_result *)zend_fetch_resource_ex(result_arg, LE_RESULT, le_result);
++	if (!ib_result) {
++		RETURN_FALSE;
++	}
+ 
+ 	if (ib_result->out_sqlda == NULL || !ib_result->has_more_rows) {
+ 		RETURN_FALSE;
+@@ -1678,6 +1684,9 @@
+ 	}
+ 
+ 	ib_result = (ibase_result *)zend_fetch_resource_ex(result_arg, LE_RESULT, le_result);
++	if (!ib_result) {
++		RETURN_FALSE;
++	}
+ 
+ 	if (isc_dsql_set_cursor_name(IB_STATUS, &ib_result->stmt, name_arg, 0)) {
+ 		_php_ibase_error();
+@@ -1702,7 +1711,10 @@
+ 	}
+ 
+ 	ib_result = (ibase_result *)zend_fetch_resource_ex(result_arg, LE_RESULT, le_result);
+-	zend_list_delete(Z_RES_P(result_arg));
++	if (!ib_result) {
++		RETURN_FALSE;
++	}
++	zend_list_close(Z_RES_P(result_arg));
+ 	RETURN_TRUE;
+ }
+ /* }}} */
+@@ -1755,7 +1767,6 @@
+ 		RETURN_FALSE;
+ 	}
+ 	RETVAL_RES(zend_register_resource(ib_query, le_query));
+-	Z_TRY_ADDREF_P(return_value);
+ }
+ /* }}} */
+ 
+@@ -1777,9 +1788,13 @@
+ 	}
+ 
+ 	ib_query = (ibase_query *)zend_fetch_resource_ex(query, LE_QUERY, le_query);
++	if (!ib_query) {
++		RETURN_FALSE;
++	}
+ 
+ 	do {
+ 		int	expected_n = ib_query->in_sqlda ? ib_query->in_sqlda->sqld : 0;
++		int free_query = 0;
+ 
+ 		if (bind_n != expected_n) {
+ 			php_error_docref(NULL, (bind_n < expected_n) ? E_WARNING : E_NOTICE,
+@@ -1799,6 +1814,7 @@
+ 				_php_ibase_error();
+ 				break;
+ 			}
++			zend_list_close(ib_query->result_res);
+ 			zend_list_delete(ib_query->result_res);
+ 			ib_query->result_res = NULL;
+ 		}
+@@ -1808,24 +1824,28 @@
+ 		    break;
+ 		}
+ 
+-		/* free the query if trans handle was released */
+-		if (ib_query->trans->handle == 0) {
+-			zend_list_delete(Z_RES_P(query));
+-		}
++		/* remember if trans handle was released; close query after ib_query is no longer used */
++		free_query = (ib_query->trans->handle == 0);
+ 
+ 		if (result != NULL) {
+-			zval *ret;
+-
+ 			result->type = EXECUTE_RESULT;
+ 			if (ib_query->statement_type == isc_info_sql_stmt_exec_procedure) {
+ 				result->stmt = 0;
++				result->query = NULL;
++				ib_query->result = NULL;
++				RETVAL_RES(zend_register_resource(result, le_result));
++			} else {
++				zval *ret;
++
++				ret = zend_list_insert(result, le_result);
++				ib_query->result_res = Z_RES_P(ret);
++				ZVAL_COPY_VALUE(return_value, ret);
++				Z_TRY_ADDREF_P(return_value);
+ 			}
++		}
+ 
+-			ret = zend_list_insert(result, le_result);
+-			ib_query->result_res = Z_RES_P(ret);
+-			ZVAL_COPY_VALUE(return_value, ret);
+-			Z_TRY_ADDREF_P(return_value);
+-			Z_TRY_ADDREF_P(return_value);
++		if (free_query) {
++			zend_list_close(Z_RES_P(query));
+ 		}
+ 	} while (0);
+ }
+@@ -1874,11 +1894,17 @@
+ 		ibase_query *ib_query;
+ 
+ 		ib_query = (ibase_query *)zend_fetch_resource_ex(result, LE_QUERY, le_query);
++		if (!ib_query) {
++			RETURN_FALSE;
++		}
+ 		sqlda = ib_query->out_sqlda;
+ 	} else {
+ 		ibase_result *ib_result;
+ 
+ 		ib_result = (ibase_result *)zend_fetch_resource_ex(result, LE_RESULT, le_result);
++		if (!ib_result) {
++			RETURN_FALSE;
++		}
+ 		sqlda = ib_result->out_sqlda;
+ 	}
+ 
+@@ -1998,11 +2024,17 @@
+ 		ibase_query *ib_query;
+ 
+ 		ib_query= (ibase_query *)zend_fetch_resource_ex(result_arg, LE_QUERY, le_query);
++		if (!ib_query) {
++			RETURN_FALSE;
++		}
+ 		sqlda = ib_query->out_sqlda;
+ 	} else {
+ 		ibase_result *ib_result;
+ 
+ 		ib_result = (ibase_result *)zend_fetch_resource_ex(result_arg, LE_RESULT, le_result);
++		if (!ib_result) {
++			RETURN_FALSE;
++		}
+ 		sqlda = ib_result->out_sqlda;
+ 	}
+ 
+@@ -2032,6 +2064,9 @@
+ 	}
+ 
+ 	ib_query = (ibase_query *)zend_fetch_resource_ex(result, LE_QUERY, le_query);
++	if (!ib_query) {
++		RETURN_FALSE;
++	}
+ 
+ 	if (ib_query->in_sqlda == NULL) {
+ 		RETURN_LONG(0);
+@@ -2056,6 +2091,9 @@
+ 	}
+ 
+ 	ib_query = (ibase_query *)zend_fetch_resource_ex(result_arg, LE_QUERY, le_query);
++	if (!ib_query) {
++		RETURN_FALSE;
++	}
+ 
+ 	if (ib_query->in_sqlda == NULL) {
+ 		RETURN_FALSE;

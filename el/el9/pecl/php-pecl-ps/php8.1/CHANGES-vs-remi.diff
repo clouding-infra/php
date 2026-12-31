@@ -1,0 +1,35 @@
+--- remi-pecl/php-pecl-ps-1.4.4-3.remi.src.rpm:php-pecl-ps.spec
++++ el9/php81-php-pecl-ps-1.4.4-3.1.el9.cldn1.src.rpm:php-pecl-ps.spec
+@@ -26,12 +26,13 @@
+ Summary:        An extension to create PostScript files
+ License:        PHP-3.01
+ Version:        1.4.4
+-Release:        3%{?dist}
++Release:        3.1%{?dist}.cldn1
+ %forgemeta
+ URL:            %{forgeurl}
+ Source0:        %{forgesource}
+ 
+ Patch0:         11.patch
++Patch1:         pecl-ps-1.4.4-fix-delete-uaf.patch
+ 
+ BuildRequires:  make
+ BuildRequires:  %{?dtsprefix}gcc
+@@ -60,6 +61,7 @@
+ %prep
+ %forgesetup
+ %patch -P0 -p1 -b .pr11
++%patch -P1 -p1
+ 
+ # Check version
+ extver=$(sed -n '/#define PHP_PS_VERSION/{s/.* "//;s/".*$//;p}' php_ps.h)
+@@ -168,6 +170,9 @@
+ 
+ 
+ %changelog
++* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 1.4.4-3.1.el9.cldn1
++- Fix ps_delete() use-after-free on PHP 7/8 (pecl-ps-1.4.4-fix-delete-uaf.patch)
++
+ * Fri Sep 11 2026 Remi Collet <remi@remirepo.net> - 1.4.4-3
+ - re-license spec file to CECILL-2.1
+ - drop pear/pecl dependency

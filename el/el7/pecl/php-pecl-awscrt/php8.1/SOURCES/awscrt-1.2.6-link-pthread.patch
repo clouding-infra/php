@@ -1,0 +1,10 @@
+--- a/config.m4
++++ b/config.m4
+@@ -18,6 +18,7 @@ if test "$PHP_AWSCRT" != "no"; then
+     CRT_LIBS="-laws-crt-ffi -laws-c-auth -laws-c-http -laws-c-io -laws-c-cal -laws-c-compression -laws-checksums -laws-c-sdkutils -laws-c-common ${platform_tls_libs}"
+     PHP_ADD_INCLUDE(${cwd}/build/install/include)
+     PHP_EVAL_LIBLINE([$CRT_LIBPATHS $CRT_LIBS], AWSCRT_SHARED_LIBADD)
++    AWSCRT_SHARED_LIBADD="$AWSCRT_SHARED_LIBADD -lpthread"
+ 
+     # Shoves the linker line into the Makefile
+     PHP_SUBST(AWSCRT_SHARED_LIBADD)

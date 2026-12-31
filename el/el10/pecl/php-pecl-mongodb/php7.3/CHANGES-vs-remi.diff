@@ -1,0 +1,48 @@
+--- remi-pecl/php-pecl-mongodb-1.16.2-2.remi.src.rpm:php-pecl-mongodb.spec
++++ el10/php73-php-pecl-mongodb-1.16.2-2.1.el10.cldn2.src.rpm:php-pecl-mongodb.spec
+@@ -25,7 +25,7 @@
+ %bcond_with tests
+ 
+ # temp for EL until available in EPEL
+-%if 0%{?fedora} >= 36 || 0%{?rhel} >= 8
++%if 0%{?fedora} >= 36 || (0%{?rhel} >= 8 && 0%{?rhel} < 10)
+ %bcond_without      syslib
+ %else
+ %bcond_with         syslib
+@@ -52,7 +52,7 @@
+ %global sources          %{pecl_name}-%{upstream_version}%{?upstream_prever}
+ %global _configure       ../%{sources}/configure
+ Version:        %{upstream_version}%{?upstream_lower}
+-Release:        2%{?dist}%{!?scl:%{!?nophptag:%(%{__php} -r 'echo ".".PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')}}
++Release:        2.1%{?dist}.cldn2
+ %if %{with syslib}
+ License:        Apache-2.0
+ %else
+@@ -60,6 +60,7 @@
+ %endif
+ URL:            https://pecl.php.net/package/%{pecl_name}
+ Source0:        https://pecl.php.net/get/%{pecl_name}-%{upstream_version}%{?upstream_prever}.tgz
++Source10:       mongodb-export.map
+ 
+ BuildRequires:  make
+ BuildRequires:  %{?dtsprefix}gcc
+@@ -185,7 +186,7 @@
+     --with-mongodb-client-side-encryption \
+     --enable-mongodb
+ 
+-  make %{?_smp_mflags}
++  make %{?_smp_mflags} EXTRA_LDFLAGS="-Wl,-Bsymbolic -Wl,--version-script=%{SOURCE10}"
+ }
+ 
+ cd %{sources}
+@@ -329,6 +330,10 @@
+ 
+ 
+ %changelog
++* Mon Dec 22 2026 Clouding Packaging <soporte@clouding.io> - 1.16.2-2.1.el10.cldn2
++- EL10: build with bundled libbson/libmongoc/libmongocrypt (EPEL 10 moved to mongo-c-driver 2.x)
++- Hide all bundled bson_*/mongoc_* symbols via -Wl,-Bsymbolic and mongodb-export.map (exporting only get_module)
++
+ * Wed Aug 30 2023 Remi Collet <remi@remirepo.net> - 1.16.2-2
+ - rebuild for PHP 8.3.0RC1
+ 

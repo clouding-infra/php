@@ -1,0 +1,21 @@
+diff -ruN vld-0.14.0-rshutdown-compile-string-a/vld.c vld-0.14.0-rshutdown-compile-string-b/vld.c
+--- a/vld.c	2016-12-18 20:46:59.000000000 +0100
++++ b/vld.c	2026-12-29 23:00:24.564885798 +0100
+@@ -193,6 +193,9 @@
+ PHP_RSHUTDOWN_FUNCTION(vld)
+ {
+ 	zend_compile_file = old_compile_file;
++#if (PHP_MAJOR_VERSION > 5) || (PHP_MAJOR_VERSION == 5 && PHP_MINOR_VERSION >= 2)
++	zend_compile_string = old_compile_string;
++#endif
+ #if PHP_VERSION_ID >= 50500
+ 	zend_execute_ex   = old_execute_ex;
+ #else
+@@ -202,6 +205,7 @@
+ 	if (VLD_G(path_dump_file)) {
+ 		fprintf(VLD_G(path_dump_file), "}\n");
+ 		fclose(VLD_G(path_dump_file));
++		VLD_G(path_dump_file) = NULL;
+ 	}
+ 
+ 	return SUCCESS;

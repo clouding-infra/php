@@ -1,0 +1,54 @@
+--- a/pcsc.c
++++ b/pcsc.c
+@@ -28,7 +28,10 @@
+ /* Compatibility shims */
+ #ifndef ZEND_FETCH_RESOURCE
+ #define ZEND_FETCH_RESOURCE(res, stmt_type, stmt, stmt_id, resource_type_name, le_stmt) \
+-	res = (stmt_type)zend_fetch_resource(Z_RES_P(*stmt),resource_type_name,le_stmt);
++	do { \
++		res = (stmt_type)zend_fetch_resource(Z_RES_P(*stmt),resource_type_name,le_stmt); \
++		if (!res) { RETURN_FALSE; } \
++	} while (0)
+ #endif
+ 
+ #ifndef FALSE
+@@ -527,7 +530,7 @@
+   ZEND_FETCH_RESOURCE(context, SCARDCONTEXT, &ctx_res, -1, PHP_PCSC_CTX_RES_NAME, le_pcsc_ctx_res);
+   (void)context;
+ 
+-  zend_hash_index_del(&EG(regular_list), Z_RES_HANDLE_P(ctx_res));
++  zend_list_close(Z_RES_P(ctx_res));
+   RETURN_TRUE;
+ }
+ /* }}} */
+@@ -592,6 +595,8 @@
+     RETURN_NULL();
+   }
+   if (current_protocol != NULL) {
++    ZVAL_DEREF(current_protocol);
++    zval_ptr_dtor(current_protocol);
+     ZVAL_LONG(current_protocol, 0);
+   }
+   /* if the third arg (preferred protocol override) was passed */
+@@ -606,6 +611,8 @@
+     RETURN_FALSE;
+   }
+   if (current_protocol != NULL) {
++    ZVAL_DEREF(current_protocol);
++    zval_ptr_dtor(current_protocol);
+     ZVAL_LONG(current_protocol, dwCurrentProtocol);
+   }
+   
+@@ -699,7 +706,11 @@
+   efree(recvPci);
+ 
+   /* Return the response */
+-  RETVAL_STRING(e_bytes_to_hex(recvBuffer, recvLen));
++  {
++    char *hexResp = e_bytes_to_hex(recvBuffer, recvLen);
++    RETVAL_STRING(hexResp);
++    efree(hexResp);
++  }
+ 
+   /* Free local data */
+   efree(recvBuffer);

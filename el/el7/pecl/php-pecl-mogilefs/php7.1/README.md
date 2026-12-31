@@ -1,0 +1,14 @@
+# MOGILEFS for PHP 7.1 on CentOS / RHEL 7
+
+Published version: `0.9.3.1-11.1.el7.cldn1`.
+
+Source RPM: [php71-php-pecl-mogilefs-0.9.3.1-11.1.el7.cldn1.src.rpm](https://php-repos.clouding.io/el/7/SRPMS/php71-php-pecl-mogilefs-0.9.3.1-11.1.el7.cldn1.src.rpm).
+Packaging: [php-pecl-mogilefs.spec](php-pecl-mogilefs.spec), [SOURCES/](SOURCES/).
+
+No matching Remi base source RPM in `sources/rpm/remi-pecl/`.
+
+Upstream archive SHA-256 from the published source RPM:
+
+```
+3ff738b12d636b0b3bba9426e67d2d20071351148a9b0b853747f6f12b84a4aa  mogilefs-0.9.3.1.tgz
+```

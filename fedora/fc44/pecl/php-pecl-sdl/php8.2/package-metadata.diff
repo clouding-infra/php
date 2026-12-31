@@ -1,0 +1,6 @@
+--- upstream/php82-php-pecl-sdl-2.7.0-3.fc44.remi+cldn1.src.rpm
++++ cldn-repack/php82-php-pecl-sdl-2.7.0-3.fc44.remi+cldn1.x86_64.rpm
+@@ header metadata (byte-identical CPIO payload) @@
+-Release: 3.fc44.remi
++Release: 3.fc44.remi+cldn1
++- Add string return type arginfo to SDL_*::__toString() methods for PHP 8.2-8.5

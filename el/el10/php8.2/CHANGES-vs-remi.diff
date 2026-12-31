@@ -1,0 +1,37 @@
+--- remi/php82-php-8.2.37-1.remi.src.rpm:php.spec
++++ el10/php82-php-8.2.37-1.1.el10.cldn1.src.rpm:php.spec
+@@ -136,7 +136,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name:    %{?scl_prefix}php
+ Version: %{upver}%{?rcver:~%{rcver}}
+-Release: 1%{?dist}
++Release: 1.1%{?dist}.cldn1
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -205,6 +205,7 @@
+ Patch301: php-8.2.28-pcretests.patch
+ # for zlib-ng
+ Patch302: php-8.2.28-zlibtests.patch
++Patch303: gh20726-pdo-odbc-null-creds-8.0-8.3.patch
+ 
+ # WIP
+ 
+@@ -980,6 +981,7 @@
+ %patch -P300 -p1 -b .datetests
+ %patch -P301 -p1 -b .pcretests
+ %patch -P302 -p1 -b .zlibtests
++%patch -P303 -p1 -b .gh20726
+ 
+ # WIP patch
+ 
+@@ -1850,6 +1852,9 @@
+ 
+ 
+ %changelog
++* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 8.2.37-1.1.el10.cldn1
++- Backport GH-20726 (pdo_odbc NULL credentials unixODBC pooling crash)
++
+ * Tue Dec 15 2026 Remi Collet <remi@remirepo.net> - 8.2.37-1
+ - Update to 8.2.37 - http://www.php.net/releases/8_2_37.php
+ 

@@ -1,0 +1,22 @@
+--- a/php7/php_env.c	2026-12-22 18:30:28.974273513 +0100
++++ b/php7/php_env.c	2026-12-22 18:30:29.020274927 +0100
+@@ -4,7 +4,6 @@
+ 
+ static void php_env_ini_parser_cb(zval *key, zval *value, zval *index, int callback_type, void *arg) /* {{{ */ {
+ 	HashTable *ht = (HashTable*)arg;
+-	char *str;
+ 
+ 	if (ENV_G(parse_err)) {
+ 		return;
+@@ -14,9 +13,8 @@
+ 		return;
+ 	}
+ 
+-	if (callback_type == ZEND_INI_PARSER_ENTRY) {
+-		str = strndup(Z_STRVAL_P(value), Z_STRLEN_P(value));
+-		zend_hash_update_mem(ht, Z_STR_P(key), str, sizeof(char*));
++	if (callback_type == ZEND_INI_PARSER_ENTRY && Z_TYPE_P(value) == IS_STRING) {
++		zend_hash_update_mem(ht, Z_STR_P(key), Z_STRVAL_P(value), Z_STRLEN_P(value) + 1);
+ 	} else if (callback_type == ZEND_INI_PARSER_SECTION || callback_type == ZEND_INI_PARSER_POP_ENTRY) {
+ 		ENV_G(parse_err) = 1;
+ 	}

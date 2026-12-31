@@ -1,0 +1,11 @@
+--- a/config.m4
++++ b/config.m4
+@@ -42,7 +42,7 @@
+ 
+   # Mark DSO non-deletable at runtime.
+   # See: https://github.com/libvips/php-vips-ext/issues/43
+-  AX_APPEND_LINK_FLAGS([-Wl,-z,nodelete])
++  AX_APPEND_LINK_FLAGS([-Wl,-z,nodelete -Wl,--no-as-needed -lssl])
+ 
+   AC_DEFINE(HAVE_VIPS, 1, [Whether you have vips])
+   PHP_NEW_EXTENSION(vips, vips.c, $ext_shared,, -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 $VIPS_CFLAGS)

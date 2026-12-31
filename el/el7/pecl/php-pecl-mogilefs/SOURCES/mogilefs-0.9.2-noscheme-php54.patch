@@ -1,0 +1,16 @@
+--- a/mogilefs.c
++++ b/mogilefs.c
+@@ -616,7 +616,12 @@
+			ret = -1;
+			break;
+		}
+-		if ((splitted_uri_len = spprintf(&splitted_uri, strlen(splitted), "%s", splitted)) == 0) {
++		if (splitted[0] == '/' && splitted[1] == '/') {
++			splitted_uri_len = spprintf(&splitted_uri, 0, "http:%s", splitted);
++		} else {
++			splitted_uri_len = spprintf(&splitted_uri, strlen(splitted), "%s", splitted);
++		}
++		if (splitted_uri_len == 0) {
+			efree(splitted_uri);
+			efree(splitted_key);
+			ret = -1;

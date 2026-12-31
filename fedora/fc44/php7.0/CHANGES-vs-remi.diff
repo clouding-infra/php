@@ -1,15 +1,15 @@
---- remi/php.spec	2026-07-02 02:00:00.000000000 +0200
-+++ cldn/php.spec	2026-12-18 01:00:00.000000000 +0100
+--- remi/php70-php-7.0.33-47.remi.src.rpm:php.spec
++++ fc44/php70-php-7.0.33-47.1.fc44.cldn5.src.rpm:php.spec
 @@ -136,7 +136,7 @@
  Summary: PHP scripting language for creating dynamic web sites
  Name: %{?scl_prefix}php
  Version: %{upver}%{?rcver:~%{rcver}}
 -Release: 47%{?dist}
-+Release: 47.1%{?dist}.cldn3
++Release: 47.1%{?dist}.cldn5
  # All files licensed under PHP version 3.01, except
  # Zend is licensed under Zend
  # TSRM is licensed under BSD
-@@ -295,6 +295,18 @@
+@@ -295,6 +295,24 @@
  Patch301: php-7.0.0-oldpcre.patch
  # Renew openssl certs
  Patch302: php-openssl-cert.patch
@@ -25,10 +25,16 @@
 +Patch310: n20-0400-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
 +Patch311: n20-0401-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
 +Patch312: n20-0404-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
++Patch313: 00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch
++Patch314: 01-interbase-7.0-refcount.patch
++Patch315: 02-interbase-7.0-links.patch
++Patch316: 03-interbase-7.0-lifetime.patch
++Patch317: 04-interbase-7.0-array-decimal-v2.patch
++Patch318: cldn-firebird-bind-now-nodelete-and-signal-7.0.patch
  
  # WIP
  
-@@ -1127,6 +1139,16 @@
+@@ -1127,6 +1145,22 @@
  %endif
  # New openssl certs
  %patch -P302 -p1 -b .renewcert
@@ -42,10 +48,16 @@
 +%patch -P310 -p1
 +%patch -P311 -p1
 +%patch -P312 -p1
++%patch -P313 -p1 -b .gh20726
++%patch -P314 -p1 -b .ibref
++%patch -P315 -p1 -b .iblinks
++%patch -P316 -p1 -b .iblife
++%patch -P317 -p1 -b .ibdecv2
++%patch -P318 -p1 -b .fbnodelete
  rm ext/openssl/tests/bug65538_003.phpt
  
  # WIP patch
-@@ -1287,7 +1309,7 @@
+@@ -1287,7 +1321,7 @@
  touch configure.in
  ./buildconf --force
  
@@ -54,10 +66,16 @@
  export CFLAGS
  
  # Install extension modules in %{_libdir}/php/modules.
-@@ -2071,6 +2093,15 @@
+@@ -2071,6 +2105,21 @@
  
  
  %changelog
++* Thu Dec 31 2026 clouding.io <soporte@clouding.io> - 7.0.33-47.1.fc44.cldn5
++- Link interbase.so and pdo_firebird.so with -Wl,-z,now,-z,nodelete and preserve reentrant signal handlers to prevent libfbclient self-unmap SIGSEGV on Apache SIGTERM
++
++* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 7.0.33-47.1.fc44.cldn4
++- Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-patch v2 series
++
 +* Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
 +- Cumulative PHP critical security fixes of 17 December 2026
 +
@@ -69,3 +87,4 @@
 +
  * Thu Jul  2 2026 Remi Collet <remi@remirepo.net> - 7.0.33-47
  - Fix Memory corruption in openssl_encrypt with AES-WRAP-PAD
+ 

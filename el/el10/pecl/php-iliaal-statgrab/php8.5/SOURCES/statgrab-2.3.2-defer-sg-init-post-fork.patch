@@ -1,0 +1,95 @@
+--- a/statgrab.c
++++ b/statgrab.c
+@@ -27,7 +27,9 @@
+ #include "php_statgrab.h"
+ #include "statgrab_arginfo.h"
+ 
++#include <unistd.h>
+ static int sg_initialized = 0;
++static pid_t sg_init_pid = 0;
+ 
+ /* libstatgrab keeps the last error per thread until a later call on that
+  * thread succeeds, so without this flag sg_error_details() would report an
+@@ -931,30 +933,7 @@
+ 	}
+ #endif
+ 
+-	if (sg_init(1) == SG_ERROR_NONE) {
+-		sg_initialized = 1;
+-
+-		/* In bundled libstatgrab only the Windows backend does work here; on
+-		 * Unix this is a no-op. CPU and *_diff baselines are per thread, so
+-		 * nothing done on the MINIT thread would reach request threads. */
+-		if (sg_snapshot() != SG_ERROR_NONE) {
+-			php_error_docref(NULL, E_NOTICE,
+-				"libstatgrab: sg_snapshot failed: %s",
+-				sg_str_error(sg_get_error()));
+-		}
+-
+-		/* Non-fatal: Linux stats remain usable without setuid privileges. */
+-		if (sg_drop_privileges() != SG_ERROR_NONE) {
+-			php_error_docref(NULL, E_NOTICE,
+-				"libstatgrab: sg_drop_privileges failed: %s",
+-				sg_str_error(sg_get_error()));
+-		}
+-	} else {
+-		/* Register the class and constants even on failure: procedural functions
+-		 * are already exposed, and stat calls return false with a warning. */
+-		php_error_docref(NULL, E_WARNING,
+-			"libstatgrab init failed: %s", sg_str_error(sg_get_error()));
+-	}
++	/* Defer sg_init(1) until RINIT in worker/request processes so libstatgrab/log4cplus never spawns threads before fork(). */
+ 
+ 	zend_class_entry *statgrab_ce = register_class_Statgrab();
+ #ifdef ZEND_ACC_NOT_SERIALIZABLE
+@@ -997,18 +976,49 @@
+ 	if (sapi_module.activate == php_sg_sapi_activate) {
+ 		sapi_module.activate = php_sg_orig_sapi_activate;
+ 	}
+-	if (sg_initialized) {
++	if (sg_initialized && sg_init_pid == getpid()) {
+ 		sg_shutdown();
+ 		sg_initialized = 0;
++		sg_init_pid = 0;
+ 	}
+ 	return SUCCESS;
+ }
+ 
++static void php_sg_ensure_init(void)
++{
++	pid_t pid = getpid();
++	if (sg_initialized && sg_init_pid == pid) {
++		return;
++	}
++	PHP_SG_FS_WRLOCK();
++	if (!sg_initialized || sg_init_pid != pid) {
++		if (sg_init(1) == SG_ERROR_NONE) {
++			sg_initialized = 1;
++			sg_init_pid = pid;
++			if (sg_snapshot() != SG_ERROR_NONE) {
++				php_error_docref(NULL, E_NOTICE,
++					"libstatgrab: sg_snapshot failed: %s",
++					sg_str_error(sg_get_error()));
++			}
++			if (sg_drop_privileges() != SG_ERROR_NONE) {
++				php_error_docref(NULL, E_NOTICE,
++					"libstatgrab: sg_drop_privileges failed: %s",
++					sg_str_error(sg_get_error()));
++			}
++		} else {
++			php_error_docref(NULL, E_WARNING,
++				"libstatgrab init failed: %s", sg_str_error(sg_get_error()));
++		}
++	}
++	PHP_SG_FS_UNLOCK();
++}
++
+ PHP_RINIT_FUNCTION(statgrab)
+ {
+ #if defined(ZTS) && defined(COMPILE_DL_STATGRAB)
+ 	ZEND_TSRMLS_CACHE_UPDATE();
+ #endif
++	php_sg_ensure_init();
+ 	php_sg_request_error = false;
+ 	return SUCCESS;
+ }

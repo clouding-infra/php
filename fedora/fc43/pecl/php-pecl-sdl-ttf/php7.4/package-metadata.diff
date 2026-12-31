@@ -1,0 +1,6 @@
+--- upstream/php74-php-pecl-sdl-ttf-0.3.0-2.fc43.remi+cldn1.src.rpm
++++ cldn-repack/php74-php-pecl-sdl-ttf-0.3.0-2.fc43.remi+cldn1.x86_64.rpm
+@@ header metadata (byte-identical CPIO payload) @@
+-Release: 2.fc43.remi
++Release: 2.fc43.remi+cldn1
++- Rebuild and verify SDL_ttf against the PHP 7.4 SDL 2.4.0 ABI.

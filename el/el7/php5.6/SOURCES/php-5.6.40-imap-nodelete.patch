@@ -1,0 +1,10 @@
+--- a/ext/imap/config.m4
++++ b/ext/imap/config.m4
+@@ -222,6 +222,7 @@
+ 
+     dnl Test the build in the end
+     TST_LIBS="$DLIBS $IMAP_SHARED_LIBADD"
++    IMAP_SHARED_LIBADD="$IMAP_SHARED_LIBADD -Wl,-z,now,-z,nodelete"
+ 
+     dnl Check if auth_gss exists
+     PHP_IMAP_TEST_BUILD(auth_gssapi_valid, [

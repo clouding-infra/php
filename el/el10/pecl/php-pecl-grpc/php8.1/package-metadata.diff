@@ -1,0 +1,6 @@
+--- upstream/php81-php-pecl-grpc-1.85.2-1.el10.remi+cldn1.src.rpm
++++ cldn-repack/php81-php-pecl-grpc-1.85.2-1.el10.remi+cldn1.x86_64.rpm
+@@ header metadata (byte-identical CPIO payload) @@
+-Release: 1.el10.remi
++Release: 1.el10.remi+cldn1
++- Link grpc.so with -Wl,-z,nodelete (DF_1_NODELETE) to prevent post-dlclose SIGSEGV from detached event_engine threads on PHP <= 8.1

@@ -1,0 +1,27 @@
+--- a/graphdat.c
++++ b/graphdat.c
+@@ -36,6 +36,7 @@
+ #include "ext/standard/base64.h"
+ #include "timers.h"
+ #include <string.h>
++#include <sys/time.h>
+ #include "magento.h"
+ #include "drupal7.h"
+ #include "joomla.h"
+@@ -376,6 +377,7 @@
+ 
+     PRINTDEBUG("Request %s took %fms\n", requestLineItem, totalTime);
+ 
++    gettimeofday(&timeNow, NULL);
+     msgpack_sbuffer* buffer = msgpack_sbuffer_new();
+     msgpack_sbuffer_init(buffer);
+     msgpack_packer* pk = msgpack_packer_new(buffer, msgpack_sbuffer_write);
+@@ -399,7 +401,7 @@
+     // timestamp
+     msgpack_pack_raw(pk, sizeof("timestamp") - 1);
+     msgpack_pack_raw_body(pk, "timestamp", sizeof("timestamp") - 1);
+-    msgpack_pack_double(pk, timeNow.tv_sec * 1000);
++    msgpack_pack_double(pk, timeNow.tv_sec * 1000.0 + timeNow.tv_usec / 1000.0);
+     // source == HTTP
+     msgpack_pack_raw(pk, sizeof("source") - 1);
+     msgpack_pack_raw_body(pk, "source", sizeof("source") - 1);

@@ -1,0 +1,19 @@
+--- a/yp.c
++++ b/yp.c
+@@ -342,14 +342,14 @@
+    Returns the corresponding error string for the given error code */
+ PHP_FUNCTION(yp_err_string)
+ {
+-	int errcode = 0;
++	long errcode = 0;
+ 	char *string = NULL;
+ 
+ 	if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "l", &errcode) == FAILURE) {
+         return;
+ 	}
+ 
+-	if((string = yperr_string(errcode)) == NULL) {
++	if((string = yperr_string((int)errcode)) == NULL) {
+ 		RETURN_FALSE;
+ 	}
+ 

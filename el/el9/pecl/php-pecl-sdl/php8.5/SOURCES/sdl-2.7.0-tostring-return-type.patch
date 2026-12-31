@@ -1,0 +1,250 @@
+diff -ruN sdl-2.7.0-orig/src/event.c sdl-2.7.0-patched/src/event.c
+--- a/src/event.c	2022-07-22 20:08:33.000000000 +0200
++++ b/src/event.c	2026-12-25 04:30:29.138182654 +0100
+@@ -204,9 +204,12 @@
+ ZEND_BEGIN_ARG_INFO_EX(arginfo_none, 0, 0, 0)
+ ZEND_END_ARG_INFO()
+ 
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_event_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_event_methods[] = {
+ 	PHP_ME(SDL_Event, __construct, arginfo_none, ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_Event, __toString, arginfo_none, ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_Event, __toString, arginfo_sdl_event_toString, ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static methods */
+ //	PHP_FALIAS(Empty,            SDL_RectEmpty,            arginfo_none)
+diff -ruN sdl-2.7.0-orig/src/glcontext.c sdl-2.7.0-patched/src/glcontext.c
+--- a/src/glcontext.c	2026-12-25 04:30:29.130182406 +0100
++++ b/src/glcontext.c	2026-12-25 04:30:29.138182654 +0100
+@@ -473,9 +473,12 @@
+ 
+ 
+ /* {{{ sdl_glcontext_methods[] */
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_glcontext_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_glcontext_methods[] = {
+ 	PHP_ME(SDL_GLContext,       __construct,                arginfo_SDL_GLContext__construct,     ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_GLContext,       __toString,                 arginfo_none,                         ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_GLContext,       __toString,                 arginfo_sdl_glcontext_toString,                         ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static method */
+ 	PHP_FALIAS(Delete,          SDL_GL_DeleteContext,       arginfo_none)
+diff -ruN sdl-2.7.0-orig/src/messagebox.c sdl-2.7.0-patched/src/messagebox.c
+--- a/src/messagebox.c	2022-07-22 20:08:33.000000000 +0200
++++ b/src/messagebox.c	2026-12-25 04:30:29.139182684 +0100
+@@ -549,9 +549,12 @@
+ ZEND_END_ARG_INFO()
+ 
+ /* {{{ php_sdl_messageboxcolor_methods[] */
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_messagebox_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_messageboxcolor_methods[] = {
+ 	PHP_ME(SDL_MessageBoxColor, __construct, arginfo_SDL_MessageBoxColor__construct, ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_MessageBoxColor, __toString,  arginfo_messagebox_none,                ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_MessageBoxColor, __toString,  arginfo_sdl_messagebox_toString,                ZEND_ACC_PUBLIC)
+ 
+ 	PHP_FE_END
+ };
+@@ -560,7 +563,7 @@
+ /* {{{ php_sdl_messageboxbuttondata_methods[] */
+ static const zend_function_entry php_sdl_messageboxbuttondata_methods[] = {
+ 	PHP_ME(SDL_MessageBoxButtonData, __construct, arginfo_SDL_MessageBoxButtonData__construct, ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_MessageBoxButtonData, __toString,  arginfo_messagebox_none,                     ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_MessageBoxButtonData, __toString,  arginfo_sdl_messagebox_toString,                     ZEND_ACC_PUBLIC)
+ 
+ 	PHP_FE_END
+ };
+@@ -569,7 +572,7 @@
+ /* {{{ php_sdl_messageboxdata_methods[] */
+ static const zend_function_entry php_sdl_messageboxdata_methods[] = {
+ 	PHP_ME(SDL_MessageBoxData, __construct, arginfo_SDL_MessageBoxData__construct, ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_MessageBoxData, __toString,  arginfo_messagebox_none,               ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_MessageBoxData, __toString,  arginfo_sdl_messagebox_toString,               ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static methods */
+ 	PHP_FALIAS(Show,         SDL_ShowMessageBox,          arginfo_SDL_MessageBoxData_Show)
+diff -ruN sdl-2.7.0-orig/src/mouse.c sdl-2.7.0-patched/src/mouse.c
+--- a/src/mouse.c	2026-12-25 04:30:29.131182437 +0100
++++ b/src/mouse.c	2026-12-25 04:30:29.139182684 +0100
+@@ -545,9 +545,12 @@
+ ZEND_END_ARG_INFO()
+ 
+ /* {{{ sdl_cursor_methods[] */
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_mouse_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_cursor_methods[] = {
+ 	PHP_ME(SDL_Cursor, __construct, arginfo_SDL_Cursor__construct, ZEND_ACC_CTOR | ZEND_ACC_PUBLIC)
+-		PHP_ME(SDL_Cursor, __toString, arginfo_none, ZEND_ACC_PUBLIC)
++		PHP_ME(SDL_Cursor, __toString, arginfo_sdl_mouse_toString, ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static methods */
+ 	PHP_FALIAS(Free, SDL_FreeCursor, arginfo_none)
+diff -ruN sdl-2.7.0-orig/src/mutex.c sdl-2.7.0-patched/src/mutex.c
+--- a/src/mutex.c	2026-12-25 04:30:29.131182437 +0100
++++ b/src/mutex.c	2026-12-25 04:30:29.140182715 +0100
+@@ -894,9 +894,12 @@
+ 
+ 
+ /* {{{ sdl_mutex_methods[] */
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_mutex_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_mutex_methods[] = {
+ 	PHP_ME(SDL_mutex,       __construct,                arginfo_none,          ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_mutex,       __toString,                 arginfo_none,          ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_mutex,       __toString,                 arginfo_sdl_mutex_toString,          ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static method */
+ 	PHP_FALIAS(Lock,        SDL_LockMutex,              arginfo_none)
+@@ -912,7 +915,7 @@
+ /* {{{ sdl_sem_methods[] */
+ static const zend_function_entry php_sdl_sem_methods[] = {
+ 	PHP_ME(SDL_sem,        __construct,                arginfo_SDL_sem__construct, ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_sem,        __toString,                 arginfo_none,               ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_sem,        __toString,                 arginfo_sdl_mutex_toString,               ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static method */
+ 	PHP_FALIAS(Wait,        SDL_SemWait,               arginfo_none)
+@@ -930,7 +933,7 @@
+ /* {{{ sdl_cond_methods[] */
+ static const zend_function_entry php_sdl_cond_methods[] = {
+ 	PHP_ME(SDL_cond,        __construct,               arginfo_none, ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_cond,        __toString,                arginfo_none,               ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_cond,        __toString,                arginfo_sdl_mutex_toString,               ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static method */
+ 	PHP_FALIAS(Wait,        SDL_CondWait,              arginfo_SDL_Cond_Wait)
+diff -ruN sdl-2.7.0-orig/src/pixels.c sdl-2.7.0-patched/src/pixels.c
+--- a/src/pixels.c	2026-12-25 04:30:29.131182437 +0100
++++ b/src/pixels.c	2026-12-25 04:30:29.141182746 +0100
+@@ -1634,9 +1634,12 @@
+ /* }}} */
+ 
+ /* {{{ php_sdl_color_methods[] */
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_pixels_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_color_methods[] = {
+ 	PHP_ME(SDL_Color, __construct, arginfo_SDL_Color__construct, ZEND_ACC_CTOR | ZEND_ACC_PUBLIC)
+-		PHP_ME(SDL_Color, __toString, arginfo_palette_none, ZEND_ACC_PUBLIC)
++		PHP_ME(SDL_Color, __toString, arginfo_sdl_pixels_toString, ZEND_ACC_PUBLIC)
+ 
+ 			PHP_FE_END};
+ /* }}} */
+@@ -1644,7 +1647,7 @@
+ /* {{{ php_sdl_palette_methods[] */
+ static const zend_function_entry php_sdl_palette_methods[] = {
+ 	PHP_ME(SDL_Palette, __construct, arginfo_SDL_AllocPalette, ZEND_ACC_PUBLIC)
+-		PHP_ME(SDL_Palette, __toString, arginfo_palette_none, ZEND_ACC_PUBLIC)
++		PHP_ME(SDL_Palette, __toString, arginfo_sdl_pixels_toString, ZEND_ACC_PUBLIC)
+ 			PHP_ME(SDL_Palette, count, arginfo_palette_none, ZEND_ACC_PUBLIC)
+ 				PHP_ME(SDL_Palette, offsetExists, arginfo_SDL_Palette_offsetExists, ZEND_ACC_PUBLIC)
+ 					PHP_ME(SDL_Palette, offsetGet, arginfo_SDL_Palette_offsetGet, ZEND_ACC_PUBLIC)
+@@ -1661,7 +1664,7 @@
+ /* {{{ php_sdl_pixelformat_methods[] */
+ static const zend_function_entry php_sdl_pixelformat_methods[] = {
+ 	PHP_ME(SDL_PixelFormat, __construct, arginfo_SDL_AllocFormat, ZEND_ACC_PUBLIC)
+-		PHP_ME(SDL_PixelFormat, __toString, arginfo_palette_none, ZEND_ACC_PUBLIC)
++		PHP_ME(SDL_PixelFormat, __toString, arginfo_sdl_pixels_toString, ZEND_ACC_PUBLIC)
+ 			PHP_ME(SDL_PixelFormat, GetRGB, arginfo_SDL_PixelFormat_GetRGB, ZEND_ACC_PUBLIC)
+ 				PHP_ME(SDL_PixelFormat, GetRGBA, arginfo_SDL_PixelFormat_GetRGBA, ZEND_ACC_PUBLIC)
+ 
+@@ -1677,7 +1680,7 @@
+ /* {{{ php_sdl_pixels_methods[] */
+ static const zend_function_entry php_sdl_pixels_methods[] = {
+ 	PHP_ME(SDL_Pixels, __construct, arginfo_SDL_Pixels__construct, ZEND_ACC_PUBLIC)
+-		PHP_ME(SDL_Pixels, __toString, arginfo_format_none, ZEND_ACC_PUBLIC)
++		PHP_ME(SDL_Pixels, __toString, arginfo_sdl_pixels_toString, ZEND_ACC_PUBLIC)
+ 			PHP_ME(SDL_Pixels, count, arginfo_format_none, ZEND_ACC_PUBLIC)
+ 				PHP_ME(SDL_Pixels, offsetExists, arginfo_SDL_Pixels_offsetExists, ZEND_ACC_PUBLIC)
+ 					PHP_ME(SDL_Pixels, offsetGet, arginfo_SDL_Pixels_offsetGet, ZEND_ACC_PUBLIC)
+diff -ruN sdl-2.7.0-orig/src/rwops.c sdl-2.7.0-patched/src/rwops.c
+--- a/src/rwops.c	2026-12-25 04:30:29.132182468 +0100
++++ b/src/rwops.c	2026-12-25 04:30:29.142182777 +0100
+@@ -810,9 +810,12 @@
+ 
+ 
+ /* {{{ sdl_rwops_methods[] */
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_rwops_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_rwops_methods[] = {
+ 	PHP_ME(SDL_RWops,        __construct,       arginfo_rwops_none,    ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_RWops,        __toString,        arginfo_rwops_none,    ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_RWops,        __toString,        arginfo_sdl_rwops_toString,    ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static methods */
+ 	PHP_FALIAS(Free,         SDL_FreeRW,        arginfo_rwops_none)
+diff -ruN sdl-2.7.0-orig/src/shape.c sdl-2.7.0-patched/src/shape.c
+--- a/src/shape.c	2026-12-25 04:30:29.132182468 +0100
++++ b/src/shape.c	2026-12-25 04:30:29.142182777 +0100
+@@ -177,9 +177,12 @@
+ ZEND_END_ARG_INFO()
+ 
+ /* {{{ php_sdl_windowshapemode_methods[] */
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_shape_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_windowshapemode_methods[] = {
+ 	PHP_ME(SDL_WindowShapeMode,  __construct,  arginfo_SDL_WindowShapeMode__construct,    ZEND_ACC_CTOR|ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_WindowShapeMode,  __toString,   arginfo_none,                              ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_WindowShapeMode,  __toString,   arginfo_sdl_shape_toString,                              ZEND_ACC_PUBLIC)
+ 
+ 	PHP_FE_END
+ };
+diff -ruN sdl-2.7.0-orig/src/surface.c sdl-2.7.0-patched/src/surface.c
+--- a/src/surface.c	2026-12-25 04:30:29.132182468 +0100
++++ b/src/surface.c	2026-12-25 04:30:29.143182808 +0100
+@@ -1263,9 +1263,12 @@
+ #undef SDL_BlitSurface
+ #undef SDL_BlitScaled
+ 
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_surface_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_surface_methods[] = {
+ 	PHP_ME(SDL_Surface, __construct, arginfo_SDL_CreateRGBSurface, ZEND_ACC_CTOR | ZEND_ACC_PUBLIC)
+-		PHP_ME(SDL_Surface, __toString, arginfo_surface_none, ZEND_ACC_PUBLIC)
++		PHP_ME(SDL_Surface, __toString, arginfo_sdl_surface_toString, ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static methods */
+ 	PHP_FALIAS(Free, SDL_FreeSurface, arginfo_surface_none)
+diff -ruN sdl-2.7.0-orig/src/video.c sdl-2.7.0-patched/src/video.c
+--- a/src/video.c	2022-07-22 20:08:33.000000000 +0200
++++ b/src/video.c	2026-12-25 04:30:29.143182808 +0100
+@@ -523,9 +523,12 @@
+ /* }}} */
+ 
+ /* {{{ php_sdl_displaymode_methods[] */
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_video_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_displaymode_methods[] = {
+ 	PHP_ME(SDL_DisplayMode, __construct, arginfo_SDL_DisplayMode__construct, ZEND_ACC_PUBLIC)
+-	PHP_ME(SDL_DisplayMode, __toString,  arginfo_video_none,                 ZEND_ACC_PUBLIC)
++	PHP_ME(SDL_DisplayMode, __toString,  arginfo_sdl_video_toString,                 ZEND_ACC_PUBLIC)
+ 
+ 	PHP_FE_END
+ };
+diff -ruN sdl-2.7.0-orig/src/window.c sdl-2.7.0-patched/src/window.c
+--- a/src/window.c	2026-12-25 04:30:29.133182499 +0100
++++ b/src/window.c	2026-12-25 04:30:29.144182839 +0100
+@@ -1424,9 +1424,12 @@
+ }
+ /* }}} */
+ 
++ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_sdl_window_toString, 0, 0, IS_STRING, 0)
++ZEND_END_ARG_INFO()
++
+ static const zend_function_entry php_sdl_window_methods[] = {
+ 	PHP_ME(SDL_Window, __construct, arginfo_SDL_CreateWindow, ZEND_ACC_CTOR | ZEND_ACC_PUBLIC)
+-		PHP_ME(SDL_Window, __toString, arginfo_window_none, ZEND_ACC_PUBLIC)
++		PHP_ME(SDL_Window, __toString, arginfo_sdl_window_toString, ZEND_ACC_PUBLIC)
+ 
+ 	/* non-static functions */
+ 	PHP_FALIAS(UpdateSurface, SDL_UpdateWindowSurface, arginfo_window_none)

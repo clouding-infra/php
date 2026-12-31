@@ -1,0 +1,37 @@
+--- remi/php74-php-7.4.33-34.remi.src.rpm:php.spec
++++ fc44/php74-php-7.4.33-34.1.fc44.cldn1.src.rpm:php.spec
+@@ -118,7 +118,7 @@
+ Summary: PHP scripting language for creating dynamic web sites
+ Name:    %{?scl_prefix}php
+ Version: %{upver}%{?rcver:~%{rcver}}%{?gh_date:.%{gh_date}}
+-Release: 34%{?dist}
++Release: 34.1%{?dist}.cldn1
+ # All files licensed under PHP version 3.01, except
+ # Zend is licensed under Zend
+ # TSRM is licensed under BSD
+@@ -248,6 +248,7 @@
+ Patch302: php-7.4.33-zlib-tests.patch
+ # for pcre2 10.45
+ Patch303: php-7.4.33-pcretests.patch
++Patch304: gh20726-pdo-odbc-null-creds-5.6-7.4.patch
+ 
+ # WIP
+ 
+@@ -1079,6 +1080,7 @@
+ %patch -P301 -p1 -b .tests
+ %patch -P302 -p1 -b .zlibng
+ %patch -P303 -p1 -b .pcretests
++%patch -P304 -p1 -b .gh20726
+ 
+ # WIP patch
+ 
+@@ -1978,6 +1980,9 @@
+ 
+ 
+ %changelog
++* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 7.4.33-34.1.fc44.cldn1
++- Backport GH-20726 (pdo_odbc NULL credentials unixODBC pooling crash)
++
+ * Tue Dec 15 2026 Remi Collet <remi@remirepo.net> - 7.4.33-34
+ - Fix PHP Apache module use-after-free during internal redirects
+   CVE-2026-151113

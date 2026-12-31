@@ -1,0 +1,6 @@
+--- upstream/php85-php-pecl-cassandra-1.3.2-13.fc44.remi+cldn1.src.rpm
++++ cldn-repack/php85-php-pecl-cassandra-1.3.2-13.fc44.remi+cldn1.x86_64.rpm
+@@ header metadata (byte-identical CPIO payload) @@
+-Release: 13.fc44.remi
++Release: 13.fc44.remi+cldn1
++- Link cassandra.so with -Wl,-Bsymbolic and version script to prevent PHP 8.5 ELF symbol collision with decimal/ds

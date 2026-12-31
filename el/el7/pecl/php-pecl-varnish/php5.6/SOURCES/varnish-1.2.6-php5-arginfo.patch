@@ -1,0 +1,15 @@
+--- a/varnish.c	2026-12-23 01:33:59.265885271 +0100
++++ b/varnish.c	2026-12-23 01:33:59.297886265 +0100
+@@ -55,6 +55,12 @@
+         ZEND_ARG_TYPE_INFO(pass_by_ref, name, type_hint, allow_null)
+ #endif 
+ 
++#if PHP_MAJOR_VERSION < 7
++#undef  ZEND_ARG_TYPE_INFO
++#define ZEND_ARG_TYPE_INFO(pass_by_ref, name, type_hint, allow_null) \
++        ZEND_ARG_INFO(pass_by_ref, name)
++#endif
++
+ /* Arginfo generated with PHP 8 */ 
+ #include "varnish_arginfo.h"
+ 

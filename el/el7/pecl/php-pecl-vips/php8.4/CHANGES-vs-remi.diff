@@ -1,0 +1,55 @@
+--- remi-pecl/php-pecl-vips-1.0.13-4.remi.src.rpm:php-pecl-vips.spec
++++ el7/php84-php-pecl-vips-1.0.13-4.1.el7.cldn2.8.4.src.rpm:php-pecl-vips.spec
+@@ -23,12 +23,15 @@
+ Summary:        PHP extension for interfacing with libvips
+ Name:           %{?scl_prefix}php-pecl-%{pecl_name}
+ Version:        1.0.13
+-Release:        4%{?dist}%{!?nophptag:%(%{__php} -r 'echo ".".PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')}
++Release: 4.1%{?dist}.cldn2%{!?nophptag:%(%{__php} -r 'echo ".".PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')}
+ License:        PHP-3.01
+ Group:          Development/Languages
+ URL:            https://pecl.php.net/package/%{pecl_name}
+ Source0:        https://pecl.php.net/get/%{sources}.tgz
+-
++Patch100:       vips-1.0.13-pin-libssl.patch
++BuildRequires:  openssl-devel
++
++BuildRequires: php84-cldn-libs-devel
+ BuildRequires:  make
+ BuildRequires:  %{?dtsprefix}gcc
+ BuildRequires:  %{?scl_prefix}php-devel >= 7.0
+@@ -46,6 +49,14 @@
+ Provides:       %{?scl_prefix}php-pecl(%{pecl_name})%{?_isa} = %{version}
+ 
+ 
++# cldn-privlibs: php84-cldn-libs; sonames: libcurl.so.4 libexslt.so.0 libpq.so.5 libxml2.so.2 libxslt.so.1
++Requires:      php84-cldn-libs%{?_isa}
++%global __requires_exclude ^(libcurl\\.so\\.4|libexslt\\.so\\.0|libpq\\.so\\.5|libxml2\\.so\\.2|libxslt\\.so\\.1)
++%{?filter_setup:
++%filter_from_requires /^\(libcurl\.so\.4\|libexslt\.so\.0\|libpq\.so\.5\|libxml2\.so\.2\|libxslt\.so\.1\)/d
++%filter_setup
++}
++# end cldn-privlibs
+ %description
+ This extension uses libvips to provide image processing facilities.
+ 
+@@ -61,6 +72,7 @@
+     -i package.xml
+ 
+ cd %{sources}
++%patch100 -p1
+ # Sanity check, really often broken
+ extver=$(sed -n '/define PHP_VIPS_VERSION/{s/.* "//;s/".*$//;p}' php_vips.h)
+ if test "x${extver}" != "x%{version}%{?prever}"; then
+@@ -198,6 +210,11 @@
+ 
+ 
+ %changelog
++* Fri Oct 30 2026 clouding.io build <soporte@clouding.io>
++- rebuild for this release (php-repos.clouding.io)
++- EL7 build-env (rpm 4.11.3): weak dependencies removed, libpq as postgresql-devel; forge macros of redhat-rpm-config
++- EL7 build-env: curl/libxml2/libpq/sqlite from php84-cldn-libs (as the PHP packages of the collection)
++
+ * Wed Aug 30 2023 Remi Collet <remi@remirepo.net> - 1.0.13-4
+ - rebuild for PHP 8.3.0RC1
+ 

@@ -1,0 +1,55 @@
+From c04d63f7955e767e95cad467ceec1c5c0c7c909e Mon Sep 17 00:00:00 2001
+From: Remi Collet <remi@remirepo.net>
+Date: Fri, 11 Sep 2026 14:07:06 +0200
+Subject: [PATCH 1/2] fix build warning [-Wunused-but-set-variable]
+
+---
+ ps.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/ps.c b/ps.c
+index cb9815c..997ef9d 100755
+--- a/ps.c
++++ b/ps.c
+@@ -1498,7 +1498,7 @@ PHP_FUNCTION(ps_string_geometry)
+ 	zval *zps;
+ 	char *text;
+ 	size_t text_len;
+-	double width, size = 0.0;
++	double size = 0.0;
+ 	zend_long font = 0;
+ 	float dimension[3];
+ 	PSDoc *ps;
+@@ -1509,7 +1509,7 @@ PHP_FUNCTION(ps_string_geometry)
+ 
+ 	PSDOC_FROM_ZVAL(ps, zps);
+ 
+-	width = (double) PS_string_geometry(ps, text, text_len, (int)font, (float) size, dimension);
++	PS_string_geometry(ps, text, text_len, (int)font, (float) size, dimension);
+ 
+ 	array_init(return_value);
+ 	add_assoc_double(return_value, "width", (double) dimension[0]);
+
+From c7961b376428a7dfa39f2f5c178a738fe91032f5 Mon Sep 17 00:00:00 2001
+From: Remi Collet <remi@remirepo.net>
+Date: Fri, 11 Sep 2026 14:07:58 +0200
+Subject: [PATCH 2/2] drop WRONG_PARAM_COUNT usage, removed in 8.6
+
+---
+ ps.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/ps.c b/ps.c
+index 997ef9d..814fd67 100755
+--- a/ps.c
++++ b/ps.c
+@@ -2120,7 +2120,8 @@ PHP_FUNCTION(ps_setpolydash) {
+ 	PSDoc *ps;
+ 
+ 	if (zend_parse_parameters(ZEND_NUM_ARGS(), "zz", &zps, &arg2) == FAILURE) {
+-		WRONG_PARAM_COUNT;
++		zend_wrong_param_count();
++		return;
+ 	}
+ 
+ 	PSDOC_FROM_ZVAL(ps, zps);

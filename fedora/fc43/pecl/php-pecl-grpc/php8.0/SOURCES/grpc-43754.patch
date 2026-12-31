@@ -1,0 +1,12 @@
+diff -up ./third_party/abseil-cpp/absl/container/internal/raw_hash_set.h.old ./third_party/abseil-cpp/absl/container/internal/raw_hash_set.h
+--- ./third_party/abseil-cpp/absl/container/internal/raw_hash_set.h.old	2026-10-29 10:19:55.569114474 +0100
++++ ./third_party/abseil-cpp/absl/container/internal/raw_hash_set.h	2026-10-29 10:19:59.649124498 +0100
+@@ -226,7 +226,7 @@
+ #endif
+ 
+ #ifdef __BMI2__
+-#include <bmi2intrin.h>
++#include <x86gprintrin.h>
+ #endif  // __BMI2__
+ 
+ namespace absl {

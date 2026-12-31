@@ -1,0 +1,18 @@
+--- a/wxwidgets.cpp
++++ b/wxwidgets.cpp
+@@ -967,7 +967,14 @@
+ 	 
+ 	if(objects_intialized < 1)
+ 	{
+-		wxInitialize();
++		const char *disp = getenv("DISPLAY");
++		const char *wdisp = getenv("WAYLAND_DISPLAY");
++		if ((!disp || !disp[0]) && (!wdisp || !wdisp[0])) {
++			return SUCCESS;
++		}
++		if (!wxInitialize()) {
++			return SUCCESS;
++		}
+ 	 
+ 		zval z_wxNullBitmap;
+ 		object_init_ex(&z_wxNullBitmap, php_wxBitmap_entry);

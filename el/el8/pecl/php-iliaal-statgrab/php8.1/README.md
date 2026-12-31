@@ -1,0 +1,14 @@
+# ILIAAL-STATGRAB for PHP 8.1 on RHEL 8 / AlmaLinux 8 / Rocky 8
+
+Published version: `2.3.2-1.1.el8.cldn1`.
+
+Source RPM: [php81-php-iliaal-statgrab-2.3.2-1.1.el8.cldn1.src.rpm](https://php-repos.clouding.io/el/8/SRPMS/php81-php-iliaal-statgrab-2.3.2-1.1.el8.cldn1.src.rpm).
+Packaging: [php-iliaal-statgrab.spec](php-iliaal-statgrab.spec), [SOURCES/](SOURCES/).
+
+No matching Remi base source RPM in `sources/rpm/remi-pecl/`.
+
+Upstream archive SHA-256 from the published source RPM:
+
+```
+c088201fd9ffca68d1cb2503d9b13643a03d6bb5e53e22825d61cd216d398737  statgrab-2.3.2.tar.gz
+```

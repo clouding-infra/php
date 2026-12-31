@@ -128,7 +128,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: %{?scl_prefix}php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 32.1%{?dist}.cldn2
+Release: 32.1%{?dist}.cldn3
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -250,6 +250,11 @@ Patch302: n20-0300-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
 Patch303: n20-0307-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
 Patch304: n20-0308-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
 Patch305: n20-0311-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
+Patch306: 00-gh20726-pdo-odbc-null-creds-5.6-7.4.patch
+Patch307: 01-interbase-7.2-refcount.patch
+Patch308: 02-interbase-7.2-links.patch
+Patch309: 03-interbase-7.2-lifetime.patch
+Patch310: 04-interbase-7.2-array-decimal-v2.patch
 
 # WIP
 
@@ -1057,6 +1062,11 @@ fi
 %patch -P303 -p1
 %patch -P304 -p1
 %patch -P305 -p1
+%patch306 -p1 -b .gh20726
+%patch307 -p1 -b .ibref
+%patch308 -p1 -b .iblinks
+%patch309 -p1 -b .iblife
+%patch310 -p1 -b .ibdecv2
 
 # WIP patch
 
@@ -2018,6 +2028,9 @@ EOF
 
 
 %changelog
+* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 7.2.34-32.1.el7.cldn3
+- Backport GH-20726 (pdo_odbc NULL creds) and N21 ext/interbase 4-patch v2 series
+
 * Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
 - Cumulative PHP critical security fixes of 17 December 2026
 

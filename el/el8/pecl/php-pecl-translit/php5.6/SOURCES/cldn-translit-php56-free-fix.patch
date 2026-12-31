@@ -1,0 +1,36 @@
+--- a/translit.c
++++ b/translit.c
+@@ -175,6 +175,7 @@
+ 		string_len_o = in->len;
+ #else
+ 		php_iconv_string(string, (size_t) string_len_i, (char **) &in, &string_len_o, "ucs-2le", charset_in_name);
++		out = in;
+ #endif
+ 		efree_it = 1;
+ 	} else {
+@@ -242,7 +243,11 @@
+ #else
+ 		php_iconv_string((char *) out, (size_t) (outl * 2), (char **) &tmp, (size_t*) &tmp_len, tmp_charset_name, "ucs-2le");
+ 		RETVAL_STRINGL((unsigned char *)tmp, tmp_len, 1);
+-		free(out);
++		if (free_it) {
++			free(out);
++		} else if (efree_it) {
++			efree(out);
++		}
+ #endif
+ 		efree(tmp);
+ 		efree(tmp_charset_name);
+@@ -252,7 +257,11 @@
+ 		zend_string_release(out);
+ #else
+ 		RETVAL_STRINGL((unsigned char *)out, outl * 2, 1);
+-		free(out);
++		if (free_it) {
++			free(out);
++		} else if (efree_it) {
++			efree(out);
++		}
+ #endif
+ 	}
+ }

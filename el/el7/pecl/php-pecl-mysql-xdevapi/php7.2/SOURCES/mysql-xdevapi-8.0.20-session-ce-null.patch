@@ -1,0 +1,19 @@
+--- a/mysqlx_session.cc
++++ b/mysqlx_session.cc
+@@ -764,7 +764,7 @@
+ 		INIT_NS_CLASS_ENTRY(tmp_ce, "mysql_xdevapi", "Session", mysqlx_session_methods);
+ 		tmp_ce.create_object = php_mysqlx_session_object_allocator;
+ 		mysqlx_session_class_entry = zend_register_internal_class_ex(
+-			&tmp_ce, mysqlx_session_class_entry);
++			&tmp_ce, nullptr);
+ 	}
+ 
+ 	zend_hash_init(&mysqlx_session_properties, 0, nullptr, mysqlx_free_property_cb, 1);
+@@ -777,6 +777,7 @@
+ mysqlx_unregister_session_class(UNUSED_SHUTDOWN_FUNC_ARGS)
+ {
+ 	zend_hash_destroy(&mysqlx_session_properties);
++	mysqlx_session_class_entry = nullptr;
+ }
+ 
+ void

@@ -1,0 +1,80 @@
+--- a/wr_store.c	2022-01-06 15:37:27.000000000 +0100
++++ b/wr_store.c	2026-12-24 12:29:19.979962465 +0100
+@@ -48,17 +48,28 @@
+ void wr_store_destroy() /* {{{ */
+ {
+ 	wr_store *store = WR_G(store);
++	if (!store) {
++		return;
++	}
+ 
+-	uint32_t handle;
+-	ZEND_HASH_FOREACH_NUM_KEY(&store->objs, handle) {
+-		zend_object *obj = EG(objects_store).object_buckets[handle];
+-		if (!obj) {
+-			continue;
++	zend_ulong handle;
++	wr_ref_list *list_entry;
++	ZEND_HASH_FOREACH_NUM_KEY_PTR(&store->objs, handle, list_entry) {
++		if (EG(objects_store).object_buckets && handle < EG(objects_store).top) {
++			zend_object *obj = EG(objects_store).object_buckets[handle];
++			if (obj && IS_OBJ_VALID(obj)) {
++				const zend_object_handlers *orig_handlers = zend_hash_index_find_ptr(&WR_G(old_handlers), (zend_ulong)(uintptr_t)obj->handlers);
++				if (orig_handlers) {
++					wr_store_tracked_object_dtor_soft(obj);
++					obj->handlers = orig_handlers;
++					continue;
++				}
++			}
+ 		}
+-		const zend_object_handlers *orig_handlers = zend_hash_index_find_ptr(&WR_G(replacement_handlers), (zend_ulong)obj->handlers);
+-		if (orig_handlers) {
+-			wr_store_tracked_object_dtor_soft(obj);
+-			obj->handlers = orig_handlers;
++		while (list_entry) {
++			wr_ref_list *next = list_entry->next;
++			efree(list_entry);
++			list_entry = next;
+ 		}
+ 	} ZEND_HASH_FOREACH_END();
+ 
+@@ -84,15 +95,17 @@
+ void wr_store_tracked_object_dtor(zend_object *ref_obj) /* {{{ */
+ {
+ 	wr_store                  *store      = WR_G(store);
+-	zend_object_handlers      *orig_handlers  = zend_hash_index_find_ptr(&WR_G(old_handlers), (zend_ulong)ref_obj->handlers);
+-	zend_object_dtor_obj_t     orig_dtor  = orig_handlers->dtor_obj;
++	zend_object_handlers      *orig_handlers  = zend_hash_index_find_ptr(&WR_G(old_handlers), (zend_ulong)(uintptr_t)ref_obj->handlers);
++	zend_object_dtor_obj_t     orig_dtor  = orig_handlers ? orig_handlers->dtor_obj : NULL;
+ 	uint32_t                   handle_key = ref_obj->handle;
+ 	wr_ref_list               *list_entry;
+ 
+ 	/* Original dtor has been called, we invalidate the necessary weakrefs: */
+-	orig_dtor(ref_obj);
++	if (orig_dtor) {
++		orig_dtor(ref_obj);
++	}
+ 
+-	if ((list_entry = zend_hash_index_find_ptr(&store->objs, handle_key)) != NULL) {
++	if (store && (list_entry = zend_hash_index_find_ptr(&store->objs, handle_key)) != NULL) {
+ 		/* Invalidate wrefs_head while dtoring, to prevent detach on same wr */
+ 		zend_hash_index_del(&store->objs, handle_key);
+ 
+@@ -138,7 +151,7 @@
+ {
+ 	wr_store *store        = WR_G(store);
+ 	const zend_object_handlers *orig_handlers = ref_obj->handlers;
+-	const zend_long handlers_key = (uint32_t)orig_handlers;
++	const zend_ulong handlers_key = (zend_ulong)(uintptr_t)orig_handlers;
+ 	const uint32_t handle_key   = ref_obj->handle;
+ 
+ 	if (orig_handlers->dtor_obj != wr_store_tracked_object_dtor && zend_hash_index_find_ptr(&WR_G(replacement_handlers), handlers_key) == NULL) {
+@@ -146,7 +159,7 @@
+ 		*new_handlers = *orig_handlers;
+ 		new_handlers->dtor_obj = wr_store_tracked_object_dtor;
+ 		zend_hash_index_update_ptr(&WR_G(replacement_handlers), handlers_key, new_handlers);
+-		zend_hash_index_update_ptr(&WR_G(old_handlers), (zend_long)new_handlers, (zend_object_handlers *)orig_handlers);
++		zend_hash_index_update_ptr(&WR_G(old_handlers), (zend_ulong)(uintptr_t)new_handlers, (zend_object_handlers *)orig_handlers);
+ 		ref_obj->handlers = new_handlers;
+ 	}
+ 

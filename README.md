@@ -57,9 +57,9 @@ tools/      the generators that wrote the per-version READMEs from the published
 | [Debian 13 Trixie](debian/trixie/) | 5.6 – 8.5 | ours (5.6 – 8.3), mirror (Sury, 8.4 – 8.5) |
 | [EL6](el/el6/) | 5.6 – 8.5 | ours |
 | [EL7](el/el7/) | 5.6 – 8.5 | ours |
-| [EL8](el/el8/), [EL9](el/el9/), [EL10](el/el10/) | 5.6 – 8.5 | ours for 5.6 – 7.3, mirror (Remi) for 7.4 – 8.5 |
-| [Fedora 43](fedora/fc43/), [44](fedora/fc44/) | 5.6 – 8.5 | ours for 5.6 – 7.3, mirror (Remi) for 7.4 – 8.5 |
-| [Fedora 45](fedora/fc45/) | 5.6 – 8.5 | ours for 5.6 – 8.1, mirror (Remi) for 8.2 – 8.5 |
+| [EL8](el/el8/), [EL9](el/el9/), [EL10](el/el10/) | 5.6 – 8.5 | ours for 5.6 – 8.3, mirror (Remi) for 8.4 – 8.5 |
+| [Fedora 43](fedora/fc43/), [44](fedora/fc44/) | 5.6 – 8.5 | ours for 5.6 – 8.3, mirror (Remi) for 8.4 – 8.5 |
+| [Fedora 45](fedora/fc45/) | 5.6 – 8.5 | ours for 5.6 – 8.3, mirror (Remi) for 8.4 – 8.5 |
 
 The built packages are attached to the [releases](https://github.com/clouding-infra/php/releases), one release per PHP version with one archive per distribution, containing that version's packages and the rebuilt or private libraries they need. The repository at php-repos.clouding.io remains the way to install and upgrade them.
 

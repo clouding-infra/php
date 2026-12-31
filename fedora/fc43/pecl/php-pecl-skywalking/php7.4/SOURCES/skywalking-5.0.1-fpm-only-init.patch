@@ -1,0 +1,13 @@
+--- a/src/sky_core_module.c
++++ b/src/sky_core_module.c
+@@ -75,6 +75,10 @@
+ 
+ int sky_core_module_init(INIT_FUNC_ARGS) {
+ 
++    if (sapi_module.name == NULL || strncmp(sapi_module.name, "fpm-fcgi", sizeof("fpm-fcgi") - 1) != 0) {
++        return 0;
++    }
++
+     if (SKYWALKING_G(service_instance) != NULL && SKYWALKING_G(service_instance)[0] != '\0') {
+         size_t len = strlen(SKYWALKING_G(service_instance));
+         char *service_instance = (char *) pemalloc(len + 1, 1);

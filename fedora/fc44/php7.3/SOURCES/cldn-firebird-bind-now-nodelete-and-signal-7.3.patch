@@ -1,0 +1,113 @@
+diff -ruN a/ext/interbase/config.m4 b/ext/interbase/config.m4
+--- a/ext/interbase/config.m4	2021-11-16 12:18:38.000000000 +0100
++++ b/ext/interbase/config.m4	2026-12-29 23:02:20.950486788 +0100
+@@ -53,5 +53,6 @@
+ 
+   AC_DEFINE(HAVE_IBASE,1,[ ])
+   PHP_NEW_EXTENSION(interbase, interbase.c ibase_query.c ibase_service.c ibase_events.c ibase_blobs.c, $ext_shared,, -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1)
++  INTERBASE_SHARED_LIBADD="$INTERBASE_SHARED_LIBADD -Wl,-z,now,-z,nodelete"
+   PHP_SUBST(INTERBASE_SHARED_LIBADD)
+ fi
+diff -ruN a/ext/pdo_firebird/config.m4 b/ext/pdo_firebird/config.m4
+--- a/ext/pdo_firebird/config.m4	2021-11-16 12:18:36.000000000 +0100
++++ b/ext/pdo_firebird/config.m4	2026-12-29 23:02:20.950486788 +0100
+@@ -60,6 +60,7 @@
+ 
+   AC_DEFINE(HAVE_PDO_FIREBIRD,1,[ ])
+   PHP_NEW_EXTENSION(pdo_firebird, pdo_firebird.c firebird_driver.c firebird_statement.c, $ext_shared,,-I$pdo_cv_inc_path)
++  PDO_FIREBIRD_SHARED_LIBADD="$PDO_FIREBIRD_SHARED_LIBADD -Wl,-z,now,-z,nodelete"
+   PHP_SUBST(PDO_FIREBIRD_SHARED_LIBADD)
+   PHP_ADD_EXTENSION_DEP(pdo_firebird, pdo)
+ fi
+diff -ruN a/Zend/zend_signal.c b/Zend/zend_signal.c
+--- a/Zend/zend_signal.c	2021-11-16 12:18:41.000000000 +0100
++++ b/Zend/zend_signal.c	2026-12-29 23:02:20.950486788 +0100
+@@ -62,6 +62,7 @@
+ #endif
+ 
+ static void zend_signal_handler(int signo, siginfo_t *siginfo, void *context);
++static void zend_signal_dispatch_entry(int signo, siginfo_t *siginfo, void *context, zend_signal_entry_t p_sig);
+ static int zend_signal_register(int signo, void (*handler)(int, siginfo_t*, void*));
+ 
+ #ifdef __CYGWIN__
+@@ -76,6 +77,9 @@
+ 
+ /* True globals, written only at process startup */
+ static zend_signal_entry_t global_orig_handlers[NSIG];
++static zend_signal_entry_t first_orig_handlers[NSIG];
++static uint8_t             first_orig_set[NSIG];
++static pid_t               first_orig_pid = 0;
+ static sigset_t            global_sigmask;
+ 
+ /* {{{ zend_signal_handler_defer
+@@ -115,6 +119,10 @@
+ 					queue = qtmp;
+ 				}
+ 				SIGG(running) = 0;
++			} else if (SIGG(running) == 1 && signo > 0 && signo < NSIG && first_orig_set[signo-1]) {
++				SIGG(running) = 2;
++				zend_signal_dispatch_entry(signo, siginfo, context, first_orig_handlers[signo-1]);
++				SIGG(running) = 1;
+ 			}
+ 		} else { /* delay signal handling */
+ 			SIGG(blocked) = 1; /* signal is blocked */
+@@ -141,7 +149,15 @@
+ 		}
+ 	} else {
+ 		/* need to just run handler if we're inactive and getting a signal */
+-		zend_signal_handler(signo, siginfo, context);
++		if (EXPECTED(SIGG(running) == 0)) {
++			SIGG(running) = 1;
++			zend_signal_handler(signo, siginfo, context);
++			SIGG(running) = 0;
++		} else if (SIGG(running) == 1 && signo > 0 && signo < NSIG && first_orig_set[signo-1]) {
++			SIGG(running) = 2;
++			zend_signal_dispatch_entry(signo, siginfo, context, first_orig_handlers[signo-1]);
++			SIGG(running) = 1;
++		}
+ 	}
+ 
+ 	errno = errno_save;
+@@ -174,9 +190,6 @@
+  */
+ static void zend_signal_handler(int signo, siginfo_t *siginfo, void *context)
+ {
+-	int errno_save = errno;
+-	struct sigaction sa;
+-	sigset_t sigset;
+ 	zend_signal_entry_t p_sig;
+ #ifdef ZTS
+ 	if (NULL == TSRMLS_CACHE || NULL == TSRMG_BULK_STATIC(zend_signal_globals_id, zend_signal_globals_t *)) {
+@@ -185,6 +198,14 @@
+ 	} else
+ #endif
+ 	p_sig = SIGG(handlers)[signo-1];
++	zend_signal_dispatch_entry(signo, siginfo, context, p_sig);
++}
++
++static void zend_signal_dispatch_entry(int signo, siginfo_t *siginfo, void *context, zend_signal_entry_t p_sig)
++{
++	int errno_save = errno;
++	struct sigaction sa;
++	sigset_t sigset;
+ 
+ 	if (p_sig.handler == SIG_DFL) { /* raise default handler */
+ 		if (sigaction(signo, NULL, &sa) == 0) {
+@@ -300,6 +321,17 @@
+ 		} else {
+ 			SIGG(handlers)[signo-1].handler = (void *)sa.sa_handler;
+ 		}
++		{
++			pid_t cur_pid = getpid();
++			if (UNEXPECTED(cur_pid != first_orig_pid)) {
++				memset(first_orig_set, 0, sizeof(first_orig_set));
++				first_orig_pid = cur_pid;
++			}
++			if (signo > 0 && signo < NSIG && !first_orig_set[signo-1]) {
++				first_orig_handlers[signo-1] = SIGG(handlers)[signo-1];
++				first_orig_set[signo-1] = 1;
++			}
++		}
+ 
+ 		sa.sa_flags     = SA_SIGINFO; /* we'll use a siginfo handler */
+ 		sa.sa_sigaction = handler;

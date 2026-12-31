@@ -141,7 +141,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: %{?scl_prefix}php
 Version: 5.6.40
-Release: 47.1%{?dist}.cldn3
+Release: 47.1%{?dist}.cldn4
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -298,6 +298,7 @@ Patch309: n20-0436-Fix-GHSA-8w5p-3fr7-83xp-GHSA-m3cg-vcm6-v2vc-multibyt.patch
 Patch310: n20-0443-Fix-GHSA-6mvj-rw88-vq2q-defer-Apache-ErrorDocument-r.patch
 Patch311: n20-0444-Fix-GHSA-q3c8-9r63-7m6r-stop-Apache-request-after-in.patch
 Patch312: n20-0447-Fix-GHSA-2pc2-jj6q-5rph-SQL-injection-with-gb18030-i.patch
+Patch313: gh20726-pdo-odbc-null-creds-5.6-7.4.patch
 
 # WIP
 
@@ -1124,6 +1125,7 @@ fi
 %patch -P310 -p1
 %patch -P311 -p1
 %patch -P312 -p1
+%patch -P313 -p1 -b .gh20726
 rm ext/openssl/tests/bug65538_003.phpt
 
 # WIP patch
@@ -2063,6 +2065,9 @@ EOF
 
 
 %changelog
+* Wed Dec 23 2026 clouding.io <soporte@clouding.io> - 5.6.40-47.1.fc45.cldn4
+- Backport GH-20726 (pdo_odbc NULL credentials unixODBC pooling crash)
+
 * Fri Dec 18 2026 clouding.io build <soporte@clouding.io>
 - Cumulative PHP critical security fixes of 17 December 2026
 

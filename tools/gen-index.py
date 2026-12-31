@@ -41,8 +41,8 @@ NOTES = {
     'stretch': ('debian', 'Debian 9 (Stretch)', ['The **same PHP packages as [Ubuntu 16.04 xenial](../../ubuntu/xenial/)**, tested on stretch.', 'Exception: stretch has its own curl build in [`deps/curl/`](deps/curl/). Xenial\'s libcurl3 needs xenial-only `libssl1.0.0` / `libpsl0`.']),
     'buster': ('debian', 'Debian 10 (Buster)', ['The **same packages as [Ubuntu 18.04 bionic](../../ubuntu/bionic/)**, tested on buster.']),
     'bullseye': ('debian', 'Debian 11 (Bullseye)', ['The table identifies each Clouding rebuild and each mirrored Sury package.']),
-    'bookworm': ('debian', 'Debian 12 (Bookworm)', ['**Mirror**: Ondřej Surý\'s own packages, which already contain the php2shell fixes, published unchanged.']),
-    'trixie': ('debian', 'Debian 13 (Trixie)', ['**Mirror**: Ondřej Surý\'s own packages, which already contain the php2shell fixes, published unchanged.']),
+    'bookworm': ('debian', 'Debian 12 (Bookworm)', ['The table identifies each Clouding rebuild and each mirrored Sury package.']),
+    'trixie': ('debian', 'Debian 13 (Trixie)', ['The table identifies each Clouding rebuild and each mirrored Sury package.']),
     'el6': ('el', 'CentOS / RHEL 6', [
         'Every PHP version is rebuilt by us from Remi\'s source RPMs, because Remi no longer builds for EL6. They are built with devtoolset-9 GCC against EL6\'s archived repositories.',
         'Remi\'s icu69, gd-last, oniguruma5php, libsodium-last and libzip, and EPEL 7\'s argon2, are rebuilt for EL6 in [`deps/`](deps/).',
@@ -51,16 +51,16 @@ NOTES = {
     'el7': ('el', 'CentOS / RHEL 7', [
         'Every PHP version is rebuilt by us from Remi\'s source RPMs. PHP 5.6 – 7.3 gain the php2shell patch. PHP ≥ 7.4 is built with devtoolset-11 GCC and ICU 73, and PHP ≥ 8.2 also uses OpenSSL 1.1.1 from EPEL `openssl11`.',
         'PHP 8.4 and 8.5 use private libxml2 2.9.7, libxslt 1.1.32 and libcurl 7.61.1 (`phpXY-cldn-libs`), a static zlib 1.2.11, and symbol-isolated SQLite.']),
-    'el8': ('el', 'RHEL 8 / AlmaLinux 8 / Rocky 8', ['PHP 5.6 – 7.3: Remi\'s source RPMs plus the php2shell patch. PHP 7.4 – 8.5: **mirror** of Remi\'s packages.']),
-    'el9': ('el', 'RHEL 9 / AlmaLinux 9 / Rocky 9', ['PHP 5.6 – 7.3: Remi\'s source RPMs plus the php2shell patch and Sury\'s minimal OpenSSL 3 patch (EL9 has only OpenSSL 3). PHP 7.4 – 8.5: **mirror** of Remi\'s packages.']),
-    'el10': ('el', 'RHEL 10 / AlmaLinux 10 / Rocky 10', ['PHP 5.6 – 7.3: as on EL9, with GCC 14 errors kept as warnings, plus Remi\'s icu69 and pcre rebuilt in [`deps/`](deps/). PHP 7.4 – 8.5: **mirror** of Remi\'s packages.']),
-    'fc43': ('fedora', 'Fedora 43', ['PHP 5.6 – 7.3: rebuilt by us (Remi does not build them for this Fedora), the same way as EL10. PHP 7.4 – 8.5: **mirror** of Remi\'s packages.']),
-    'fc44': ('fedora', 'Fedora 44', ['PHP 5.6 – 7.3: rebuilt by us, the same way as EL10. PHP 7.4 – 8.5: **mirror** of Remi\'s packages.']),
-    'fc45': ('fedora', 'Fedora 45', ['PHP 5.6 – 8.1: rebuilt by us:',
+    'el8': ('el', 'RHEL 8 / AlmaLinux 8 / Rocky 8', ['PHP 5.6 – 8.3: rebuilt by us from Remi\'s source RPMs. PHP 8.4 – 8.5: **mirror** of Remi\'s packages.']),
+    'el9': ('el', 'RHEL 9 / AlmaLinux 9 / Rocky 9', ['PHP 5.6 – 8.3: rebuilt by us from Remi\'s source RPMs (PHP 5.6 – 7.3 also carry Sury\'s minimal OpenSSL 3 patch, as EL9 has only OpenSSL 3). PHP 8.4 – 8.5: **mirror** of Remi\'s packages.']),
+    'el10': ('el', 'RHEL 10 / AlmaLinux 10 / Rocky 10', ['PHP 5.6 – 8.3: rebuilt by us from Remi\'s source RPMs (PHP 5.6 – 7.3 as on EL9, with GCC 14 errors kept as warnings, plus Remi\'s icu69 and pcre rebuilt in [`deps/`](deps/)). PHP 8.4 – 8.5: **mirror** of Remi\'s packages.']),
+    'fc43': ('fedora', 'Fedora 43', ['PHP 5.6 – 8.3: rebuilt by us from Remi\'s source RPMs (PHP 5.6 – 7.3 the same way as EL10). PHP 8.4 – 8.5: **mirror** of Remi\'s packages.']),
+    'fc44': ('fedora', 'Fedora 44', ['PHP 5.6 – 8.3: rebuilt by us from Remi\'s source RPMs (PHP 5.6 – 7.3 the same way as EL10). PHP 8.4 – 8.5: **mirror** of Remi\'s packages.']),
+    'fc45': ('fedora', 'Fedora 45', ['PHP 5.6 – 8.3: rebuilt by us from Remi\'s source RPMs:',
         '  - Fedora\'s OpenSSL 3 compatibility package for PHP < 8.2;',
         '  - private libxml2 2.9.7 / libxslt 1.1.32 for PHP < 7.4 (Fedora 45 ships libxml2 2.15);',
         '  - no imap extension (Fedora no longer ships c-client).',
-        'PHP 8.2 – 8.5: **mirror** of Remi\'s packages.']),
+        'PHP 8.4 – 8.5: **mirror** of Remi\'s packages.']),
 }
 apt = json.load(open(os.path.join(OUT, '.apt-summary.json'))); rpm = json.load(open(os.path.join(OUT, '.rpm-summary.json')))
 for rel, (osd, title, notes) in NOTES.items():

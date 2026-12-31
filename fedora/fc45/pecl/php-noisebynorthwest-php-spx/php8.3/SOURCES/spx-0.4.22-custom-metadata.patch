@@ -1,0 +1,29 @@
+diff -ruN a/src/php_spx.c b/src/php_spx.c
+--- a/src/php_spx.c	2026-12-22 19:35:18.481630520 +0100
++++ b/src/php_spx.c	2026-12-22 19:35:18.505631262 +0100
+@@ -486,6 +486,14 @@
+         return;
+     }
+ 
++    if (!context.profiling_handler.reporter) {
++        spx_php_log_notice(
++            "spx_profiler_full_report_set_custom_metadata_str(): profiling is not started"
++        );
++
++        return;
++    }
++
+     spx_reporter_full_set_custom_metadata_str(
+         context.profiling_handler.reporter,
+         custom_metadata_str
+diff -ruN a/src/spx_reporter_full.c b/src/spx_reporter_full.c
+--- a/src/spx_reporter_full.c	2026-12-22 19:35:18.483630582 +0100
++++ b/src/spx_reporter_full.c	2026-12-22 19:35:18.505631262 +0100
+@@ -219,6 +219,7 @@
+ ) {
+     const full_reporter_t * reporter = (const full_reporter_t *) base_reporter;
+ 
++    free(reporter->metadata->custom_metadata_str);
+     reporter->metadata->custom_metadata_str = strdup(custom_metadata_str);
+ }
+ 

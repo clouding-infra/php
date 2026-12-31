@@ -1,0 +1,25 @@
+--- remi-pecl/php-pecl-vips-1.0.13-4.remi.src.rpm:php-pecl-vips.spec
++++ el7/php83-php-pecl-vips-1.0.13-4.1.el7.cldn1.src.rpm:php-pecl-vips.spec
+@@ -23,11 +23,13 @@
+ Summary:        PHP extension for interfacing with libvips
+ Name:           %{?scl_prefix}php-pecl-%{pecl_name}
+ Version:        1.0.13
+-Release:        4%{?dist}%{!?nophptag:%(%{__php} -r 'echo ".".PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')}
++Release:        4.1%{?dist}.cldn1
+ License:        PHP-3.01
+ Group:          Development/Languages
+ URL:            https://pecl.php.net/package/%{pecl_name}
+ Source0:        https://pecl.php.net/get/%{sources}.tgz
++Patch100:       vips-1.0.13-pin-libssl.patch
++BuildRequires:  openssl-devel
+ 
+ BuildRequires:  make
+ BuildRequires:  %{?dtsprefix}gcc
+@@ -61,6 +63,7 @@
+     -i package.xml
+ 
+ cd %{sources}
++%patch100 -p1
+ # Sanity check, really often broken
+ extver=$(sed -n '/define PHP_VIPS_VERSION/{s/.* "//;s/".*$//;p}' php_vips.h)
+ if test "x${extver}" != "x%{version}%{?prever}"; then

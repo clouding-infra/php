@@ -1,0 +1,328 @@
+diff -ruN a/auth_kerberos.cc b/auth_kerberos.cc
+--- a/auth_kerberos.cc	2026-12-22 19:48:34.099129165 +0100
++++ b/auth_kerberos.cc	2026-12-22 19:48:34.100129195 +0100
+@@ -70,7 +70,8 @@
+   {
+     static std::array<char, 512> buf;
+     const char *msg = krb5_get_error_message(ctx(), err);
+-    strncpy(buf.data(), msg, buf.size());
++    strncpy(buf.data(), msg, buf.size() - 1);
++    buf.back() = '\0';
+     krb5_free_error_message(ctx(), msg);
+     return buf.data();
+   }
+@@ -89,10 +90,30 @@
+       , password.c_str()
+     );    
+ 
+-    krb5_creds credentials;
+-    krb5_principal ukrb;
++    krb5_creds credentials{};
++    krb5_principal ukrb = nullptr;
+     krb5_error_code ret;
+-    krb5_ccache cache = {0};
++    krb5_ccache cache = nullptr;
++    bool have_creds = false;
++
++    struct Guard
++    {
++      krb5_principal &ukrb;
++      krb5_ccache &cache;
++      krb5_creds &credentials;
++      bool &have_creds;
++
++      ~Guard()
++      {
++        if (have_creds)
++          krb5_free_cred_contents(ctx(), &credentials);
++        if (cache)
++          krb5_cc_close(ctx(), cache);
++        if (ukrb)
++          krb5_free_principal(ctx(), ukrb);
++      }
++    }
++    guard{ukrb, cache, credentials, have_creds};
+ 
+     try {
+ 
+@@ -113,6 +134,7 @@
+ 
+       if (ret) //KRB5_CC_NOTFOUND == ret)
+       {
++        cache = nullptr;
+         DBG_FMT("No cache found for UPN, initializing the default cache");
+ 
+         // TODO? Use tmp. MEMORY cache instead?
+@@ -185,6 +207,7 @@
+         , nullptr // send request to ticket-granting service
+         , opts.ptr
+       ));
++      have_creds = true;
+ 
+     }
+     catch(const char *err)
+@@ -201,10 +224,6 @@
+ 
+ namespace {
+ 
+-  // The GSSAPI context used to perform authentication
+-  optional<gssapi::Context> ctx;
+-
+-
+ /* {{{ mysqlnd_ldap_sasl_get_auth_data 
+ 
+   Compute response to server's authentication challenge.
+@@ -245,13 +264,7 @@
+ 
+     using gssapi::Buffer;
+ 
+-    if(ctx)
+-    {
+-      throw std::runtime_error{
+-        "Not implemented: second handshake round!"
+-      };
+-      DBG_RETURN(nullptr);
+-    }
++    optional<gssapi::Context> ctx;
+ 
+     // The handshake did not start yet, we need to create context.
+ 
+@@ -273,13 +286,16 @@
+     //printf("auth_plugin_data:\n");
+     //hex_dump(auth_plugin_data, auth_plugin_data_len);
+ 
++    if (!auth_plugin_data || auth_plugin_data_len < 2)
++      throw std::invalid_argument{"String length overflow in server challenge"};
++
+     zend_uchar *pos = auth_plugin_data;
+     size_t len;
+ 
+     len = (size_t)*pos++;
+     len += ((size_t)*pos++) << 8;
+ 
+-    if (len + 2 > auth_plugin_data_len)
++    if (len + 4 > auth_plugin_data_len)
+       throw std::invalid_argument{"String length overflow in server challenge"};
+ 
+     std::string spn = {pos, pos+len};
+@@ -298,7 +314,7 @@
+     DBG_FMT("  SPN: %s", spn.c_str());
+     DBG_FMT("realm: %s", realm.c_str());
+ 
+-    std::string upn = std::string{user} + "@" + realm;
++    std::string upn = std::string{user ? user : ""} + "@" + realm;
+ 
+     DBG_FMT("  UPN: %s", upn.c_str());
+ 
+@@ -311,7 +327,7 @@
+       */
+ 
+       ctx.emplace(spn, upn, [passwd](std::string upn) {
+-        krb::acquire_credentials(upn, passwd);
++        krb::acquire_credentials(upn, passwd ? passwd : "");
+       });
+ 
+       // DBG_FMT("context created, generating token");
+@@ -353,12 +369,16 @@
+ }
+ catch(const std::exception &ex)
+ {
+-    php_error(E_ERROR, ex.what());
++    if (conn && conn->error_info) {
++      SET_CLIENT_ERROR(conn->error_info, CR_UNKNOWN_ERROR, UNKNOWN_SQLSTATE, ex.what());
++    }
+     DBG_RETURN(NULL);
+ }
+ catch(...)
+ {
+-    php_error(E_ERROR, "Unknown error!");
++    if (conn && conn->error_info) {
++      SET_CLIENT_ERROR(conn->error_info, CR_UNKNOWN_ERROR, UNKNOWN_SQLSTATE, "Unknown error!");
++    }
+     DBG_RETURN(NULL);
+ }
+ 
+@@ -376,11 +396,6 @@
+ {
+   DBG_ENTER("mysqlnd_kerberos_server_response");
+ 
+-  // FIXME: Detect if more iterations are needed and destroy the 
+-  // context only if this is not the case.
+-  DBG_FMT("destroying gssapi context");
+-  ctx.reset();
+-
+   DBG_RETURN(PASS);
+ }
+ 
+diff -ruN a/gssapi.h b/gssapi.h
+--- a/gssapi.h	2026-12-22 19:48:34.100129195 +0100
++++ b/gssapi.h	2026-12-22 19:48:34.100129195 +0100
+@@ -132,7 +132,7 @@
+     bool m_started  = false;
+     bool m_ready    = false;
+     gss_ctx_id_t  m_ctx = GSS_C_NO_CONTEXT;
+-    gss_name_t    m_target;
++    gss_name_t    m_target = GSS_C_NO_NAME;
+     gss_OID       m_mech;
+     gss_cred_id_t m_cred = GSS_C_NO_CREDENTIAL;
+     OM_uint32     m_flags = 0;
+@@ -227,7 +227,8 @@
+       DBG_FMT("Call error: %s", msg);
+     }
+ 
+-    std::string msg{get_routine_error_msg(major) || "Unknown error"};
++    const char *text = get_routine_error_msg(major);
++    std::string msg{text ? text : "Unknown error"};
+ 
+     if (GSS_S_FAILURE == GSS_ROUTINE_ERROR(major))
+       msg = std::string{"Kerberos error: "} + krb::get_error_msg(minor);
+@@ -244,73 +245,97 @@
+   {
+     Buffer spn_buf{spn};
+     Buffer upn_buf{upn};
+-    gss_name_t  uname;
++    gss_name_t  uname = GSS_C_NO_NAME;
++
++    struct Name_guard
++    {
++      gss_name_t &name;
++      ~Name_guard()
++      {
++        if (name != GSS_C_NO_NAME) {
++          OM_uint32 m;
++          (void)gss_release_name(&m, &name);
++        }
++      }
++    }
++    uname_guard{uname};
+ 
+     OM_uint32 minor;
+     OM_uint32 major;
+ 
+-    // DBG_FMT("creating gssapi context");
+-
+-    major = gss_import_name(
+-      &minor, &spn_buf, GSS_KRB5_NT_PRINCIPAL_NAME, &m_target
+-    );
+-
+-    check(major, minor, "Error importing SPN");
++    try {
++      // DBG_FMT("creating gssapi context");
+ 
+-    major = gss_import_name(&minor
+-      , &upn_buf, GSS_KRB5_NT_PRINCIPAL_NAME, &uname
+-    );
++      major = gss_import_name(
++        &minor, &spn_buf, GSS_KRB5_NT_PRINCIPAL_NAME, &m_target
++      );
+ 
+-    check(major, minor, "Error importing UPN");
++      check(major, minor, "Error importing SPN");
+ 
+-    /*
+-      Acquiring credentials.
++      major = gss_import_name(&minor
++        , &upn_buf, GSS_KRB5_NT_PRINCIPAL_NAME, &uname
++      );
+ 
+-      We make 2 attempts: first one should succeed if credentials for the upn 
+-      are already in the cache. If this is not the case we use the provided 
+-      get_cred() function to fetch credentials and make another attempt.
+-    */
++      check(major, minor, "Error importing UPN");
+ 
+-    for (int attempt=0; attempt < 2; ++attempt)
+-    {
+-      DBG_FMT("acquire credentials, attempt %d", 1+attempt);
++      /*
++        Acquiring credentials.
+ 
+-      major = gss_acquire_cred(&minor
+-        , uname
+-        , GSS_C_INDEFINITE // maximum permitted life-time
+-        , GSS_C_NO_OID_SET // TODO: select kerberos
+-        , GSS_C_INITIATE 
+-        , &m_cred
+-        , nullptr, nullptr
+-      );
++        We make 2 attempts: first one should succeed if credentials for the upn 
++        are already in the cache. If this is not the case we use the provided 
++        get_cred() function to fetch credentials and make another attempt.
++      */
+ 
+-      if (!GSS_ERROR(major))
++      for (int attempt=0; attempt < 2; ++attempt)
+       {
+-        DBG_FMT("got credentials for: %s", upn.c_str());
+-        return;
+-      }
++        DBG_FMT("acquire credentials, attempt %d", 1+attempt);
+ 
+-      // If 2nd attempt failed we fail.
++        major = gss_acquire_cred(&minor
++          , uname
++          , GSS_C_INDEFINITE // maximum permitted life-time
++          , GSS_C_NO_OID_SET // TODO: select kerberos
++          , GSS_C_INITIATE 
++          , &m_cred
++          , nullptr, nullptr
++        );
++
++        if (!GSS_ERROR(major))
++        {
++          DBG_FMT("got credentials for: %s", upn.c_str());
++          return;
++        }
++
++        // If 2nd attempt failed we fail.
++
++        if (attempt)
++          throw std::runtime_error{"Could not fetch credentials for UPN"};
++
++        switch (GSS_ROUTINE_ERROR(major))
++        {
++        case GSS_S_NO_CRED:
++        case GSS_S_FAILURE: // internal Kerberos error
++          DBG_FMT("Could not find credentials in cache, trying to fetch them");
++          get_cred(upn);
++          // FIXME: Possibility to not provide get_cred() and then no 2nd attempt.
++          continue;
++
++        default:
++          // Any other error is a failure.
++          check(major, minor, "Could not fetch credentials for UPN");
++        }
+ 
+-      if (attempt)
+-        throw std::runtime_error{"Could not fetch credentials for UPN"};
+-
+-      switch (GSS_ROUTINE_ERROR(major))
+-      {
+-      case GSS_S_NO_CRED:
+-      case GSS_S_FAILURE: // internal Kerberos error
+-        DBG_FMT("Could not find credentials in cache, trying to fetch them");
+-        get_cred(upn);
+-        // FIXME: Possibility to not provide get_cred() and then no 2nd attempt.
+-        continue;
+-
+-      default:
+-        // Any other error is a failure.
+-        check(major, minor, "Could not fetch credentials for UPN");
++        // Another attempt only if get_cred() was called above.
++        break;
+       }
+-
+-      // Another attempt only if get_cred() was called above.
+-      break;
++    }
++    catch (...)
++    {
++      OM_uint32 m;
++      if (m_target != GSS_C_NO_NAME)
++        (void)gss_release_name(&m, &m_target);
++      if (m_cred != GSS_C_NO_CREDENTIAL)
++        (void)gss_release_cred(&m, &m_cred);
++      throw;
+     }
+ 
+   }

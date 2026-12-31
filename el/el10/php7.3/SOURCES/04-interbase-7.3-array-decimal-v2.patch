@@ -1,0 +1,235 @@
+--- a/ext/interbase/ibase_query.c
++++ b/ext/interbase/ibase_query.c
+@@ -578,6 +578,7 @@
+ 
+ 	if (dim < array->ar_desc.array_desc_dimensions) {
+ 		zend_ulong slice_size = buf_size / dim_len;
++		ZVAL_DEREF(val);
+ 		unsigned short i;
+ 		zval *subval = val;
+ 
+@@ -610,54 +611,165 @@
+ 
+ 	} else {
+ 		/* expect a single value */
++		if (array->ar_desc.array_desc_scale < 0) {
++			ZVAL_DEREF(val);
++		}
+ 		if (Z_TYPE_P(val) == IS_NULL) {
+ 			memset(buf, 0, buf_size);
+ 		} else if (array->ar_desc.array_desc_scale < 0) {
+ 
+ 			/* no coercion for array types */
+-			double l;
+-
+-			convert_to_double(val);
+-
+-			if (Z_DVAL_P(val) > 0) {
+-				l = Z_DVAL_P(val) * pow(10, -array->ar_desc.array_desc_scale) + .5;
+-			} else {
+-				l = Z_DVAL_P(val) * pow(10, -array->ar_desc.array_desc_scale) - .5;
+-			}
+-
+ 			switch (array->el_type) {
+ 				case SQL_SHORT:
+-					if (l > SHRT_MAX || l < SHRT_MIN) {
+-						_php_ibase_module_error("Array parameter exceeds field width");
+-						return FAILURE;
++				case SQL_LONG:
++					{
++						double l = round(zval_get_double(val) * pow(10, -array->ar_desc.array_desc_scale));
++
++						if (array->el_type == SQL_SHORT) {
++							if (!(l >= SHRT_MIN && l <= SHRT_MAX)) {
++								_php_ibase_module_error("Array parameter exceeds field width");
++								return FAILURE;
++							}
++							*(short*) buf = (short) l;
++						} else {
++							if (!(l >= ISC_LONG_MIN && l <= ISC_LONG_MAX)) {
++								_php_ibase_module_error("Array parameter exceeds field width");
++								return FAILURE;
++							}
++							*(ISC_LONG*) buf = (ISC_LONG) l;
++						}
+ 					}
+-					*(short*) buf = (short) l;
+-					break;
+-				case SQL_LONG:
+-					if (l > ISC_LONG_MAX || l < ISC_LONG_MIN) {
+-						_php_ibase_module_error("Array parameter exceeds field width");
+-						return FAILURE;
+-					}
+-					*(ISC_LONG*) buf = (ISC_LONG) l;
+ 					break;
+ 				case SQL_INT64:
+ 					{
+-						long double l;
+-
+-						convert_to_string(val);
+-
+-						if (!sscanf(Z_STRVAL_P(val), "%Lf", &l)) {
+-							_php_ibase_module_error("Cannot convert '%s' to long double",
+-								 Z_STRVAL_P(val));
+-							return FAILURE;
++						int scale = -array->ar_desc.array_desc_scale;
++						int handled = 0;
++
++						if (Z_TYPE_P(val) == IS_LONG) {
++							zend_long v = Z_LVAL_P(val);
++							int neg = (v < 0);
++							uint64_t acc = neg ? ((uint64_t)(-(v + 1)) + 1ULL) : (uint64_t)v;
++							uint64_t max_mag = neg ? ((uint64_t)INT64_MAX + 1ULL) : (uint64_t)INT64_MAX;
++							int s;
++
++							for (s = 0; s < scale; ++s) {
++								if (acc > max_mag / 10ULL) {
++									_php_ibase_module_error("Array parameter exceeds field width");
++									return FAILURE;
++								}
++								acc *= 10ULL;
++							}
++							if (neg) {
++								*(ISC_INT64 *) buf = (acc == ((uint64_t)INT64_MAX + 1ULL))
++									? (ISC_INT64)INT64_MIN : -(ISC_INT64)acc;
++							} else {
++								*(ISC_INT64 *) buf = (ISC_INT64)acc;
++							}
++							handled = 1;
++						} else if (Z_TYPE_P(val) == IS_STRING) {
++							const char *p = Z_STRVAL_P(val);
++							const char *end = p + Z_STRLEN_P(val);
++							int neg = 0, had_digit = 0, overflow = 0, frac_taken = 0, round_up = 0;
++							uint64_t acc = 0, max_mag;
++
++							while (p < end && isspace((unsigned char)*p)) {
++								++p;
++							}
++							if (p < end && (*p == '-' || *p == '+')) {
++								neg = (*p == '-');
++								++p;
++							}
++							max_mag = neg ? ((uint64_t)INT64_MAX + 1ULL) : (uint64_t)INT64_MAX;
++							while (p < end && *p >= '0' && *p <= '9') {
++								uint64_t d = (uint64_t)(*p - '0');
++								had_digit = 1;
++								if (acc > (max_mag - d) / 10ULL) {
++									overflow = 1;
++								} else {
++									acc = acc * 10ULL + d;
++								}
++								++p;
++							}
++							if (p < end && *p == '.') {
++								++p;
++								while (p < end && *p >= '0' && *p <= '9') {
++									uint64_t d = (uint64_t)(*p - '0');
++									had_digit = 1;
++									if (frac_taken < scale) {
++										if (acc > (max_mag - d) / 10ULL) {
++											overflow = 1;
++										} else {
++											acc = acc * 10ULL + d;
++										}
++										++frac_taken;
++									} else if (frac_taken == scale) {
++										if (d >= 5ULL) {
++											round_up = 1;
++										}
++										++frac_taken;
++									}
++									++p;
++								}
++							}
++							while (p < end && isspace((unsigned char)*p)) {
++								++p;
++							}
++							if (had_digit && p == end) {
++								while (!overflow && frac_taken < scale) {
++									if (acc > max_mag / 10ULL) {
++										overflow = 1;
++									} else {
++										acc *= 10ULL;
++									}
++									++frac_taken;
++								}
++								if (!overflow && round_up) {
++									if (acc == max_mag) {
++										overflow = 1;
++									} else {
++										acc += 1ULL;
++									}
++								}
++								if (overflow) {
++									_php_ibase_module_error("Array parameter exceeds field width");
++									return FAILURE;
++								}
++								if (neg) {
++									*(ISC_INT64 *) buf = (acc == ((uint64_t)INT64_MAX + 1ULL))
++										? (ISC_INT64)INT64_MIN : -(ISC_INT64)acc;
++								} else {
++									*(ISC_INT64 *) buf = (ISC_INT64)acc;
++								}
++								handled = 1;
++							}
+ 						}
+ 
+-						if (l > 0) {
+-							*(ISC_INT64 *) buf = (ISC_INT64) (l * pow(10,
+-								-array->ar_desc.array_desc_scale) + .5);
+-						} else {
+-							*(ISC_INT64 *) buf = (ISC_INT64) (l * pow(10,
+-								-array->ar_desc.array_desc_scale) - .5);
++						if (!handled) {
++							zval numeric;
++							long double l;
++
++							ZVAL_COPY(&numeric, val);
++							convert_to_double(&numeric);
++							if (!zend_finite(Z_DVAL(numeric))) {
++								_php_ibase_module_error("Array parameter exceeds field width");
++								return FAILURE;
++							}
++							convert_to_string(&numeric);
++							if (sscanf(Z_STRVAL(numeric), "%Lf", &l) != 1) {
++								_php_ibase_module_error("Cannot convert '%s' to long double",
++									Z_STRVAL(numeric));
++								zval_ptr_dtor(&numeric);
++								return FAILURE;
++							}
++							zval_ptr_dtor(&numeric);
++
++							l = roundl(l * pow(10, -array->ar_desc.array_desc_scale));
++							/* The exclusive upper bound is exact even when long double is double. */
++							if (!(l >= -9223372036854775808.0L && l < 9223372036854775808.0L)) {
++								_php_ibase_module_error("Array parameter exceeds field width");
++								return FAILURE;
++							}
++							*(ISC_INT64 *) buf = (ISC_INT64) l;
+ 						}
+ 					}
+ 					break;
+@@ -1519,9 +1631,9 @@
+ 				if (n >= 0) {
+ 					l = slprintf(string_data, sizeof(string_data), "%" LL_MASK "d.%0*" LL_MASK "d", n / f, -scale, n % f);
+ 				} else if (n <= -f) {
+-					l = slprintf(string_data, sizeof(string_data), "%" LL_MASK "d.%0*" LL_MASK "d", n / f, -scale, -n % f);
++					l = slprintf(string_data, sizeof(string_data), "%" LL_MASK "d.%0*" LL_MASK "d", n / f, -scale, -(n % f));
+ 				 } else {
+-					l = slprintf(string_data, sizeof(string_data), "-0.%0*" LL_MASK "d", -scale, -n % f);
++					l = slprintf(string_data, sizeof(string_data), "-0.%0*" LL_MASK "d", -scale, -(n % f));
+ 				}
+ 				ZVAL_STRINGL(val,string_data,l);
+ 			}
+@@ -1538,9 +1650,9 @@
+ 				if (n >= 0) {
+ 					l = slprintf(string_data, sizeof(string_data), ZEND_LONG_FMT ".%0*" ZEND_LONG_FMT_SPEC, n / f, -scale,  n % f);
+ 				} else if (n <= -f) {
+-					l = slprintf(string_data, sizeof(string_data), ZEND_LONG_FMT ".%0*" ZEND_LONG_FMT_SPEC, n / f, -scale,  -n % f);
++					l = slprintf(string_data, sizeof(string_data), ZEND_LONG_FMT ".%0*" ZEND_LONG_FMT_SPEC, n / f, -scale,  -(n % f));
+ 				} else {
+-					l = slprintf(string_data, sizeof(string_data), "-0.%0*" ZEND_LONG_FMT_SPEC, -scale, -n % f);
++					l = slprintf(string_data, sizeof(string_data), "-0.%0*" ZEND_LONG_FMT_SPEC, -scale, -(n % f));
+ 				}
+ 				ZVAL_STRINGL(val, string_data, l);
+ 			}

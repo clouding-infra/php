@@ -1,0 +1,6 @@
+--- upstream/php83-php-pecl-sdl-2.7.0-2.el10.remi+cldn1.src.rpm
++++ cldn-repack/php83-php-pecl-sdl-2.7.0-2.el10.remi+cldn1.x86_64.rpm
+@@ header metadata (byte-identical CPIO payload) @@
+-Release: 2.el10.remi
++Release: 2.el10.remi+cldn1
++- Declare string return types for SDL __toString() methods on PHP 8.2 through 8.5.

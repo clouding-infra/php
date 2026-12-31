@@ -1,0 +1,288 @@
+--- a/mogilefs.c
++++ b/mogilefs.c
+@@ -263,6 +263,7 @@
+ 	int token_data_len;
+ 
+ 	if ((token = estrndup(result, result_len)) == NULL) {
++		efree(result);
+ 		php_error_docref(NULL TSRMLS_CC, E_WARNING, "Out of memory");
+ 		return -1;
+ 	}
+@@ -278,6 +279,8 @@
+ 		if ((splitted_key = estrdup(key_val)) == NULL) {
+ 			php_error_docref(NULL TSRMLS_CC, E_WARNING, "Out of memory");
+ 			efree(token);
++			zval_dtor(return_value);
++			ZVAL_NULL(return_value);
+ 			return -1;
+ 		}
+ 
+@@ -293,6 +296,11 @@
+ 		}
+ 
+ 		if (asprintf(&cur_key, "%s", splitted_key) < 0) {
++			FREE_ZVAL(data);
++			efree(splitted_key);
++			efree(token);
++			zval_dtor(return_value);
++			ZVAL_NULL(return_value);
+ 			return -1;
+ 		}
+ 
+@@ -300,6 +308,8 @@
+ 		ZVAL_STRINGL(data, token_data, token_data_len, 1);
+ 		add_assoc_zval(return_value, cur_key, data);
+ 
++		free(cur_key);
++		cur_key = NULL;
+ 		efree(splitted_key);
+ 		efree(token_data);
+ 	}
+@@ -378,10 +388,15 @@
+ 
+ 	if (!mogilefs_sock->stream) {
+ 		efree(host);
++		if (errstr) {
++			efree(errstr);
++		}
++		return -1;
++	}
++	efree(host);
++	if (errstr) {
+ 		efree(errstr);
+-		return -1;
+-	}
+-	efree(host);
++	}
+ 
+ 	php_stream_auto_cleanup(mogilefs_sock->stream);
+ 	php_stream_set_option(mogilefs_sock->stream, PHP_STREAM_OPTION_READ_TIMEOUT, 0, &mogilefs_sock->read_timeout);
+@@ -429,6 +444,13 @@
+ /* }}} */
+ 
+ PHPAPI int mogilefs_sock_eof(MogilefsSock *mogilefs_sock) { /* {{{ */
++	if (!mogilefs_sock || mogilefs_sock->stream == NULL) {
++		if (mogilefs_sock) {
++			mogilefs_sock_close(mogilefs_sock);
++		}
++		zend_throw_exception(mogilefs_exception_ce, "Lost tracker connection", 0 TSRMLS_CC);
++		return 1;
++	}
+ 	if (php_stream_eof(mogilefs_sock->stream)) {
+ 		/* close socket but avoid writing on it again */
+ 		mogilefs_sock_close(mogilefs_sock);
+@@ -469,7 +491,10 @@
+ 	}
+ 
+ 	outbuf = php_stream_get_line(mogilefs_sock->stream, NULL, MOGILEFS_MAX_MESSAGE_SIZE, &outbuf_len); /* OK / ERR */
+-	if (!outbuf) {
++	if (!outbuf || outbuf_len < 2) {
++		if (outbuf) {
++			efree(outbuf);
++		}
+ 		zend_throw_exception(mogilefs_exception_ce, "Read returned no data", 0 TSRMLS_CC);
+ 		return NULL;
+ 	}
+@@ -502,6 +527,7 @@
+ 
+ 		zend_throw_exception(mogilefs_exception_ce, message_clean, 0 TSRMLS_CC);
+ 
++		free(message_clean);
+ 		efree(outbuf);
+ 		efree(message);
+ 
+@@ -586,13 +612,11 @@
+ 			continue;
+ 		}
+ 		if ((splitted = strtok(NULL, "=")) == NULL) {
+-			efree(splitted);
+ 			efree(splitted_key);
+ 			ret = -1;
+ 			break;
+ 		}
+ 		if ((splitted_uri_len = spprintf(&splitted_uri, strlen(splitted), "%s", splitted)) == 0) {
+-			efree(splitted);
+ 			efree(splitted_uri);
+ 			efree(splitted_key);
+ 			ret = -1;
+@@ -707,23 +731,23 @@
+ {
+ 	zval *object;
+ 	MogilefsSock *mogilefs_sock;
+-	php_url *url;
+-	ne_session *sess;
++	php_url *url = NULL;
++	ne_session *sess = NULL;
+ 	ne_request *req;
+-	int multi_dest = 1,
+-		use_file = 1,
+-		key_len,
++	zend_bool use_file = 1;
++	long multi_dest = 1;
++	int key_len,
+ 		class_len,
+ 		file_buffer_len,
+ 		filename_len,
+ 		ret,
+-		alloc_url = 0,
+ 		fd = 0;
++	const char *scheme;
+ 	char *key = NULL,
+ 		*class = NULL,
+ 		*file_buffer,
+ 		*filename,
+-		*close_request;
++		*close_request = NULL;
+ 	FILE *f;
+ 
+ 	if (zend_parse_method_parameters(ZEND_NUM_ARGS() TSRMLS_CC, getThis(),
+@@ -741,28 +765,25 @@
+ 		RETURN_FALSE;
+ 	}
+ 
+-	if ((close_request = mogilefs_create_open(mogilefs_sock, key, class, multi_dest TSRMLS_CC)) == NULL) {
++	if ((close_request = mogilefs_create_open(mogilefs_sock, key, class, (int) multi_dest TSRMLS_CC)) == NULL) {
+ 		zend_throw_exception(mogilefs_exception_ce, "Could not open CREATE_CLOSE connection", 0 TSRMLS_CC);
+ 		RETVAL_FALSE;
+ 		goto end;
+ 	}
+ 
+-	if (mogilefs_get_uri_path(close_request, &url TSRMLS_CC) < 0) {
++	if (mogilefs_get_uri_path(close_request, &url TSRMLS_CC) < 0 || url == NULL || url->host == NULL || url->path == NULL) {
+ 		zend_throw_exception(mogilefs_exception_ce, "Could not retrieve MogileFS path", 0 TSRMLS_CC);
+ 		RETVAL_FALSE;
+ 		goto end;
+ 	}
+ 
+-	alloc_url = 1;
++	scheme = url->scheme ? url->scheme : "http";
+ 
+ 	if (url->port == 0) {
+-		url->port = ne_uri_defaultport(url->scheme);
+-	}
+-	if (url->scheme == NULL) {
+-		url->scheme = "http";
+-	}
+-
+-	if ((sess = ne_session_create(url->scheme, url->host, url->port)) == NULL) {
++		url->port = ne_uri_defaultport(scheme);
++	}
++
++	if ((sess = ne_session_create(scheme, url->host, url->port)) == NULL) {
+ 		zend_throw_exception(mogilefs_exception_ce, "Could not open WebDAV connection", 0 TSRMLS_CC);
+ 		RETVAL_FALSE;
+ 		goto end;
+@@ -776,7 +797,7 @@
+ 		if (f != NULL) {
+ 			fd = fileno(f);
+ 			ret = ne_put(sess, url->path, fd);
+-			close(fd);
++			fclose(f);
+ 		} else {
+ 			zend_throw_exception(mogilefs_exception_ce, "Could not open file", 0 TSRMLS_CC);
+ 			RETVAL_FALSE;
+@@ -791,13 +812,18 @@
+ 		ne_request_destroy(req);
+ 	}
+ 
+-	ne_session_destroy(sess);
+-
+ 	if (ret != NE_OK) {
+-		zend_throw_exception_ex(mogilefs_exception_ce, 0 TSRMLS_CC, "%s", ne_get_error(sess));
++		char *ne_err = estrdup(ne_get_error(sess));
++		ne_session_destroy(sess);
++		sess = NULL;
++		zend_throw_exception_ex(mogilefs_exception_ce, 0 TSRMLS_CC, "%s", ne_err);
++		efree(ne_err);
+ 		RETVAL_FALSE;
+ 		goto end;
+ 	}
++
++	ne_session_destroy(sess);
++	sess = NULL;
+ 
+ 	if (mogilefs_create_close(mogilefs_sock, key, class, close_request TSRMLS_CC) < 0) {
+ 		RETVAL_FALSE;
+@@ -807,10 +833,13 @@
+ 	RETVAL_TRUE;
+ 
+ end:
++	if (sess) {
++		ne_session_destroy(sess);
++	}
+ 	if (close_request) {
+ 		efree(close_request);
+ 	}
+-	if (alloc_url) {
++	if (url != NULL) {
+ 		php_url_free(url);
+ 	}
+ }
+@@ -1166,7 +1195,7 @@
+ 	zval *object;
+ 	MogilefsSock *mogilefs_sock;
+ 	char *request, *response;
+-	long duration;
++	long duration = 0;
+ 	int	request_len, response_len;
+ 
+ 	if (zend_parse_method_parameters(ZEND_NUM_ARGS() TSRMLS_CC, getThis(), "O|l", &object,
+@@ -1398,7 +1427,8 @@
+ 	zval *object;
+ 	MogilefsSock *mogilefs_sock;
+ 	char *domain = NULL, *class, *request, *response;
+-	int	domain_len, class_len, mindevcount, request_len, response_len;
++	int	domain_len, class_len, request_len, response_len;
++	long mindevcount;
+ 
+ 	if (zend_parse_method_parameters(ZEND_NUM_ARGS() TSRMLS_CC, getThis(), "Ossl",
+ 		&object, mogilefs_ce, &domain, &domain_len,
+@@ -1420,7 +1450,7 @@
+ 		"CREATE_CLASS domain=%s&class=%s&mindevcount=%d\r\n",
+ 		domain,
+ 		class,
+-		mindevcount
++		(int) mindevcount
+ 	);
+ 
+ 	if (MOGILEFS_SOCK_WRITE_FREE(mogilefs_sock, request, request_len) < 0) {
+@@ -1654,6 +1684,7 @@
+ 		RETURN_FALSE;
+ 	}
+ 
++	zval_dtor(return_value);
+ 	RETURN_TRUE;
+ }
+ 
+@@ -1697,6 +1728,7 @@
+ 	if (mogilefs_parse_response_to_array(INTERNAL_FUNCTION_PARAM_PASSTHRU, response, response_len) < 0) {
+ 		RETURN_FALSE;
+ 	}
++	zval_dtor(return_value);
+ 	RETURN_TRUE;
+ }
+ 
+@@ -1745,6 +1777,7 @@
+ 	if (mogilefs_parse_response_to_array(INTERNAL_FUNCTION_PARAM_PASSTHRU, response, response_len) < 0) {
+ 		RETURN_FALSE;
+ 	}
++	zval_dtor(return_value);
+ 	RETURN_TRUE;
+ }
+ 
+@@ -1794,6 +1827,7 @@
+ 	if (mogilefs_parse_response_to_array(INTERNAL_FUNCTION_PARAM_PASSTHRU, response, response_len) < 0) {
+ 		RETURN_FALSE;
+ 	}
++	zval_dtor(return_value);
+ 	RETURN_TRUE;
+ }
+ 
+@@ -1838,6 +1872,7 @@
+ 		RETURN_FALSE;
+ 	}
+ 
++	zval_dtor(return_value);
+ 	RETURN_TRUE;
+ }
+ /* }}} */

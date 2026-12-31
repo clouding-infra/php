@@ -1,0 +1,1219 @@
+--- a/molten.c
++++ b/molten.c
+@@ -118,122 +118,76 @@
+ };
+ /* }}} */
+ 
+-/* {{{ molten reload struct */
+-typedef struct mo_reload_def_st {
+-    char *orig_func;
+-    char *over_func;
+-    char *save_func;
+-} mo_reload_def;
+-/* }}} */
+-
+-/* {{{ molten_reload_def */ 
+-static const mo_reload_def prd[] = {
+-    {"curl_setopt",         "molten_curl_setopt",         "origin_molten_curl_setopt"},
+-    {"curl_exec",           "molten_curl_exec",           "origin_molten_curl_exec"},
+-    {"curl_setopt_array",   "molten_curl_setopt_array",   "origin_molten_curl_setopt_array"},
+-    {"curl_reset",          "molten_curl_reset",          "origin_molten_curl_reset"},
+-    {NULL, NULL, NULL}
+-};
+-/* }}} */
+-
+-/* {{{ origin_funtion_handler */
+-zend_function *origin_curl_setopt =  NULL;
+-zend_function *origin_curl_exec =  NULL;
+-zend_function *origin_curl_setopt_array =  NULL;
+-zend_function *origin_curl_reset = NULL;
+-/* }}} */
++#if PHP_VERSION_ID >= 70200
++typedef zif_handler mo_zif_handler;
++#else
++typedef void (*mo_zif_handler)(INTERNAL_FUNCTION_PARAMETERS);
++#endif
++
++/* {{{ origin_function_handler */
++static mo_zif_handler origin_curl_setopt = NULL;
++static mo_zif_handler origin_curl_exec = NULL;
++static mo_zif_handler origin_curl_setopt_array = NULL;
++static mo_zif_handler origin_curl_reset = NULL;
++/* }}} */
++
++static zend_function *molten_find_internal_function(const char *name, size_t name_len TSRMLS_DC)
++{
++    zend_function *func = NULL;
++#if PHP_MAJOR_VERSION < 7
++    if (zend_hash_find(CG(function_table), name, (uint)(name_len + 1), (void **)&func) != SUCCESS) {
++        return NULL;
++    }
++#else
++    func = zend_hash_str_find_ptr(CG(function_table), name, name_len);
++    if (func == NULL) {
++        return NULL;
++    }
++#endif
++    if (func->type != ZEND_INTERNAL_FUNCTION) {
++        return NULL;
++    }
++    return func;
++}
++
++static void molten_hook_internal_function(const char *name, size_t name_len, mo_zif_handler replacement, mo_zif_handler *orig_slot TSRMLS_DC)
++{
++    zend_function *func = molten_find_internal_function(name, name_len TSRMLS_CC);
++    if (func != NULL && func->internal_function.handler != replacement) {
++        *orig_slot = func->internal_function.handler;
++        func->internal_function.handler = replacement;
++    }
++}
++
++static void molten_restore_internal_function(const char *name, size_t name_len, mo_zif_handler replacement, mo_zif_handler *orig_slot TSRMLS_DC)
++{
++    if (*orig_slot != NULL) {
++        zend_function *func = molten_find_internal_function(name, name_len TSRMLS_CC);
++        if (func != NULL && func->internal_function.handler == replacement) {
++            func->internal_function.handler = *orig_slot;
++        }
++        *orig_slot = NULL;
++    }
++}
+ 
+ /* {{{ molten reload curl function for performance */
+-static void molten_reload_curl_function()
+-{
+-#if PHP_MAJOR_VERSION < 7
+-    zend_function *orig, *replace;
+-    const mo_reload_def *p = &(prd[0]);
+-    while(p->orig_func != NULL) {
+-        if (zend_hash_find(CG(function_table), p->save_func, strlen(p->orig_func) + 1, (void **)&orig) != SUCCESS) {
+-            zend_hash_find(CG(function_table), p->over_func, strlen(p->over_func) + 1, (void **)&replace);
+-            if (zend_hash_find(CG(function_table), p->orig_func, strlen(p->orig_func) + 1, (void **)&orig) == SUCCESS) {
+-                zend_hash_add(CG(function_table), p->save_func, strlen(p->save_func)+1, orig, sizeof(zend_function), NULL);
+-                zend_hash_update(CG(function_table), p->orig_func, strlen(p->orig_func) + 1, replace, sizeof(zend_function), NULL);
+-            }
+-        }
+-        p++;
+-    }
+-#else
+-    zend_function *orig, *replace;
+-    const mo_reload_def *p = &(prd[0]);
+-    while(p->orig_func != NULL) {
+-        if (zend_hash_str_find_ptr(CG(function_table), p->save_func, strlen(p->orig_func)) == NULL) {
+-            replace = zend_hash_str_find_ptr(CG(function_table), p->over_func, strlen(p->over_func));
+-            if ((orig = zend_hash_str_find_ptr(CG(function_table), p->orig_func, strlen(p->orig_func))) != NULL) {
+-                if (orig->type == ZEND_INTERNAL_FUNCTION) {
+-                    zend_hash_str_add_mem(CG(function_table), p->save_func, strlen(p->save_func), orig, sizeof(zend_internal_function));
+-                    function_add_ref(orig);
+-                    zend_hash_str_update_mem(CG(function_table), p->orig_func, strlen(p->orig_func), replace, sizeof(zend_internal_function));
+-                    function_add_ref(replace);
+-                }
+-            }
+-        }
+-        p++;
+-    }
+-#endif
+-
+-
+-    /* retrieve function from function table */
+-#if PHP_MAJOR_VERSION < 7
+-    zend_function *orig_func;
+-    if (zend_hash_find(CG(function_table), "origin_molten_curl_setopt", sizeof("origin_molten_curl_setopt"), (void **)&orig_func) == SUCCESS ) {
+-        origin_curl_setopt = orig_func;
+-    }
+-    if (zend_hash_find(CG(function_table), "origin_molten_curl_exec", sizeof("origin_molten_curl_exec"), (void **)&orig_func) == SUCCESS ) {
+-        origin_curl_exec = orig_func;
+-    }
+-    if (zend_hash_find(CG(function_table), "origin_molten_curl_setopt_array", sizeof("origin_molten_curl_setopt_array"), (void **)&orig_func) == SUCCESS ) {
+-        origin_curl_setopt_array = orig_func;
+-    }
+-    if (zend_hash_find(CG(function_table), "origin_molten_curl_reset", sizeof("origin_molten_curl_reset"), (void **)&orig_func) == SUCCESS ) {
+-        origin_curl_reset = orig_func;
+-    }
+-#else
+-    zend_function *orig_func;
+-    if ((orig_func = zend_hash_str_find_ptr(CG(function_table), "origin_molten_curl_setopt", sizeof("origin_molten_curl_setopt") - 1)) != NULL) {
+-        origin_curl_setopt = orig_func;
+-    }
+-    if ((orig_func = zend_hash_str_find_ptr(CG(function_table), "origin_molten_curl_exec", sizeof("origin_molten_curl_exec") - 1)) != NULL) {
+-        origin_curl_exec = orig_func;
+-    }
+-    if ((orig_func = zend_hash_str_find_ptr(CG(function_table), "origin_molten_curl_setopt_array", sizeof("origin_molten_curl_setopt_array") - 1)) != NULL ) {
+-        origin_curl_setopt_array = orig_func;
+-    }
+-#endif
++static void molten_reload_curl_function(TSRMLS_D)
++{
++    molten_hook_internal_function("curl_setopt", sizeof("curl_setopt") - 1, ZEND_FN(molten_curl_setopt), &origin_curl_setopt TSRMLS_CC);
++    molten_hook_internal_function("curl_exec", sizeof("curl_exec") - 1, ZEND_FN(molten_curl_exec), &origin_curl_exec TSRMLS_CC);
++    molten_hook_internal_function("curl_setopt_array", sizeof("curl_setopt_array") - 1, ZEND_FN(molten_curl_setopt_array), &origin_curl_setopt_array TSRMLS_CC);
++    molten_hook_internal_function("curl_reset", sizeof("curl_reset") - 1, ZEND_FN(molten_curl_reset), &origin_curl_reset TSRMLS_CC);
+ }
+ /* }}} */
+ 
+ 
+ /* {{{ clear replace function */
+-static void molten_clear_reload_function()
+-{
+-    const mo_reload_def *p = &(prd[0]);
+-#if PHP_MAJOR_VERSION < 7
+-    zend_function *orig;
+-    while (p->orig_func != NULL) {
+-        if (zend_hash_find(CG(function_table), p->save_func, strlen(p->save_func)+1, (void **)&orig) == SUCCESS) {
+-              zend_hash_update(CG(function_table), p->orig_func, strlen(p->orig_func)+1, orig, sizeof(zend_function), NULL);
+-              zend_hash_del(CG(function_table), p->save_func, strlen(p->save_func)+1); 
+-         }
+-        p++;
+-    }
+-#else
+-    zend_function *orig;
+-    while (p->orig_func != NULL) {
+-        if ((orig = zend_hash_str_find_ptr(CG(function_table), p->save_func, strlen(p->save_func))) != NULL) {
+-              zend_hash_str_update_mem(CG(function_table), p->orig_func, strlen(p->orig_func), orig, sizeof(zend_internal_function));
+-              function_add_ref(orig);
+-              zend_hash_str_del(CG(function_table), p->save_func, strlen(p->save_func)); 
+-         }
+-        p++;
+-    }
+-#endif
++static void molten_clear_reload_function(TSRMLS_D)
++{
++    molten_restore_internal_function("curl_setopt", sizeof("curl_setopt") - 1, ZEND_FN(molten_curl_setopt), &origin_curl_setopt TSRMLS_CC);
++    molten_restore_internal_function("curl_exec", sizeof("curl_exec") - 1, ZEND_FN(molten_curl_exec), &origin_curl_exec TSRMLS_CC);
++    molten_restore_internal_function("curl_setopt_array", sizeof("curl_setopt_array") - 1, ZEND_FN(molten_curl_setopt_array), &origin_curl_setopt_array TSRMLS_CC);
++    molten_restore_internal_function("curl_reset", sizeof("curl_reset") - 1, ZEND_FN(molten_curl_reset), &origin_curl_reset TSRMLS_CC);
+ }
+ /* }}} */
+ 
+@@ -242,7 +196,9 @@
+ PHP_FUNCTION(molten_curl_setopt)
+ {
+     /* before */
+-    if (PTG(pit).curl_header_internel_call != HEADER_INTERNAL_CALL) {
++    if (PTG(pit).curl_header_internel_call == HEADER_INTERNAL_CALL) {
++        PTG(pit).curl_header_internel_call = HEADER_OUT_CALL;
++    } else if (PTG(in_request) && PTG(pit).curl_header_record != NULL) {
+ #if PHP_MAJOR_VERSION < 7
+         zval *zid, **zvalue;
+         long        options;
+@@ -265,13 +221,11 @@
+             }
+         }
+ #endif
+-    } else {
+-        PTG(pit).curl_header_internel_call = HEADER_OUT_CALL;
+     }
+    
+     /* execute origin function */
+     if (origin_curl_setopt != NULL) {
+-        origin_curl_setopt->internal_function.handler(INTERNAL_FUNCTION_PARAM_PASSTHRU);
++        origin_curl_setopt(INTERNAL_FUNCTION_PARAM_PASSTHRU);
+     }
+ 
+     /* after */
+@@ -283,17 +237,19 @@
+ PHP_FUNCTION(molten_curl_exec)
+ {
+     /* before */
+-    zval *res;
++    zval *res = NULL;
+     char *span_id = NULL;
+-    uint64_t entry_time;
++    uint64_t entry_time = 0;
++    int is_active = (PTG(in_request) && PTG(pit).curl_header_record != NULL);
++    int is_sampled = (is_active && PTG(pct).pch.is_sampled == 1);
+     
+     /* build span_id */
+-    if (PTG(pct).pch.is_sampled == 1) {
++    if (is_sampled) {
+         entry_time = mo_time_usec();
+         push_span_context(&PTG(span_stack));
+     }
+ 
+-    int result = zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "r", &res);
++    int result = is_active ? zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "r", &res) : FAILURE;
+     if (result == SUCCESS) {
+ 
+         /* build header */
+@@ -322,8 +278,9 @@
+         argv[0] = res;
+         argv[1] = &pit->curl_http_header_const;
+         argv[2] = option;
+-        mo_call_user_function(EG(function_table), (zval **)NULL, &func, &ret, 3, argv);
+-        zval_dtor(&ret);
++        if (mo_call_user_function(EG(function_table), (zval **)NULL, &func, &ret, 3, argv) == SUCCESS) {
++            zval_dtor(&ret);
++        }
+ 
+         if (is_init == 1) {
+ #if PHP_VERSION_ID < 70000
+@@ -338,12 +295,12 @@
+     
+     /* execute origin function */
+     if (origin_curl_exec != NULL) {
+-        origin_curl_exec->internal_function.handler(INTERNAL_FUNCTION_PARAM_PASSTHRU);
++        origin_curl_exec(INTERNAL_FUNCTION_PARAM_PASSTHRU);
+     }
+ 
+     /* after */
+     /* must sampling will do this */
+-    if (result == SUCCESS && PTG(pct).pch.is_sampled == 1) {
++    if (result == SUCCESS && is_sampled) {
+         uint64_t current_time = mo_time_usec(); 
+         uint64_t duration = current_time - entry_time;
+         zval *curl_span;
+@@ -370,6 +327,8 @@
+             }
+         }
+         mo_chain_add_span(&PTG(pcl), curl_span);
++    }
++    if (is_sampled) {
+         pop_span_context(&PTG(span_stack));
+     }
+ 
+@@ -382,7 +341,7 @@
+     /* before */
+     zval *zid, *arr;
+     long        options;
+-    if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "ra", &zid, &arr) == SUCCESS) {
++    if (PTG(in_request) && PTG(pit).curl_header_record != NULL && zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "ra", &zid, &arr) == SUCCESS) {
+         HashTable *ht = Z_ARRVAL_P(arr);
+         zval *http_header = NULL;
+         if (mo_zend_hash_index_zval_find(ht, Z_LVAL(PTG(pit).curl_http_header_const), (void **)&http_header) == SUCCESS) {
+@@ -402,7 +361,7 @@
+     
+     /* execute origin function */
+     if (origin_curl_setopt_array != NULL) {
+-        origin_curl_setopt_array->internal_function.handler(INTERNAL_FUNCTION_PARAM_PASSTHRU);
++        origin_curl_setopt_array(INTERNAL_FUNCTION_PARAM_PASSTHRU);
+     }
+ 
+     /* after */
+@@ -417,14 +376,14 @@
+     zval *zid;
+ 
+     /* if reset resource, curl_header_record map will be delete */
+-    if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "r", &zid) == SUCCESS) {
++    if (PTG(in_request) && PTG(pit).curl_header_record != NULL && zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "r", &zid) == SUCCESS) {
+         HashTable *ht = Z_ARRVAL_P(PTG(pit).curl_header_record);
+         mo_zend_hash_index_del(ht, Z_RESVAL_P(zid));
+     }
+     
+     /* execute origin function */
+     if (origin_curl_reset != NULL) {
+-        origin_curl_reset->internal_function.handler(INTERNAL_FUNCTION_PARAM_PASSTHRU);
++        origin_curl_reset(INTERNAL_FUNCTION_PARAM_PASSTHRU);
+     }
+ 
+     /* after */
+@@ -517,6 +476,13 @@
+     ZEND_INIT_MODULE_GLOBALS(molten, php_trace_init_globals, NULL);
+     REGISTER_INI_ENTRIES();
+ 
++    PTG(pct).service_name = NULL;
++    PTG(pct).error_list = NULL;
++    PTG(pct).script = NULL;
++    PTG(pct).pch.is_sampled = 0;
++    PTG(pit).curl_header_record = NULL;
++    PTG(pit).span_info_cache = NULL;
++
+     if (!PTG(enable)) {
+         return SUCCESS;
+     }
+@@ -535,7 +501,7 @@
+     zend_execute_internal = mo_execute_internal;
+ 
+     /* Overload function */
+-    molten_reload_curl_function();
++    molten_reload_curl_function(TSRMLS_C);
+ 
+     /* Replace error call back */
+     trace_original_error_cb = zend_error_cb;
+@@ -587,7 +553,7 @@
+     zend_error_cb = trace_original_error_cb;
+ 
+     /* Clear overload function */
+-    molten_clear_reload_function();
++    molten_clear_reload_function(TSRMLS_C);
+     
+     /* module dtor */
+     mo_shm_dtor(&PTG(msm));   
+@@ -682,6 +648,8 @@
+ 
+     /* Free url */
+     smart_string_free(&PTG(request_uri));
++
++    PTG(pct).pch.is_sampled = 0;
+ 
+     return SUCCESS;
+ }
+@@ -714,7 +682,12 @@
+         RETURN_FALSE;   
+     }
+ #endif
+-    efree(PTG(pct).service_name);
++    if (!PTG(enable) || !PTG(enable_sapi) || !PTG(in_request) || PTG(pct).pch.is_sampled != 1) {
++        RETURN_FALSE;
++    }
++    if (PTG(pct).service_name != NULL) {
++        efree(PTG(pct).service_name);
++    }
+     PTG(pct).service_name = estrdup(MO_STR(service_name)); 
+     RETURN_TRUE;
+ }
+@@ -1208,6 +1181,9 @@
+                     }else {
+                         value = pck->val;
+                     }
++                    if (value == NULL) {
++                        continue;
++                    }
+                     value_size = strlen(pck->pass_key) + sizeof(": ") - 1 + strlen(value) + 1;
+                     pass_value = emalloc(value_size);
+                     snprintf(pass_value, value_size, "%s: %s", pck->pass_key, value);
+@@ -1228,14 +1204,14 @@
+                     zend_hash_has_more_elements(header_ht) == SUCCESS;
+                     zend_hash_move_forward(header_ht)) {
+                 if (mo_zend_hash_get_current_data(header_ht, (void **)&tmp_header) == SUCCESS) {
+-                    if (strncmp(Z_STRVAL_P(tmp_header), MOLTEN_HEADER_SAMPLED, sizeof(MOLTEN_HEADER_SAMPLED) - 1) == 0) {
++                    if (MO_Z_TYPE_P(tmp_header) == IS_STRING && strncmp(Z_STRVAL_P(tmp_header), MOLTEN_HEADER_SAMPLED, sizeof(MOLTEN_HEADER_SAMPLED) - 1) == 0) {
+                         is_set_flag = 1;
+                     }
+                 }
+             }
+ #else
+             ZEND_HASH_FOREACH_VAL(header_ht, tmp_header) {
+-                if (strncmp(Z_STRVAL_P(tmp_header), MOLTEN_HEADER_SAMPLED, sizeof(MOLTEN_HEADER_SAMPLED) - 1) == 0) {
++                if (MO_Z_TYPE_P(tmp_header) == IS_STRING && strncmp(Z_STRVAL_P(tmp_header), MOLTEN_HEADER_SAMPLED, sizeof(MOLTEN_HEADER_SAMPLED) - 1) == 0) {
+                     is_set_flag = 1;
+                 }
+             } ZEND_HASH_FOREACH_END();
+--- a/molten_chain.c
++++ b/molten_chain.c
+@@ -86,14 +86,19 @@
+     mo_chain_header_t *pch = &(pct->pch);
+     
+     zval *server_addr;
+-    if (find_server_var("SERVER_ADDR", sizeof("SERVER_ADDR"), (void **)&server_addr) == SUCCESS) {
+-        strncpy(pch->ip, Z_STRVAL_P(server_addr), INET_ADDRSTRLEN);
++    if (find_server_var("SERVER_ADDR", sizeof("SERVER_ADDR"), (void **)&server_addr) == SUCCESS
++            && MO_Z_TYPE_P(server_addr) == IS_STRING) {
++        strncpy(pch->ip, Z_STRVAL_P(server_addr), INET_ADDRSTRLEN - 1);
++        pch->ip[INET_ADDRSTRLEN - 1] = '\0';
+     } else {
+-        strncpy(pch->ip, ip, INET_ADDRSTRLEN);
+-    }
+-
++        strncpy(pch->ip, ip, INET_ADDRSTRLEN - 1);
++        pch->ip[INET_ADDRSTRLEN - 1] = '\0';
++    }
++
++    pch->port = 0;
+     zval *server_port;
+-    if (find_server_var("SERVER_PORT", sizeof("SERVER_PORT"), (void **)&server_port) == SUCCESS) {
++    if (find_server_var("SERVER_PORT", sizeof("SERVER_PORT"), (void **)&server_port) == SUCCESS
++            && MO_Z_TYPE_P(server_port) == IS_STRING) {
+         pch->port = atoi(Z_STRVAL_P(server_port));
+     }
+ 
+@@ -213,8 +218,16 @@
+ /* pt chain header dtor */
+ void mo_chain_header_dtor(mo_chain_header_t *pch)
+ {
+-    zend_hash_destroy(pch->chain_header_key);
+-    FREE_HASHTABLE(pch->chain_header_key);
++    if (pch->chain_header_key != NULL) {
++        zend_hash_destroy(pch->chain_header_key);
++        FREE_HASHTABLE(pch->chain_header_key);
++        pch->chain_header_key = NULL;
++    }
++    pch->trace_id = NULL;
++    pch->span_id = NULL;
++    pch->parent_span_id = NULL;
++    pch->sampled = NULL;
++    pch->flags = NULL;
+ }
+ 
+ /* pt chain ctor */
+@@ -285,7 +298,7 @@
+             zval *http_host = NULL;
+             find_server_var("HTTP_HOST", sizeof("HTTP_HOST"), (void **)&http_host);
+             /* can not find HTTP_HOST use SERVER_NAME */
+-            if (http_host == NULL || strncmp(Z_STRVAL_P(http_host), "", 1) == 0) {
++            if (http_host == NULL || MO_Z_TYPE_P(http_host) != IS_STRING || strncmp(Z_STRVAL_P(http_host), "", 1) == 0) {
+                 find_server_var("SERVER_NAME", sizeof("SERVER_NAME"), (void **)&http_host);
+             }
+ 
+@@ -330,25 +343,49 @@
+        } ZEND_HASH_FOREACH_END();
+ #endif
+         
+-        if (pct->is_cli == 1 && pct->argc > 1) {
++        if (pct->is_cli == 1 && pct->argc > 1 && pct->argv != NULL) {
+             int i = 1;
+             char argv[1024];
+-            bzero(argv, 1024);
+-            for(;i < pct->argc; i++) {
+-                strcat(argv, pct->argv[i]);
+-                strcat(argv, ",");
+-            }
+-            argv[1023] = '\0';
++            size_t pos = 0;
++            size_t max = sizeof(argv) - 1;
++            argv[0] = '\0';
++            for (; i < pct->argc && pos < max; i++) {
++                if (pct->argv[i] == NULL) {
++                    continue;
++                }
++                size_t arg_len = strlen(pct->argv[i]);
++                size_t avail = max - pos;
++                size_t copy_len = arg_len < avail ? arg_len : avail;
++                if (copy_len > 0) {
++                    memcpy(argv + pos, pct->argv[i], copy_len);
++                    pos += copy_len;
++                }
++                if (pos < max) {
++                    argv[pos++] = ',';
++                }
++            }
++            argv[pos] = '\0';
+             psb->span_add_ba_ex(span, "argv", argv, pct->execute_begin_time, pct, BA_NORMAL);
+         }
+ 
+         mo_chain_add_span(pct->pcl, span);
+ 
+-        efree(pct->service_name);
++        if (pct->service_name != NULL) {
++            efree(pct->service_name);
++            pct->service_name = NULL;
++        }
+ 
+         /* free error list */
+-        mo_zval_ptr_dtor(&pct->error_list);
+-        MO_FREE_ALLOC_ZVAL(pct->error_list);
++        if (pct->error_list != NULL) {
++            mo_zval_ptr_dtor(&pct->error_list);
++            MO_FREE_ALLOC_ZVAL(pct->error_list);
++            pct->error_list = NULL;
++        }
++        pct->method = NULL;
++        pct->request_uri = NULL;
++        pct->query_string = NULL;
++        pct->argv = NULL;
++        pct->argc = 0;
+ 
+         /* header dtor */
+         mo_chain_header_dtor(&(pct->pch));
+--- a/molten_intercept.c
++++ b/molten_intercept.c
+@@ -48,6 +48,9 @@
+ 
+     /* match */
+     if (class_name != NULL) {
++        if (function_name == NULL) {
++            return 0;
++        }
+         smart_string_appends(&k, class_name);
+         smart_string_appendl(&k, "@", sizeof("@") - 1);
+         smart_string_appends(&k, function_name);
+@@ -84,8 +87,7 @@
+ /* {{{ convert args to string */
+ static char *convert_args_to_string(mo_frame_t *frame)
+ {
+-    int i = 0;
+-    int arg_len = 0;
++    uint32_t i = 0;
+ #define ARGS_MAX_LEN 64
+ #define ARGS_ELLIPSIS "..."
+ #define ARGS_ELLIPSIS_LEN (sizeof("...") - 1)
+@@ -93,37 +95,57 @@
+ 
+     char *string = emalloc(ARGS_MAX_LEN);
+     smart_string tmp = {0};
+-    int real_len = 0;
++    size_t pos = 0;
+     int stop = 0;
+     memset(string, 0x00, ARGS_MAX_LEN);
+-    arg_len = smart_string_len(frame->function) + 1; 
+-    string = strncat(string, smart_string_str(frame->function), real_len - 1);
+-    string = strncat(string, " ", 1);
+-
+-    for (; i < frame->arg_count; i++) {
++
++    if (smart_string_str(frame->function) != NULL && smart_string_len(frame->function) > 0) {
++        size_t fn_len = smart_string_len(frame->function);
++        if (fn_len >= ARGS_REAL_LEN) {
++            memcpy(string, smart_string_str(frame->function), ARGS_REAL_LEN);
++            pos = ARGS_REAL_LEN;
++            stop = 1;
++        } else {
++            memcpy(string, smart_string_str(frame->function), fn_len);
++            pos = fn_len;
++            string[pos++] = ' ';
++        }
++    } else {
++        string[pos++] = ' ';
++    }
++
++    for (; !stop && i < frame->arg_count; i++) {
+ #if PHP_VERSION_ID < 70000
+         tmp = repr_zval(frame->ori_args[i], 32);
+ #else
+         tmp = repr_zval(((zval *)(frame->ori_args) + i), 32);
+ #endif
+-        real_len = smart_string_len(tmp)  + 1;
+-        if ((arg_len + real_len) >= ARGS_REAL_LEN)  {
+-            real_len = ARGS_REAL_LEN - arg_len;
+-            string = strncat(string, smart_string_str(tmp), real_len - 1);
+-            stop = 1;  
++        size_t tmp_len = smart_string_str(tmp) != NULL ? smart_string_len(tmp) : 0;
++        if (pos + tmp_len + 1 >= ARGS_REAL_LEN) {
++            if (pos < ARGS_REAL_LEN && tmp_len > 0) {
++                size_t avail = ARGS_REAL_LEN - pos;
++                size_t copy_len = tmp_len < avail ? tmp_len : avail;
++                memcpy(string + pos, smart_string_str(tmp), copy_len);
++                pos += copy_len;
++            }
++            stop = 1;
++            smart_string_free(&tmp);
+             break;
+         } else {
+-            string = strncat(string, smart_string_str(tmp), real_len - 1);
+-            string = strncat(string, ",", 1);
+-            arg_len += real_len;
++            if (tmp_len > 0) {
++                memcpy(string + pos, smart_string_str(tmp), tmp_len);
++                pos += tmp_len;
++            }
++            string[pos++] = ',';
+         }
+         smart_string_free(&tmp);
+     }
+     
+     if (stop == 1) {
+-        string = strncat(string, ARGS_ELLIPSIS, ARGS_ELLIPSIS_LEN);
+-        string[ARGS_MAX_LEN - 1] = '\0';
+-    }
++        memcpy(string + pos, ARGS_ELLIPSIS, ARGS_ELLIPSIS_LEN);
++        pos += ARGS_ELLIPSIS_LEN;
++    }
++    string[pos] = '\0';
+ 
+     return string;
+ }
+@@ -204,8 +226,8 @@
+     MO_ZVAL_STRING(&func, "curl_getinfo", 1);
+     zval ret1;
+     zval ret;
+-    int result = mo_call_user_function(EG(function_table), (zval **)NULL, &func, &ret1, 1, args);   
+-    if (result == SUCCESS) {
++    int getinfo_ok = (mo_call_user_function(EG(function_table), (zval **)NULL, &func, &ret1, 1, args) == SUCCESS);   
++    if (getinfo_ok) {
+         if (Z_TYPE(ret1) == IS_ARRAY) {
+            if (mo_zend_hash_zval_find(Z_ARRVAL(ret1), "url", sizeof("url"), (void **)&url) == FAILURE) {
+                 url = NULL;
+@@ -227,13 +249,15 @@
+     mo_zval_dtor(&func);
+ 
+     /* http.url */
+-    convert_to_string(url);
+-    pit->psb->span_add_ba_ex(span, "http.url", Z_STRVAL_P(url), timestamp, pit->pct, BA_NORMAL);
++    if (url != NULL) {
++        convert_to_string(url);
++        pit->psb->span_add_ba_ex(span, "http.url", Z_STRVAL_P(url), timestamp, pit->pct, BA_NORMAL);
++    }
+ 
+     if (check_error == 1) {
+         /* curl_error */
+         MO_ZVAL_STRING(&func, "curl_error", 1);
+-        result = mo_call_user_function(EG(function_table), (zval **)NULL, &func, &ret, 1, args);
++        int result = mo_call_user_function(EG(function_table), (zval **)NULL, &func, &ret, 1, args);
+         if (result == SUCCESS) {
+             if (Z_TYPE(ret) == IS_STRING && Z_STRLEN(ret) > 0) {
+                 errstr = estrdup(Z_STRVAL(ret)); 
+@@ -246,11 +270,11 @@
+         if (errstr != NULL) {
+             /* error */
+             pit->psb->span_add_ba_ex(span, "error", errstr, timestamp, pit->pct, BA_ERROR);
+-        } else {
++        } else if (http_code != NULL) {
+             /* http.status */
+             char tmp_string[32];
+             convert_to_long(http_code);
+-            sprintf(tmp_string, "%ld", Z_LVAL_P(http_code));
++            snprintf(tmp_string, sizeof(tmp_string), "%ld", Z_LVAL_P(http_code));
+ 
+             /* not set the ip and port to sa */ 
+             pit->psb->span_add_ba_ex(span, "http.status", tmp_string, timestamp, pit->pct, BA_NORMAL);
+@@ -258,7 +282,9 @@
+     }
+ 
+     if (errstr != NULL) efree(errstr);
+-    mo_zval_dtor(&ret1);
++    if (getinfo_ok) {
++        mo_zval_dtor(&ret1);
++    }
+ }
+ /* }}} */
+ 
+@@ -379,7 +405,6 @@
+ {
+     zval *object = frame->object;    
+ 
+-    GET_FUNC_ARG(fir_arg,0);
+     zval *span;
+     char span_name[64] = {0};
+     char db_type[64] = {0};
+@@ -387,9 +412,12 @@
+     /* build span */
+     snprintf(span_name, sizeof(span_name), "PDO::%s", smart_string_str(frame->function));
+     pit->psb->start_span_ex(&span, span_name, pit->pct, frame, AN_CLIENT);
+-    if (smart_strncmp(frame->function, "commit", sizeof("commit") -1) != 0 && frame->arg_count >= 1 && MO_Z_TYPE_P(fir_arg) == IS_STRING) {
+-        convert_to_string(fir_arg);
+-        pit->psb->span_add_ba_ex(span,  "db.statement", Z_STRVAL_P(fir_arg), frame->exit_time, pit->pct, BA_NORMAL);
++    if (smart_strncmp(frame->function, "commit", sizeof("commit") -1) != 0 && frame->arg_count >= 1) {
++        GET_FUNC_ARG(fir_arg,0);
++        if (MO_Z_TYPE_P(fir_arg) == IS_STRING) {
++            convert_to_string(fir_arg);
++            pit->psb->span_add_ba_ex(span,  "db.statement", Z_STRVAL_P(fir_arg), frame->exit_time, pit->pct, BA_NORMAL);
++        }
+     }
+ 
+ #ifdef HAS_PDO
+@@ -402,7 +430,12 @@
+     if (dbh != NULL) {
+         /* db.type */
+         if (dbh->driver != NULL && dbh->driver->driver_name != NULL) {
+-            memcpy(db_type, (char *)dbh->driver->driver_name, dbh->driver->driver_name_len);
++            size_t driver_len = dbh->driver->driver_name_len;
++            if (driver_len >= sizeof(db_type)) {
++                driver_len = sizeof(db_type) - 1;
++            }
++            memcpy(db_type, (char *)dbh->driver->driver_name, driver_len);
++            db_type[driver_len] = '\0';
+             pit->psb->span_add_ba_ex(span,  "db.type", db_type, frame->exit_time, pit->pct, BA_NORMAL);
+         }
+ 
+@@ -421,14 +454,14 @@
+         MO_ZVAL_STRING(&error_function, "errorInfo", 1);
+         if (mo_call_user_function(NULL, &object, &error_function, &error_ret, 0, NULL) == SUCCESS) {
+             zval *error_msg;
+-            if ((Z_TYPE(error_ret) == IS_ARRAY) &&  (mo_zend_hash_index_zval_find(Z_ARRVAL(error_ret), 2, (void **)&error_msg) == SUCCESS)) {
++            if ((Z_TYPE(error_ret) == IS_ARRAY) && (mo_zend_hash_index_zval_find(Z_ARRVAL(error_ret), 2, (void **)&error_msg) == SUCCESS) && MO_Z_TYPE_P(error_msg) == IS_STRING) {
+                 pit->psb->span_add_ba_ex(span,  "error", Z_STRVAL_P(error_msg), frame->exit_time, pit->pct, BA_NORMAL);
+             } else {
+                 pit->psb->span_add_ba_ex(span,  "error", "unknown", frame->exit_time, pit->pct, BA_NORMAL);
+             }
++            mo_zval_dtor(&error_ret);
+         }
+         mo_zval_dtor(&error_function);
+-        mo_zval_dtor(&error_ret);
+     }                                                                                                                                       
+ 
+     PDO_SET_EXCEPTION(pit);
+@@ -457,13 +490,18 @@
+         pit->psb->span_add_ba_ex(span,  "db.statement", stmt->query_string, frame->exit_time, pit->pct, BA_NORMAL);
+ 
+         /* db.type */
+-        if (stmt->dbh != NULL && stmt->dbh->driver != NULL) {
+-            memcpy(db_type, (char *)stmt->dbh->driver->driver_name, stmt->dbh->driver->driver_name_len);
++        if (stmt->dbh != NULL && stmt->dbh->driver != NULL && stmt->dbh->driver->driver_name != NULL) {
++            size_t driver_len = stmt->dbh->driver->driver_name_len;
++            if (driver_len >= sizeof(db_type)) {
++                driver_len = sizeof(db_type) - 1;
++            }
++            memcpy(db_type, (char *)stmt->dbh->driver->driver_name, driver_len);
++            db_type[driver_len] = '\0';
+             pit->psb->span_add_ba_ex(span,  "db.type", db_type, frame->exit_time, pit->pct, BA_NORMAL);
+         }
+ 
+         /* db.data_source */ 
+-        if (db_type != NULL && stmt->dbh != NULL && stmt->dbh->driver != NULL) {
++        if (db_type[0] != '\0' && stmt->dbh != NULL && stmt->dbh->driver != NULL && stmt->dbh->data_source != NULL) {
+             analyze_data_source(span, db_type, (char *)stmt->dbh->data_source, frame, pit);
+         }
+     }
+@@ -480,14 +518,14 @@
+         MO_ZVAL_STRING(&error_function, "errorInfo", 1);
+         if (mo_call_user_function(NULL, &object, &error_function, &error_ret, 0, NULL) == SUCCESS) {
+             zval *error_msg;
+-            if ((Z_TYPE(error_ret) == IS_ARRAY) &&  (mo_zend_hash_index_zval_find(Z_ARRVAL(error_ret), 2, (void **)&error_msg) == SUCCESS)) {
++            if ((Z_TYPE(error_ret) == IS_ARRAY) && (mo_zend_hash_index_zval_find(Z_ARRVAL(error_ret), 2, (void **)&error_msg) == SUCCESS) && MO_Z_TYPE_P(error_msg) == IS_STRING) {
+                 pit->psb->span_add_ba_ex(span,  "error", Z_STRVAL_P(error_msg), frame->exit_time, pit->pct, BA_ERROR);
+             } else {
+                 pit->psb->span_add_ba_ex(span,  "error", "unkown", frame->exit_time, pit->pct, BA_ERROR);
+             }
++            mo_zval_dtor(&error_ret);
+         }
+         mo_zval_dtor(&error_function);
+-        mo_zval_dtor(&error_ret);
+     }
+     mo_chain_add_span(pit->pct->pcl, span);
+ }
+@@ -596,9 +634,9 @@
+             } else {
+                 pit->psb->span_add_ba_ex(span, "error",  "unknown", frame->exit_time, pit->pct, BA_ERROR);
+             }
++            mo_zval_dtor(&result_ret);
+         }
+         mo_zval_dtor(&result_function);
+-        mo_zval_dtor(&result_ret);
+     }
+ 
+     mo_chain_add_span(pit->pct->pcl, span);
+@@ -646,6 +684,11 @@
+ {
+     zval *span;
+     pit->psb->start_span_ex(&span, smart_string_str(frame->function), pit->pct, frame, AN_CLIENT);
++
++    if (frame->arg_count < 1) {
++        memcached_common_call(pit, frame, span);
++        return;
++    }
+ 
+     GET_FUNC_ARG(servers, 0);
+     if (MO_Z_TYPE_P(servers) == IS_ARRAY) {
+@@ -690,9 +733,10 @@
+                 continue;
+             }
+ 		    entry_size = zend_hash_num_elements(Z_ARRVAL_P(entry));
+-            if (entry_size > 1) {
+-			    zend_hash_internal_pointer_reset_ex(Z_ARRVAL_P(entry), &pos);
+-            }
++            if (entry_size <= 1) {
++                continue;
++            }
++			zend_hash_internal_pointer_reset_ex(Z_ARRVAL_P(entry), &pos);
+ 
+ 			if ((z_host = zend_hash_get_current_data_ex(Z_ARRVAL_P(entry), &pos)) == NULL) {
+                 continue;
+@@ -745,9 +789,11 @@
+     }
+ 
+     /* db.instance */
+-    GET_FUNC_ARG(dbname,3);
+-    if (frame->arg_count >= 3 && MO_Z_TYPE_P(dbname) == IS_STRING) {
+-        pit->psb->span_add_ba_ex(span,  "db.instance",Z_STRVAL_P(dbname), frame->exit_time, pit->pct, BA_NORMAL);
++    if (frame->arg_count >= 4) {
++        GET_FUNC_ARG(dbname,3);
++        if (MO_Z_TYPE_P(dbname) == IS_STRING) {
++            pit->psb->span_add_ba_ex(span,  "db.instance",Z_STRVAL_P(dbname), frame->exit_time, pit->pct, BA_NORMAL);
++        }
+     }
+ 
+     /* error */
+@@ -763,12 +809,12 @@
+                     if (MO_Z_TYPE_P(&error_ret) == IS_STRING) {
+                         pit->psb->span_add_ba_ex(span,  "error", Z_STRVAL(error_ret), frame->exit_time, pit->pct, BA_ERROR);
+                     }
+-            }
+-            mo_zval_dtor(&error_ret);
++                    mo_zval_dtor(&error_ret);
++            }
+             mo_zval_dtor(&error_func); 
+         }
+-    }
+-    mo_zval_dtor(&ret);
++        mo_zval_dtor(&ret);
++    }
+     mo_zval_dtor(&func); 
+ 
+     /* add span */
+@@ -831,13 +877,13 @@
+                     if (MO_Z_TYPE_P(&error_ret) == IS_STRING) {
+                         pit->psb->span_add_ba_ex(span, "error", Z_STRVAL(error_ret), frame->exit_time, pit->pct, BA_ERROR);
+                     }
+-            }
+-            mo_zval_dtor(&error_ret);
++                    mo_zval_dtor(&error_ret);
++            }
+             mo_zval_dtor(&error_func); 
+         }
+-    }
+-
+-    mo_zval_dtor(&ret);
++        mo_zval_dtor(&ret);
++    }
++
+     mo_zval_dtor(&func); 
+ 
+     /* add span */
+@@ -850,6 +896,9 @@
+ {
+     char *result = NULL;
+     if (is_procedural == 1) {
++        if (frame->arg_count < 1) {
++            return;
++        }
+         GET_FUNC_ARG(resource,0);
+         if (MO_Z_TYPE_P(resource) != IS_RESOURCE) {
+             return;
+@@ -863,8 +912,8 @@
+             if (MO_Z_TYPE_P(&ret) == IS_STRING && Z_STRLEN_P(&ret) > 0) {
+                 result = estrdup(Z_STRVAL(ret));
+             }
++            mo_zval_dtor(&ret);
+         } 
+-        mo_zval_dtor(&ret);
+         mo_zval_dtor(&func); 
+     } else {
+         zend_class_entry *mysqli;
+@@ -874,26 +923,26 @@
+ 
+ #if PHP_VERSION_ID < 70000
+             zval *message = mo_zend_read_property(mysqli, obj, "error", sizeof("error") - 1, 1);
+-            if ((IS_STRING == MO_Z_TYPE_P(message)) && (Z_STRLEN_P(message) > 0)) {
++            if (message != NULL && (IS_STRING == MO_Z_TYPE_P(message)) && (Z_STRLEN_P(message) > 0)) {
+                 result = estrdup(Z_STRVAL_P(message));
+             } 
+ #else
+             zval rv;
++            ZVAL_UNDEF(&rv);
+             zval *message = zend_read_property(mysqli, obj, "error", sizeof("error") - 1, 1, &rv);
+-            if ((IS_STRING == MO_Z_TYPE_P(message)) && (Z_STRLEN_P(message) > 0)) {
++            if (message != NULL && (IS_STRING == MO_Z_TYPE_P(message)) && (Z_STRLEN_P(message) > 0)) {
+                 result = estrdup(Z_STRVAL_P(message));
+             } 
+ #endif
+ 
+ #if PHP_VERSION_ID < 70000
+-
+-            if (message != NULL) {
++            if (message != NULL && message != EG(uninitialized_zval_ptr) && Z_REFCOUNT_P(message) == 0) {
+                 mo_zval_dtor(message);
+                 efree(message);
+             }
+ #else
+-            if (message != NULL) {
+-                zval_ptr_dtor(message);
++            if (message == &rv) {
++                zval_ptr_dtor(&rv);
+             }
+ #endif
+         }
+@@ -1035,6 +1084,9 @@
+     MY_STMT *stmt;
+     zval *mysql_stmt;
+     if (procedural == 1) {
++        if (frame->arg_count < 1) {
++            return;
++        }
+         GET_FUNC_ARG_UNDEC(mysql_stmt,0);
+     } else {
+        mysql_stmt = frame->object; 
+@@ -1153,15 +1205,15 @@
+     /* add php.db.source */
+     /* read url from debug info */
+     zval *obj = frame->object;
+-    int is_temp;
++    int is_temp = 0;
+     HashTable *debug_hash = Z_OBJDEBUG_P(obj, is_temp);
+     zval *uri = NULL;
+-    if (mo_zend_hash_zval_find(debug_hash, "uri", sizeof("uri"), (void **)&uri) == SUCCESS) { 
++    if (debug_hash != NULL && mo_zend_hash_zval_find(debug_hash, "uri", sizeof("uri"), (void **)&uri) == SUCCESS) { 
+         if (uri != NULL && MO_Z_TYPE_P(uri) == IS_STRING) {
+             pit->psb->span_add_ba_ex(span, "php.db.source", Z_STRVAL_P(uri), frame->exit_time, pit->pct, BA_SA_DSN);
+         }
+     }
+-    if (is_temp) {
++    if (is_temp && debug_hash != NULL) {
+         zend_hash_destroy(debug_hash);
+         efree(debug_hash);
+     }
+@@ -1190,11 +1242,11 @@
+     /* add php.db.source */
+     /* read url from debug info */
+     zval *obj = frame->object;
+-    int is_temp;
++    int is_temp = 0;
+     HashTable *debug_hash = Z_OBJDEBUG_P(obj, is_temp);
+     zval *host = NULL;
+     zval *port = NULL;
+-    if (mo_zend_hash_zval_find(debug_hash, "host", sizeof("host"), (void **)&host) == SUCCESS) { 
++    if (debug_hash != NULL && mo_zend_hash_zval_find(debug_hash, "host", sizeof("host"), (void **)&host) == SUCCESS) { 
+         if (host != NULL && MO_Z_TYPE_P(host) == IS_STRING) {
+             if (mo_zend_hash_zval_find(debug_hash, "port", sizeof("port"), (void **)&port) == SUCCESS) { 
+                 if (port != NULL && MO_Z_TYPE_P(port) == IS_LONG) {
+@@ -1204,7 +1256,7 @@
+         }
+     }
+ 
+-    if (is_temp) {
++    if (is_temp && debug_hash != NULL) {
+         zend_hash_destroy(debug_hash);
+         efree(debug_hash);
+     }
+@@ -1252,15 +1304,19 @@
+     init_span_extra(frame);
+ 
+     /* add method */
+-    GET_FUNC_ARG(method,0);
+-    if (frame->arg_count >= 1 && MO_Z_TYPE_P(method) == IS_STRING) {
+-        pit->psb->span_add_ba_ex(frame->span_extra,  "http.method", Z_STRVAL_P(method), frame->entry_time, pit->pct, BA_NORMAL);
++    if (frame->arg_count >= 1) {
++        GET_FUNC_ARG(method,0);
++        if (MO_Z_TYPE_P(method) == IS_STRING) {
++            pit->psb->span_add_ba_ex(frame->span_extra,  "http.method", Z_STRVAL_P(method), frame->entry_time, pit->pct, BA_NORMAL);
++        }
+     }
+ 
+     /* add uri */
+-    GET_FUNC_ARG(uri,1);
+-    if (frame->arg_count >= 2 && MO_Z_TYPE_P(uri) == IS_STRING) {
+-        pit->psb->span_add_ba_ex(frame->span_extra,  "http.uri", Z_STRVAL_P(uri), frame->entry_time, pit->pct, BA_NORMAL);
++    if (frame->arg_count >= 2) {
++        GET_FUNC_ARG(uri,1);
++        if (MO_Z_TYPE_P(uri) == IS_STRING) {
++            pit->psb->span_add_ba_ex(frame->span_extra,  "http.uri", Z_STRVAL_P(uri), frame->entry_time, pit->pct, BA_NORMAL);
++        }
+     }
+ }
+ /* }}} */
+@@ -1284,9 +1340,9 @@
+         if (mo_call_user_function(NULL, &response, &status_function, &status_code, 0, NULL) == SUCCESS) {
+             convert_to_string(&status_code);
+             pit->psb->span_add_ba_ex(span,  "http.status", Z_STRVAL(status_code), frame->exit_time, pit->pct, BA_NORMAL);
++            mo_zval_dtor(&status_code);
+         }
+         mo_zval_dtor(&status_function);
+-        mo_zval_dtor(&status_code);
+     }
+ 
+     /* add component */
+@@ -1326,19 +1382,29 @@
+             if (mo_call_user_function(NULL, &c_tmp, &host_function, &host, 0, NULL) == SUCCESS) {
+                 if (MO_Z_TYPE_P(&host) == IS_STRING) {
+                     php_url *url = php_url_parse(Z_STRVAL(host));
++                    const char *es_host = NULL;
+                     if (url != NULL) {
+-                        pit->psb->span_add_ba(span, "sa", "true", frame->exit_time, "es", url->host, url->port, BA_SA);
+-                    
++#if PHP_VERSION_ID >= 70300
++                        es_host = url->host != NULL ? ZSTR_VAL(url->host) : NULL;
++#else
++                        es_host = url->host;
++#endif
++                    }
++                    if (es_host != NULL) {
++                        pit->psb->span_add_ba(span, "sa", "true", frame->exit_time, "es", (char *)es_host, url->port, BA_SA);
++                        php_url_free(url);
+                     } else {
++                        if (url != NULL) {
++                            php_url_free(url);
++                        }
+                         pit->psb->span_add_ba_ex(span,  "php.db.data_source", Z_STRVAL(host), frame->exit_time, pit->pct, BA_NORMAL);
+                     }
+-                    php_url_free(url);
+                 }
+-            }
+-            mo_zval_dtor(&host);
++                mo_zval_dtor(&host);
++            }
+             mo_zval_dtor(&host_function);
+-        }
+-        mo_zval_dtor(&connection);
++            mo_zval_dtor(&connection);
++        }
+         mo_zval_dtor(&connection_function);
+     }
+     
+@@ -1408,6 +1474,8 @@
+     mo_zend_get_constant("CURLOPT_HTTPHEADER", sizeof("CURLOPT_HTTPHEADER") - 1, &pit->curl_http_header_const);
+     pit->pct = pct;
+     pit->psb = psb;
++    pit->curl_header_record = NULL;
++    pit->span_info_cache = NULL;
+ 
+     
+     if (extension_loaded("PDO")) {
+@@ -1540,15 +1608,27 @@
+ void mo_intercept_uninit(mo_interceptor_t *pit)
+ {
+ #if PHP_VERSION_ID < 70000
+-    zval_ptr_dtor(&pit->curl_header_record);
+-    MO_FREE_ALLOC_ZVAL(pit->curl_header_record);
+-    zval_ptr_dtor(&pit->span_info_cache);
+-    MO_FREE_ALLOC_ZVAL(pit->span_info_cache);
++    if (pit->curl_header_record != NULL) {
++        zval_ptr_dtor(&pit->curl_header_record);
++        MO_FREE_ALLOC_ZVAL(pit->curl_header_record);
++        pit->curl_header_record = NULL;
++    }
++    if (pit->span_info_cache != NULL) {
++        zval_ptr_dtor(&pit->span_info_cache);
++        MO_FREE_ALLOC_ZVAL(pit->span_info_cache);
++        pit->span_info_cache = NULL;
++    }
+ #else 
+-    zval_ptr_dtor(pit->curl_header_record);
+-    MO_FREE_ALLOC_ZVAL(pit->curl_header_record);
+-    zval_ptr_dtor(pit->span_info_cache);
+-    MO_FREE_ALLOC_ZVAL(pit->span_info_cache);
++    if (pit->curl_header_record != NULL) {
++        zval_ptr_dtor(pit->curl_header_record);
++        MO_FREE_ALLOC_ZVAL(pit->curl_header_record);
++        pit->curl_header_record = NULL;
++    }
++    if (pit->span_info_cache != NULL) {
++        zval_ptr_dtor(pit->span_info_cache);
++        MO_FREE_ALLOC_ZVAL(pit->span_info_cache);
++        pit->span_info_cache = NULL;
++    }
+ #endif
+ }
+ /* }}} */
+--- a/molten_log.c
++++ b/molten_log.c
+@@ -235,19 +235,19 @@
+ /* {{{ Add chain log */
+ void mo_chain_log_add(mo_chain_log_t *log, char *buf, size_t size)
+ {
+-    if (log->alloc_size + size >= (log->total_size + 1)) {
+-        int realloc_size = log->alloc_size + ((int)(size/ALLOC_LOG_SIZE) + 1) * ALLOC_LOG_SIZE;
++    if (log->alloc_size + size + 2 > log->total_size) {
++        size_t realloc_size = log->alloc_size + (((size + 2) / ALLOC_LOG_SIZE) + 1) * ALLOC_LOG_SIZE;
+         log->buf = perealloc(log->buf, realloc_size, 1);
+         log->total_size = realloc_size;
+     }
+-    strncpy(log->buf + log->alloc_size, buf, size);
++    memcpy(log->buf + log->alloc_size, buf, size);
+     log->alloc_size  += size;
+     
+     /* add addtion break line only for std and file */
+     if (log->sink_type <= SINK_STD) {
+-        strncpy(log->buf + log->alloc_size, "\n", 1);
+-        log->alloc_size++;
+-    }
++        log->buf[log->alloc_size++] = '\n';
++    }
++    log->buf[log->alloc_size] = '\0';
+ }
+ /* }}} */
+ 
+@@ -259,16 +259,18 @@
+     }
+ 
+     char tmp[PATH_MAX];
+-    strncpy(tmp, dir, PATH_MAX);
+-    int i, len = strlen(tmp);
+-    
+-
+-    if (dir[len - 1] != '/')
++    size_t len = strlen(dir);
++    size_t i;
++
++    if (len == 0 || len >= PATH_MAX - 1) {
++        return -1;
++    }
++    memcpy(tmp, dir, len);
++    if (tmp[len - 1] != '/')
+     {
+-        strcat(tmp, "/");
+-    }
+-
+-    len = strlen(tmp);
++        tmp[len++] = '/';
++    }
++    tmp[len] = '\0';
+ 
+     for (i = 1; i < len; i++)
+     {
+@@ -326,7 +328,7 @@
+     if (time_info->tm_yday != log->tm_yday) {
+         memset(log->real_path, 0x00, sizeof(log->real_path));
+         strftime(time_format, 32, log->format, time_info);
+-        sprintf(log->real_path, "%s-%s.log", log->path, time_format);
++        snprintf(log->real_path, sizeof(log->real_path), "%s-%s.log", log->path, time_format);
+         log->tm_yday = time_info->tm_yday;
+         if (log->fd != -1) {
+             CLOSE_LOG_FD;
+@@ -382,7 +384,13 @@
+     }
+ 
+     memset(sys_log_header, 0x00, sizeof(sys_log_header));
+-    header_len = sprintf(sys_log_header, "<166> %s %s %s:", str_time, log->host_name, "molten");
++    header_len = snprintf(sys_log_header, sizeof(sys_log_header), "<166> %s %s %s:", str_time, log->host_name, "molten");
++    if (header_len < 0) {
++        return;
++    }
++    if ((size_t)header_len >= sizeof(sys_log_header)) {
++        header_len = (int)(sizeof(sys_log_header) - 1);
++    }
+     send_len = size + header_len; 
+ 
+     /* here is two buffer, we need sendmsg */
+--- a/molten_report.c
++++ b/molten_report.c
+@@ -125,10 +125,8 @@
+     smart_string_appendl(s, "\n", sizeof("\n") - 1);
+ 
+ #if PHP_VERSION_ID < 70000
+-    zval_ptr_dtor(&pack);
+     zval_ptr_dtor(&out);
+ #else
+-    zval_ptr_dtor(pack);
+     zval_ptr_dtor(out);
+ #endif
+ 
+--- a/molten_status.c
++++ b/molten_status.c
+@@ -48,17 +48,30 @@
+ #if PHP_VERSION_ID < 50600
+             res = mo_ctrl_update_sampling(SG(request_info).raw_post_data, mrt->mcm);
+ #elif PHP_VERSION_ID < 70000
+-            php_stream_rewind(SG(request_info).request_body);
+-            char *post_data;
+-            php_stream_copy_to_mem(SG(request_info).request_body, &post_data, PHP_STREAM_COPY_ALL, 0);
+-            res = mo_ctrl_update_sampling(post_data, mrt->mcm);
+-            efree(post_data);
++            if (SG(request_info).request_body != NULL) {
++                php_stream_rewind(SG(request_info).request_body);
++                char *post_data = NULL;
++                php_stream_copy_to_mem(SG(request_info).request_body, &post_data, PHP_STREAM_COPY_ALL, 0);
++                res = mo_ctrl_update_sampling(post_data, mrt->mcm);
++                if (post_data != NULL) {
++                    efree(post_data);
++                }
++            } else {
++                res = -1;
++            }
+ #else
+-            php_stream_rewind(SG(request_info).request_body);
+-            zend_string *post_data = php_stream_copy_to_mem(SG(request_info).request_body, PHP_STREAM_COPY_ALL, 0);
+-            res = mo_ctrl_update_sampling(ZSTR_VAL(post_data), mrt->mcm);
+-            zend_string_free(post_data);
+-
++            if (SG(request_info).request_body != NULL) {
++                php_stream_rewind(SG(request_info).request_body);
++                zend_string *post_data = php_stream_copy_to_mem(SG(request_info).request_body, PHP_STREAM_COPY_ALL, 0);
++                if (post_data != NULL) {
++                    res = mo_ctrl_update_sampling(ZSTR_VAL(post_data), mrt->mcm);
++                    zend_string_free(post_data);
++                } else {
++                    res = -1;
++                }
++            } else {
++                res = -1;
++            }
+ #endif
+             php_output_start_default(TSRMLS_C); 
+             sapi_add_header_ex(ZEND_STRL("Cache-Control: no-cache, no-store, must-revalidate, max-age=0"), 1, 1 TSRMLS_CC);
+--- a/molten_util.h
++++ b/molten_util.h
+@@ -95,9 +95,15 @@
+ 
+ #if PHP_MAJOR_VERSION < 7
+     zval **server = (zval **)&PG(http_globals)[TRACK_VARS_SERVER];
++    if (*server == NULL || Z_TYPE_P(*server) != IS_ARRAY) {
++        return FAILURE;
++    }
+     return mo_zend_hash_zval_find(Z_ARRVAL_P(*server), key, key_size, ret);
+ #else 
+     zval *server = &PG(http_globals)[TRACK_VARS_SERVER];
++    if (Z_TYPE_P(server) != IS_ARRAY) {
++        return FAILURE;
++    }
+     return mo_zend_hash_zval_find(Z_ARRVAL_P(server), key, key_size, ret);
+ #endif
+ }

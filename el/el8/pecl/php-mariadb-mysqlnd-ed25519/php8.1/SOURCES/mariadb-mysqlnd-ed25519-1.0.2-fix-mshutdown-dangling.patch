@@ -1,0 +1,27 @@
+--- a/php_mysqlnd_ed25519.c
++++ b/php_mysqlnd_ed25519.c
+@@ -147,8 +147,24 @@
+ 	return SUCCESS;
+ }
+ 
++static int mariadb_ed25519_clear_plugin_entry(zval *el, void *arg)
++{
++	if (Z_PTR_P(el) == (void *)&mariadb_ed25519_auth_plugin) {
++		Z_PTR_P(el) = arg;
++	}
++	return ZEND_HASH_APPLY_KEEP;
++}
++
+ PHP_MSHUTDOWN_FUNCTION(mysqlnd_ed25519)
+ {
++	struct st_mysqlnd_plugin_header *fallback =
++		(struct st_mysqlnd_plugin_header *)mysqlnd_plugin_find("auth_plugin_caching_sha2_password");
++	if (!fallback || fallback->m.plugin_shutdown != NULL) {
++		fallback = (struct st_mysqlnd_plugin_header *)mysqlnd_plugin_find("auth_plugin_mysql_native_password");
++	}
++	if (fallback && fallback->m.plugin_shutdown == NULL) {
++		mysqlnd_plugin_apply_with_argument(mariadb_ed25519_clear_plugin_entry, fallback);
++	}
+ 	return SUCCESS;
+ }
+ 

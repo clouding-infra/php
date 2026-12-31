@@ -1,0 +1,145 @@
+diff -ruN phpy-1.0.11-reinit-nodelete-a/config.m4 phpy-1.0.11-reinit-nodelete-b/config.m4
+--- a/config.m4	2025-03-06 06:40:34.000000000 +0100
++++ b/config.m4	2026-12-29 23:00:24.548885303 +0100
+@@ -77,6 +77,7 @@
+ 
+   PHP_REQUIRE_CXX()
+ 
++  PHPY_SHARED_LIBADD="$PHPY_SHARED_LIBADD -Wl,-z,nodelete"
+   PHP_SUBST(PHPY_SHARED_LIBADD)
+ 
+   AC_DEFINE(HAVE_PHPY, 1, [ Have phpy support ])
+diff -ruN phpy-1.0.11-reinit-nodelete-a/src/php/core.cc phpy-1.0.11-reinit-nodelete-b/src/php/core.cc
+--- a/src/php/core.cc	2025-03-06 06:40:34.000000000 +0100
++++ b/src/php/core.cc	2026-12-29 23:00:24.548885303 +0100
+@@ -230,54 +230,64 @@
+ }
+ 
+ PHP_MINIT_FUNCTION(phpy) {
+-    if (phpy_init(PHPY_PHP_EXTENSION) < 0) {
+-        zend_error(E_ERROR, "Error: phpy has been initialized");
+-        return FAILURE;
+-    }
+-    if (PyImport_AppendInittab("phpy", php_init_python_module) == -1) {
+-        zend_error(E_ERROR, "Error: failed to call PyImport_AppendInittab()");
+-        return FAILURE;
+-    }
+-    srand(time(NULL));
++    if (!Py_IsInitialized()) {
++        if (phpy_init(PHPY_PHP_EXTENSION) < 0) {
++            zend_error(E_ERROR, "Error: phpy has been initialized");
++            return FAILURE;
++        }
++        if (PyImport_AppendInittab("phpy", php_init_python_module) == -1) {
++            zend_error(E_ERROR, "Error: failed to call PyImport_AppendInittab()");
++            return FAILURE;
++        }
++        srand(time(NULL));
+ 
+ #if PY_VERSION_HEX >= 0x03080000
+-    // doc: https://docs.python.org/3/c-api/init_config.html
+-    PyConfig py_config;
+-    PyConfig_InitPythonConfig(&py_config);
+-    py_config.install_signal_handlers = 0;  // ignore signal
+-    py_config.parse_argv = 0;
+-    Py_InitializeFromConfig(&py_config);
+-    PyConfig_Clear(&py_config);
++        // doc: https://docs.python.org/3/c-api/init_config.html
++        PyConfig py_config;
++        PyConfig_InitPythonConfig(&py_config);
++        py_config.install_signal_handlers = 0;  // ignore signal
++        py_config.parse_argv = 0;
++        Py_InitializeFromConfig(&py_config);
++        PyConfig_Clear(&py_config);
+ #else
+-    Py_InitializeEx(0);
++        Py_InitializeEx(0);
+ #endif
++    }
+ 
+-    module_phpy = PyImport_ImportModule("phpy");
+     if (!module_phpy) {
+-        PyErr_Print();
+-        zend_error(E_ERROR, "Error: could not import module 'phpy'");
+-        return FAILURE;
++        module_phpy = PyImport_ImportModule("phpy");
++        if (!module_phpy) {
++            PyErr_Print();
++            zend_error(E_ERROR, "Error: could not import module 'phpy'");
++            return FAILURE;
++        }
+     }
+ 
+-    module_builtins = PyImport_ImportModule("builtins");
+     if (!module_builtins) {
+-        PyErr_Print();
+-        zend_error(E_ERROR, "Error: could not import module 'builtins'");
+-        return FAILURE;
++        module_builtins = PyImport_ImportModule("builtins");
++        if (!module_builtins) {
++            PyErr_Print();
++            zend_error(E_ERROR, "Error: could not import module 'builtins'");
++            return FAILURE;
++        }
+     }
+ 
+-    module_operator = PyImport_ImportModule("operator");
+     if (!module_operator) {
+-        PyErr_Print();
+-        zend_error(E_ERROR, "Error: could not import module 'operator'");
+-        return FAILURE;
++        module_operator = PyImport_ImportModule("operator");
++        if (!module_operator) {
++            PyErr_Print();
++            zend_error(E_ERROR, "Error: could not import module 'operator'");
++            return FAILURE;
++        }
+     }
+ 
+-    py_contains_operator = PyObject_GetAttrString(module_operator, "contains");
+     if (!py_contains_operator) {
+-        PyErr_Print();
+-        zend_error(E_ERROR, "Error: could not get 'operator.contains'");
+-        return FAILURE;
++        py_contains_operator = PyObject_GetAttrString(module_operator, "contains");
++        if (!py_contains_operator) {
++            PyErr_Print();
++            zend_error(E_ERROR, "Error: could not get 'operator.contains'");
++            return FAILURE;
++        }
+     }
+ 
+     php_class_init_all(INIT_FUNC_ARGS_PASSTHRU);
+@@ -285,24 +295,14 @@
+ }
+ 
+ PHP_MSHUTDOWN_FUNCTION(phpy) {
+-    if (module_phpy) {
+-        Py_DECREF(module_phpy);
+-    }
+-    if (module_builtins) {
+-        Py_DECREF(module_builtins);
+-    }
+-    for (auto kv : builtin_functions) {
+-        Py_DECREF(kv.second);
+-    }
+-    builtin_functions.clear();
+-
+-    for (auto kv : operator_functions) {
+-        Py_DECREF(kv.second);
+-    }
+-    operator_functions.clear();
+-    Py_DECREF(py_contains_operator);
+-
+-    Py_Finalize();
++    /*
++     * phpy.so is linked with -Wl,-z,nodelete so libpython and the embedded
++     * phpy inittab callback stay valid across Apache SIGUSR1 reloads.
++     * Avoid Py_Finalize() here because CPython cannot safely re-initialize
++     * in-process across repeated graceful reloads; module_* and cached
++     * builtins/operators remain live and are reused on the next MINIT.
++     */
++    zend_objects.clear();
+     return SUCCESS;
+ }
+ 
